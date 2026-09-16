@@ -5,6 +5,7 @@
 | 路径 | 用途 |
 |------|------|
 | `environment/` | 本机工具链审计 |
+| `datasheet/` | 原厂手册，按器件型号分目录（如 `datasheet/ADRV9009/`） |
 | `sessions/` | Cursor 会话回溯（每次会话结束写入） |
 | `specs/` | 产品与接口规格 |
 | `manuals/` | 用户 / 生产手册 |

@@ -6,9 +6,12 @@ Zynq PS/PL 固件与嵌入式软件。建议子目录（按需创建，避免把
 firmware/
 ├── hdl/          # PL：RTL、约束、TCL、ADI HDL 封装
 ├── vitis/        # PS：裸机 / FreeRTOS 应用、平台工程脚本
+├── no-OS/        # ADI 裸机框架（git submodule，含 Talise / ADRV9009）
 ├── linux/        # PetaLinux / Yocto / meta-adi（在 Linux/WSL 中构建）
 └── boot/         # BOOT.BIN、device tree、启动说明（产物用 Git LFS）
 ```
+
+ADI [no-OS](https://github.com/analogdevicesinc/no-OS) 的本地说明见 [NO-OS.md](NO-OS.md)。
 
 目标器件：`xazu2eg` / `xazu3eg`（Automotive Zynq UltraScale+）。封装以原理图选型为准，Vivado 2025.2 已收录 `sbva484` / `sfva625` / `sfvc784`。
 

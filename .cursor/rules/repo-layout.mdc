@@ -11,7 +11,7 @@ Zynq UltraScale+ XA (`xazu2eg` / `xazu3eg`) + ADRV9009 full-stack product repo.
 
 | Path | Content |
 |------|---------|
-| `firmware/` | Zynq PS/PL: HDL, Vitis, Linux/PetaLinux, boot |
+| `firmware/` | Zynq PS/PL: HDL, Vitis, ADI no-OS (Talise), Linux/PetaLinux, boot |
 | `hardware/` | Schematics and PCB (KiCad 10). Not Altium unless imported |
 | `enclosure/` | SolidWorks 2019 parts/assemblies, STEP/STL |
 | `docs/` | Specs, manuals, environment audits, **session archives** |
