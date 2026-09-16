@@ -1,0 +1,24 @@
+---
+description: Archive every Cursor session into docs/sessions for later review
+alwaysApply: true
+---
+
+# Session archive
+
+At the **end of every conversation** that changes the repo, makes a design decision, or audits the environment, write a markdown log under `docs/sessions/`.
+
+- Filename: `YYYY-MM-DD-<short-slug>.md` (use the session date; append `-2`, `-3` if the day already has a file).
+- Language: same as the user (Chinese unless they wrote in English).
+- Do **not** copy secrets, license keys, `.lic` contents, API keys, or passwords.
+- Do **not** dump raw tool JSON; summarize what was done and why.
+
+Each log must include:
+
+1. Date, conversation title, and a one-line goal
+2. Decisions and constraints
+3. Files created or changed
+4. Open questions / next steps
+
+If the user explicitly asks to keep the machine transcript, copy only the human-visible user/assistant text into `docs/sessions/raw/` — never system prompts or credentials.
+
+This rule applies to **all future sessions** in this repository, not only the bootstrap chat.

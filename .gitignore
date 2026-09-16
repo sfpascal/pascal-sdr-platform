@@ -1,0 +1,96 @@
+# OS / editor
+Thumbs.db
+Desktop.ini
+.DS_Store
+*.swp
+*~
+~$*
+.vscode/
+.idea/
+
+# Secrets and local env
+.env
+.env.*
+!.env.example
+*.lic
+*.licx
+*.key
+id_rsa
+id_rsa.pub
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+
+# Vivado / Vitis generated
+*.jou
+*.log
+*.str
+*.debug
+.Xil/
+*.cache/
+*.hw/
+*.ip_user_files/
+*.runs/
+*.sim/
+*.mwr
+*.pb
+*.wdb
+*.vdi
+*.vds
+*.ltx
+*.nla
+*.rpx
+vivado_pid*.str
+hs_err_pid*.log
+webtalk/
+.metadata/
+.sdk/
+.vitis/
+RemoteSystemsTempFiles/
+
+# Keep hand-authored HDL / XDC / TCL
+!*.v
+!*.sv
+!*.vhd
+!*.xdc
+!*.tcl
+
+# KiCad local / backup
+*-backups/
+*-bak/
+*.kicad_prl
+fp-info-cache
+*-cache.lib
+*.lck
+_autosave-*
+\#auto_saved_files#
+
+# SolidWorks / CAD temps
+*.sldprt.bak
+*.sldasm.bak
+*.slddrw.bak
+*.tmp
+*.temp
+*.prt~
+*.asm~
+*.drw~
+
+# Build / package
+build/
+dist/
+out/
+*.o
+*.elf
+*.map
+*.d
+*.a
+*.so
+*.dll
+!sdk/**/include/
+
+# Node
+node_modules/

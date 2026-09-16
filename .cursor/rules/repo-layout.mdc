@@ -1,0 +1,28 @@
+---
+description: Pascal SDR platform repository layout and toolchain
+alwaysApply: true
+---
+
+# Pascal SDR platform
+
+Zynq UltraScale+ XA (`xazu2eg` / `xazu3eg`) + ADRV9009 full-stack product repo.
+
+## Top-level directories
+
+| Path | Content |
+|------|---------|
+| `firmware/` | Zynq PS/PL: HDL, Vitis, Linux/PetaLinux, boot |
+| `hardware/` | Schematics and PCB (KiCad 10). Not Altium unless imported |
+| `enclosure/` | SolidWorks 2019 parts/assemblies, STEP/STL |
+| `docs/` | Specs, manuals, environment audits, **session archives** |
+| `sdk/` | Optional host/device SDK for upper-layer developers |
+
+Keep generated Vivado/Vitis/KiCad backup trees out of git (see `.gitignore`). Large CAD/FPGA binaries go through Git LFS (see `.gitattributes`).
+
+## Host tools (Windows)
+
+- Vivado / Vitis **2025.2** at `D:\AMDDesignTools\2025.2`
+- SolidWorks **2019 SP04** at `D:\Program Files\SOLIDWORKS Corp\SOLIDWORKS`
+- KiCad **10.0** at `D:\Program Files\KiCad\10.0`
+
+Do not commit license files or `AMD_API_KEY`. Put project/build trees on `D:` — `C:` is too full for UltraScale+ runs.
