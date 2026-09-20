@@ -1,0 +1,189 @@
+//IC:RM67162
+//LCD:AUO1.91(E1918AM3A)
+//Interface:MIPI-1lane
+//Resolution:240*536
+//Date:2020-01-12
+//power mode:VCC=2.8V IOVCC=1.8V
+//反馈信息清除函数：clear
+//版本读取函数：get-version
+//DAH=0X59
+//DBH=0X20
+//DCH=0X0D
+//read 0xA1= 0x11 0x7B 0x27 0x08 0xFF
+[project name]
+RM67162_EDO1.91(E1918AM3A)
+[lcd type]
+MIPI         //LCD屏接口
+
+//------------上电时序---------------//
+[power on sequence]
+1.8V          //IOVCC电压参数  
+delay 10
+2.8V          //VCC电压参数
+delay 10
+VSP           //VSP电压=+3.7V
+delay 10
+reset=high        
+delay 20
+reset=low
+delay 20
+reset=high
+delay 120
+5V            //BL供电电压，必须打开
+delay 10
+//上电电压打开的顺序一般是先 打开正电压后 打开负电压
+
+
+//------------下电时序---------------//
+[power off sequence]
+reset=low
+delay 20
+VSP            ////VSP电压=+3.7V
+delay 20
+2.8V            //VCC电压参数
+delay 20
+1.8V           //IOVCC电压参数
+
+//下电电压关闭的顺序一般是先 关闭负电压 后 关闭正电压
+
+//IGZO制程的液晶玻璃一般对上下电时序有要求，目前市场采用IGZO的工艺主要有夏普 熊猫
+
+
+[backlight]
+20mA       //BL需要的电流,此参数为占空比
+[MIPI setting]
+MIPI lane:1           //通道设置
+MIPI speed:340 Mbps  //MIPI 速率设置  
+[LCD parameter]
+pix clock: 12	                   //像素时钟参数	
+horizontal resolution: 240         //水平分辨率
+vertical resolution:  536         //垂直分辨率
+
+horizontal back porch: 40         //水平后肩参数
+horizontal front porch:20         //水平前肩参数	
+horizontal sync pulse width:20     //水平同步脉冲宽度参数
+
+vertical back porch: 12            //垂直后肩参数
+vertical front porch:20           //垂直前肩参数
+vertical sync pulse width:4	  //垂直同步脉冲宽度参数
+
+[LCD initial code]
+package=GP    
+write 0xFE 0x04 //PAGE3
+write 0x6A 0x00
+
+write 0xFE 0x05 //PAGE4
+
+write 0xFE 0x07//PAGE6
+write 0x07 0x4F
+
+write 0xFE 0x01//PAGE0
+write 0x2A 0x02
+write 0x2B 0x73
+
+write 0xFE 0x0A//PAGE9
+write 0x29 0x10
+
+
+write 0xFE 0x00//user command
+write 0x51 0xCF//Control brightness
+write 0x53 0x20
+write 0x35 0x00
+
+
+write 0x11
+delay 120
+
+write 0x29
+delay 30
+
+
+[pattern]
+//frame			    //边框
+//stay 1000                    //画面后面不加延时，则停留在该画面
+
+RGB(0xff,0x00,0x00)	    //红色
+stay 1000                    //stay 500表示延时500ms
+
+RGB(0x00,0xff,0x00)	    //绿色
+stay 1000 
+
+RGB(0x00,0x00,0xff)	    //蓝色
+stay 1000 
+
+RGB(0x00,0x00,0x00)	    //黑色
+stay 1000 
+
+RGB(0xff,0xff,0xff)	    //白色
+stay 1000 
+/*
+
+flicker			    //flicker(列翻转)
+stay 1000
+
+//2-dot flicker               //flicker(点翻转)
+//stay 500
+
+horizontal colorbar	    //水平彩条
+stay 500
+
+vertical colorbar	    //垂直彩条
+stay 500
+
+rgbbar			    //红绿蓝
+stay 500
+
+horizontal gray level	    //水平灰阶--------产线测试较多采用此灰阶
+stay 500
+
+vertical gray level	    //垂直灰阶
+stay 500
+
+rgblevel		    //红绿蓝灰阶
+stay 500
+
+chessboard		    //棋盘格
+stay 500
+
+crosstalk		    //串扰
+stay 500
+*/
+//horizontal gray level	    //水平灰阶--------产线测试较多采用此灰阶
+//stay 1000
+//vertical gray level	    //垂直灰阶
+//stay 1000 
+
+PIC "P24053600.BIN"         //图片1
+stay 1000 
+PIC "P24053601.BIN"         //图片1
+stay 1000 
+PIC "P24053602.BIN"         //图片1
+stay 1000 
+PIC "P24053603.BIN"         //图片1
+stay 1000 
+PIC "P24053604.BIN"         //图片1
+stay 1000 
+
+
+//PIC "P48080002.BIN"       //图片3
+//stay 500
+
+//ShowID                    //显示ID函数，需要则打开，需要放置在图片程序最后；
+
+//--------------------睡眠代码，程序开始-----------------------//
+
+//sleep in                  //进入睡眠
+//stay 800
+
+//sleep out                 //退出睡眠
+//stay 800
+
+//chessboard
+//stay 1000
+
+//--------------------睡眠代码，程序结束-----------------------//
+
+[auto run]
+YES                         //YES为画面自动刷，NO为画面手动刷屏
+//NO
+

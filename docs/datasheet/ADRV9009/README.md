@@ -14,7 +14,7 @@
 | [DpdGui_RelNotesv3p1p0.pdf](DpdGui_RelNotesv3p1p0.pdf) | DPD GUI 发行说明 |
 | [troubleshoot-and-fine-tune-digital-predistortion.pdf](troubleshoot-and-fine-tune-digital-predistortion.pdf) | DPD 调试文章 |
 
-裸机驱动在 `firmware/no-OS/`（[说明](../../../firmware/NO-OS.md)）。满配 200 MHz 的 FPGA GTH 约束见 `docs/specs/adrv9009-full-duplex-200mhz-mpsoc.md`。
+裸机驱动在 `firmware/no-OS/`（[说明](../../../firmware/NO-OS.md)）。满配 200 MHz 的 FPGA GTH 约束见 `docs/specs/adrv9009-full-duplex-200mhz-mpsoc.md`。板级时钟默认 **AD9528**（不是 AD9250）；与 HMC7044 等替代件见 [`docs/specs/adrv9009-clock-chip-selection.md`](../../specs/adrv9009-clock-chip-selection.md)。MPSoC 对接 9009 的电路对照见 [`docs/specs/adrv9009-zu11eg-jesd-reference.md`](../../specs/adrv9009-zu11eg-jesd-reference.md)（导入目录 `hardware/imports/adrv9009-zu11eg/`）。
 
 ## 特性摘要
 
