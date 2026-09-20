@@ -1,0 +1,21 @@
+---
+description: Pascal SDR PCB workflow — KiCad 10, frozen min-system, Keitark PCBA skills plus SDR gates
+globs: hardware/**,docs/specs/**,docs/manuals/**,.pcba-workflow/**,.cursor/skills/**
+---
+
+# PCB / KiCad
+
+原理图与 PCB 只在 **KiCad 10.0**（`D:\Program Files\KiCad\10.0`）里做。工程计划：`hardware/kicad/pascal-sdr-min/`。封装库：`hardware/kicad/lib/`。
+
+开始任何原理图、布局、BOM、Gerber、发板工作前：
+
+1. 读 `.cursor/skills/pascal-sdr-pcb/SKILL.md` 与 `sdr-gates.md`
+2. 读 `docs/specs/minimum-system-hardware-framework.md`、冻结可行性、以及 `docs/specs/jlcpcb-hdi-prototype-process.md`
+3. 按任务调用 `.cursor/skills/` 下的 Keitark 专家技能
+4. 证据写到 `.pcba-workflow/`（不要提交）
+
+冻结：`XAZU4EV-SFVC784`、4×GTH（2TX+2RX）、2×D9WQZ、ADRV9009、AD9528、**10 层一阶 HDI**、沉金。不要把数字地和射频地割成孤岛。不要用 PS-GTR 代替 GTH。
+
+打样 DFM：`docs/specs/jlcpcb-hdi-prototype-process.md`（原文 `docs/manuals/嘉立创PCB工艺信息.txt`）。允许 `$operate-jlcpcb-order` 按该 HDI 工艺单填表；禁止降成无 HDI/无阻抗标准板。70 mm × 50 mm 不是整机板框。
+
+对照：TE0820 只当数字岛参考（内存仍是 LPDDR4）；ADRV9009-ZU11EG 只抄 SERDES/SYSREF/SPI 电气。不要提交 `*-backups/`、`fp-info-cache`、自动保存文件。

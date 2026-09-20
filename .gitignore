@@ -69,6 +69,12 @@ fp-info-cache
 _autosave-*
 \#auto_saved_files#
 
+# PCBA agent working state (hashes, reviews, quotes)
+.pcba-workflow/
+
+# Local upstream clones (MakerSkillTree PDFs, nested git); skills are vendored into .cursor/skills/
+.cursor/vendor/
+
 # SolidWorks / CAD temps
 *.sldprt.bak
 *.sldasm.bak

@@ -20,6 +20,11 @@
 *.pdf filter=lfs diff=lfs merge=lfs -text
 *.zip filter=lfs diff=lfs merge=lfs -text
 
+# Vendor spreadsheets (BOM, pinout, errata)
+*.xls filter=lfs diff=lfs merge=lfs -text
+*.xlsx filter=lfs diff=lfs merge=lfs -text
+*.ssp filter=lfs diff=lfs merge=lfs -text
+
 # FPGA / embedded artifacts
 *.bit filter=lfs diff=lfs merge=lfs -text
 *.bin filter=lfs diff=lfs merge=lfs -text
