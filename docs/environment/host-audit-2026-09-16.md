@@ -42,7 +42,7 @@
 
 | 项目 | 原因 |
 |------|------|
-| MATLAB + Communications / DSP | 滤波器、ADRV9009 配置与仿真；本机未装 MATLAB |
+| MATLAB + Communications / DSP | 滤波器、ADRV9009 配置与仿真；本机未装完整 MATLAB。**MATLAB Runtime 9.7 + TES + Configuration Wizard 已可用**，见 [talise-config-wizard-mcr-2026-09-18.md](talise-config-wizard-mcr-2026-09-18.md)、[tes-4lane-link-bringup.md](tes-4lane-link-bringup.md) |
 | Docker | 可复现的 SDK / CI 构建 |
 | Visual Studio Build Tools | 仅当要在 Windows 上编译原生主机库；Vitis 已自带交叉编译器 |
 | KiCad 与 SolidWorks 的 STEP 协同流程 | 结构–PCB 干涉检查 |
