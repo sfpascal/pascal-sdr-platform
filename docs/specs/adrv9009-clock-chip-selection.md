@@ -49,3 +49,18 @@ AD9250 是 ADC，见 [`ad9528-vs-ad9250.md`](ad9528-vs-ad9250.md)。
 ## 本阶段决定
 
 原理图时钟树：**AD9528 + 122.88 MHz VCXO**，输出至少覆盖上表四路。多片同步或外加高速 ADC 时，再评估 HMC7044，而不是现在改默认。
+
+## 2026-09-20 增补：手持终端加 AD9545 驯服级
+
+手持终端方案在 AD9528 **之前**加一级 **AD9545**，与本文上表「可放在 AD9528 参考入口之前」的判断一致：
+
+```
+GNSS 1 PPS / 外部铷钟 10 MHz → AD9545（DPLL 窄环 + holdover）→ 10 MHz → AD9528 REFA → PLL1 → 122.88 MHz VCXO
+```
+
+- AD9545 的参考输入**能直接吃 1 PPS**，这是加它的主要理由；AD9528 的 PLL1 参考频率下限吃不了 1 Hz。
+- 两级分工不可合并：AD9545 管**长期频率准确度与 holdover**，AD9528 管**低相噪与 JESD SYSREF**。AD9545 仍然**不能替代 SYSREF 发生器**。
+- **不要**让 AD9545 直接产生 122.88 MHz 去喂 9009，那会绕过 VCXO 的相噪净化。
+- holdover 质量由 **AD9545 自己的系统时钟振荡器**决定（TCXO vs OCXO），与 GNSS 无关。手持机上 OCXO 的功耗与预热是主要矛盾。
+
+详见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §4.16。本文的单板基线（AD9528 + VCXO）不变。
