@@ -37,3 +37,10 @@ git clone --depth 1 https://github.com/Keitark/pcba-design-skills.git
 ```
 
 本地完整克隆（含 MakerSkillTree PDF，不入库）在 gitignore 的 `.cursor/vendor/`。
+
+## 仓库本地技能（非 Keitark）
+
+| Skill | 本仓库用途 |
+|-------|------------|
+| `pascal-sdr-pcb` | 本板冻结约束与专家技能路由 |
+| `yibo-pcb-design-guide` | 一博 2006 指导书的 **已校验** DFM/布局 overlay。原 PDF 机密且过时，不入库；线宽、Gerber 镜像、SDRAM/DDR1、绿油塞孔不得覆盖 HDI/LPDDR4/JESD 门禁 |

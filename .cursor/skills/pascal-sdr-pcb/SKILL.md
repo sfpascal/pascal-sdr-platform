@@ -40,7 +40,7 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 | 锁料 / 替代 | `$qualify-pcba-sourcing` | `docs/specs/current-bom-min-system-map.md` + `current_bom.xlsx` |
 | 电路对错 | `$design-and-review-circuit` | 原理图分页见框架 §12 |
 | 原理图可读 | `$schematic-humanizer` | 只改画法，连通性必须可 diff |
-| 布局布线 | `$pcb-layout-review` | 叠加 [sdr-gates.md](sdr-gates.md) |
+| 布局布线 | `$pcb-layout-review` | 叠加 [sdr-gates.md](sdr-gates.md)；DFM/间距/fanout 可叠加 `$yibo-pcb-design-guide`（已校验，不得覆盖本表冻结项） |
 | 发板包 | `$release-pcba-fabrication` | 归档 `hardware/fabrication/` |
 | 嘉立创下单 | `$operate-jlcpcb-order` | **允许**：对照 HDI 工艺单的空板打样。禁止降成无 HDI/无阻抗标准板 |
 
@@ -56,6 +56,7 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 - 把库存 AD936、SI5345、LPDDR2/DDR3、ZU15EG 画进本板。
 - 在封装库外手画 MPSoC / 9009 / AD9528 焊盘直接铺铜。
 - 把 MakerSkillTree 的创客条目（蚀刻、铝基板、徽章、任意颜色阻焊、OSHWA）当成发板门禁。
+- 把一博 2006 指导书的 Allegro 出图、RS-274-D、底层镜像、默认喷锡、BGA 绿油塞孔、SDRAM/DDR1 等长，当成本板 DRC 或发板门禁。
 
 ## 工作顺序
 

@@ -64,6 +64,6 @@ ZU3EG 这块板上 **接不满 ADRV9009 JESD**（GTH=0）。板子若按 ZU4EV �
 
 **不支持。** DS891：DDR4/DDR3/DDR3L/LPDDR3 可以 32 或 64 位；**LPDDR4 只有 32 位**。UG1075 Table 2-3 的 LPDDR4 配置只有 32-bit 1rank / 1rank+ECC / 2rank / 2rank+ECC。
 
-两颗 D9WQZ 的正确接法是 **×32 双 rank，共 2 GB**（CS0/CS1），不是把两颗拼成 ×64。要 ×64 只能换 **DDR4**（例如 4 × IS46QR16256B）。
+本板 2026-09-21 起改用 **1 × D9WRW（×32 单 rank，2 GB）**；此前的两颗 D9WQZ 方案是 **×32 双 rank**（CS0/CS1），无论哪种都不能把两颗拼成 ×64。要 ×64 只能换 **DDR4**（例如 4 × IS46QR16256B）。
 
 两颗 SFVC784 在内存脚上没有差别，选 3EG 还是 4EV **改变不了** LPDDR4 位宽。

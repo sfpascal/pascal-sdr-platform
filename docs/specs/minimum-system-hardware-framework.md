@@ -4,9 +4,22 @@
 
 EDA：KiCad 10，工程放 `hardware/kicad/`。
 
-**本板冻结基线（2026-09-19）**：[`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md) —— **XAZU4EV / 4 GTH(2TX+2RX) / 2×D9WQZ / 10 层**。下文分页与电源树仍有效；主控与 GTH 以可行性分析为准。
+**本板冻结基线（2026-09-19，内存于 2026-09-21 改定）**：[`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md) —— **XAZU4EV / 4 GTH(2TX+2RX) / 1×D9WRW / 10 层**。下文分页与电源树仍有效；主控与 GTH 以可行性分析为准。
 
-> **2026-09-20 草案在审**：产品定位改为手持终端，见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md)。射频链路、内存、JESD lane 表不变；**本文的 12 V 桶座入口、SMA 板端座、风扇、板框描述在手持形态下已被取代**。草案未冻结前，两份文档冲突时以草案 §13 的未决决策为准，不要按本文的 12 V/SMA 直接画板。
+> **2026-09-20 草案在审**：产品定位改为手持终端，见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md)。射频链路、内存、JESD lane 表不变。草案未冻结前，两份文档冲突时以草案 §13 的已决/未决表为准，不要按本文直接画板。
+>
+> **本文在手持形态下已被取代的部分**（2026-09-23 补全）：
+>
+> | 本文内容 | 手持终端定案 |
+> |---|---|
+> | 12 V 桶座入口 | **双 Type-C PD 9–15 V** + Nano-Fit `105314-1204` 测试口（09-21/09-22） |
+> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `LP87524-Q1` + `TPS82085` + `NCV59748`**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)） |
+> | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
+> | SMA 板端座 | **GPPO-JHD1 ×8**，壳体端 SMA（09-20） |
+> | 风扇、板框描述 | 见草案 §4.14 / §14 |
+> | QSPI 单片 | **`RW299` ×2 dual-parallel = 128 MB**，QSPI32，占 13 根 MIO（09-23） |
+>
+> 库存抽料以 [`current-bom-min-system-map.md`](current-bom-min-system-map.md)（2026-09-23 按手持架构重写）为准；BOM 缺漏与确认点见 [`bom-audit-2026-09-23.md`](bom-audit-2026-09-23.md)。
 
 对照：
 
@@ -24,7 +37,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | 子系统 | 最小配置 |
 |--------|----------|
 | 处理 | 1 × `XAZU4EV-SFVC784`，**4 个 PL GTH（2 TX + 2 RX）** |
-| 内存 | PS LPDDR4 ×32 双 rank（2 × D9WQZ，共 2 GB） |
+| 内存 | PS LPDDR4 ×32 **单 rank**（1 × D9WRW，共 2 GB） |
 | PCB | **10 层**（叠层见可行性分析 §6） |
 | 射频 | 1 × ADRV9009，TX1/TX2、RX1/RX2 出 SMA |
 | 时钟 | AD9528 + 122.88 MHz VCXO（DEV_CLK **245.76 MHz**） |
@@ -48,10 +61,10 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | 功能 | 订货 | 备注 |
 |------|------|------|
 | MPSoC | `XAZU4EV-1SFVC784Q` | 焊盘可预留换 `XAZU5EV-SFVC784`；GTH 仍 4 |
-| DRAM | 2 × `MT53E256M32D2DS-053 AUT`（D9WQZ） | PS LPDDR4 **×32 双 rank，共 2 GB**（单颗 1 GB）|
+| DRAM | **1 × `MT53D512M32D2DS-053 AUT:D`（D9WRW）** | PS LPDDR4 **×32 单 rank，共 2 GB**；`:D` 取 1.10 V VDDQ（非 4X）；ZQ0/ZQ1 各 240 Ω |
 | 射频 | `ADRV9009BBCZ` | 196 球 CSP_BGA |
 | 时钟 | `AD9528BCPZ` + 122.88 MHz VCXO | LVDS DEV_CLK / SYSREF |
-| 启动闪存 | 256 Mbit QSPI（1.8 V，与 PS QSPI 电平一致） | 放 FSBL / BIT / BOOT.BIN |
+| 启动闪存 | **Micron `MT25QU512ABB8E12-0AUT`（丝印 `RW299`）× 2**，1.8 V，512 Mbit/片 | QSPI **dual-parallel x8 = 128 MB**，**QSPI32** 启动；放 FSBL / PMUFW / ATF / U-Boot / BIT，含 A/B 双镜像 |
 | 以太网 PHY | RGMII 千兆 PHY + 带灯磁座 | GEM，不占用 GTH |
 
 ZU4EV **必须**接 `VCCINT_VCU`（即使不用 VCU）。
@@ -173,6 +186,27 @@ flowchart TB
 
 - 电流、时序、监控抄 UG1085（MPSoC）和 ADRV9009 数据手册，本表只定拓扑。
 - 9009 的 1.3 V / 1.8 V **分轨 LDO**，不要和 MPSoC 核电共用一颗大电流开关电源直接喂模拟脚。
+
+### 7.1 ADRV9009 供电球实测分轨（2026-09-22 补）
+
+从 ADI 样板 ADRV9009-W/PCBZ Rev B 的 IPC-356 网表实测（详见 [`adrv9009-w-pcbz-sample-circuit-analysis.md`](adrv9009-w-pcbz-sample-circuit-analysis.md) §10.5）：**196 球里 94 球是电源/地**（AGND 80），而 **1.3 V 在球级就被切成 7 条独立轨**：
+
+| 轨 | 球数 | 域 |
+|---|---|---|
+| `VDDA1P3_SER` | 2 | JESD 串行器 |
+| `VDDA1P3_DES` | 2 | JESD 解串器 |
+| `VDD1P3_DIG` | 2 | 数字 |
+| `VDDA1P3_RX_TX` | 1 | 收发模拟 |
+| `VDDA1P3_RX_RF` | 1 | 接收射频 |
+| `VDDA1P3_RF_LO` | 1 | 本振 |
+| `VDDA1P3_BB` | 1 | 基带 |
+| `VDDA1P8_TX` / `VDDA1P8_BB` | 1 / 1 | 1.8 V 发射 / 基带 |
+| `VDDA_3P3` | 1 | 3.3 V 模拟 |
+| `VDD_INTERFACE` | 1 | 1.8 V 数字接口（SPI / JESD 参考） |
+
+**因此上面框图里的「MAX8902B：1.3 V 9009」单条轨不成立**，必须按域拆开。样板的做法是：一颗 buck 出 1.3 V 主轨（`1P3_BUCK_OUT`），再用**铁氧体磁珠**分给各子域（样板用 120 Ω / 470 Ω / 30 Ω 三种），并为 `VDD_INTERFACE` 留了 LDO 后级位（`ADP125`，DNI）。
+
+`[待办]` 按 ADRV9009 数据手册核每条子轨的电流与纹波要求，再决定哪几条可以合并、哪几条必须独立 LDO；去耦按样板配方（每域 0201 0.1 µF 成组 + 0402 1 µF）。
 - GTH 的 `MGTAVCC` / `MGTAVTT` / `MGTVCCAUX` 独立滤波。
 - 上电复位：PMIC 或 supervisor 产生 `POR_B`；9009 复位晚于 DEV_CLK 锁定。
 - 预留电流感测电阻或电源测试座，方便第一版量功耗。
@@ -183,8 +217,8 @@ flowchart TB
 
 | 外设 | 最小 | 说明 |
 |------|------|------|
-| LPDDR4 | 必须，外购 2 × D9WQZ | ×32 双 rank 2 GB；库存无 LPDDR4，LPDDR2/DDR3 禁用 |
-| QSPI | 必须 | 产品用新 1.8 V ≥256 Mbit；库存 N25Q 只做试验 |
+| LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；库存无 LPDDR4，LPDDR2/DDR3 禁用 |
+| QSPI | 必须，外购 **2 × `MT25QU512ABB8E12-0AUT`（`RW299`）** | 1.8 V，512 Mbit/片，dual-parallel = 128 MB；库存 N25Q 只做试验 |
 | PS_REF_CLK | 必须 | 库存 **33.333 MHz** VCC1-A3B |
 | JTAG | 必须 | 库存 FTSH-105 + TC2030；或 J-Trace 头 |
 | UART0 | 必须 | 第一版库存 FT232RQ Type-C 模块；板上预留焊盘 |
@@ -292,7 +326,7 @@ JESD 与 LPDDR4 禁止跨分割；时钟四对与 SERDES 交叉时垂直换层�
 
 ## 16. XAZU4EV SFVC784 实验室板与 TE0820
 
-减配实验室板（`XAZU4EV-SFVC784`，4 GTH，2TX+2RX）的 **MPSoC 数字岛** 以 Trenz TE0820-05-4DI81MA 公开原理图/装配图为对照，内存仍用本节冻结的 **2 × D9WQZ LPDDR4**，不要抄 SoM 的 DDR4 VTT 和 B2B。详见 [`te0820-xazu4ev-lpddr4-reference.md`](te0820-xazu4ev-lpddr4-reference.md)。该板 **不能** 当作 200 MHz 双工产品最小系统。
+减配实验室板（`XAZU4EV-SFVC784`，4 GTH，2TX+2RX）的 **MPSoC 数字岛** 以 Trenz TE0820-05-4DI81MA 公开原理图/装配图为对照，内存仍用本节冻结的 **1 × D9WRW LPDDR4**，不要抄 SoM 的 DDR4 VTT 和 B2B。详见 [`te0820-xazu4ev-lpddr4-reference.md`](te0820-xazu4ev-lpddr4-reference.md)。该板 **不能** 当作 200 MHz 双工产品最小系统。
 
 ## 17. ADRV9009-ZU11EG 高速接口对照
 

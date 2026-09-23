@@ -6,7 +6,7 @@
 |----|--------|
 | MPSoC | `XAZU4EV-1SFVC784Q`（一板预留 `XAZU5EV-SFVC784`） |
 | JESD | **4 个 PL GTH：2 TX + 2 RX** |
-| 内存 | **2 × D9WQZ**（`MT53E256M32D2DS-053 AUT`），LPDDR4 **×32 双 rank，共 2 GB** |
+| 内存 | **1 × D9WRW**（`MT53D512M32D2DS-053 AUT:D`），LPDDR4 **×32 单 rank，共 2 GB**（2026-09-21 改定，原 2 × D9WQZ 作废） |
 | PCB | **10 层**（压缩方案；12 层更稳，8 层不做单板集成） |
 
 对照文档：
@@ -26,7 +26,7 @@
 | 封装 / GTH | **通过** | SFVC784 引出 4 路 GTH（≤12.5 Gb/s），正好铺满 2TX+2RX |
 | 2T2R 200 MHz 双工 | **通过（需重打包）** | 官方 profile 默认 8 lane；TX 从 L=4 改为 L=2 后 4 lane 够用 |
 | 并发 ORx | **不通过（本版不做）** | 4 serializer 上限下，2RX 已占满观测侧；ORx 走 TDD 链路共享 |
-| LPDDR4 ×32 双片 | **通过** | DS891 / UG1075 / AR#68591：LPDDR4 仅 32 位；双 rank 2 GB 合法 |
+| LPDDR4 ×32 单片 | **通过** | DS891 / UG1075 / AR#68591：LPDDR4 仅 32 位；单 rank 2 GB 合法，且总线负载最轻 |
 | Linux SDR 内存 | **勉强可用** | 2 GB 可跑 PetaLinux + 短缓冲；长采集偏紧，升级路径见 §5 |
 | 10 层 SI | **条件通过** | SERDES 轻松；瓶颈在 LPDDR4 扇出与电源平面；须按 §6 叠层与分割规则 |
 | 时钟 / 电源 / 周边 | **通过** | AD9528 + 库存电源链；与 4/8 lane 无关的部分沿用框架 |
@@ -41,7 +41,7 @@
 flowchart LR
   VIN[12 V]
   MP[XAZU4EV SFVC784]
-  DDR[2x D9WQZ LPDDR4 x32]
+  DDR[1x D9WRW LPDDR4 x32]
   QSPI[QSPI]
   ETH[RGMII PHY]
   C9528[AD9528]
@@ -157,11 +157,13 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 
 | 项 | 值 |
 |----|-----|
-| 丝印 / 订货 | D9WQZ / `MT53E256M32D2DS-053 AUT` |
-| 单颗 | 256M×32 = **8 Gb = 1 GB** |
-| 拓扑 | 共用 DQ[31:0]，**CS0/CS1 双 rank**，共 **2 GB** |
-| 电源 | 1.1 V VDD2/VDDQ，1.8 V VDD1；**无 VTT** |
-| 速率 | XA −1；按 DS925 上限降频（远低于颗粒 3733 MT/s） |
+| 丝印 / 订货 | **D9WRW / `MT53D512M32D2DS-053 AUT:D`**（2026-09-21 改定） |
+| 单颗 | 512M×32 = **16 Gb = 2 GB**（双 die 双通道，各 512M16） |
+| 拓扑 | **单 rank 点对点**：CS0_A/CS0_B、CKE0_A/CKE0_B；DQ[31:0] 直连一颗 BGA |
+| 电源 | 1.1 V VDD2/VDDQ（`:D` 取 LPDDR4 1.10 V 模式，**不用 LPDDR4X 0.6 V**），1.8 V VDD1；**无 VTT** |
+| 校准 | 双 die 各有 ZQ 球：**ZQ0 / ZQ1 各接 240 Ω 到 VDDQ**；FPGA 侧 ZQ 240 Ω 到 GND |
+| 封装 | 200-ball WFBGA 10 × 14.5 × 0.8 mm（`DS`），与原 D9WQZ 同焊盘 |
+| 速率 / 温度 | XA −1；按 DS925 上限降频（远低于颗粒 3733 MT/s）；AUT:D −40 ~ +125 °C |
 
 ### 5.3 Linux SDR 容量评估
 
@@ -173,10 +175,10 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 
 **判定**：跑 Linux SDR **可以开机与短捕获**；长录、大缓冲偏紧。升级路径（不改本版冻结）：
 
-1. 换 **1 × `MT53E1G32D2FW-046 AUT:B`（Rev B / Z42M）** → 单封装 **4 GB**（LPDDR4 上限，AR#000036246）；须核对 200-ball 双 rank 球图与 CS1。
+1. 换 **1 × `MT53E1G32D2FW-046 AUT:B`（Rev B / Z42M）** → 单封装 **4 GB**（LPDDR4 上限，AR#000036246）；该件是**双 rank**（CS0/CS1），焊盘为 200-ball TFBGA 1.1 mm（`FW`），与本版 `DS` 封装不同，须重核球图与走线。
 2. 或改 **DDR4 ×64**（4×x16）换带宽与容量——电源与布线全改，属下一版。
 
-本版 **维持 2 × D9WQZ**。
+本版 **采用 1 × D9WRW**（2026-09-21 定案）。改用单封装单 rank 的理由见 [`lpddr4-routing-rules-ug583.md`](lpddr4-routing-rules-ug583.md) §8：双封装双 rank 的 CA/CK 分支不在 UG583 无 ECC 表的覆盖内，无法按现成规则自证。
 
 ### 5.4 带宽粗算
 
@@ -192,7 +194,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 |------|-----------|------|
 | 4× JESD @9.83 Gb/s | 低 | 短距、单 Quad；标准 FR-4 足够 |
 | AD9528 四对 LVDS | 低 | 与 SERDES 同层夹地 |
-| LPDDR4 ×32 双 rank | **高** | 字节组同层 + 等长 + 完整参考 |
+| LPDDR4 ×32 单 rank | **中** | 字节组同层 + 等长 + 完整参考；点对点，无分支桩 |
 | 多电源轨 + RF | **高** | 2 个电源层须精心分岛 |
 | 0.8 mm SFVC784 扇出 | **高** | 建议 via-in-pad / 一阶盲孔 |
 
@@ -221,7 +223,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 2. PWR 分割缝**不得**横穿 L5/L8 上 DDR 走线投影。
 3. 同一字节组 DQ/DQS/DM **同层**（UG583）；扇出区除外。
 4. SERDES 优先只走 L3；换层 50 mil 内补地过孔；AC 电容靠接收端。
-5. 双 rank T 型/短 stub，**禁止**抄 DDR4 fly-by / VTT。
+5. 单 rank **点对点**（UG583 Table 45 拓扑），**禁止**抄 DDR4 fly-by / VTT，也不要为“将来加第二颗”预留分支桩。
 6. 发板前：**LPDDR4 眼图 + PDN**；有条件再跑 9.83 Gb/s 通道仿真。
 
 ### 6.4 相对 12 层的代价
@@ -242,7 +244,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 | 9009 模拟 | MAX8902B 1.3/1.8 V；LP3981 3.3 V |
 | POR | TPS3106 |
 | PS_REF | 库存 33.333 MHz |
-| 启动 | 1.8 V QSPI ≥256 Mbit；JTAG（FTSH）；UART（可先 FT232 模块） |
+| 启动 | **2 × `MT25QU512ABB8E12-0AUT`（`RW299`）**，1.8 V，dual-parallel = 128 MB，**QSPI32**；JTAG（FTSH）；UART（可先 FT232 模块） |
 | 网口 | RGMII PHY（外购）；PS-GTR 本版可不启用 |
 | RF | TX/RX 各 2 SMA；ORx 打盘；匹配频段封面写死 |
 
@@ -253,7 +255,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 | ID | 风险 | 等级 | 缓解 |
 |----|------|------|------|
 | R1 | TX L=2 重打包后 JESD 建链失败 | 高 | 预留示波器/眼图测试点；对照 ZU11EG 时钟/SYSREF 思路；保留回退 100 MHz profile |
-| R2 | 双 rank LPDDR4 训练/降频 | 中 | 按 UG583 布线；DS925 写死速率；首板内存压力测试 |
+| R2 | LPDDR4 训练/降频 | 中 | 按 UG583 Table 45 点对点布线；DS925 写死速率；首板内存压力测试 |
 | R3 | 2 GB 跑 Linux 长采集不足 | 中 | 缓冲策略；BOM 预留 4 GB 单片焊盘兼容（若球图允许） |
 | R4 | 10 层电源切缝破坏 DDR 参考 | 高 | 叠层冻结 + 分割评审 + PI 仿真 |
 | R5 | 0.8 mm 扇出不开 | 高 | via-in-pad / HDI；参考 TE0820 朝向 |
@@ -284,4 +286,4 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 | Linux SDR 内存是否充裕？ | **2 GB 可用但不宽裕**；长采集建议后续升 4 GB |
 | 是否推荐立刻投板？ | 原理图 + 叠层/分割评审 + SI/PI 仿真通过后再投；**不要**在未改 Talise/HDL lane 表前假定固件开箱即用 |
 
-本文冻结后，硬件与固件以 **XAZU4EV / 4 lane / 2×D9WQZ / 10 层** 为唯一基线；旧文档中「最小系统须 8 GTH / SFVD784」仅适用于**另一条**满配产品线，不再描述本板。
+本文冻结后，硬件与固件以 **XAZU4EV / 4 lane / 1×D9WRW / 10 层** 为唯一基线；旧文档中「最小系统须 8 GTH / SFVD784」仅适用于**另一条**满配产品线，不再描述本板。

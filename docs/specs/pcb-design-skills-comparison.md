@@ -107,3 +107,4 @@
 - 第一张原理图用 `schematic-humanizer` + `design-and-review-circuit`，不要先布线。
 - 第一版空板按嘉立创 HDI 工艺单打样；`$operate-jlcpcb-order` 只填该工艺，70×50 不当整机板框。
 - 上游更新：只覆盖八个 Keitark 目录，不要改 `pascal-sdr-pcb/`。
+- 一博 2006 指导书已抽象为 `$yibo-pcb-design-guide`（已校验 overlay）。原 PDF 不入库；不得用其 SDRAM/DDR1、RS-274-D、底层镜像、绿油塞孔覆盖本板 HDI/LPDDR4/JESD。

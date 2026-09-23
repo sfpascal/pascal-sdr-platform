@@ -1,6 +1,6 @@
 # XAZU4EV 最小系统：TE0820-05 参考 + LPDDR4 替换
 
-日期：2026-09-19。参考 SoM：Trenz **TE0820-05-4DI81MA**（TRM-TE0820-05，2 GB DDR4）。本项目数字岛在 KiCad 10 重画，**内存按已冻结的 2 × D9WQZ LPDDR4 ×32 双 rank 2 GB**，不抄 Trenz 的 DDR4 电源与走线。
+日期：2026-09-19。参考 SoM：Trenz **TE0820-05-4DI81MA**（TRM-TE0820-05，2 GB DDR4）。本项目数字岛在 KiCad 10 重画，**内存按已冻结的 1 × D9WRW LPDDR4 ×32 单 rank 2 GB**（2026-09-21 改定，原 2 × D9WQZ 双 rank），不抄 Trenz 的 DDR4 电源与走线。
 
 导入文件与版权说明：[`hardware/imports/trenz-te0820-05-4di81ma/README.md`](../../hardware/imports/trenz-te0820-05-4di81ma/README.md)。
 
@@ -25,8 +25,8 @@ SFVC784 的 ZU4EV 只有 **4 个 PL GTH**。**本产品最小系统已冻结为 
 | 功能 | TE0820-05-4DI81MA | 本项目 XAZU4EV 最小系统 |
 |------|-------------------|-------------------------|
 | MPSoC | `XCZU4EV-1SFVC784I` | `XAZU4EV-1SFVC784Q`（车规 XA；焊盘同 SFVC784） |
-| 内存 | 2 × Samsung `K4A8G165WC-BITDTCV`（512M×16，8 Gb，DDR4-2400） | 2 × Micron `MT53E256M32D2DS-053 AUT`（丝印 D9WQZ，1 GB ×32 LPDDR4） |
-| 总线 | PS DDR4 **×32 单 rank，共 2 GB** | PS LPDDR4 **×32 双 rank，共 2 GB**（CS0/CS1） |
+| 内存 | 2 × Samsung `K4A8G165WC-BITDTCV`（512M×16，8 Gb，DDR4-2400） | **1 × Micron `MT53D512M32D2DS-053 AUT:D`（丝印 D9WRW，2 GB ×32 LPDDR4）** |
+| 总线 | PS DDR4 **×32 单 rank，共 2 GB** | PS LPDDR4 **×32 单 rank，共 2 GB**（CS0_A/CS0_B） |
 | DDR 电源 | `DDR_1V2` + 板级 **VTT** + VREF | **1.1 V** `VDD2`/`VDDQ` + **1.8 V** `VDD1`，**无 VTT、无外置 VREF** |
 | 启动 | 双 QSPI + eMMC + CPLD 选模式 | 单 1.8 V QSPI + JTAG + UART；eMMC 本版不做 |
 | 网口 | 板上 88E1512，MDI 出 B2B | 板上 RGMII PHY + 磁座（外购） |
@@ -56,12 +56,12 @@ LPDDR4 用片内 ODT，**板级不要 VTT 岛**。
 
 | 项 | 做法 |
 |----|------|
-| 颗粒 | 2 × D9WQZ，共用 DQ[31:0] / DQS / DM，**CS0/CS1 分 rank** |
+| 颗粒 | **1 × D9WRW**，DQ[31:0] / DQS / DM 点对点，**单 rank（CS0_A/CS0_B）** |
 | 通道 | 按 Micron 数据手册把封装的 CHA/CHB（各 ×16）接到控制器的 LPDDR4 双通道；球位表用 **UG1085 / UG1075 的 LPDDR4 映射**，禁止沿用 TE0820 的 `DDR4-A*` 网名 |
 | 电源 | 1.1 V 给 `VDD2`+`VDDQ`（可同源，星形/平面按数据手册）；1.8 V 给 `VDD1`；`VCCO_PSDDR_504` 跟 1.1 V |
-| ZQ | 按 Micron + UG1085，独立校准电阻，不要抄 DDR4 的 ZQ 值当 LPDDR4 |
-| 封装 | D9WQZ 是 LPDDR4 200-ball 级 FBGA，与 K4A8G165 的 96-ball **焊盘完全不同**，KiCad 新做封装 |
-| 布线 | 点对点或双 rank T 型，字节组内等长；不要 fly-by |
+| ZQ | 双 die 各一颗：**ZQ0 / ZQ1 各 240 Ω 到 VDDQ**；FPGA 侧 ZQ 240 Ω 到 GND。不要抄 DDR4 的 ZQ 值当 LPDDR4 |
+| 封装 | D9WRW 是 LPDDR4 **200-ball WFBGA 10 × 14.5 × 0.8 mm（DS）**，与 K4A8G165 的 96-ball **焊盘完全不同**，KiCad 新做封装 |
+| 布线 | **点对点**（UG583 Table 45），字节组内等长；不要 fly-by，也不留第二颗的分支桩 |
 | 速率 | XA 仅 −1；LPDDR4 上限查 DS925 后写死，远低于颗粒 3733 MT/s |
 
 `PS_DDR_CK0/CK1`、`CKE0/1`、`CS_N0/1`、`ODT0/1` 在 LPDDR4 模式下功能与 DDR4 不同，必须按控制器 LPDDR4 脚表重命名。
