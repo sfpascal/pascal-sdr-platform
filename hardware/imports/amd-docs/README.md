@@ -2,7 +2,7 @@
 
 AMD/Xilinx **免登录**可取的板级文档。`design-license` 类文件（Allegro `.brd`、Gerber、原理图源）需 AMD 账号且受出口合规审查，见下。
 
-内容不入 git（同级 `.gitignore`），需要时按下表重下。
+**PDF 入库（走 LFS）**，其它文件不入 git（同级 `.gitignore`），需要时按下表重下。
 
 | 文件 | 内容 | 来源 |
 |------|------|------|

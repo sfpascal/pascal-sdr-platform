@@ -2,7 +2,7 @@
 
 Zynq UltraScale+ MPSoC 的第三方开源板级设计，**只作对照**，不改画、不进产品 BOM。索引与许可说明见 [`docs/specs/mpsoc-open-hardware-references.md`](../../../docs/specs/mpsoc-open-hardware-references.md)。
 
-本目录内容 **不入 git**（见同级 `.gitignore`）：约 0.9 GB，且各自有上游仓库。需要时按下表重新拉取。
+本目录**只有 PDF（原理图 / 装配图 / 机械图，走 LFS）与 antmicro 两个工程的 `LICENSE` 入库**；压缩包、EDA 源文件与软件树约 0.9 GB，**不入 git**（见同级 `.gitignore`），且各自有上游仓库，需要时按下表重新拉取。PDF 的许可以下表「许可」列为准。
 
 ## 已下载（2026-09-21）
 

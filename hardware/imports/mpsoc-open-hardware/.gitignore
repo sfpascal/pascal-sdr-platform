@@ -1,4 +1,11 @@
-# 第三方开源硬件镜像，约 0.9 GB，不入库；按 README 重新拉取
+# 第三方开源硬件镜像约 0.9 GB：压缩包与源码树不入库，按 README 重新拉取；
+# 只入库 PDF（原理图/装配图/机械图，走 LFS）与工程根 LICENSE
 *
-!.gitignore
-!README.md
+!*/
+!/.gitignore
+!/README.md
+!*.pdf
+!*.PDF
+!**/LICENSE
+# 上游软件目录内有自带 .gitignore 的反向规则，整目录排除避免被读到
+/ohwr-diot-sb-zu-v2.0/*/sw/

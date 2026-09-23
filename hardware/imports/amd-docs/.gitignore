@@ -1,4 +1,5 @@
-# 第三方文档镜像，不入库；按 README 重新下载
+# 第三方文档镜像：只入库 PDF（走 LFS），其它按 README 重新下载
 *
 !.gitignore
 !README.md
+!*.pdf
