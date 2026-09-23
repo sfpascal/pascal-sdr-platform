@@ -60,6 +60,7 @@ RemoteSystemsTempFiles/
 !*.tcl
 
 # KiCad local / backup
+.history/
 *-backups/
 *-bak/
 *.kicad_prl

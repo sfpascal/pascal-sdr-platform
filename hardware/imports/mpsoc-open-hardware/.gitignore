@@ -1,0 +1,4 @@
+# 第三方开源硬件镜像，约 0.9 GB，不入库；按 README 重新拉取
+*
+!.gitignore
+!README.md

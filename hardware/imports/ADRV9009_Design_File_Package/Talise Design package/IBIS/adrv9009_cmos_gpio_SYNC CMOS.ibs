@@ -1,0 +1,1469 @@
+|==============================================================================|
+|                 This file is an IBIS representation of the                   |
+|                               Analog Devices                                 |
+|                                    ADRV9009                                  |
+|                                                                              |
+|=================== Header Section -------------------------------------------|
+|***************************************************************************
+[IBIS Ver]  3.2
+[File Name] adrv9009_cmos_gpio_SYNC CMOS.ibs
+[File Rev]  0
+[Source]    This file originated at Analog Devices. 
+[Date]      07-25-2016
+[Notes]     
+|   Quality check passes IBIS checker with 6 warnings. The LVDS          
+|   pullup and pulldown curves do represent circuit operation,     
+|   even though the IBIS modelling inidicates warnings. For       
+|   proper simulation of LVDS drivers, external placement 50ohm 
+|   terminations to 1.2V is necessary. 
+|
+|   This file uses an CMOS model for SYNC signal pins instead of LVDS.
+|
+[Disclaimer]
+|   This IBIS model is provided "AS IS, Where IS, AND WITH NO
+|   WARRANTY OF ANY KIND EITHER EXPRESSED OR IMPLIED, INCLUDING
+|   BUT NOT LIMITED TO ANY IMPLIED WARRANTIES OF MERCHANTABILITY
+|   AND FITNESS FOR A PARTICULAR PURPOSE."
+|
+|   In no event will Analog Devices be liable for special, collateral,
+|   incidental, or consequential damages in connection with or
+|   arising out of the use of this IBIS model. Analog Devices reserves
+|   the right to make changes to the products and IBIS models without
+|   prior notice.
+|
+[Copyright]    copyright (c)2016 Analog Devices, All rights reserved.
+|
+|*************************************************************************
+|
+|
+|
+|
+[Component] ADRV9009
+[Manufacturer] Analog Devices
+|
+[Package]
+|Variable typ       min       max
+R_pkg  0.350ohms     NA       NA
+L_pkg  2.0nH         NA       NA
+C_pkg  .50pF         NA       NA 
+|
+[Pin]     signal_name     model_name   R_pin     L_pin     C_pin
+A1        VSSA            GND          NA          NA          NA
+A2        ORX2_IN+        NC           NA          NA          NA
+A3        ORX2_IN-        NC           NA          NA          NA
+A4        VSSA            GND          NA          NA          NA
+A5        RX2_IN+         NC           NA          NA          NA
+A6        RX2_IN-         NC           NA          NA          NA
+A7        VSSA            GND          NA          NA          NA
+A8        VSSA            GND          NA          NA          NA
+A9        RX1_IN+         NC           NA          NA          NA
+A10       RX1_IN-         NC           NA          NA          NA
+A11       VSSA            GND          NA          NA          NA
+A12       ORX1_IN+        NC           NA          NA          NA
+A13       ORX1_IN-        NC           NA          NA          NA
+A14       VSSA            GND          NA          NA          NA
+B1        VDDA1P3_RX_RF   POWER        NA          NA          NA
+B2        VSSA            GND          NA          NA          NA
+B3        VSSA            GND          NA          NA          NA
+B4        VSSA            GND          NA          NA          NA
+B5        VSSA            GND          NA          NA          NA
+B6        VSSA            GND          NA          NA          NA
+B7        RF_EXT_LO_I/O-  NC           NA          NA          NA
+B8        RF_EXT_LO_I/O+  NC           NA          NA          NA
+B9        VSSA            GND          NA          NA          NA
+B10       VSSA            GND          NA          NA          NA
+B11       VSSA            GND          NA          NA          NA
+B12       VSSA            GND          NA          NA          NA
+B13       VSSA            GND          NA          NA          NA
+B14       VSSA            GND          NA          NA          NA
+C1        GPIO_3P3_0      NC           NA          NA          NA
+C2        GPIO_3P3_3      NC           NA          NA          NA
+C3        VDDA1P3_RX_TX   POWER        NA          NA          NA
+C4        VSSA            GND          NA          NA          NA
+C5        VDDA_RF_VCO_LDO POWER        NA          NA          NA
+C6        VDDA_RF_VCO_LDO POWER        NA          NA          NA
+C7        VDDA1P1_RF_VCO  POWER        NA          NA          NA
+C8        VDDA1P3_RF_LO   POWER        NA          NA          NA
+C9        VSSA            GND          NA          NA          NA
+C10       VDD_AUX_VCO_LDO POWER        NA          NA          NA
+C11       VSSA            GND          NA          NA          NA
+C12       VDDA_3P3        POWER        NA          NA          NA
+C13       GPIO_3P3_9      NC           NA          NA          NA
+C14       RBIAS           NC           NA          NA          NA
+D1        GPIO_3P3_1      NC           NA          NA          NA
+D2        GPIO_3P3_4      NC           NA          NA          NA
+D3        VSSA            GND          NA          NA          NA
+D4        VSSA            GND          NA          NA          NA
+D5        VSSA            GND          NA          NA          NA
+D6        VSSA            GND          NA          NA          NA
+D7        VSSA            GND          NA          NA          NA
+D8        VSSA            GND          NA          NA          NA
+D9        VSSA            GND          NA          NA          NA
+D10       VDDA1P1_AUX_VCO POWER        NA          NA          NA
+D11       VSSA            GND          NA          NA          NA
+D12       VSSA            GND          NA          NA          NA
+D13       GPIO_3P3_8      NC           NA          NA          NA
+D14       GPIO_3P3_10     NC           NA          NA          NA
+E1        GPIO_3P3_2      NC           NA          NA          NA
+E2        GPIO_3P3_5      NC           NA          NA          NA
+E3        GPIO_3P3_6      NC           NA          NA          NA
+E4        VDDA1P8_BB      POWER        NA          NA          NA
+E5        VDDA1P3_BB      POWER        NA          NA          NA
+E6        VSSA            GND          NA          NA          NA
+E7        REF_CLK_IN+     NC           NA          NA          NA
+E8        REF_CLK_IN-     NC           NA          NA          NA
+E9        VSSA            GND          NA          NA          NA
+E10       AUX_SYNTH_OUT   NC           NA          NA          NA
+E11       AUXADC_3        NC           NA          NA          NA
+E12       VDDA1P8_TX      POWER        NA          NA          NA
+E13       GPIO_3P3_7      NC           NA          NA          NA
+E14       GPIO_3P3_11     NC           NA          NA          NA
+F1        VSSA            GND          NA          NA          NA
+F2        VSSA            GND          NA          NA          NA
+F3        AUXADC_0        NC           NA          NA          NA
+F4        AUXADC_1        NC           NA          NA          NA
+F5        VSSA            GND          NA          NA          NA
+F6        VSSA            GND          NA          NA          NA
+F7        VSSA            GND          NA          NA          NA
+F8        VSSA            GND          NA          NA          NA
+F9        VSSA            GND          NA          NA          NA
+F10       VSSA            GND          NA          NA          NA
+F11       AUXADC_2        NC           NA          NA          NA
+F12       VSSA            GND          NA          NA          NA
+F13       VSSA            GND          NA          NA          NA
+F14       VSSA            GND          NA          NA          NA
+G1        VSSA            GND          NA          NA          NA
+G2        VSSA            GND          NA          NA          NA
+G3        VSSA            GND          NA          NA          NA
+G4        VSSA            GND          NA          NA          NA
+G5        VDDA_CLK_SYNTH  POWER        NA          NA          NA
+G6        VDDA_RF_SYNTH   POWER        NA          NA          NA
+G7        VDDA_AUX_SYNTH  POWER        NA          NA          NA
+G8        RF_SYNTH_VTUNE  NC           NA          NA          NA
+G9        VSSA            GND          NA          NA          NA
+G10       VSSA            GND          NA          NA          NA
+G11       VSSA            GND          NA          NA          NA
+G12       VSSA            GND          NA          NA          NA
+G13       VSSA            GND          NA          NA          NA
+G14       VSSA            GND          NA          NA          NA
+H1        TX2_OUT-        NC           NA          NA          NA
+H2        VSSA            GND          NA          NA          NA
+H3        VSSA            GND          NA          NA          NA
+H4        VSSA            GND          NA          NA          NA
+H5        VSSA            GND          NA          NA          NA
+H6        VSSA            GND          NA          NA          NA
+H7        VSSA            GND          NA          NA          NA
+H8        VSSA            GND          NA          NA          NA
+H9        VSSA            GND          NA          NA          NA
+H10       VSSA            GND          NA          NA          NA
+H11       GPIO_12         cmos_bidir   NA          NA          NA
+H12       GPIO_11         cmos_bidir   NA          NA          NA
+H13       VSSA            GND          NA          NA          NA
+H14       TX1_OUT+        NC           NA          NA          NA
+J1        TX2_OUT+        NC           NA          NA          NA
+J2        VSSA            GND          NA          NA          NA
+J3        GPIO_18         cmos_bidir   NA          NA          NA
+J4        RESETB          cmos_input   NA          NA          NA
+J5        GP_INTERRUPT    cmos_output  NA          NA          NA
+J6        TEST            cmos_input   NA          NA          NA
+J7        GPIO_2          cmos_bidir   NA          NA          NA
+J8        GPIO_1          cmos_bidir   NA          NA          NA
+J9        SDIO            cmos_bidir   NA          NA          NA
+J10       SDO             cmos_out_3st NA          NA          NA
+J11       GPIO_13         cmos_bidir   NA          NA          NA
+J12       GPIO_10         cmos_bidir   NA          NA          NA
+J13       VSSA            GND          NA          NA          NA
+J14       TX1_OUT-        NC           NA          NA          NA
+K1        VSSA            GND          NA          NA          NA
+K2        VSSA            GND          NA          NA          NA
+K3        SYSREF_IN+      NC           NA          NA          NA
+K4        SYSREF_IN-      NC           NA          NA          NA
+K5        GPIO_5          cmos_bidir   NA          NA          NA
+K6        GPIO_4          cmos_bidir   NA          NA          NA
+K7        GPIO_3          cmos_bidir   NA          NA          NA
+K8        GPIO_0          cmos_bidir   NA          NA          NA
+K9        SCLK            cmos_input   NA          NA          NA
+K10       CSB             cmos_input   NA          NA          NA
+K11       GPIO_14         cmos_bidir   NA          NA          NA
+K12       GPIO_9          cmos_bidir   NA          NA          NA
+K13       VSSA            GND          NA          NA          NA
+K14       VSSA            GND          NA          NA          NA
+L1        VSSA            GND          NA          NA          NA
+L2        VSSA            GND          NA          NA          NA
+L3        SYNCINB1-       NC           NA          NA          NA
+L4        SYNCINB1+       cmos_input   NA          NA          NA
+L5        GPIO_6          cmos_bidir   NA          NA          NA
+L6        GPIO_7          cmos_bidir   NA          NA          NA
+L7        VSSD            GND          NA          NA          NA
+L8        VDDD1P3_DIG     POWER        NA          NA          NA
+L9        VDDD1P3_DIG     POWER        NA          NA          NA
+L10       VSSD            GND          NA          NA          NA
+L11       GPIO_15         cmos_bidir   NA          NA          NA
+L12       GPIO_8          cmos_bidir   NA          NA          NA
+L13       SYNCOUTB1-      NC           NA          NA          NA
+L14       SYNCOUTB1+      cmos_output  NA          NA          NA
+M1        VDDA1P1_CLK_VCO POWER        NA          NA          NA
+M2        VSSA            GND          NA          NA          NA
+M3        SYNCINB0-       NC           NA          NA          NA
+M4        SYNCINB0+       cmos_input   NA          NA          NA
+M5        RX1_ENABLE      cmos_input   NA          NA          NA
+M6        TX1_ENABLE      cmos_input   NA          NA          NA
+M7        RX2_ENABLE      cmos_input   NA          NA          NA
+M8        TX2_ENABLE      cmos_input   NA          NA          NA
+M9        VSSA            GND          NA          NA          NA
+M10       GPIO_17         cmos_bidir   NA          NA          NA
+M11       GPIO_16         cmos_bidir   NA          NA          NA
+M12       VDD_INTERFACE   POWER        NA          NA          NA
+M13       SYNCOUTB0-      NC           NA          NA          NA
+M14       SYNCOUTB0+      cmos_output  NA          NA          NA
+N1        VDD_CLK_VCO_LDO POWER        NA          NA          NA
+N2        VSSA            GND          NA          NA          NA
+N3        SERDOUT3-       NC           NA          NA          NA
+N4        SERDOUT3+       NC           NA          NA          NA
+N5        SERDOUT2-       NC           NA          NA          NA
+N6        SERDOUT2+       NC           NA          NA          NA
+N7        VSSA            GND          NA          NA          NA
+N8        VDDA1P3_SER     POWER        NA          NA          NA
+N9        VDDA1P3_DES     POWER        NA          NA          NA
+N10       SERDIN1-        NC           NA          NA          NA
+N11       SERDIN1+        NC           NA          NA          NA
+N12       SERDIN0-        NC           NA          NA          NA
+N13       SERDIN0+        NC           NA          NA          NA
+N14       VSSA            GND          NA          NA          NA
+P1        AUX_SYNTH_VTUNE NC           NA          NA          NA
+P2        VSSA            GND          NA          NA          NA
+P3        VSSA            GND          NA          NA          NA
+P4        SERDOUT1-       NC           NA          NA          NA
+P5        SERDOUT1+       NC           NA          NA          NA
+P6        SERDOUT0-       NC           NA          NA          NA
+P7        SERDOUT0+       NC           NA          NA          NA
+P8        VDDA1P3_SER     POWER        NA          NA          NA
+P9        VDDA1P3_DES     POWER        NA          NA          NA
+P10       VSSA            GND          NA          NA          NA
+P11       SERDIN3-        NC           NA          NA          NA
+P12       SERDIN3+        NC           NA          NA          NA
+P13       SERDIN2-        NC           NA          NA          NA
+P14       SERDIN2+        NC           NA          NA          NA
+|
+|****************************************************************************
+|     
+[Diff_pin]   inv_pin    vdiff    tdelay_typ    tdelay_min    tdelay_max
+|
+| LVDS OUTPUTS :  The Diff_pin is "+" pin and the inv_pin is the "-" pin
+|
+| SYNCOUTB+   SYNCOUTB-
+M13           M14         NA        0             0             0
+|
+| LVDS INPUTS :  The Diff-pin is "+" pin and the inv_pin is the "-" pin
+|
+| SYNCINB0+   SYNCINB0-
+M4            M3          NA        0             0             0
+|
+| SYNCINB1+   SYNCINB1-
+L4            L3          NA        0             0             0
+|
+|
+|****************************************************************************
+|
+|
+[Model] cmos_input
+Model_type Input
+Vinl = 0.36
+Vinh = 1.44
+|       typ      min      max
+C_comp  4pF      NA       NA
+|
+|                       typ    min    max
+[Voltage Range]         1.800V  NA     NA
+[GND Clamp Reference]   0.000V  NA     NA
+[POWER Clamp Reference] 1.800V  NA     NA
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.47282740000  NA      NA
+-1.7    -0.41844470000  NA      NA
+-1.6    -0.36432460000  NA      NA
+-1.5    -0.31055140000  NA      NA
+-1.4    -0.25725530000  NA      NA
+-1.3    -0.20464220000  NA      NA
+-1.2    -0.15304610000  NA      NA
+-1.1    -0.10311040000  NA      NA
+-1.0    -0.05647296000  NA      NA
+-0.9    -0.01866477000  NA      NA
+-0.8    -0.00358393100  NA      NA
+-0.7    -0.00172495600  NA      NA
+-0.6    -0.00085032990  NA      NA
+-0.5    -0.00024293940  NA      NA
+-0.4    -0.00002356163  NA      NA
+-0.3    -0.00000083656  NA      NA
+-0.2    -0.00000001865  NA      NA
+-0.1    -0.00000000045  NA      NA
+0.0     -0.00000000007  NA      NA
+0.1     -0.00000000005  NA      NA
+0.2     -0.00000000004  NA      NA
+0.3     -0.00000000004  NA      NA
+0.4     -0.00000000003  NA      NA
+0.5     -0.00000000002  NA      NA
+0.6     -0.00000000002  NA      NA
+0.7     -0.00000000001  NA      NA
+0.8     -0.00000000001  NA      NA
+0.9     0.00000000000   NA      NA
+1.0     0.00000000000   NA      NA
+1.1     0.00000000001   NA      NA
+1.2     0.00000000002   NA      NA
+1.3     0.00000000002   NA      NA
+1.4     0.00000000003   NA      NA
+1.5     0.00000000003   NA      NA
+1.6     0.00000000004   NA      NA
+1.7     0.00000000004   NA      NA
+1.8     0.00000000006   NA      NA|
+|
+[POWER Clamp]
+0.0     0.00000000006   NA      NA
+-0.1    0.00000000039   NA      NA
+-0.2    0.00000001382   NA      NA
+-0.3    0.00000048749   NA      NA
+-0.4    0.00001145607   NA      NA
+-0.5    0.00012702390   NA      NA
+-0.6    0.00054081190   NA      NA
+-0.7    0.00120797000   NA      NA
+-0.8    0.00309164300   NA      NA
+-0.9    0.02014503000   NA      NA
+-1.0    0.05925775000   NA      NA
+-1.1    0.10646550000   NA      NA
+-1.2    0.15683560000   NA      NA
+-1.3    0.20879250000   NA      NA
+-1.4    0.26167910000   NA      NA
+-1.5    0.31517120000   NA      NA
+-1.6    0.36908710000   NA      NA
+-1.7    0.42331560000   NA      NA
+-1.8    0.47778420000   NA      NA|
+|
+|--end cmos_input model-----------------------------------------
+|
+|
+
+|
+|
+|
+
+[model] cmos_out_3st
+Model_type 3-state
+|
+Cref  =   3.000pF
+Rref  =   10kOhm
+Vref  =   1.8V
+Vmeas =   1.5V
+|
+|
+C_comp                   4pF    NA     NA
+|
+[Voltage Range]         1.800V  NA     NA
+[GND Clamp Reference]   0.000V  NA     NA
+[POWER Clamp Reference] 1.800V  NA     NA
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.47282740000  NA      NA
+-1.7    -0.41844470000  NA      NA
+-1.6    -0.36432460000  NA      NA
+-1.5    -0.31055140000  NA      NA
+-1.4    -0.25725530000  NA      NA
+-1.3    -0.20464220000  NA      NA
+-1.2    -0.15304610000  NA      NA
+-1.1    -0.10311040000  NA      NA
+-1.0    -0.05647296000  NA      NA
+-0.9    -0.01866477000  NA      NA
+-0.8    -0.00358393100  NA      NA
+-0.7    -0.00172495600  NA      NA
+-0.6    -0.00085032990  NA      NA
+-0.5    -0.00024293950  NA      NA
+-0.4    -0.00002356163  NA      NA
+-0.3    -0.00000083656  NA      NA
+-0.2    -0.00000001865  NA      NA
+-0.1    -0.00000000045  NA      NA
+0.0     -0.00000000007  NA      NA
+0.1     -0.00000000005  NA      NA
+0.2     -0.00000000004  NA      NA
+0.3     -0.00000000004  NA      NA
+0.4     -0.00000000003  NA      NA
+0.5     -0.00000000002  NA      NA
+0.6     -0.00000000002  NA      NA
+0.7     -0.00000000001  NA      NA
+0.8     -0.00000000001  NA      NA
+0.9     0.00000000000   NA      NA
+1.0     0.00000000000   NA      NA
+1.1     0.00000000001   NA      NA
+1.2     0.00000000002   NA      NA
+1.3     0.00000000002   NA      NA
+1.4     0.00000000003   NA      NA
+1.5     0.00000000003   NA      NA
+1.6     0.00000000004   NA      NA
+1.7     0.00000000004   NA      NA
+1.8     0.00000000006   NA      NA
+|
+||
+[POWER Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+0.0     0.00000000006   NA      NA
+-0.1    0.00000000039   NA      NA
+-0.2    0.00000001382   NA      NA
+-0.3    0.00000048749   NA      NA
+-0.4    0.00001145607   NA      NA
+-0.5    0.00012702390   NA      NA
+-0.6    0.00054081190   NA      NA
+-0.7    0.00120797000   NA      NA
+-0.8    0.00309164300   NA      NA
+-0.9    0.02014503000   NA      NA
+-1.0    0.05925775000   NA      NA
+-1.1    0.10646550000   NA      NA
+-1.2    0.15683560000   NA      NA
+-1.3    0.20879250000   NA      NA
+-1.4    0.26167910000   NA      NA
+-1.5    0.31517120000   NA      NA
+-1.6    0.36908710000   NA      NA
+-1.7    0.42331560000   NA      NA
+-1.8    0.47778420000   NA      NA
+|
+|
+[Pulldown]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.00485880000  NA      NA
+-1.7    -0.00522790000  NA      NA
+-1.6    -0.00558200000  NA      NA
+-1.5    -0.00590960000  NA      NA
+-1.4    -0.00619100000  NA      NA
+-1.3    -0.00639950000  NA      NA
+-1.2    -0.00652210000  NA      NA
+-1.1    -0.00657480000  NA      NA
+-1.0    -0.00657292000  NA      NA
+-0.9    -0.00651782000  NA      NA
+-0.8    -0.00640042100  NA      NA
+-0.7    -0.00619912000  NA      NA
+-0.6    -0.00586801610  NA      NA
+-0.5    -0.00530163250  NA      NA
+-0.4    -0.00437343637  NA      NA
+-0.3    -0.00328610144  NA      NA
+-0.2    -0.00218901635  NA      NA
+-0.1    -0.00109350155  NA      NA
+0.0     0.00000000000   NA      NA
+0.1     0.00108299605   NA      NA
+0.2     0.00214611304   NA      NA
+0.3     0.00318770704   NA      NA
+0.4     0.00420592403   NA      NA
+0.5     0.00519866002   NA      NA
+0.6     0.00616351002   NA      NA
+0.7     0.00709771001   NA      NA
+0.8     0.00799805401   NA      NA
+0.9     0.00810803700   NA      NA
+1.0     0.00832620900   NA      NA
+1.1     0.00875514999   NA      NA
+1.2     0.00886079098   NA      NA
+1.3     0.00968147898   NA      NA
+1.4     0.01045478997   NA      NA
+1.5     0.01117416997   NA      NA
+1.6     0.01183134996   NA      NA
+1.7     0.01241518996   NA      NA
+1.8     0.01290941994   NA      NA
+1.9     0.01382725000   NA      NA
+2.0     0.01391255000   NA      NA
+2.1     0.01398158000   NA      NA
+2.2     0.01404621000   NA      NA
+2.3     0.01413185000   NA      NA
+2.4     0.01423740000   NA      NA
+2.5     0.01437453000   NA      NA
+2.6     0.01560709000   NA      NA
+2.7     0.03191735000   NA      NA
+2.8     0.07016061000   NA      NA
+2.9     0.11628670000   NA      NA
+3.0     0.16542690000   NA      NA
+3.1     0.21628250000   NA      NA
+3.2     0.26824370000   NA      NA
+3.3     0.32090260000   NA      NA
+3.4     0.37405160000   NA      NA
+3.5     0.42760520000   NA      NA
+3.6     0.48157940000   NA      NA
+|
+|
+[Pullup]
+| Voltage  I(typ)       I(min)  I(max)
+3.6     -0.47759880000  NA      NA
+3.5     -0.42364770000  NA      NA
+3.4     -0.36999080000  NA      NA
+3.3     -0.31671350000  NA      NA
+3.2     -0.26395430000  NA      NA
+3.1     -0.21195410000  NA      NA
+3.0     -0.16116320000  NA      NA
+2.9     -0.11226300000  NA      NA
+2.8     -0.06667090000  NA      NA
+2.7     -0.02985265000  NA      NA
+2.6     -0.01569345000  NA      NA
+2.5     -0.01466516000  NA      NA
+2.4     -0.01448300000  NA      NA
+2.3     -0.01432240000  NA      NA
+2.2     -0.01417466000  NA      NA
+2.1     -0.01404652000  NA      NA
+2.0     -0.01390510000  NA      NA
+1.9     -0.01372768000  NA      NA
+1.8     -0.01349284000  NA      NA
+1.7     -0.01317698000  NA      NA
+1.6     -0.01277200000  NA      NA
+1.5     -0.01228624000  NA      NA
+1.4     -0.01173135000  NA      NA
+1.3     -0.01111734000  NA      NA
+1.2     -0.01045218000  NA      NA
+1.1     -0.00974225400  NA      NA
+1.0     -0.00899273800  NA      NA
+0.9     -0.00820789500  NA      NA
+0.8     -0.00739127900  NA      NA
+0.7     -0.00654589200  NA      NA
+0.6     -0.00567429300  NA      NA
+0.5     -0.00477868900  NA      NA
+0.4     -0.00386099400  NA      NA
+0.3     -0.00292288300  NA      NA
+0.2     -0.00196583200  NA      NA
+0.1     -0.00099114920  NA      NA
+0.0     -0.00000000001  NA      NA
+-0.1    0.00100472961   NA      NA
+-0.2    0.00202044018   NA      NA
+-0.3    0.00304645251   NA      NA
+-0.4    0.00407819393   NA      NA
+-0.5    0.00504330510   NA      NA
+-0.6    0.00574476110   NA      NA
+-0.7    0.00623757200   NA      NA
+-0.8    0.00662144400   NA      NA
+-0.9    0.00692476000   NA      NA
+-1.0    0.00711269000   NA      NA
+-1.1    0.00709670000   NA      NA
+-1.2    0.00689370000   NA      NA
+-1.3    0.00659030000   NA      NA
+-1.4    0.00623820000   NA      NA
+-1.5    0.00586210000   NA      NA
+-1.6    0.00547490000   NA      NA
+-1.7    0.00508410000   NA      NA
+-1.8    0.00469460000   NA      NA
+|
+[Ramp]
+|              typ             min        max
+dV/dt_r     1.18V/.14553ns     NA         NA       
+dV/dt_f     1.18V/.14638ns     NA         NA
+R_load=10k  
+|----------------End of cmos_out_3st Model-----------------*******-----------
+
+
+
+[MODEL] cmos_output
+Model_type      Output
+Polarity        Non-Inverting
+Cref  =   3.000pF
+Rref  =   10kOhm
+Vref  =   1.8V
+Vmeas =   1.5V
+|
+|                   typ         min         max
+C_comp             3.000pF      NA          NA
+|
+[Voltage Range]    1.80V        NA          NA
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.49586860000  NA      NA
+-1.7    -0.43916010000  NA      NA
+-1.6    -0.38272230000  NA      NA
+-1.5    -0.32664200000  NA      NA
+-1.4    -0.27105250000  NA      NA
+-1.3    -0.21616400000  NA      NA
+-1.2    -0.16231770000  NA      NA
+-1.1    -0.11016920000  NA      NA
+-1.0    -0.06138149000  NA      NA
+-0.9    -0.02154576000  NA      NA
+-0.8    -0.00475728900  NA      NA
+-0.7    -0.00208114700  NA      NA
+-0.6    -0.00102633800  NA      NA
+-0.5    -0.00030931850  NA      NA
+-0.4    -0.00003245856  NA      NA
+-0.3    -0.00000116481  NA      NA
+-0.2    -0.00000002629  NA      NA
+-0.1    -0.00000000065  NA      NA
+0.0     -0.00000000010  NA      NA
+0.1     -0.00000000008  NA      NA
+0.2     -0.00000000007  NA      NA
+0.3     -0.00000000006  NA      NA
+0.4     -0.00000000005  NA      NA
+0.5     -0.00000000004  NA      NA
+0.6     -0.00000000003  NA      NA
+0.7     -0.00000000002  NA      NA
+0.8     -0.00000000001  NA      NA
+0.9     0.00000000000   NA      NA
+1.0     0.00000000001   NA      NA
+1.1     0.00000000001   NA      NA
+1.2     0.00000000002   NA      NA
+1.3     0.00000000003   NA      NA
+1.4     0.00000000004   NA      NA
+1.5     0.00000000005   NA      NA
+1.6     0.00000000006   NA      NA
+1.7     0.00000000007   NA      NA
+1.8     0.00000000009   NA      NA
+|
+|
+|
+[POWER Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+0.0     0.00000000009   NA      NA
+-0.1    0.00000000057   NA      NA
+-0.2    0.00000001947   NA      NA
+-0.3    0.00000067716   NA      NA
+-0.4    0.00001581849   NA      NA
+-0.5    0.00016561250   NA      NA
+-0.6    0.00065616150   NA      NA
+-0.7    0.00147750300   NA      NA
+-0.8    0.00419943700   NA      NA
+-0.9    0.02295327000   NA      NA
+-1.0    0.06406878000   NA      NA
+-1.1    0.11339900000   NA      NA
+-1.2    0.16595720000   NA      NA
+-1.3    0.22014960000   NA      NA
+-1.4    0.27530910000   NA      NA
+-1.5    0.33110060000   NA      NA
+-1.6    0.38733460000   NA      NA
+-1.7    0.44389470000   NA      NA
+-1.8    0.50070390000   NA      NA
+|
+|
+[Pulldown]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.47768620000  NA      NA
+-1.7    -0.42367260000  NA      NA
+-1.6    -0.36990660000  NA      NA
+-1.5    -0.31646100000  NA      NA
+-1.4    -0.26344630000  NA      NA
+-1.3    -0.21104170000  NA      NA
+-1.2    -0.15956820000  NA      NA
+-1.1    -0.10968520000  NA      NA
+-1.0    -0.06304588000  NA      NA
+-0.9    -0.02518259000  NA      NA
+-0.8    -0.00998435200  NA      NA
+-0.7    -0.00792407600  NA      NA
+-0.6    -0.00671834600  NA      NA
+-0.5    -0.00554457200  NA      NA
+-0.4    -0.00439699800  NA      NA
+-0.3    -0.00328693800  NA      NA
+-0.2    -0.00218903500  NA      NA
+-0.1    -0.00109350200  NA      NA
+0.0     -0.00000000006  NA      NA
+0.1     0.00108299600   NA      NA
+0.2     0.00214611300   NA      NA
+0.3     0.00318770700   NA      NA
+0.4     0.00420592400   NA      NA
+0.5     0.00519866000   NA      NA
+0.6     0.00616351000   NA      NA
+0.7     0.00709771000   NA      NA
+0.8     0.00799805400   NA      NA
+0.9     0.00886079100   NA      NA
+1.0     0.00968147900   NA      NA
+1.1     0.01045479000   NA      NA
+1.2     0.01117417000   NA      NA
+1.3     0.01183135000   NA      NA
+1.4     0.01241519000   NA      NA
+1.5     0.01290942000   NA      NA
+1.6     0.01329087000   NA      NA
+1.7     0.01354865000   NA      NA
+1.8     0.01371383000   NA      NA
+1.9     0.01382725000   NA      NA
+2.0     0.01391255000   NA      NA
+2.1     0.01398158000   NA      NA
+2.2     0.01404621000   NA      NA
+2.3     0.01413185000   NA      NA
+2.4     0.01423740000   NA      NA
+2.5     0.01437453000   NA      NA
+2.6     0.01560709000   NA      NA
+2.7     0.03191735000   NA      NA
+2.8     0.07016061000   NA      NA
+2.9     0.11628670000   NA      NA
+3.0     0.16542690000   NA      NA
+3.1     0.21628250000   NA      NA
+3.2     0.26824370000   NA      NA
+3.3     0.32090260000   NA      NA
+3.4     0.37405160000   NA      NA
+3.5     0.42760520000   NA      NA
+3.6     0.48157940000   NA      NA
+|
+|   end pulldown 
+|
+[Pullup]
+| Voltage  I(typ)       I(min)  I(max)
+3.6     -0.47759880000  NA      NA
+3.5     -0.42364770000  NA      NA
+3.4     -0.36999080000  NA      NA
+3.3     -0.31671350000  NA      NA
+3.2     -0.26395430000  NA      NA
+3.1     -0.21195410000  NA      NA
+3.0     -0.16116320000  NA      NA
+2.9     -0.11226300000  NA      NA
+2.8     -0.06667090000  NA      NA
+2.7     -0.02985265000  NA      NA
+2.6     -0.01569345000  NA      NA
+2.5     -0.01466516000  NA      NA
+2.4     -0.01448300000  NA      NA
+2.3     -0.01432240000  NA      NA
+2.2     -0.01417466000  NA      NA
+2.1     -0.01404652000  NA      NA
+2.0     -0.01390510000  NA      NA
+1.9     -0.01372768000  NA      NA
+1.8     -0.01349284000  NA      NA
+1.7     -0.01317698000  NA      NA
+1.6     -0.01277200000  NA      NA
+1.5     -0.01228624000  NA      NA
+1.4     -0.01173135000  NA      NA
+1.3     -0.01111734000  NA      NA
+1.2     -0.01045218000  NA      NA
+1.1     -0.00974225400  NA      NA
+1.0     -0.00899273800  NA      NA
+0.9     -0.00820789500  NA      NA
+0.8     -0.00739127900  NA      NA
+0.7     -0.00654589200  NA      NA
+0.6     -0.00567429300  NA      NA
+0.5     -0.00477868900  NA      NA
+0.4     -0.00386099400  NA      NA
+0.3     -0.00292288300  NA      NA
+0.2     -0.00196583200  NA      NA
+0.1     -0.00099114920  NA      NA
+0.0     0.00000000005   NA      NA
+-0.1    0.00100473000   NA      NA
+-0.2    0.00202045400   NA      NA
+-0.3    0.00304694000   NA      NA
+-0.4    0.00408965000   NA      NA
+-0.5    0.00517032900   NA      NA
+-0.6    0.00628557300   NA      NA
+-0.7    0.00744554200   NA      NA
+-0.8    0.00971308700   NA      NA
+-0.9    0.02706979000   NA      NA
+-1.0    0.06637044000   NA      NA
+-1.1    0.11356220000   NA      NA
+-1.2    0.16372930000   NA      NA
+-1.3    0.21538280000   NA      NA
+-1.4    0.26791730000   NA      NA
+-1.5    0.32103330000   NA      NA
+-1.6    0.37456200000   NA      NA
+-1.7    0.42839970000   NA      NA
+-1.8    0.48247880000   NA      NA
+|
+|   end pullup
+|
+[Ramp]
+|              typ          min        max
+dV/dt_r     1.18V/.1453ns    NA         NA       
+dV/dt_f     1.18V/.1463ns    NA         NA
+R_load=10k  
+|----------------------------end cmos_output model---------------
+|
+[model] cmos_bidir
+Model_type I/O
+Vinl = 0.36
+Vinh = 1.44
+|
+Cref  =   3.000pF
+Rref  =   10kOhm
+Vref  =   1.8V
+Vmeas =   1.5V
+|
+|          
+|                        typ    min    max
+C_comp                   4pF    NA     NA
+|
+[Voltage Range]         1.800V  NA     NA
+[GND Clamp Reference]   0.000V  NA     NA
+[POWER Clamp Reference] 1.800V  NA     NA
+|
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.47282740000  NA      NA
+-1.7    -0.41844470000  NA      NA
+-1.6    -0.36432460000  NA      NA
+-1.5    -0.31055140000  NA      NA
+-1.4    -0.25725530000  NA      NA
+-1.3    -0.20464220000  NA      NA
+-1.2    -0.15304610000  NA      NA
+-1.1    -0.10311040000  NA      NA
+-1.0    -0.05647296000  NA      NA
+-0.9    -0.01866477000  NA      NA
+-0.8    -0.00358393100  NA      NA
+-0.7    -0.00172495600  NA      NA
+-0.6    -0.00085032990  NA      NA
+-0.5    -0.00024293950  NA      NA
+-0.4    -0.00002356163  NA      NA
+-0.3    -0.00000083656  NA      NA
+-0.2    -0.00000001865  NA      NA
+-0.1    -0.00000000045  NA      NA
+0.0     -0.00000000007  NA      NA
+0.1     -0.00000000005  NA      NA
+0.2     -0.00000000004  NA      NA
+0.3     -0.00000000004  NA      NA
+0.4     -0.00000000003  NA      NA
+0.5     -0.00000000002  NA      NA
+0.6     -0.00000000002  NA      NA
+0.7     -0.00000000001  NA      NA
+0.8     -0.00000000001  NA      NA
+0.9     0.00000000000   NA      NA
+1.0     0.00000000000   NA      NA
+1.1     0.00000000001   NA      NA
+1.2     0.00000000002   NA      NA
+1.3     0.00000000002   NA      NA
+1.4     0.00000000003   NA      NA
+1.5     0.00000000003   NA      NA
+1.6     0.00000000004   NA      NA
+1.7     0.00000000004   NA      NA
+1.8     0.00000000006   NA      NA
+|
+|
+[POWER Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+0.0     0.00000000006   NA      NA
+-0.1    0.00000000039   NA      NA
+-0.2    0.00000001382   NA      NA
+-0.3    0.00000048749   NA      NA
+-0.4    0.00001145607   NA      NA
+-0.5    0.00012702390   NA      NA
+-0.6    0.00054081190   NA      NA
+-0.7    0.00120797000   NA      NA
+-0.8    0.00309164300   NA      NA
+-0.9    0.02014503000   NA      NA
+-1.0    0.05925775000   NA      NA
+-1.1    0.10646550000   NA      NA
+-1.2    0.15683560000   NA      NA
+-1.3    0.20879250000   NA      NA
+-1.4    0.26167910000   NA      NA
+-1.5    0.31517120000   NA      NA
+-1.6    0.36908710000   NA      NA
+-1.7    0.42331560000   NA      NA
+-1.8    0.47778420000   NA      NA
+|
+|
+[Pulldown]
+| Voltage  I(typ)       I(min)  I(max)
+-1.8    -0.47768620000  NA      NA
+-1.7    -0.42367260000  NA      NA
+-1.6    -0.36990660000  NA      NA
+-1.5    -0.31646100000  NA      NA
+-1.4    -0.26344630000  NA      NA
+-1.3    -0.21104170000  NA      NA
+-1.2    -0.15956820000  NA      NA
+-1.1    -0.10968520000  NA      NA
+-1.0    -0.06304588000  NA      NA
+-0.9    -0.02518259000  NA      NA
+-0.8    -0.00998435200  NA      NA
+-0.7    -0.00792407600  NA      NA
+-0.6    -0.00671834600  NA      NA
+-0.5    -0.00554457200  NA      NA
+-0.4    -0.00439699800  NA      NA
+-0.3    -0.00328693800  NA      NA
+-0.2    -0.00218903500  NA      NA
+-0.1    -0.00109350200  NA      NA
+0.0     -0.00000000006  NA      NA
+0.1     0.00108299600   NA      NA
+0.2     0.00214611300   NA      NA
+0.3     0.00318770700   NA      NA
+0.4     0.00420592400   NA      NA
+0.5     0.00519866000   NA      NA
+0.6     0.00616351000   NA      NA
+0.7     0.00709771000   NA      NA
+0.8     0.00799805400   NA      NA
+0.9     0.00886079100   NA      NA
+1.0     0.00968147900   NA      NA
+1.1     0.01045479000   NA      NA
+1.2     0.01117417000   NA      NA
+1.3     0.01183135000   NA      NA
+1.4     0.01241519000   NA      NA
+1.5     0.01290942000   NA      NA
+1.6     0.01329087000   NA      NA
+1.7     0.01354865000   NA      NA
+1.8     0.01371383000   NA      NA
+1.9     0.01382725000   NA      NA
+2.0     0.01391255000   NA      NA
+2.1     0.01398158000   NA      NA
+2.2     0.01404621000   NA      NA
+2.3     0.01413185000   NA      NA
+2.4     0.01423740000   NA      NA
+2.5     0.01437453000   NA      NA
+2.6     0.01560709000   NA      NA
+2.7     0.03191735000   NA      NA
+2.8     0.07016061000   NA      NA
+2.9     0.11628670000   NA      NA
+3.0     0.16542690000   NA      NA
+3.1     0.21628250000   NA      NA
+3.2     0.26824370000   NA      NA
+3.3     0.32090260000   NA      NA
+3.4     0.37405160000   NA      NA
+3.5     0.42760520000   NA      NA
+3.6     0.48157940000   NA      NA
+|
+|----end Pulldown data-----------------------------------------
+|
+[Pullup]
+| Voltage  I(typ)       I(min)  I(max)
+3.6     -0.47759880000  NA      NA
+3.5     -0.42364770000  NA      NA
+3.4     -0.36999080000  NA      NA
+3.3     -0.31671350000  NA      NA
+3.2     -0.26395430000  NA      NA
+3.1     -0.21195410000  NA      NA
+3.0     -0.16116320000  NA      NA
+2.9     -0.11226300000  NA      NA
+2.8     -0.06667090000  NA      NA
+2.7     -0.02985265000  NA      NA
+2.6     -0.01569345000  NA      NA
+2.5     -0.01466516000  NA      NA
+2.4     -0.01448300000  NA      NA
+2.3     -0.01432240000  NA      NA
+2.2     -0.01417466000  NA      NA
+2.1     -0.01404652000  NA      NA
+2.0     -0.01390510000  NA      NA
+1.9     -0.01372768000  NA      NA
+1.8     -0.01349284000  NA      NA
+1.7     -0.01317698000  NA      NA
+1.6     -0.01277200000  NA      NA
+1.5     -0.01228624000  NA      NA
+1.4     -0.01173135000  NA      NA
+1.3     -0.01111734000  NA      NA
+1.2     -0.01045218000  NA      NA
+1.1     -0.00974225400  NA      NA
+1.0     -0.00899273800  NA      NA
+0.9     -0.00820789500  NA      NA
+0.8     -0.00739127900  NA      NA
+0.7     -0.00654589200  NA      NA
+0.6     -0.00567429300  NA      NA
+0.5     -0.00477868900  NA      NA
+0.4     -0.00386099400  NA      NA
+0.3     -0.00292288300  NA      NA
+0.2     -0.00196583200  NA      NA
+0.1     -0.00099114920  NA      NA
+0.0     0.00000000005   NA      NA
+-0.1    0.00100473000   NA      NA
+-0.2    0.00202045400   NA      NA
+-0.3    0.00304694000   NA      NA
+-0.4    0.00408965000   NA      NA
+-0.5    0.00517032900   NA      NA
+-0.6    0.00628557300   NA      NA
+-0.7    0.00744554200   NA      NA
+-0.8    0.00971308700   NA      NA
+-0.9    0.02706979000   NA      NA
+-1.0    0.06637044000   NA      NA
+-1.1    0.11356220000   NA      NA
+-1.2    0.16372930000   NA      NA
+-1.3    0.21538280000   NA      NA
+-1.4    0.26791730000   NA      NA
+-1.5    0.32103330000   NA      NA
+-1.6    0.37456200000   NA      NA
+-1.7    0.42839970000   NA      NA
+-1.8    0.48247880000   NA      NA
+|
+|
+[Ramp]
+|              typ          min        max
+dV/dt_r     1.08V/.1457ns    NA         NA 
+dV/dt_f     1.08V/.1468ns    NA         NA
+R_load=10k
+|
+|
+|--end cmos_bidir model-----------------------------------------------------
+|
+|
+|
+|
+[model] LVDS_IN 
+Model_type Input
+Vinl = 0.63
+Vinh = 1.17
+|
+|
+C_comp 4pF NA NA
+|
+|
+| variable               typ    min    max
+[Voltage Range]         1.800V  NA      NA
+[GND Clamp Reference]   0.000V  NA      NA
+[POWER Clamp Reference] 1.800V  NA      NA
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.80E+00     -4.97E-01     NA     NA
+-1.70E+00     -4.41E-01     NA     NA
+-1.60E+00     -3.85E-01     NA     NA
+-1.50E+00     -3.30E-01     NA     NA
+-1.40E+00     -2.76E-01     NA     NA
+-1.30E+00     -2.22E-01     NA     NA
+-1.20E+00     -1.68E-01     NA     NA
+-1.10E+00     -1.16E-01     NA     NA
+-1.00E+00     -6.73E-02     NA     NA
+-9.00E-01     -2.75E-02     NA     NA
+-8.88E-01     -2.38E-02     NA     NA
+-8.63E-01     -1.79E-02     NA     NA
+-8.56E-01     -1.67E-02     NA     NA
+-8.44E-01     -1.47E-02     NA     NA
+-8.41E-01     -1.42E-02     NA     NA
+-8.40E-01     -1.41E-02     NA     NA
+-8.38E-01     -1.39E-02     NA     NA
+-8.00E-01     -1.04E-02     NA     NA
+-7.00E-01     -6.65E-03     NA     NA
+-6.98E-01     -6.58E-03     NA     NA
+-6.97E-01     -6.56E-03     NA     NA
+-6.95E-01     -6.52E-03     NA     NA
+-6.92E-01     -6.43E-03     NA     NA
+-6.86E-01     -6.25E-03     NA     NA
+-6.73E-01     -5.90E-03     NA     NA
+-6.48E-01     -5.23E-03     NA     NA
+-6.00E-01     -3.98E-03     NA     NA
+-5.00E-01     -1.77E-03     NA     NA
+-4.00E-01     -4.01E-04     NA     NA
+-3.00E-01     -2.42E-05     NA     NA
+-2.00E-01     -6.46E-07     NA     NA
+-1.00E-01     -1.52E-08     NA     NA
+0.00E+00      -4.46E-10     NA     NA
+1.00E-01      -8.97E-11     NA     NA
+2.00E-01      -7.00E-11     NA     NA
+3.00E-01      -5.88E-11     NA     NA
+4.00E-01      -4.84E-11     NA     NA
+5.00E-01      -3.85E-11     NA     NA
+6.00E-01      -2.90E-11     NA     NA
+7.00E-01      -1.98E-11     NA     NA
+8.00E-01      -1.08E-11     NA     NA
+8.38E-01      -7.55E-12     NA     NA
+9.00E-01      -2.11E-12     NA     NA
+1.00E+00       6.48E-12     NA     NA
+1.10E+00       1.50E-11     NA     NA
+1.21E+00       2.47E-11     NA     NA
+1.30E+00       3.19E-11     NA     NA
+1.40E+00       4.05E-11     NA     NA
+1.50E+00       4.91E-11     NA     NA
+1.60E+00       5.82E-11     NA     NA
+1.70E+00       7.57E-11     NA     NA
+1.80E+00       4.48E-10     NA     NA
+|
+|
+|
+[POWER Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+0.00E+00     4.48E-10     NA     NA
+-1.00E-01     1.52E-08     NA     NA
+-2.00E-01     5.75E-07     NA     NA
+-3.00E-01     1.80E-05     NA     NA
+-4.00E-01     2.91E-04     NA     NA
+-5.00E-01     1.41E-03     NA     NA
+-6.00E-01     3.30E-03     NA     NA
+-7.00E-01     5.64E-03     NA     NA
+-8.00E-01     9.29E-03     NA     NA
+-9.00E-01     2.81E-02     NA     NA
+-1.00E+00     6.91E-02     NA     NA
+-1.10E+00     1.18E-01     NA     NA
+-1.20E+00     1.70E-01     NA     NA
+-1.30E+00     2.23E-01     NA     NA
+-1.40E+00     2.77E-01     NA     NA
+-1.50E+00     3.32E-01     NA     NA
+-1.60E+00     3.88E-01     NA     NA
+-1.70E+00     4.45E-01     NA     NA
+-1.80E+00     5.01E-01     NA     NA
+|
+|--end LVDS_IN model---------------------------------
+|
+|
+|
+|
+[model] LVDS_OUT
+Model_type I/O
+Vinl = 0.63
+Vinh = 1.17
+|
+Cref  =   3.000pF
+Rref  =   50Ohm
+Vref  =   1.8V
+Vmeas =   1.4V
+|
+C_comp 4pF NA NA
+|
+|
+| variable               typ    min    max
+[Voltage Range]         1.800V  NA      NA
+[GND Clamp Reference]   0.000V  NA      NA
+[POWER Clamp Reference] 1.800V  NA      NA
+|
+[GND Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+-1.80E+00     -4.97E-01     NA     NA
+-1.70E+00     -4.41E-01     NA     NA
+-1.60E+00     -3.85E-01     NA     NA
+-1.50E+00     -3.30E-01     NA     NA
+-1.40E+00     -2.76E-01     NA     NA
+-1.30E+00     -2.22E-01     NA     NA
+-1.20E+00     -1.68E-01     NA     NA
+-1.10E+00     -1.16E-01     NA     NA
+-1.00E+00     -6.73E-02     NA     NA
+-9.00E-01     -2.75E-02     NA     NA
+-8.88E-01     -2.38E-02     NA     NA
+-8.63E-01     -1.79E-02     NA     NA
+-8.56E-01     -1.67E-02     NA     NA
+-8.44E-01     -1.47E-02     NA     NA
+-8.41E-01     -1.42E-02     NA     NA
+-8.40E-01     -1.41E-02     NA     NA
+-8.38E-01     -1.39E-02     NA     NA
+-8.00E-01     -1.04E-02     NA     NA
+-7.00E-01     -6.65E-03     NA     NA
+-6.98E-01     -6.58E-03     NA     NA
+-6.97E-01     -6.56E-03     NA     NA
+-6.95E-01     -6.52E-03     NA     NA
+-6.92E-01     -6.43E-03     NA     NA
+-6.86E-01     -6.25E-03     NA     NA
+-6.73E-01     -5.90E-03     NA     NA
+-6.48E-01     -5.23E-03     NA     NA
+-6.00E-01     -3.98E-03     NA     NA
+-5.00E-01     -1.77E-03     NA     NA
+-4.00E-01     -4.01E-04     NA     NA
+-3.00E-01     -2.42E-05     NA     NA
+-2.00E-01     -6.46E-07     NA     NA
+-1.00E-01     -1.52E-08     NA     NA
+0.00E+00      -4.46E-10     NA     NA
+1.00E-01      -8.97E-11     NA     NA
+2.00E-01      -7.00E-11     NA     NA
+3.00E-01      -5.88E-11     NA     NA
+4.00E-01      -4.84E-11     NA     NA
+5.00E-01      -3.85E-11     NA     NA
+6.00E-01      -2.90E-11     NA     NA
+7.00E-01      -1.98E-11     NA     NA
+8.00E-01      -1.08E-11     NA     NA
+8.38E-01      -7.55E-12     NA     NA
+9.00E-01      -2.11E-12     NA     NA
+1.00E+00       6.48E-12     NA     NA
+1.10E+00       1.50E-11     NA     NA
+1.21E+00       2.47E-11     NA     NA
+1.30E+00       3.19E-11     NA     NA
+1.40E+00       4.05E-11     NA     NA
+1.50E+00       4.91E-11     NA     NA
+1.60E+00       5.82E-11     NA     NA
+1.70E+00       7.57E-11     NA     NA
+1.80E+00       4.48E-10     NA     NA
+|
+|
+|
+[POWER Clamp]
+| Voltage  I(typ)       I(min)  I(max)
+0.00E+00     4.48E-10      NA     NA
+-1.00E-01     1.52E-08     NA     NA
+-2.00E-01     5.75E-07     NA     NA
+-3.00E-01     1.80E-05     NA     NA
+-4.00E-01     2.91E-04     NA     NA
+-5.00E-01     1.41E-03     NA     NA
+-6.00E-01     3.30E-03     NA     NA
+-7.00E-01     5.64E-03     NA     NA
+-8.00E-01     9.29E-03     NA     NA
+-9.00E-01     2.81E-02     NA     NA
+-1.00E+00     6.91E-02     NA     NA
+-1.10E+00     1.18E-01     NA     NA
+-1.20E+00     1.70E-01     NA     NA
+-1.30E+00     2.23E-01     NA     NA
+-1.40E+00     2.77E-01     NA     NA
+-1.50E+00     3.32E-01     NA     NA
+-1.60E+00     3.88E-01     NA     NA
+-1.70E+00     4.45E-01     NA     NA
+-1.80E+00     5.01E-01     NA     NA
+|
+|
+|
+|
+|
+|
+[Pulldown]
+| Voltage  I(typ)       I(min)  I(max)
+-1.800E+00     -2.000E-01     NA     NA
+-1.700E+00     -2.000E-01     NA     NA
+-1.600E+00     -2.000E-01     NA     NA
+-1.500E+00     -2.000E-01     NA     NA
+-1.400E+00     -2.000E-01     NA     NA
+-1.300E+00     -2.000E-01     NA     NA
+-1.200E+00     -2.000E-01     NA     NA
+-1.100E+00     -1.627E-01     NA     NA
+-1.000E+00     -9.471E-02     NA     NA
+-9.000E-01     -4.112E-02     NA     NA
+-8.875E-01     -3.696E-02     NA     NA
+-8.625E-01     -3.038E-02     NA     NA
+-8.563E-01     -2.909E-02     NA     NA
+-8.438E-01     -2.688E-02     NA     NA
+-8.406E-01     -2.640E-02     NA     NA
+-8.398E-01     -2.628E-02     NA     NA
+-8.383E-01     -2.606E-02     NA     NA
+-8.000E-01     -2.217E-02     NA     NA
+-7.000E-01     -1.752E-02     NA     NA
+-6.967E-01     -1.740E-02     NA     NA
+-6.952E-01     -1.734E-02     NA     NA
+-6.920E-01     -1.723E-02     NA     NA
+-6.858E-01     -1.700E-02     NA     NA
+-6.733E-01     -1.654E-02     NA     NA
+-6.483E-01     -1.565E-02     NA     NA
+-6.000E-01     -1.400E-02     NA     NA
+-5.000E-01     -1.090E-02     NA     NA
+-4.000E-01     -8.321E-03     NA     NA
+-3.000E-01     -6.090E-03     NA     NA
+-2.000E-01     -4.050E-03     NA     NA
+-1.000E-01     -2.211E-03     NA     NA
+0.000E+00      -6.236E-04     NA     NA
+1.000E-01       6.591E-04     NA     NA
+2.000E-01       1.622E-03     NA     NA
+3.000E-01       2.240E-03     NA     NA
+4.000E-01       2.513E-03     NA     NA
+5.000E-01       2.613E-03     NA     NA
+6.000E-01       2.679E-03     NA     NA
+7.000E-01       2.740E-03     NA     NA
+8.125E-01       2.806E-03     NA     NA
+8.375E-01       2.821E-03     NA     NA
+8.875E-01       2.851E-03     NA     NA
+9.000E-01       2.859E-03     NA     NA
+1.000E+00       2.949E-03     NA     NA
+1.100E+00       3.050E-03     NA     NA
+1.200E+00       3.148E-03     NA     NA
+1.214E+00       3.161E-03     NA     NA
+1.215E+00       3.162E-03     NA     NA
+1.300E+00       3.216E-03     NA     NA
+1.400E+00       3.270E-03     NA     NA
+1.500E+00       3.325E-03     NA     NA
+1.600E+00       3.380E-03     NA     NA
+1.700E+00       3.436E-03     NA     NA
+1.800E+00       3.492E-03     NA     NA
+1.900E+00       3.549E-03     NA     NA
+2.000E+00       3.606E-03     NA     NA
+2.100E+00       3.668E-03     NA     NA
+2.200E+00       3.841E-03     NA     NA
+2.300E+00       5.079E-03     NA     NA
+2.400E+00       8.492E-03     NA     NA
+2.500E+00       1.347E-02     NA     NA
+2.600E+00       2.118E-02     NA     NA
+2.700E+00       5.984E-02     NA     NA
+2.800E+00       1.347E-01     NA     NA
+2.900E+00       2.000E-01     NA     NA
+3.000E+00       2.000E-01     NA     NA
+3.100E+00       2.000E-01     NA     NA
+3.200E+00       2.000E-01     NA     NA
+3.300E+00       2.000E-01     NA     NA
+3.400E+00       2.000E-01     NA     NA
+3.500E+00       2.000E-01     NA     NA
+3.600E+00       2.000E-01     NA     NA
+
+
+|
+|----end Pulldown data-----------------------------------------
+|
+[Pullup]
+| Voltage  I(typ)       I(min) I(max)
+-1.80E+00  2.00E-01     NA     NA
+-1.70E+00  2.00E-01     NA     NA
+-1.60E+00  2.00E-01     NA     NA
+-1.50E+00  2.00E-01     NA     NA
+-1.40E+00  2.00E-01     NA     NA
+-1.30E+00  2.00E-01     NA     NA
+-1.20E+00  2.00E-01     NA     NA
+-1.10E+00  1.63E-01     NA     NA
+-1.00E+00  9.47E-02     NA     NA
+-9.00E-01  4.11E-02     NA     NA
+-8.88E-01  3.70E-02     NA     NA
+-8.63E-01  3.04E-02     NA     NA
+-8.56E-01  2.91E-02     NA     NA
+-8.44E-01  2.69E-02     NA     NA
+-8.41E-01  2.64E-02     NA     NA
+-8.40E-01  2.63E-02     NA     NA
+-8.38E-01  2.61E-02     NA     NA
+-8.00E-01  2.22E-02     NA     NA
+-7.00E-01  1.75E-02     NA     NA
+-6.97E-01  1.74E-02     NA     NA
+-6.95E-01  1.73E-02     NA     NA
+-6.92E-01  1.72E-02     NA     NA
+-6.86E-01  1.70E-02     NA     NA
+-6.73E-01  1.65E-02     NA     NA
+-6.48E-01  1.57E-02     NA     NA
+-6.00E-01  1.40E-02     NA     NA
+-5.00E-01  1.09E-02     NA     NA
+-4.00E-01  8.32E-03     NA     NA
+-3.00E-01  6.09E-03     NA     NA
+-2.00E-01  4.05E-03     NA     NA
+-1.00E-01  2.21E-03     NA     NA
+0.00E+00   6.24E-04     NA     NA
+1.00E-01  -6.59E-04     NA     NA
+2.00E-01  -1.62E-03     NA     NA
+3.00E-01  -2.24E-03     NA     NA
+4.00E-01  -2.51E-03     NA     NA
+5.00E-01  -2.61E-03     NA     NA
+6.00E-01  -2.68E-03     NA     NA
+7.00E-01  -2.74E-03     NA     NA
+8.13E-01  -2.81E-03     NA     NA
+8.38E-01  -2.82E-03     NA     NA
+8.88E-01  -2.85E-03     NA     NA
+9.00E-01  -2.86E-03     NA     NA
+1.00E+00  -2.95E-03     NA     NA
+1.10E+00  -3.05E-03     NA     NA
+1.20E+00  -3.15E-03     NA     NA
+1.21E+00  -3.16E-03     NA     NA
+1.22E+00  -3.16E-03     NA     NA
+1.30E+00  -3.22E-03     NA     NA
+1.40E+00  -3.27E-03     NA     NA
+1.50E+00  -3.33E-03     NA     NA
+1.60E+00  -3.38E-03     NA     NA
+1.70E+00  -3.44E-03     NA     NA
+1.80E+00  -3.49E-03     NA     NA
+1.90E+00  -3.55E-03     NA     NA
+2.00E+00  -3.61E-03     NA     NA
+2.10E+00  -3.67E-03     NA     NA
+2.20E+00  -3.84E-03     NA     NA
+2.30E+00  -5.08E-03     NA     NA
+2.40E+00  -8.49E-03     NA     NA
+2.50E+00  -1.35E-02     NA     NA
+2.60E+00  -2.12E-02     NA     NA
+2.70E+00  -5.98E-02     NA     NA
+2.80E+00  -1.35E-01     NA     NA
+2.90E+00  -2.00E-01     NA     NA
+3.00E+00  -2.00E-01     NA     NA
+3.10E+00  -2.00E-01     NA     NA
+3.20E+00  -2.00E-01     NA     NA
+3.30E+00  -2.00E-01     NA     NA
+3.40E+00  -2.00E-01     NA     NA
+3.50E+00  -2.00E-01     NA     NA
+3.60E+00  -2.00E-01     NA     NA
+
+
+|
+|-----end pullup data
+|
+[Ramp]
+|              typ             min        max
+dV/dt_r     1.18V/.1079ns      NA         NA       
+dV/dt_f     1.18V/.1081ns      NA         NA
+R_load=50 
+|
+[Falling Waveform]
+R_fixture=50
+V_fixture=1.25
+| Time          V(typ)      V(min) V(max)
+0.000E+00     1.392E+00     NA     NA
+1.038E-11     1.392E+00     NA     NA
+2.971E-11     1.393E+00     NA     NA
+8.310E-11     1.394E+00     NA     NA
+1.216E-10     1.394E+00     NA     NA
+1.602E-10     1.395E+00     NA     NA
+1.988E-10     1.396E+00     NA     NA
+2.147E-10     1.396E+00     NA     NA
+2.490E-10     1.396E+00     NA     NA
+2.904E-10     1.397E+00     NA     NA
+3.158E-10     1.397E+00     NA     NA
+3.384E-10     1.397E+00     NA     NA
+3.685E-10     1.398E+00     NA     NA
+3.992E-10     1.398E+00     NA     NA
+4.335E-10     1.398E+00     NA     NA
+4.961E-10     1.399E+00     NA     NA
+5.250E-10     1.399E+00     NA     NA
+5.508E-10     1.399E+00     NA     NA
+5.767E-10     1.399E+00     NA     NA
+6.023E-10     1.399E+00     NA     NA
+6.322E-10     1.399E+00     NA     NA
+6.599E-10     1.399E+00     NA     NA
+6.956E-10     1.401E+00     NA     NA
+7.278E-10     1.406E+00     NA     NA
+7.551E-10     1.414E+00     NA     NA
+7.814E-10     1.422E+00     NA     NA
+8.063E-10     1.429E+00     NA     NA
+8.329E-10     1.435E+00     NA     NA
+8.607E-10     1.438E+00     NA     NA
+8.820E-10     1.438E+00     NA     NA
+9.004E-10     1.435E+00     NA     NA
+9.226E-10     1.428E+00     NA     NA
+9.468E-10     1.418E+00     NA     NA
+9.699E-10     1.404E+00     NA     NA
+9.973E-10     1.384E+00     NA     NA
+1.026E-09     1.360E+00     NA     NA
+1.055E-09     1.335E+00     NA     NA
+1.084E-09     1.311E+00     NA     NA
+1.111E-09     1.290E+00     NA     NA
+1.137E-09     1.272E+00     NA     NA
+1.163E-09     1.255E+00     NA     NA
+1.193E-09     1.239E+00     NA     NA
+1.224E-09     1.225E+00     NA     NA
+1.254E-09     1.212E+00     NA     NA
+1.292E-09     1.198E+00     NA     NA
+1.341E-09     1.182E+00     NA     NA
+1.385E-09     1.170E+00     NA     NA
+1.446E-09     1.156E+00     NA     NA
+1.523E-09     1.142E+00     NA     NA
+1.621E-09     1.128E+00     NA     NA
+1.743E-09     1.117E+00     NA     NA
+1.891E-09     1.109E+00     NA     NA
+2.040E-09     1.104E+00     NA     NA
+2.050E-09     1.103E+00     NA     NA
+2.068E-09     1.103E+00     NA     NA
+2.111E-09     1.102E+00     NA     NA
+2.118E-09     1.102E+00     NA     NA
+2.145E-09     1.102E+00     NA     NA
+
+[Rising Waveform]
+R_fixture=50
+V_fixture=1.25
+| Time          V(typ)      V(min) V(max)
+0.000E+00     1.101E+00     NA     NA
+2.979E-11     1.100E+00     NA     NA
+5.746E-11     1.100E+00     NA     NA
+9.295E-11     1.100E+00     NA     NA
+1.322E-10     1.099E+00     NA     NA
+1.675E-10     1.099E+00     NA     NA
+2.032E-10     1.099E+00     NA     NA
+2.629E-10     1.099E+00     NA     NA
+2.885E-10     1.099E+00     NA     NA
+3.194E-10     1.098E+00     NA     NA
+3.472E-10     1.098E+00     NA     NA
+3.831E-10     1.098E+00     NA     NA
+4.088E-10     1.098E+00     NA     NA
+4.355E-10     1.099E+00     NA     NA
+4.610E-10     1.099E+00     NA     NA
+4.852E-10     1.099E+00     NA     NA
+5.116E-10     1.099E+00     NA     NA
+5.386E-10     1.099E+00     NA     NA
+5.584E-10     1.099E+00     NA     NA
+5.788E-10     1.099E+00     NA     NA
+5.999E-10     1.099E+00     NA     NA
+6.241E-10     1.101E+00     NA     NA
+6.474E-10     1.104E+00     NA     NA
+6.741E-10     1.110E+00     NA     NA
+7.021E-10     1.119E+00     NA     NA
+7.315E-10     1.135E+00     NA     NA
+7.602E-10     1.160E+00     NA     NA
+7.874E-10     1.189E+00     NA     NA
+8.127E-10     1.215E+00     NA     NA
+8.388E-10     1.238E+00     NA     NA
+8.667E-10     1.258E+00     NA     NA
+8.969E-10     1.274E+00     NA     NA
+9.269E-10     1.288E+00     NA     NA
+9.616E-10     1.301E+00     NA     NA
+1.007E-09     1.316E+00     NA     NA
+1.057E-09     1.329E+00     NA     NA
+1.114E-09     1.341E+00     NA     NA
+1.187E-09     1.353E+00     NA     NA
+1.279E-09     1.364E+00     NA     NA
+1.396E-09     1.375E+00     NA     NA
+1.541E-09     1.383E+00     NA     NA
+1.664E-09     1.388E+00     NA     NA
+1.788E-09     1.392E+00     NA     NA
+1.797E-09     1.392E+00     NA     NA
+1.815E-09     1.392E+00     NA     NA
+1.857E-09     1.393E+00     NA     NA
+1.922E-09     1.394E+00     NA     NA
+1.992E-09     1.395E+00     NA     NA
+2.021E-09     1.396E+00     NA     NA
+2.045E-09     1.396E+00     NA     NA
+2.085E-09     1.397E+00     NA     NA
+2.106E-09     1.397E+00     NA     NA
+2.131E-09     1.397E+00     NA     NA
+2.159E-09     1.397E+00     NA     NA
+2.191E-09     1.398E+00     NA     NA
+2.226E-09     1.398E+00     NA     NA
+2.288E-09     1.399E+00     NA     NA
+2.317E-09     1.399E+00     NA     NA
+
+
+|
+|--end LVDS_OUT model---------------------------------
+|
+
+[End]
