@@ -1,0 +1,108 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="780" viewBox="0 0 1100 780" font-family="Microsoft YaHei, SimHei, sans-serif">
+  <rect width="1100" height="780" fill="#ffffff"/>
+  <text x="550" y="32" font-size="18" font-weight="bold" text-anchor="middle">一阶 HDI（1+8+1）叠孔扇出剖面示意 — JLCH101611Y1-2116</text>
+  <text x="550" y="54" font-size="12" fill="#555" text-anchor="middle">纵向、横向同比例（300 px = 1 mm）；单个 BGA 球位，0.8 mm pitch</text>
+
+  <g stroke="none">
+    <rect x="450" y="150.5" width="320" height="33.6" fill="#dcebc6"/>
+    <rect x="450" y="193.1" width="320" height="33.6" fill="#dcebc6"/>
+    <rect x="450" y="235.7" width="320" height="60"   fill="#b8d49b"/>
+    <rect x="450" y="304.7" width="320" height="29.1" fill="#dcebc6"/>
+    <rect x="450" y="342.8" width="320" height="60"   fill="#b8d49b"/>
+    <rect x="450" y="411.8" width="320" height="29.1" fill="#dcebc6"/>
+    <rect x="450" y="449.9" width="320" height="60"   fill="#b8d49b"/>
+    <rect x="450" y="518.9" width="320" height="33.6" fill="#dcebc6"/>
+    <rect x="450" y="561.5" width="320" height="33.6" fill="#dcebc6"/>
+  </g>
+
+  <g fill="#c87533">
+    <rect x="450" y="184.1" width="92.5" height="9"/><rect x="677.5" y="184.1" width="92.5" height="9"/>
+    <rect x="450" y="295.7" width="92.5" height="9"/><rect x="677.5" y="295.7" width="92.5" height="9"/>
+    <rect x="450" y="402.8" width="92.5" height="9"/><rect x="677.5" y="402.8" width="92.5" height="9"/>
+    <rect x="450" y="440.9" width="92.5" height="9"/><rect x="677.5" y="440.9" width="92.5" height="9"/>
+    <rect x="450" y="552.5" width="92.5" height="9"/><rect x="677.5" y="552.5" width="92.5" height="9"/>
+  </g>
+
+  <g fill="#c87533">
+    <rect x="710" y="226.7" width="60" height="9"/>
+    <rect x="710" y="509.9" width="60" height="9"/>
+  </g>
+  <g fill="none" stroke="#c87533" stroke-width="1.5" stroke-dasharray="4 3">
+    <rect x="565" y="226.7" width="90" height="9"/>
+    <rect x="565" y="509.9" width="90" height="9"/>
+  </g>
+
+  <rect x="583.5" y="193.1" width="33" height="359.4" fill="#9a9a9a"/>
+  <g fill="#c87533">
+    <rect x="577.5" y="184.1" width="6" height="377.4"/>
+    <rect x="616.5" y="184.1" width="6" height="377.4"/>
+    <rect x="565" y="184.1" width="90" height="9"/>
+    <rect x="565" y="552.5" width="90" height="9"/>
+  </g>
+
+  <g fill="#c87533">
+    <rect x="565" y="333.8" width="90" height="9"/>
+    <rect x="655" y="333.8" width="115" height="9"/>
+  </g>
+
+  <polygon points="591.25,140 628.75,140 625,184.1 595,184.1" fill="#b3642a"/>
+  <rect x="568.75" y="140" width="82.5" height="10.5" fill="#c87533"/>
+  <rect x="690" y="595.1" width="60" height="10.5" fill="#c87533"/>
+  <ellipse cx="610" cy="106" rx="50" ry="33" fill="#c9c9c9" stroke="#8a8a8a"/>
+  <text x="610" y="110" font-size="11" text-anchor="middle" fill="#444">锡球</text>
+
+  <rect x="450" y="140" width="320" height="465.6" fill="none" stroke="#666" stroke-width="0.8"/>
+
+  <g font-size="12" fill="#222">
+    <text x="785" y="149">L1  顶层 · BGA 焊盘</text>
+    <text x="785" y="192.6">L2  参考面（GND）</text>
+    <text x="785" y="235.2">L3  高速差分</text>
+    <text x="785" y="304.2">L4  参考面（GND）</text>
+    <text x="785" y="342.3">L5  LPDDR4</text>
+    <text x="785" y="411.3">L6  参考面</text>
+    <text x="785" y="449.4">L7  参考面</text>
+    <text x="785" y="518.4">L8  LPDDR4</text>
+    <text x="785" y="561">L9  参考面（GND）</text>
+    <text x="785" y="604.4">L10 底层</text>
+  </g>
+  <g font-size="10.5" fill="#777">
+    <text x="960" y="171">PP 2116  0.112</text>
+    <text x="960" y="213.6">PP 2116  0.112</text>
+    <text x="960" y="269.4">芯板  0.200</text>
+    <text x="960" y="323">PP 2116  0.097</text>
+    <text x="960" y="376.5">芯板  0.200</text>
+    <text x="960" y="430.1">PP 2116  0.097</text>
+    <text x="960" y="483.6">芯板  0.200</text>
+    <text x="960" y="539.4">PP 2116  0.112</text>
+    <text x="960" y="582">PP 2116  0.112</text>
+    <text x="960" y="625" fill="#999">单位 mm</text>
+  </g>
+
+  <g font-size="13" fill="#1a1a1a" text-anchor="end">
+    <text x="430" y="118">BGA 焊盘 Ø0.275 mm（盘中孔）</text>
+    <text x="430" y="170">① L1–L2 激光盲孔 Ø0.125 mm，电镀填平</text>
+    <text x="430" y="186" font-size="11" fill="#666">介质 0.112 mm，厚径比 0.90 &lt; 1</text>
+    <text x="430" y="226">② 叠孔：激光孔直接落在埋孔电镀盖帽正上方</text>
+    <text x="430" y="286">③ L2–L9 机械埋孔 Ø0.15 mm / 盘 Ø0.30 mm</text>
+    <text x="430" y="303">树脂塞孔 + 两端电镀盖帽，深约 1.23 mm</text>
+    <text x="430" y="342">④ 在 L5 出线（功能焊盘保留）</text>
+    <text x="430" y="478">⑤ L3 / L8 非功能焊盘去除（虚线处）</text>
+    <text x="430" y="560">⑥ L2 / L9 焊盘保留（盖帽 / 激光孔落点）</text>
+  </g>
+  <g stroke="#555" stroke-width="0.8" fill="none">
+    <polyline points="434,114 520,114 569,145"/>
+    <polyline points="434,166 540,166 597,163"/>
+    <polyline points="434,222 520,222 568,189"/>
+    <polyline points="434,282 530,282 580,282"/>
+    <polyline points="434,338 520,338 565,338"/>
+    <polyline points="434,474 520,474 566,514"/>
+    <polyline points="434,474 520,474 566,231"/>
+    <polyline points="434,556 520,556 565,557"/>
+  </g>
+
+  <g font-size="12.5" fill="#222">
+    <text x="40" y="655">叠层 JLCH101611Y1-2116，一阶 1+8+1，成品 1.55 mm ±10 %，内外层 1 oz，沉金 2u″。</text>
+    <text x="40" y="677">板厂已确认（2026-09-23）：1）上图叠孔结构（激光盲孔叠于树脂塞孔 + 电镀盖帽的机械埋孔之上）可做；</text>
+    <text x="40" y="697">2）HDI 埋孔内层线到孔边 ≥6.7 mil（0.17 mm）可做。底面 L9–L10 如需激光孔，结构与顶面对称。</text>
+  </g>
+</svg>
