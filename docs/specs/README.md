@@ -2,6 +2,8 @@
 
 产品规格、接口定义、器件选型备忘。规格冻结后再往这里放版本化文档。
 
+**全仓库文档目录（含 datasheet / sessions / SI / 技能）：** [`docs/CATALOG.md`](../CATALOG.md)。
+
 | 文档 | 内容 |
 |------|------|
 | [xazu4ev-min-system-feasibility.md](xazu4ev-min-system-feasibility.md) | **冻结**：XAZU4EV + 4 GTH(2TX2RX) + 1×D9WRW + 10 层可行性分析 |
@@ -19,6 +21,10 @@
 | [sensor-selection-2026-09-23.md](sensor-selection-2026-09-23.md) | **传感器定案**：温湿度 `SHT40-AD1F-R2`、板级温感 `TMP1075DSGR` ×3；否决 TMP12x/TMP117 的理由、AD9545 地址冲突、I²C 地址表 |
 | [imu-selection-2026-09-23.md](imu-selection-2026-09-23.md) | **IMU 定案**：`ISM330DHCXTR` 6 轴 + `LIS2MDLTR` 9 轴扩展（DNP）；单片 9 轴全部否决（ICM-20948 已 EOL）；SPI 进 PL 的带宽理由 |
 | [bom-audit-2026-09-23.md](bom-audit-2026-09-23.md) | **BOM 审计**：22 项已锁 MPN、BOM 映射表与定案冲突 7 处、10 个真缺口（含 5V_RF/5V_CLK 两颗 buck 与 122.88 VCXO）、文档矛盾与器件级风险、处置顺序 |
+| [schematic-readiness-2026-09-24.md](schematic-readiness-2026-09-24.md) | **原理图开工就绪度**：器件分档、分页能否开画、**结论 BLOCKED**、最短闭合顺序 |
+| [si-free-tools-2026-09-24.md](si-free-tools-2026-09-24.md) | **免费 SI 工具对照**：PipBERT 眼图、QucsStudio/Qucs-S、FEMM DC-IR、Saturn、Sonnet Lite；对本板能做/不能做 |
+| [si-free-tools-2026-09-24.md](si-free-tools-2026-09-24.md) | **免费 SI 工具对照**：PipBERT 眼图、QucsStudio/Qucs-S、FEMM DC-IR、Saturn、Sonnet Lite；对本板能做/不能做 |
+| [adrv9009-silk-verify.md](adrv9009-silk-verify.md) | **ADRV9009 库存丝印**：✅ 已确认为 `ADRV9009BBCZ`（2026-09-24） |
 | [jlcpcb-fab-reply-2026-09-23.md](jlcpcb-fab-reply-2026-09-23.md) | **嘉立创答复分析**：一阶 10 片实报 ¥2857、二阶 +¥671；HDI 叠层须改 `JLCH101611Y1-2116` 并重算内层线宽；埋孔 0.15 mm 才够内层扇出；JESD 拉到 ≥3.5 mil；39 Ω 接受 ±5 Ω；**叠孔可做、内层线到孔边 6.7 mil 已确认**；含叠孔剖面图 |
 | [jlcpcb-fab-inquiry-2026-09-22.md](jlcpcb-fab-inquiry-2026-09-22.md) | **向板厂询问的话术 v2**（可直接复制）：6 条确认项 + 每种回答的处置预案；附 v1 完整回填版 |
 | [lpddr4-routing-rules-ug583.md](lpddr4-routing-rules-ug583.md) | UG583 v1.29 的 LPDDR4 走线规则摘录 + 本板冲突清单 + netclass 草案 |
