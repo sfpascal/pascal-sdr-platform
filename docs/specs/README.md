@@ -15,6 +15,9 @@
 | [xazu3eg-vs-xazu4ev-sfvc784.md](xazu3eg-vs-xazu4ev-sfvc784.md) | SFVC784 上 3EG/4EV 引脚差；LPDDR4 不能 ×64 |
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
+| [amoled-power-sgm3833-2026-09-25.md](amoled-power-sgm3833-2026-09-25.md) | **AMOLED 电源**：`SGM3833` 参考电路（QT18 p.10）与本板改法；B 版（NRND 锁货）；屏 FPC 无 MIPI → 改 QSPI、33P 直连 |
+| [power-budget-2026-09-25.md](power-budget-2026-09-25.md) | **各轨最坏电流预算**：手册值逐轨汇总（9009 Table 2、AD9528/AD9545、DS925、LPDDR4 IDD、F9P、屏）→ `TPS65400` 四路占用、`LP87524` 通道、`NCV59748` ×6 与 2.1/3.6 V 预轨、M.2 独立 3.3 V、PD 三档功率 |
+| [design-review-2026-09-25.md](design-review-2026-09-25.md) | **第二轮复盘**：冻结基线表漂移（技能/闸门/固件 README 已改）、主文档旧值速查表、电气边界 C1–C8、原理图前 10 步 |
 | [power-architecture-2026-09-22.md](power-architecture-2026-09-22.md) | **电源架构定案稿**：PD 9–15 V 智能协商、双 Type-C 对称供电、保护前端（SQJ479EP/BZB84-B16/V15P8HM3）、两级三域分区供电、ADS7953-Q1 全轨监测、NOR×2 与传感器 |
 | [stackup-impedance-10l-2026-09-22.md](stackup-impedance-10l-2026-09-22.md) | **叠层与阻抗实算**：嘉立创计算器算出的 16 套 10 层结构、逐层介质、39/76/100/50 Ω 线宽与选型权衡 |
 | [qspi-nor-selection-2026-09-23.md](qspi-nor-selection-2026-09-23.md) | **QSPI NOR 定案**：`RW320`（`MT25QU01GBBB8E12-0AUT`）×2 = 256 MB（用户有料）；同焊盘替代原 `RW299` |

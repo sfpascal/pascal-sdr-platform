@@ -15,7 +15,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 > | 12 V 桶座入口 | **双 Type-C PD 9–15 V** + Nano-Fit `105314-1204` 测试口（09-21/09-22） |
 > | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `LP87524-Q1` + `TPS82085` + `NCV59748`**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)） |
 > | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
-> | SMA 板端座 | **GPPO-JHD1 ×8**，壳体端 SMA（09-20） |
+> | SMA 板端座 | **SSMP `JL-SSMP-JHD02B` ×8**（09-25 改定，原 GPPO-JHD1），壳体端 SMA；板框近正方形 95–105 mm |
 > | 风扇、板框描述 | 见草案 §4.14 / §14 |
 > | QSPI 单片 | **`RW320` ×2 dual-parallel = 256 MB**，QSPI32，占 13 根 MIO（09-24 改定） |
 >

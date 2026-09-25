@@ -84,7 +84,7 @@
 | 2 | ~~5V_CLK 独立 buck~~ | ✅ `TPS62913RPUR` @5.0 V（OCXO/AD9545） |
 | 3 | ~~122.88 MHz VCXO~~ | ✅ Taitien A0145 + MABA；5V_CLK → LDO（样板原方案） |
 | 4 | ~~**MGTAVCC 0.9 V**~~ | ✅ `TPS82085SILR` @0.90 V（2026-09-24） |
-| 5 | **屏幕 4 组电源** | MIPI 页无供电 |
+| 5 | ~~**屏幕 4 组电源**~~ | ✅ `SGM3833B`（ELVDD/ELVSS，SWIRE），3.3V_DIG 输入；屏接口改 QSPI、33P FPC 直连（2026-09-25，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） |
 | 6 | ~~**ULPI PHY**~~ | ✅ 评估：`USB3320C-EZK-TR` |
 | 7 | ~~**按键开关机控制器**~~ | ✅ `STM6601AQ2BDM6F`；仍须常电 3.3 V LDO 与 `PSHOLD` 转换符号 |
 | 8 | ~~**外置 I²C RTC + 电芯**~~ | ✅ `RV-3028-C7` + `ML414H IV01E`；仍须 3.0 V LDO 与 I²C 转换符号 |

@@ -68,6 +68,9 @@ enclosure/README.md
 | [adrv9009-full-duplex-200mhz-mpsoc.md](specs/adrv9009-full-duplex-200mhz-mpsoc.md) | 冻结        | 200 MHz 双工对 GTH/MPSoC 的约束                    |
 | [design-review-2026-09-22.md](specs/design-review-2026-09-22.md)                   | 评审记录      | A/B/C 级问题；后续电源/NOR 已在别页闭合                    |
 | [schematic-readiness-2026-09-24.md](specs/schematic-readiness-2026-09-24.md)       | **开工门**   | 器件分档；全面开画仍 BLOCKED                           |
+| [power-budget-2026-09-25.md](specs/power-budget-2026-09-25.md)                     | **电流预算** | 各轨最坏电流 + 效率 → SW1–4 占用、LP87524 分配、NCV59748 ×6、预轨 2.1/3.6 V、M.2 独立 3.3 V、PS_MGTRAVTT 1.8 V 更正、三档功率 |
+| [amoled-power-sgm3833-2026-09-25.md](specs/amoled-power-sgm3833-2026-09-25.md) | **屏电源**   | `SGM3833` ELVDD/ELVSS（SWIRE）：QT18 参考电路转录 + 本板改法（3.3 V 输入、IOVCC 1.8 V）；B 版（NRND 锁货）；屏接口改 QSPI、33P FPC 直连 |
+| [design-review-2026-09-25.md](specs/design-review-2026-09-25.md)                   | **复盘**     | 文档漂移 A/B 类 + 电气边界 C1–C8（GTH 40-bit、XOA 幅度、OCXO LDO 热、TPS62916 15 V→1.3 V）+ 原理图前 10 步 |
 | [si-free-tools-2026-09-24.md](specs/si-free-tools-2026-09-24.md)                   | 工具对照      | 免费 SI：PyBERT/Qucs/FEMM/Saturn/Sonnet Lite    |
 
 

@@ -1,5 +1,7 @@
 # 5V_RF / 5V_CLK / VCXO 选型（2026-09-24）
 
+> **2026-09-25 预算复核，已锁（[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §5，用户选定）：** `NCV59748` 是双轨 LDO（VIN 0.8–5.5 V + VBIAS，压差 60 mV）。本页「`TPS62913` ×2 都出 5.0 V 再 LDO」会让 1.8V_TX 与 AD9545 1.8 V 两颗 LDO 各烧 ≈ 1.4 W、全部 LDO 合计 4–4.6 W。建议改 **#1 → 2.1 V 预轨（1.8V_TX / 1.8V_BB+IF / 1.8V_AD9545）**、**#2 → 3.6 V 预轨（3P3V_CLK1 / 3P3V_VCXO / 3P3V_OCXO，并作全部 VBIAS）**，LDO 热降到 ≈ 0.55 W；`NCV59748` 定 **×6**。另：`TPS62916` 在 15 V→1.3 V 下 **f<sub>SW</sub> 锁 1 MHz**（t<sub>ON(min)</sub> 35 ns）。AD9545 核电为 **1.8 V**，不是 3.3 V。器件型号不变，只改设定电压与颗数；另加第 3 颗 `TPS62913` @ 3.3 V 供 M.2 + TF（`3V3_SSD`）。本页 §2 的 `5V_RF` / `5V_CLK` 网名作废，改 `2V1_PRE` / `3V6_PRE`。
+
 对照 ADI **ADRV9009-W/PCBZ Rev B** 原理图第 9 页（`hardware/imports/ADRV9009_Design_File_Package/Talise Design package/ADRV9009/`）+ 数据手册 Table 2。本板 VIN = **9–15 V**，不能整颗照搬 `ADP5054`（它直接从 12 V 出 1.3/1.8/3.3 V；我们数字域已是 `TPS65400-Q1`）。
 
 **抄样板的是分轨，不是抄那一颗四路 buck。**

@@ -13,6 +13,6 @@ firmware/
 
 ADI [no-OS](https://github.com/analogdevicesinc/no-OS) 的本地说明见 [NO-OS.md](NO-OS.md)。
 
-目标器件：`xazu2eg` / `xazu3eg`（Automotive Zynq UltraScale+）。封装以原理图选型为准，Vivado 2025.2 已收录 `sbva484` / `sfva625` / `sfvc784`。
+目标器件：**`XAZU4EV-1SFVC784Q`**（Automotive Zynq UltraScale+，2026-09-16 改定；`xazu2eg` / `xazu3eg` 无 PL GTH，已弃）。Vivado 2025.2 已收录 `sfvc784`。JESD 4 lane 9.83 Gb/s 用 GTH Quad 224，40-bit 内部数据路径。
 
 配套射频：Analog Devices ADRV9009。HDL 参考设计以 [analogdevicesinc/hdl](https://github.com/analogdevicesinc/hdl) 为准，版本必须与 Vivado 2025.2 对齐后再锁定。

@@ -22,11 +22,13 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 | 项 | 值 |
 |----|----|
 | MPSoC | `XAZU4EV-1SFVC784Q`，PL GTH Quad **224**，4 lane（2TX+2RX） |
-| 内存 | 2 × D9WQZ LPDDR4，×32 双 rank，2 GB |
-| 射频 | 1 × ADRV9009BBCZ |
-| 时钟 | AD9528 + 122.88 MHz VCXO；DEV_CLK **245.76 MHz** |
+| 内存 | **1 × D9WRW**（`MT53D512M32D2DS-053 AUT:D`）LPDDR4 ×32 单 rank，2 GB（2026-09-21 改定） |
+| 射频 | 1 × ADRV9009BBCZ；TX1/2、RX1/2 接出，**ORx1/2 座保留** |
+| 时钟 | AD9528 + 122.88 MHz VCXO；DEV_CLK **245.76 MHz**；外参考 AD9545 + ROM1490X OCXO 38.88 MHz（CMOS 3.3 V） |
+| 射频座 | **`JL-SSMP-JHD02B` ×8**（7 个射频短边 + 1 个铷钟对边），跳线到壳体 SMA；无 SMA、无 GPPO |
+| 板框 | **近正方形 95–105 mm**，两长边无突出件（2026-09-25） |
 | PCB | **10 层**一阶 HDI；100 Ω 差分；50 Ω RF；沉金；打样按嘉立创 HDI 工艺单 |
-| 输入 | 12 V；`VCCINT_VCU` 必须接 |
+| 输入 | **双 Type-C PD 9–15 V**（无 12 V 桶座、无网口/PHY）；`VCCINT_VCU` 必须接 |
 
 对照板：数字岛看 Trenz TE0820（不要抄 DDR4/B2B）；JESD 看 ADRV9009-ZU11EG（不要抄 FFVF1517 球位或 HMC7044B）。
 

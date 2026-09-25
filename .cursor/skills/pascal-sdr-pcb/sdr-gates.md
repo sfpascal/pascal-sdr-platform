@@ -32,13 +32,14 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 
 ## `lpddr4`
 
-- 2 × D9WQZ，×32 双 rank，2 GB。不要抄 TE0820 的 DDR4 VTT。
+- **1 × D9WRW**，×32 单 rank，2 GB（2026-09-21 改定）。不要抄 TE0820 的 DDR4 VTT。
 - 地址/控制/时钟按 PS DDR 控制器拓扑；禁止跨分割、禁止换层不补回流。
 - 1.1 V VDD2/VDDQ 与 1.8 V VDD1 去耦在 escape 路径上。
 
 ## `jesd_gth`
 
-- 4 lane：TX L=2、RX L=2，约 9.83 Gb/s。ORx 独立 lane = 0。
+- 4 lane：TX L=2、RX L=2，约 9.83 Gb/s。ORx 独立 lane = 0（座保留，与 RX 分时共享链路）。
+- `-1` 档 >6.25 Gb/s 必须 **32/40-bit 内部数据路径**，VCCINT 0.85 V（禁 -1LI/0.72 V）；QPLL0 下限 9.8 Gb/s，选 PLL 写入契约（DS925 Table 97）。
 - 差分走内层，参考完整地；过孔成对；AC 电容靠近接收端。
 - 原理图 07 页必须有 GTH lane ↔ 9009 SERDOUT/SERDIN 表。
 - 禁止 PS-GTR 代替 GTH。
@@ -51,19 +52,19 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 
 ## `rf_match`
 
-- TX1/TX2/RX1/RX2：巴伦 + 一阶匹配 + SMA。ORx SMA 打盘可 DNP。
-- 封面写死第一版频段。RF 区无开关电源；SMA 外壳就近多过孔。
+- TX1/TX2/RX1/RX2：巴伦 + 一阶匹配 + **SSMP `JL-SSMP-JHD02B`**。ORx1/2 座保留，可 DNP。GNSS 与铷钟各 1 座，共 8。板上**无 SMA、无 GPPO**。
+- 通用 SDR 全频段，巴伦/匹配按宽带。RF 区无开关电源；SSMP 外壳就近多过孔。
 - 数字地与射频地不分割成孤岛；一颗星形连接点加密过孔。
 
 ## `pdn_sequence`
 
-- 12 V 入；数字与射频转换器分组；9009 的 1.3 V / 1.8 V 分轨 LDO，不与 MPSoC 核电共用大电流开关电源直喂模拟脚。
+- **双 Type-C PD 9–15 V** 入（`TPS25730D`，无 12 V 桶座）；数字与射频转换器分组；9009 的 1.3 V / 1.8 V 分轨 LDO，不与 MPSoC 核电共用大电流开关电源直喂模拟脚。
 - `VCCINT_VCU` 必须接。GTH `MGTAVCC` / `MGTAVTT` / `MGTVCCAUX` 独立滤波。
 - `POR_B` 与 9009 `RESETB` 时序可测；预留电流感测或电源测试座。
 
 ## `firmware_pin_contract`
 
-- SPI 控制器/片选、AD9528 OUT 号、GTH lane、`RESETB`/UART/PHY 复位的 MIO、DEV_CLK 频率写入框架 §14。
+- SPI 控制器/片选、AD9528 OUT 号、GTH lane、`RESETB`/UART 的 MIO（**无网口 PHY**）、DEV_CLK 频率写入框架 §14。
 - 与 `firmware/no-OS` Talise + AD9528 驱动一致。改硬件必须改表。
 
 ## `bringup_seq`
@@ -76,5 +77,5 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 
 - 改 DEV_CLK / SYSREF / lane 映射：作废 `clock_sysref`、`jesd_gth`、`firmware_pin_contract` 及下游。
 - 改叠层、铜厚、孔类型、或关掉阻抗/HDI：作废 `stackup_10l`、`hdi_bga_fanout`、`fab_jlc_hdi_proto`、`lpddr4`、`jesd_gth`、`rf_match` 及发板。
-- 改 9009 匹配网络或 SMA：作废 `rf_match` 与 RF 验收，不自动作废数字岛。
+- 改 9009 匹配网络或射频座：作废 `rf_match` 与 RF 验收，不自动作废数字岛。
 - 改 LPDDR4 拓扑或颗粒：作废 `lpddr4` 与内存验收。
