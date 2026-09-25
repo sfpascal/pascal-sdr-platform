@@ -244,7 +244,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 | 9009 模拟 | MAX8902B 1.3/1.8 V；LP3981 3.3 V |
 | POR | TPS3106 |
 | PS_REF | 库存 33.333 MHz |
-| 启动 | **2 × `MT25QU512ABB8E12-0AUT`（`RW299`）**，1.8 V，dual-parallel = 128 MB，**QSPI32**；JTAG（FTSH）；UART（可先 FT232 模块） |
+| 启动 | **2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）**，1.8 V，dual-parallel = 256 MB，**QSPI32**；JTAG（FTSH）；UART（可先 FT232 模块） |
 | 网口 | RGMII PHY（外购）；PS-GTR 本版可不启用 |
 | RF | TX/RX 各 2 SMA；ORx 打盘；匹配频段封面写死 |
 

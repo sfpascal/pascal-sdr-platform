@@ -69,7 +69,7 @@ LPDDR4 用片内 ODT，**板级不要 VTT 岛**。
 ## 4. 从 TE0820 数字岛带走的要点
 
 1. **ZU4EV 电源**：`VCCINT_VCU` 五球（U21/V20/V21/W21/Y21）独立供电，不要和 `VCCINT` 短接；不用 VCU 也要按 UG1075/UG583 接到规定电位。
-2. **GTH 224**：SFVC784 仅这一组（RX/TX 见 [`xazu3eg-vs-xazu4ev-sfvc784.md`](xazu3eg-vs-xazu4ev-sfvc784.md)）。JESD 走这 4 lane；`MGTAVCC` / `MGTAVTT` / `MGTVCCAUX` 独立滤波。
+2. **GTH 224**：SFVC784 仅这一组（RX/TX 见 [`xazu3eg-vs-xazu4ev-sfvc784.md`](xazu3eg-vs-xazu4ev-sfvc784.md)）。JESD 走这 4 lane；`MGTAVCC` / `MGTAVTT` / `MGTVCCAUX` 独立滤波。点负载已锁 `TPS82085SILR` ×5，见 [`mpsoc-te0820-tps82085-2026-09-24.md`](mpsoc-te0820-tps82085-2026-09-24.md)。
 3. **去耦**：REV05 按 UG583 v1.23 把 4.7 µF 改成 10 µF 并加了电容，抄密度和就近过孔，不要抄 SoM 的 3.3 V 转换器型号。
 4. **PS_AVCC / PS_AVTT**：模拟 PLL 轨与核电分开，Trenz REV04 已按 DS925 把 `PS_AVCC` 调到 0.85 V。
 5. **装配图**：看 U1 与 U2/U3 的相对位置——DDR 必须贴在 Bank 504 一侧。LPDDR4 换封装后重新摆位，保持“短、对称、参考完整地平面”。

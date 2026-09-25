@@ -89,7 +89,7 @@
 | C1-0014 | `TC2030-CLIP` / `TC2050-CLIP` | 配 FTSH 调试 |
 | C1-0019 | Type-C 公头引出板、Type-C 母头测试板、JTAG 电平转换板 | 夹具 |
 | C1-0042 | 各类射频转换头、天线 | 实验室 SMA 转接 |
-| C1-0013 | `N25Q00AA11G1240E`（1.8 V 1 Gbit，拆机带板 ×2）、`N25Q128A13EF840F` ×3 | QSPI 试验；产品板用新买的 `RW299` ×2 |
+| C1-0013 | `N25Q00AA11G1240E`（1.8 V 1 Gbit，拆机带板 ×2）、`N25Q128A13EF840F` ×3 | QSPI 试验；产品板用 **`RW320` ×2**（用户有料） |
 | C1-0070 | `FT232RQ` Type-C 转串口模块 ×10 | 首版 UART 用模块飞线，不上板 |
 | C1-0003 / C1-0093 | `SI5345D`、`PL611S` | 备用时钟源；**不替代** AD9545/AD9528+VCXO |
 | C1-0077 | `ublox MAX-7Q` / `NEO-6M` / `MAX-M8Q` | 均**不是** ZED-F9P，只能做 GNSS 链路预研 |
@@ -124,23 +124,23 @@
 |---|---|---|
 | **MPSoC** | **`XAZU4EV-1SFVC784Q`** | 库存 `XCZU4EG` 封装不明、`XCZU15EG` 封装/等级都不对。**XA 车规长周期件，§6.3** |
 | **LPDDR4** | **`MT53D512M32D2DS-053 AUT:D`（D9WRW）×1** | 库存无任何 LPDDR4 颗粒（§8 复核） |
-| **QSPI NOR** | **`MT25QU512ABB8E12-0AUT`（丝印 `RW299`）×2** | 库存只有 N25Q 拆机件；现货 0，需预订（§6.2） |
+| **QSPI NOR** | **`MT25QU01GBBB8E12-0AUT`（丝印 `RW320`）×2** | 用户有料；dual-parallel = 256 MB |
 
 ### 5.2 时钟与授时
 
-`AD9545` ×1 ｜ **OCXO `ROM1490X-38.88`**（订货码待确认）｜ **122.88 MHz VCXO**（AD9528 OSCIN，🔴 此前漏项）｜ `ZED-F9P-15B-00` ×1 ｜ F9P 备份电芯 ｜ 外部铷钟输入座 ｜ **GTR 参考时钟源**（PCIe Gen2 抖动等级）
+`AD9545` ×1 ｜ **OCXO `ROM1490X` @ 38.88 MHz**（3.3 V / §7.0 CMOS 3.3 V / 6.5 mm；工厂订货号询 Rakon）｜ **122.88 MHz VCXO：Taitien `A0145-O-002-3-122.88000MHz`**（5V_CLK→LDO，样板原方案）｜ `ZED-F9P-15B-00` ×1 ｜ F9P 备份电芯 ｜ 外部铷钟输入座 ｜ **`9FGV0241AKILFT`**（GTR 100 MHz ×2；25 MHz 晶体未锁）
 
 ### 5.3 电源与保护（整条链全外购）
 
-`TPS25730DREFR` ×**2**｜ `TPS65400-Q1` ｜ `LP87524-Q1`（**≠ 库存 `LP87525A-Q1`**）｜ `TPS82085` ｜ `NCV59748MWADJTBG` ×N ｜ `ADS7953-Q1` ×**1**｜ `SQJ479EP` ×**2** ｜ `BZB84-B16` ×**2** ｜ `V15P8HM3` ×1 ｜ Molex `105314-1204` ｜ **5V_RF 独立 buck**（🔴 未选型）｜ **5V_CLK 独立 buck**（🔴 未选型）｜ **MGTAVCC 0.9 V 电源**（🔴 未选型）｜ **屏幕 4 组电压**（🔴 未选型）｜ OVP/UVLO/OCP 比较器 ｜ 分流放大器 + 采样电阻 ｜ 掉电控制器 ｜ 高侧负载开关 ｜ 新电源链的全部电感与输出电容 ｜ 口级 TVS ×2 套
+`TPS25730DREFR` ×**2**｜ **`TPS65400QRGZRQ1`**（数字第一级，不能单独喂 VCCINT）｜ `LP87524-Q1`（**≠ 库存 `LP87525A-Q1`**）｜ `TPS82085` ｜ `NCV59748MWADJTBG` ×N ｜ `ADS7953-Q1` ×**1**｜ `SQJ479EP` ×**2** ｜ `BZB84-B16` ×**2** ｜ `V15P8HM3` ×1 ｜ Molex `105314-1204` ｜ **`TPS62913RPUR` ×2**（5V_RF / 5V_CLK）｜ **`TPS62916QRPYRQ1`**（1P3_RF，可获取）｜ **`TPS82085SILR` ×5**（VCU / MGTAVCC / MGTAVTT / PS GTR）｜ **屏幕 4 组电压**（🔴 未选型）｜ OVP/UVLO/OCP 比较器 ｜ 分流放大器 + 采样电阻 ｜ **`STM6601AQ2BDM6F`**｜ **`TPS259474LRPWR`**｜ **`TPS70933DBVR`**（常电 3.3 V）｜ `PSHOLD` 转换（未锁）｜ **`9FGV0241AKILFT`**（GTR 钟）｜ 新电源链的全部电感与输出电容 ｜ **口级 TVS：`TVS2200DRVR` ×2 + `TPD2S300YFFR` ×2 + `TPD2E2U06DRLR` ×2 焊盘**
 
 ### 5.4 接口与人机
 
-ULPI PHY ｜ Type-C SS MUX + CC 逻辑（`HD3SS3220`/`TUSB1044` 类）｜ **`SK6812` 用的 1.8V→5V 电平转换**（🆕 §1 新增）｜ M.2 2230 M-key 座 ｜ NVMe SSD ｜ DF40 扩展座 ｜ 屏 FPC 20P 座 ｜ AMOLED 面板本体 ｜ RTC + 可充电纽扣电芯 ｜ 风扇（4 pin）+ 4P 连接器 + PWM 电平转换 ｜ **ESD/TVS 阵列**（多处多颗，🔴 无 MPN）
+**`USB3320C-EZK-TR`**（ULPI 评估）｜ **`HD3SS3212IRKSR` + `TPD4E02B04DQAR`**（C1 SS）｜ C2 预留 `TUSB1044` ｜ **FIT `UT12113-1240H-7H` ×2**（Type-C 座；不是 `1250C`）｜ **`SK6812` 用的 1.8V→5V 电平转换**（🆕 §1 新增）｜ M.2 2230 M-key 座 ｜ NVMe SSD ｜ DF40 扩展座 ｜ 屏 FPC 20P 座 ｜ AMOLED 面板本体 ｜ **`RV-3028-C7` + `ML414H IV01E`**（仍须 3.0 V LDO + I²C 转换）｜ 风扇（4 pin）+ 4P 连接器 + PWM 电平转换 ｜ 按键/TF/RF 座 ESD（推荐未锁）
 
 ### 5.5 射频与结构
 
-`GPPO-JHD1` ×8 + Mini-SMP→SMA 跳线 ×8 ｜ 巴伦 ×4（+ORx ×2）｜ 匹配网络 0402/0201 ｜ 多腔屏蔽罩 ｜ 9009 导热垫 ｜ 外接天线 ×2（主射频 + 多频测量型 GNSS）｜ 0201 去耦
+**`JL-SSMP-JHD02B` ×8** + SSMP→SMA 跳线 ×8（跳线料号未锁）｜ **`TCM1-83X+` ×6 焊盘**（TX/RX 实贴，ORx 可 DNP）｜ 匹配网络 0402/0201 ｜ 多腔屏蔽罩 ｜ 9009 导热垫 ｜ 外接天线 ×2（主射频 + 多频测量型 GNSS）｜ 0201 去耦
 
 ### 5.6 传感器
 
@@ -158,7 +158,7 @@ ULPI PHY ｜ Type-C SS MUX + CC 逻辑（`HD3SS3220`/`TUSB1044` 类）｜ **`SK6
 
 ### 6.2 采购状态
 
-`RW299` LCSC/嘉立创现货 **0**（型号在可贴库 `C1351943`，列价 $6.67/卷带）→ 私有库预订或授权渠道客供料。`SHT40-AD1F-R2` / `TMP1075DSGR` 本轮未查库存。
+QSPI 产品件已锁 **`RW320` ×2**（用户有料）。`SHT40-AD1F-R2` / `TMP1075DSGR` 本轮未查库存。
 
 ### 6.3 `XAZU4EV-1SFVC784Q` 渠道
 

@@ -1,0 +1,84 @@
+# USB：ULPI 用 USB3320 评估 + SuperSpeed 保护（2026-09-24）
+
+ZU+ 的 USB0 拆成两截，**不能**用一颗 PHY 兼顾。
+
+```
+PS USB0 控制器
+ ├─ SuperSpeed ── PS-GTR 1 lane ──► 翻转 mux ──► 低电容 ESD ──► Type-C C1 SSTX/SSRX
+ └─ USB 2.0  ── ULPI 12 MIO ──► USB3320 ──► ESD ──► Type-C C1 D+/D-
+```
+
+CC / VBUS 已由 **`TPS25730D`** 接管。数据首版只在 **C1**；C2 供电，`TUSB1044` 岛按可施工预留（电源架构 §1.4.5）。
+
+---
+
+## 1. SuperSpeed 保护（推荐，C1 贴装）
+
+GTR 差分本身不耐热插拔与 IEC 接触放电。保护在 **连接器侧**，不要加在 GTR 球旁边。
+
+| 层 | 订货号 | 作用 | 数量（C1） |
+|---|---|---|---|
+| 翻转 mux | TI **`HD3SS3212IRKSR`** | 正反插 2:1，10 Gbps 无源开关；**SEL 接 `TPS25730` 翻转 GPIO** | 1 |
+| SS ESD | TI **`TPD4E02B04DQAR`** | 4 路、**0.25 pF**，专为 USB3 / Type-C；座子立刻背后、flow-through | 1 |
+| TX 隔直 | 100 nF / 50 V NP0 0201 | GTR TX 对；靠近发送端 | 2 |
+
+**不要**在 C1 再贴一颗 `HD3SS3220`：它自带 CC 控制器，会和已锁的 `TPS25730D` **抢 CC**。旧文「HD3SS3220 类」只表示翻转功能，实现改成 **3212 + PD GPIO**。
+
+升级两口都走数据：C2 岛改贴 `TUSB1044RNQR`（线性 redriver + mux，同样 **不占 CC**）。首版 C1 **不必**上 1044（方案 A 无额外插损）。
+
+口级慢速保护（与 SS 分开，C1/C2 各一套）**已锁**，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md)：
+
+| 网 | 订货号 | 为何不是 SS 那颗 |
+|---|---|---|
+| D+/D− | **`TPD2E2U06DRLR`**（1.5 pF） | 电容可吃 USB2，保护 USB3320 |
+| CC1/CC2 | **`TPD2S300YFFR`** | 要扛 short-to-VBUS，不是 5.5 V ESD |
+| VBUS | **`TVS2200DRVR`**（22 V 单向 Flat-Clamp） | `TPD4E02B04` 只耐 3.6 V，**禁止**上 15 V VBUS |
+| SBU | 1 MΩ 下拉，不贴阵列 | 首版无 DP Alt Mode |
+
+LCSC（2026-09-24）：`HD3SS3212IRKSR` **C544517**；`TPD4E02B04DQAR` **C106794**；`TVS2200DRVR` **C523793**；`TPD2S300YFFR` **C2650411**；`TPD2E2U06DRLR` **C1972959**。
+
+`[SPEC]` SS 90 Ω 差分；ESD 封装内走线不绕；mux 贴 GTR 与座子中点偏座子；SSC 仍关（§3.6）。
+
+---
+
+## 2. USB 2.0 PHY：可以用 `USB3320` 评估
+
+**可以。** TE0820-05 就是 `USB3320C-EZK`（`USB-PHY.SchDoc`）。它只做 **Hi-Speed ULPI**，与 PS-GTR SuperSpeed 无关。
+
+| 项 | 值 |
+|---|---|
+| 评估 / 首版订货号 | Microchip **`USB3320C-EZK-TR`** |
+| 封装 | QFN-32-EP 5×5 |
+| LCSC | **C132156**（页写约 1.2 万现货） |
+| VDDIO | **1.8 V**（对齐本板 MIO bank） |
+| VDD33 / VBAT | 3.3 V |
+| 参考钟 | 外置 24 MHz 晶振最省事；TE0820 用 52 MHz MEMS + `REFSEL`，本板评估优先 **24 MHz 晶体** |
+| 角色 | UFP 设备；`ID` 按 ULPI 设备模式绑；**不要**当 Host 往口里灌 VBUS |
+
+评估时必须同时有：ULPI 12 根到 USB0 固定 MIO、`RESETB` 晚于 1.8/3.3、`RBIAS` 按手册、D± 经 `TPD2E2U06` 进 C1。没有 SuperSpeed mux + ESD，只能测到 USB2 回落，测不了 5 Gb/s。
+
+量产若要换更新的 ULPI（`USB3343` 一类）再走替代门；**评估板就用 3320**，和 TE0820 / Xilinx 例程对齐。
+
+---
+
+## 3. 不要选的
+
+| 候选 | 原因 |
+|---|---|
+| 用 USB3320 走 SuperSpeed | 脚上没有 SS；SS 只在 GTR |
+| `HD3SS3220` 与 `TPS25730` 并联 CC | 双主 |
+| `TPD4E05U06` / 普通 5 V TVS 护 SS | 电容偏大，或耐压不够 |
+| `TPD4E02B04` 护 VBUS | 击穿远低于 15 V |
+| `SMAJ18A` / `TVS1800` 护 VBUS | Vc 超 28 V，或 18 V 误钳 15 V PDO |
+| 库存 USB-A 座代替 Type-C | 已禁 |
+
+---
+
+## 4. 门禁
+
+| 项 | 状态 |
+|---|---|
+| ULPI 评估料 | **PASS**（`USB3320C-EZK-TR`） |
+| C1 SuperSpeed 保护栈 | **PASS**（3212 + TPD4E02B04） |
+| C2 数据 | 仍预留，不挡评估 |
+| VBUS / CC / D± 口级套件 | **PASS**（`TVS2200` + `TPD2S300` + `TPD2E2U06`） |

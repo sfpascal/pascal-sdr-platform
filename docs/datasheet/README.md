@@ -10,8 +10,25 @@
 | [AD9528/](AD9528/) | JESD204B/C 时钟发生器（本平台推荐，给 9009 供 DEV_CLK/SYSREF） |
 | [AD9250/](AD9250/) | 双通道 14-bit ADC（不是时钟芯片，仅作对照） |
 | [MPSOC/](MPSOC/) | Zynq UltraScale+ 平台级手册，见下表 |
+| [RV-3028-C7/](RV-3028-C7/) | 外置 I²C RTC；本板 `TA-QC` |
+| [ML414H/](ML414H/) | RTC 备份电芯（可回流 LMR） |
+| [STM6601/](STM6601/) | 开关机控制器 |
+| [TPS25947/](TPS25947/) | SYS 高侧 eFuse |
+| [TPS70933/](TPS70933/) | STM6601 常电 3.3 V LDO |
+| [9FGV0241/](9FGV0241/) | PS-GTR 100 MHz 双路参考钟 |
+| [TPS65400-Q1/](TPS65400-Q1/) | 数字域入口 PMIC |
+| [TCM1-83X/](TCM1-83X/) | 全频谱射频巴伦（本板锁） |
+| [TCM1-63AX/](TCM1-63AX/) | 同封装 6 GHz 备选 |
+| [TVS2200/](TVS2200/) | Type-C VBUS Flat-Clamp |
+| [TPD2S300/](TPD2S300/) | Type-C CC 短路 + ESD |
+| [TPD2E2U06/](TPD2E2U06/) | USB2 D± ESD |
+| [TPD4E02B04/](TPD4E02B04/) | USB3 SS ESD（C1） |
+| [USB-TYPE-C/](USB-TYPE-C/) | Type-C 座 `UT12113-1240H-7H` 客户图 |
+| [ROM1490X/](ROM1490X/) | AD9545 系统时钟 OCXO（Issue D） |
+| [JL-SSMP-JHD02B/](JL-SSMP-JHD02B/) | 板端射频座（本板锁） |
+| [JL-SMP-JHD01B-L/](JL-SMP-JHD01B-L/) | 对照用 SMP，本板不装 |
 
-时钟选型见 [`docs/specs/ad9528-vs-ad9250.md`](../specs/ad9528-vs-ad9250.md)。后续器件同样用订货型号建文件夹，不要把手册摊在这一层。
+时钟选型见 [`docs/specs/ad9528-vs-ad9250.md`](../specs/ad9528-vs-ad9250.md)。**后续下载的芯片手册一律放 `docs/datasheet/<器件名称>/`，不要摊在这一层。**
 
 ## MPSOC/
 

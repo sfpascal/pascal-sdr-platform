@@ -15,6 +15,7 @@ Zynq UltraScale+ XA (`xazu2eg` / `xazu3eg`) + ADRV9009 full-stack product repo.
 | `hardware/` | Schematics and PCB (KiCad 10). Not Altium unless imported |
 | `enclosure/` | SolidWorks 2019 parts/assemblies, STEP/STL |
 | `docs/` | Specs, manuals, environment audits, **session archives** |
+| `docs/datasheet/<器件名>/` | 原厂手册。后续下载一律按器件型号建子目录，不要摊在 `datasheet/` 根下。`*.pdf` 走 Git LFS |
 | `sdk/` | Optional host/device SDK for upper-layer developers |
 
 Keep generated Vivado/Vitis/KiCad backup trees out of git (see `.gitignore`). Large CAD/FPGA binaries go through Git LFS (see `.gitattributes`).

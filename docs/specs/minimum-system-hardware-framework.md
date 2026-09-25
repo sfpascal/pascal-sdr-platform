@@ -17,7 +17,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 > | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
 > | SMA 板端座 | **GPPO-JHD1 ×8**，壳体端 SMA（09-20） |
 > | 风扇、板框描述 | 见草案 §4.14 / §14 |
-> | QSPI 单片 | **`RW299` ×2 dual-parallel = 128 MB**，QSPI32，占 13 根 MIO（09-23） |
+> | QSPI 单片 | **`RW320` ×2 dual-parallel = 256 MB**，QSPI32，占 13 根 MIO（09-24 改定） |
 >
 > 库存抽料以 [`current-bom-min-system-map.md`](current-bom-min-system-map.md)（2026-09-23 按手持架构重写）为准；BOM 缺漏与确认点见 [`bom-audit-2026-09-23.md`](bom-audit-2026-09-23.md)。
 
@@ -64,7 +64,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | DRAM | **1 × `MT53D512M32D2DS-053 AUT:D`（D9WRW）** | PS LPDDR4 **×32 单 rank，共 2 GB**；`:D` 取 1.10 V VDDQ（非 4X）；ZQ0/ZQ1 各 240 Ω |
 | 射频 | `ADRV9009BBCZ` | 196 球 CSP_BGA |
 | 时钟 | `AD9528BCPZ` + 122.88 MHz VCXO | LVDS DEV_CLK / SYSREF |
-| 启动闪存 | **Micron `MT25QU512ABB8E12-0AUT`（丝印 `RW299`）× 2**，1.8 V，512 Mbit/片 | QSPI **dual-parallel x8 = 128 MB**，**QSPI32** 启动；放 FSBL / PMUFW / ATF / U-Boot / BIT，含 A/B 双镜像 |
+| 启动闪存 | **Micron `MT25QU01GBBB8E12-0AUT`（丝印 `RW320`）× 2**，1.8 V，1 Gbit/片 | QSPI **dual-parallel x8 = 256 MB**，**QSPI32**；FSBL 用 `mt25qu01g` |
 | 以太网 PHY | RGMII 千兆 PHY + 带灯磁座 | GEM，不占用 GTH |
 
 ZU4EV **必须**接 `VCCINT_VCU`（即使不用 VCU）。
@@ -218,7 +218,7 @@ flowchart TB
 | 外设 | 最小 | 说明 |
 |------|------|------|
 | LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；库存无 LPDDR4，LPDDR2/DDR3 禁用 |
-| QSPI | 必须，外购 **2 × `MT25QU512ABB8E12-0AUT`（`RW299`）** | 1.8 V，512 Mbit/片，dual-parallel = 128 MB；库存 N25Q 只做试验 |
+| QSPI | 必须，**2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）** | 1.8 V，1 Gbit/片，dual-parallel = 256 MB；用户有料 |
 | PS_REF_CLK | 必须 | 库存 **33.333 MHz** VCC1-A3B |
 | JTAG | 必须 | 库存 FTSH-105 + TC2030；或 J-Trace 头 |
 | UART0 | 必须 | 第一版库存 FT232RQ Type-C 模块；板上预留焊盘 |
@@ -230,10 +230,10 @@ flowchart TB
 
 目标：实验室用 SMA 接信号源 / 频谱仪，验证收发与 JESD，不追求整机灵敏度。
 
-- TX1、TX2、RX1、RX2：巴伦 + 一阶匹配 + SMA。第一版 BOM 按 ADRV9009-W/PCBZ 同频段 balun 抄板，走线对称。
+- TX1、TX2、RX1、RX2：巴伦 + 一阶匹配 + SMA。第一版 BOM **已锁 `TCM1-83X+`**（与 W/PCBZ 同颗，全频谱），走线对称。ORx 同焊盘可 DNP。
 - ORX1、ORX2：焊盘和 SMA 在板上，器件 DNP。
 - 本振全在 9009 片内，板级不另做 RF PLL。
-- 75 MHz–6 GHz 全覆盖第一版做不到；匹配按 **主用频段**（需在原理图封面写死，例如 1.8–2.7 GHz 或 3.3–3.8 GHz），其它频段换匹配网络。
+- 巴伦已按全频段锁 **`TCM1-83X+`**。75 MHz–6 GHz **单副天线 + 一组 π 值**仍做不到最优；匹配按调试频段填 π 位，换频改阻容、不换巴伦。
 - RF 区禁数字开关电源、禁止分割回波地。SMA 外壳就近多过孔接地。
 
 ## 10. 连接器与结构预留

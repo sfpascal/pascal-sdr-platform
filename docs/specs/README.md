@@ -17,13 +17,26 @@
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
 | [power-architecture-2026-09-22.md](power-architecture-2026-09-22.md) | **电源架构定案稿**：PD 9–15 V 智能协商、双 Type-C 对称供电、保护前端（SQJ479EP/BZB84-B16/V15P8HM3）、两级三域分区供电、ADS7953-Q1 全轨监测、NOR×2 与传感器 |
 | [stackup-impedance-10l-2026-09-22.md](stackup-impedance-10l-2026-09-22.md) | **叠层与阻抗实算**：嘉立创计算器算出的 16 套 10 层结构、逐层介质、39/76/100/50 Ω 线宽与选型权衡 |
-| [qspi-nor-selection-2026-09-23.md](qspi-nor-selection-2026-09-23.md) | **QSPI NOR 定案**：`RW299`（`MT25QU512ABB8E12-0AUT`）×2 = 128 MB；FBGA 丝印码对照、1.0 mm 球距不吃 HDI、库存与采购路径 |
+| [qspi-nor-selection-2026-09-23.md](qspi-nor-selection-2026-09-23.md) | **QSPI NOR 定案**：`RW320`（`MT25QU01GBBB8E12-0AUT`）×2 = 256 MB（用户有料）；同焊盘替代原 `RW299` |
 | [sensor-selection-2026-09-23.md](sensor-selection-2026-09-23.md) | **传感器定案**：温湿度 `SHT40-AD1F-R2`、板级温感 `TMP1075DSGR` ×3；否决 TMP12x/TMP117 的理由、AD9545 地址冲突、I²C 地址表 |
 | [imu-selection-2026-09-23.md](imu-selection-2026-09-23.md) | **IMU 定案**：`ISM330DHCXTR` 6 轴 + `LIS2MDLTR` 9 轴扩展（DNP）；单片 9 轴全部否决（ICM-20948 已 EOL）；SPI 进 PL 的带宽理由 |
 | [bom-audit-2026-09-23.md](bom-audit-2026-09-23.md) | **BOM 审计**：22 项已锁 MPN、BOM 映射表与定案冲突 7 处、10 个真缺口（含 5V_RF/5V_CLK 两颗 buck 与 122.88 VCXO）、文档矛盾与器件级风险、处置顺序 |
 | [schematic-readiness-2026-09-24.md](schematic-readiness-2026-09-24.md) | **原理图开工就绪度**：器件分档、分页能否开画、**结论 BLOCKED**、最短闭合顺序 |
 | [si-free-tools-2026-09-24.md](si-free-tools-2026-09-24.md) | **免费 SI 工具对照**：PipBERT 眼图、QucsStudio/Qucs-S、FEMM DC-IR、Saturn、Sonnet Lite；对本板能做/不能做 |
-| [si-free-tools-2026-09-24.md](si-free-tools-2026-09-24.md) | **免费 SI 工具对照**：PipBERT 眼图、QucsStudio/Qucs-S、FEMM DC-IR、Saturn、Sonnet Lite；对本板能做/不能做 |
+| [rf-clk-buck-vcxo-2026-09-24.md](rf-clk-buck-vcxo-2026-09-24.md) | **5V_RF / 5V_CLK / 1P3_RF / VCXO**：`TPS62913`×2 + `TPS62916-Q1`（可获取）+ Taitien A0145 原方案 |
+| [mpsoc-te0820-tps82085-2026-09-24.md](mpsoc-te0820-tps82085-2026-09-24.md) | **MPSoC 点负载**：对 TE0820，`TPS82085SILR` ×5（VCU / MGTAVCC / MGTAVTT / PS GTR）；核电仍 `LP87524` |
+| [usb-ulpi-ss-protect-2026-09-24.md](usb-ulpi-ss-protect-2026-09-24.md) | **USB**：`USB3320C` 评估 ULPI；C1 SS = `HD3SS3212` + `TPD4E02B04`（不与 PD 抢 CC） |
+| [rtc-rv3028-2026-09-24.md](rtc-rv3028-2026-09-24.md) | **RTC**：`RV-3028-C7` + `ML414H IV01E`；VDD 须 3.0–3.1 V，禁止 3.3 V 直灌涓流 |
+| [pwr-stm6601-tps25947-2026-09-24.md](pwr-stm6601-tps25947-2026-09-24.md) | **开关机**：`STM6601AQ2B` + `TPS259474L` + 常电 `TPS70933DBVR` |
+| [gtr-refclk-9fgv0241-2026-09-24.md](gtr-refclk-9fgv0241-2026-09-24.md) | **GTR 钟**：USB3+PCIe 共 100 MHz，`9FGV0241AKILFT` |
+| [tps65400-mpsoc-feasibility-2026-09-24.md](tps65400-mpsoc-feasibility-2026-09-24.md) | **`TPS65400Q`**：可作数字第一级，不能单独喂核电 |
+| [rf-balun-tcm1-83x-2026-09-24.md](rf-balun-tcm1-83x-2026-09-24.md) | **巴伦**：全频谱 `TCM1-83X+`（TX/RX/ORx 同焊盘） |
+| [port-tvs-2026-09-24.md](port-tvs-2026-09-24.md) | **口级 TVS**：`TVS2200` + `TPD2S300` + `TPD2E2U06`（C1/C2） |
+| [typec-foxconn-ut12113-2026-09-24.md](typec-foxconn-ut12113-2026-09-24.md) | **Type-C 座**：FIT `UT12113-1240H-7H` ×2（客户图；不是 `1250C`） |
+| [ocxo-rom1490x-2026-09-24.md](ocxo-rom1490x-2026-09-24.md) | **OCXO**：`ROM1490X` @ 38.88 MHz / 3.3 V CMOS / 6.5 mm；工厂订货号询 Rakon |
+| [enclosure-rf-ports-eval-2026-09-24.md](enclosure-rf-ports-eval-2026-09-24.md) | **壳体射频口草图**：如何评分、过布局门的最低内容 |
+| [rf-connector-jlink-ssmp-2026-09-25.md](rf-connector-jlink-ssmp-2026-09-25.md) | **板端射频座**：锁 `JL-SSMP-JHD02B`；否决 SMP `JL-SMP-JHD01B-L` |
+| [rf-ssmp-edge-assignment-2026-09-25.md](rf-ssmp-edge-assignment-2026-09-25.md) | **边位冻结**：放弃直拧 SMA；8×SSMP；射频短边 7 口、人机边铷钟 |
 | [adrv9009-silk-verify.md](adrv9009-silk-verify.md) | **ADRV9009 库存丝印**：✅ 已确认为 `ADRV9009BBCZ`（2026-09-24） |
 | [jlcpcb-fab-reply-2026-09-23.md](jlcpcb-fab-reply-2026-09-23.md) | **嘉立创答复分析**：一阶 10 片实报 ¥2857、二阶 +¥671；HDI 叠层须改 `JLCH101611Y1-2116` 并重算内层线宽；埋孔 0.15 mm 才够内层扇出；JESD 拉到 ≥3.5 mil；39 Ω 接受 ±5 Ω；**叠孔可做、内层线到孔边 6.7 mil 已确认**；含叠孔剖面图 |
 | [jlcpcb-fab-inquiry-2026-09-22.md](jlcpcb-fab-inquiry-2026-09-22.md) | **向板厂询问的话术 v2**（可直接复制）：6 条确认项 + 每种回答的处置预案；附 v1 完整回填版 |
