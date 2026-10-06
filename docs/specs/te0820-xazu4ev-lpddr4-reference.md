@@ -62,7 +62,7 @@ LPDDR4 用片内 ODT，**板级不要 VTT 岛**。
 | ZQ | 双 die 各一颗：**ZQ0 / ZQ1 各 240 Ω 到 VDDQ**；FPGA 侧 ZQ 240 Ω 到 GND。不要抄 DDR4 的 ZQ 值当 LPDDR4 |
 | 封装 | D9WRW 是 LPDDR4 **200-ball WFBGA 10 × 14.5 × 0.8 mm（DS）**，与 K4A8G165 的 96-ball **焊盘完全不同**，KiCad 新做封装 |
 | 布线 | **点对点**（UG583 Table 45），字节组内等长；不要 fly-by，也不留第二颗的分支桩 |
-| 速率 | XA 仅 −1；LPDDR4 上限查 DS925 后写死，远低于颗粒 3733 MT/s |
+| 速率 | DS925 Table 30：SFVC784 −1Q 单 rank LPDDR4 **最高 2400 Mb/s**（远低于颗粒 3733 MT/s）。PCB 按 2400 约束设计，首板固件用 2133，见 [`ddr-tf-headroom-2026-10-07.md`](ddr-tf-headroom-2026-10-07.md) |
 
 `PS_DDR_CK0/CK1`、`CKE0/1`、`CS_N0/1`、`ODT0/1` 在 LPDDR4 模式下功能与 DDR4 不同，必须按控制器 LPDDR4 脚表重命名。
 
@@ -91,6 +91,6 @@ LPDDR4 用片内 ODT，**板级不要 VTT 岛**。
 
 ## 6. 未决
 
-- LPDDR4 在 XA −1 的确定速率（DS925）尚未写死。
+- ~~LPDDR4 在 XA −1 的确定速率（DS925）尚未写死。~~ 10-07 已定：上限 2400，首板 2133（[`ddr-tf-headroom-2026-10-07.md`](ddr-tf-headroom-2026-10-07.md)）。
 - 4 条 GTH 的 2TX+2RX vs ORx 时分尚未锁 lane 表。
 - 公开包没有 SoM Gerber；叠层/阻抗按本板自己的层叠设计，只参考 Integration Guide 的常识（完整地、短回流）。

@@ -101,6 +101,7 @@ enclosure/README.md
 | [boot-mode-bank503-2026-10-06.md](specs/boot-mode-bank503-2026-10-06.md) | 已锁 | 拨码 Nidec **`CVS-04TB`**；JTAG / QSPI32 / SD1-LS（需电平转换器）/ USB0；bank 503 = 1.8 V |
 | [unlocked-items-audit-2026-10-07.md](specs/unlocked-items-audit-2026-10-07.md) | 审计 | 全板未锁定项总表（设计输入 / 小器件 / 连接器 / 订货 / 用户决策） |
 | [ps-mio-plan-2026-10-07.md](specs/ps-mio-plan-2026-10-07.md) | Vivado 验证 | MIO 逐脚（QSPI / SD1 / USB0 / UART / I²C / 按键 / 掉电握手 / PERST#）+ bank 503 按键拨码 + GTR lane |
+| [ddr-tf-headroom-2026-10-07.md](specs/ddr-tf-headroom-2026-10-07.md) | 结论 | LPDDR4 上限 2400（DS925，PCB 按 2400 设计，首板 2133）；TF（UHS-I SDR104）够用于启动 / 系统 / 窄带录制，宽带走 NVMe |
 | [pl-bank-plan-2026-10-07.md](specs/pl-bank-plan-2026-10-07.md) | 锁定 | HD bank 3.3 V / HP 1.8 V；PL 各 bank 归属（65 = 9009/AD9528，64 = 屏/IMU，66 + 45 = DF40，44 = 板载 3.3 V） |
 | [sd-levelshift-gbe-2026-10-06.md](specs/sd-levelshift-gbe-2026-10-06.md) | 已锁 | TF 电平转换 **`NXS0506GU`** + VCCB 选择器 `TPS2116DRLR` + 卡电源开关 `TPS22918DBVR`（后两颗推荐）；MIO39 = sel（1 = 1.8 V）、MIO43 = bus_pow；扩展板网口 **EMIO + PL RGMII**，回收 14 根 MIO |
 | [enclosure-rf-ports-eval-2026-09-24.md](specs/enclosure-rf-ports-eval-2026-09-24.md) | 评法 | 壳体 8 口草图如何过布局门 |
@@ -328,7 +329,7 @@ enclosure/README.md
 
 ### 2026-10-07
 
-`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config`
+`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config` · `5-ddr-tf-headroom`
 
 ---
 
