@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "df519c6e-acd3-4471-b96e-a56ca7d94ace")
+	(paper "A3")
+	(title_block
+		(title "02 Digital power: TPS65400, MPM3860, TPS82085 x7")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "02 Digital power: TPS65400, MPM3860, TPS82085 x7 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "60793727-ca42-4c35-bef9-e151c038ebc9")
+	)
+	(embedded_fonts no)
+)

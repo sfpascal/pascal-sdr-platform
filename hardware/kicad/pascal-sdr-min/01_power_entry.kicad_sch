@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "7c7ee7ac-a916-4880-b31b-8a1fe636fb0a")
+	(paper "A3")
+	(title_block
+		(title "01 Power entry / USB-PD / protection")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "01 Power entry / USB-PD / protection - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "c3be8f04-2e04-4d7a-b70f-08ca8fd74ac6")
+	)
+	(embedded_fonts no)
+)

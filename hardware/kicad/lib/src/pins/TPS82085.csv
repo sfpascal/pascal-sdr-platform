@@ -1,0 +1,11 @@
+number,name,type,side
+3,VIN,power_in,L
+4,VIN,power_in,L
+1,EN,input,L
+-,,,L
+5,GND,power_in,L
+6,GND,power_in,L
+9,GND,power_in,L
+8,VOUT,power_out,R
+7,FB,input,R
+2,PG,open_collector,R

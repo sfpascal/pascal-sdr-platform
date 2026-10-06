@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "6e53f060-4422-4096-a954-257649e9127f")
+	(paper "A3")
+	(title_block
+		(title "03 RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "03 RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "c6777ba0-9aa5-4993-8b18-b836e9a0ac22")
+	)
+	(embedded_fonts no)
+)

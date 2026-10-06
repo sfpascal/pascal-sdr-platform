@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "b5baa2d9-2ab4-488b-b2a7-dd84a698198b")
+	(paper "A3")
+	(title_block
+		(title "13 Storage: M.2 2230 + 3V3_SSD")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "13 Storage: M.2 2230 + 3V3_SSD - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "c0c8cf29-5fe3-4f6b-a492-e646f0ce227d")
+	)
+	(embedded_fonts no)
+)

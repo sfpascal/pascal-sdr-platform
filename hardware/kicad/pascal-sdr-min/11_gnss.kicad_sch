@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "5f46d74b-627b-40b8-be6e-5245405aaaac")
+	(paper "A3")
+	(title_block
+		(title "11 GNSS ZED-F9P + Rb clock port")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "11 GNSS ZED-F9P + Rb clock port - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "a6bc3f72-33c3-4d41-a954-d33969a47564")
+	)
+	(embedded_fonts no)
+)

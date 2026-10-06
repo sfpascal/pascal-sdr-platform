@@ -1,0 +1,816 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "69c972df-5c66-45a5-9c95-f5e6be31673d")
+	(paper "A3")
+	(title_block
+		(title "Pascal SDR handheld main board - cover / index")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+		(comment 1 "XAZU4EV-1SFVC784Q + ADRV9009; page plan: docs/specs/schematic-readiness-2026-10-01.md")
+	)
+	(lib_symbols)
+	(text "00 Cover: block diagram, power tree index, BOOT table (to be drawn)"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 3.0 3.0)
+			)
+			(justify left bottom)
+		)
+		(uuid "20ae2527-78c1-4d76-9e58-8dbfae0d40a5")
+	)
+	(sheet
+		(at 20.32 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "7ad85eea-b51e-4ae5-a741-7218019dd8ac")
+		(property "Sheetname" "01_power_entry"
+			(at 20.32 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "01_power_entry.kicad_sch"
+			(at 20.32 66.6246 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "2")
+				)
+			)
+		)
+	)
+	(text "Power entry / USB-PD / protection"
+		(exclude_from_sim no)
+		(at 20.32 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "dedeb488-7397-4a71-b5fb-35a496d979ae")
+	)
+	(sheet
+		(at 116.84 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "0efd29e6-375d-4c8d-87d4-b5a247711ec7")
+		(property "Sheetname" "02_power_digital"
+			(at 116.84 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "02_power_digital.kicad_sch"
+			(at 116.84 66.6246 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "3")
+				)
+			)
+		)
+	)
+	(text "Digital power: TPS65400, MPM3860, TPS82085 x7"
+		(exclude_from_sim no)
+		(at 116.84 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6c200121-c7d2-47b4-9fed-d7d3a75f8e60")
+	)
+	(sheet
+		(at 213.36 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e5f456de-6c10-428f-8ab5-1eeb35ad6670")
+		(property "Sheetname" "03_power_rf_clk"
+			(at 213.36 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "03_power_rf_clk.kicad_sch"
+			(at 213.36 66.6246 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "4")
+				)
+			)
+		)
+	)
+	(text "RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6"
+		(exclude_from_sim no)
+		(at 213.36 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "41a96d37-767d-49e8-8c84-ec63489ef0f2")
+	)
+	(sheet
+		(at 309.88 45.72)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "6e7242b6-934d-4e5e-8a31-528574f38da2")
+		(property "Sheetname" "04_clocks"
+			(at 309.88 45.0084 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "04_clocks.kicad_sch"
+			(at 309.88 66.6246 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "5")
+				)
+			)
+		)
+	)
+	(text "Clocks: OCXO, AD9545, AD9528, VCXO, 9FGV0241"
+		(exclude_from_sim no)
+		(at 309.88 73.66 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "539fb507-8167-4bb2-87fe-2e7b5fe4d582")
+	)
+	(sheet
+		(at 20.32 101.6)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "cab12dbf-715b-43bd-9692-cdb38f4902b8")
+		(property "Sheetname" "05_mpsoc_power_cfg"
+			(at 20.32 100.8884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "05_mpsoc_power_cfg.kicad_sch"
+			(at 20.32 122.5046 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "6")
+				)
+			)
+		)
+	)
+	(text "MPSoC power balls, decoupling, config, POR, JTAG"
+		(exclude_from_sim no)
+		(at 20.32 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3a2424af-f81a-4b8e-a396-68b84da00ced")
+	)
+	(sheet
+		(at 116.84 101.6)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "12b95773-87cd-4d8f-a35a-268a4e398b4f")
+		(property "Sheetname" "06_ps_mio"
+			(at 116.84 100.8884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "06_ps_mio.kicad_sch"
+			(at 116.84 122.5046 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "7")
+				)
+			)
+		)
+	)
+	(text "PS MIO: QSPI x2, TF, UART, I2C, ULPI"
+		(exclude_from_sim no)
+		(at 116.84 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "1b62d059-56a1-4cf0-ac0b-c7e81a8e56b6")
+	)
+	(sheet
+		(at 213.36 101.6)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "d4f14ccf-fa60-4e2c-a89b-72c39dcf226f")
+		(property "Sheetname" "07_lpddr4"
+			(at 213.36 100.8884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "07_lpddr4.kicad_sch"
+			(at 213.36 122.5046 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "8")
+				)
+			)
+		)
+	)
+	(text "LPDDR4 (bank 504)"
+		(exclude_from_sim no)
+		(at 213.36 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6684f7ee-4dda-4dc9-bb88-9260fcfd9c44")
+	)
+	(sheet
+		(at 309.88 101.6)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "9e01113f-7b84-4c0a-9d29-4b1a495ae6ce")
+		(property "Sheetname" "08_gth_gtr"
+			(at 309.88 100.8884 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "08_gth_gtr.kicad_sch"
+			(at 309.88 122.5046 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "9")
+				)
+			)
+		)
+	)
+	(text "GTH 224 <-> JESD204B, PS-GTR -> USB3 / M.2"
+		(exclude_from_sim no)
+		(at 309.88 129.54 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "5c3b0ac8-5b2a-4272-b2eb-9d1cfa2cb1fd")
+	)
+	(sheet
+		(at 20.32 157.48)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "3c479ba6-2c31-4b41-8c2e-0e06a75e8cb4")
+		(property "Sheetname" "09_adrv9009_digital"
+			(at 20.32 156.7684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "09_adrv9009_digital.kicad_sch"
+			(at 20.32 178.3846 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "10")
+				)
+			)
+		)
+	)
+	(text "ADRV9009 digital: SPI, GPIO, SYSREF, SERDES"
+		(exclude_from_sim no)
+		(at 20.32 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "95f9a7be-cbb8-4250-b64b-7c47a0d04ccd")
+	)
+	(sheet
+		(at 116.84 157.48)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "f1bfcf24-9190-4216-ae8d-4bf94a8d5367")
+		(property "Sheetname" "10_adrv9009_rf"
+			(at 116.84 156.7684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "10_adrv9009_rf.kicad_sch"
+			(at 116.84 178.3846 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "11")
+				)
+			)
+		)
+	)
+	(text "ADRV9009 RF: baluns, matching, SSMP"
+		(exclude_from_sim no)
+		(at 116.84 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "fee1d023-7f0c-4b91-a286-23c7f32df435")
+	)
+	(sheet
+		(at 213.36 157.48)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "3cc17f43-2178-46f6-95fe-74b3487ebabd")
+		(property "Sheetname" "11_gnss"
+			(at 213.36 156.7684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "11_gnss.kicad_sch"
+			(at 213.36 178.3846 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "12")
+				)
+			)
+		)
+	)
+	(text "GNSS ZED-F9P + Rb clock port"
+		(exclude_from_sim no)
+		(at 213.36 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "6d2d8b88-d06d-4a34-951b-6b844819773c")
+	)
+	(sheet
+		(at 309.88 157.48)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "e881a031-a9c8-42f0-a3b3-b3683833be4e")
+		(property "Sheetname" "12_hmi"
+			(at 309.88 156.7684 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "12_hmi.kicad_sch"
+			(at 309.88 178.3846 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "13")
+				)
+			)
+		)
+	)
+	(text "HMI: AMOLED 33P + SGM3833B, keys, LEDs, fan, sensors"
+		(exclude_from_sim no)
+		(at 309.88 185.42 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "3856faca-c98b-4bed-8a61-67bfd7c41ce5")
+	)
+	(sheet
+		(at 20.32 213.36)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "611ce0f8-b28a-48db-af13-d08c4e249556")
+		(property "Sheetname" "13_storage_m2"
+			(at 20.32 212.6484 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "13_storage_m2.kicad_sch"
+			(at 20.32 234.2646 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "14")
+				)
+			)
+		)
+	)
+	(text "Storage: M.2 2230 + 3V3_SSD"
+		(exclude_from_sim no)
+		(at 20.32 241.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4471a5dd-5a9c-47eb-9013-44b444c9e88c")
+	)
+	(sheet
+		(at 116.84 213.36)
+		(size 60.96 20.32)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0.0000)
+		)
+		(uuid "a17c89fd-f669-43fa-aa9e-6be0fe87bfb2")
+		(property "Sheetname" "14_mechanical"
+			(at 116.84 212.6484 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+					(thickness 0.254)
+					(bold yes)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "14_mechanical.kicad_sch"
+			(at 116.84 234.2646 0)
+			(hide yes)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "pascal-sdr-min"
+				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
+					(page "15")
+				)
+			)
+		)
+	)
+	(text "Mounting holes, shields, test points"
+		(exclude_from_sim no)
+		(at 116.84 241.3 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "bd8e5c65-88a1-4839-bbfb-b57502f2f6f5")
+	)
+	(sheet_instances
+		(path "/"
+			(page "1")
+		)
+	)
+	(embedded_fonts no)
+)

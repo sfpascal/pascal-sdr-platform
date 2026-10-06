@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "500ad27d-f853-45e2-ba64-584836a4afbd")
+	(paper "A3")
+	(title_block
+		(title "05 MPSoC power balls, decoupling, config, POR, JTAG")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "05 MPSoC power balls, decoupling, config, POR, JTAG - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "4c3607e1-2316-447d-8c4f-75b0fce82b1c")
+	)
+	(embedded_fonts no)
+)

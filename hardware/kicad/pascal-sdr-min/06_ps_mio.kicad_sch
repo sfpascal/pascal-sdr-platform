@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "a02fb44c-7ede-4839-9f3d-5cf24c97d8a6")
+	(paper "A3")
+	(title_block
+		(title "06 PS MIO: QSPI x2, TF, UART, I2C, ULPI")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "06 PS MIO: QSPI x2, TF, UART, I2C, ULPI - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "ecf99647-3304-4132-8f07-11e45000305d")
+	)
+	(embedded_fonts no)
+)

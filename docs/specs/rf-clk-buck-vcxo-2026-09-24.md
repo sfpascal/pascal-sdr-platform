@@ -44,8 +44,8 @@ VIN 9–15 V
 | **1.3 V 射频主轨** | TI **`TPS62916QRPYRQ1`** | VQFN-HR 2.5×3（RPY） | **6 A** | 1.30 V + 后级磁珠 | 1 |
 | **5V_RF** | TI **`TPS62913RPUR`** | VQFN-HR 2×2（RPU） | 3 A | 5.00 V + 后级磁珠 | 1 |
 | **5V_CLK** | **同 `TPS62913RPUR`** | 同上 | 3 A | 5.00 V | 1 |
-| **122.88 MHz VCXO** | Taitien **`A0145-O-002-3-122.88000MHz`** | YSML276W197H71（约 14×9） | — | 3.3 V PECL/LVDS | 1 |
-| 变压器 | MACOM **`MABA-007159-000000`** | 与样板同 | — | 1:1 进 AD9528 `VCXO_IN±` | 1 |
+| **122.88 MHz VCXO** | ~~`A0145-O-002-3`~~ ~~`VTEMALJANF`~~ **2026-10-06 改 Crystek `CVHD-950X-122.880`**（§4） | 14.2 × 9.14 × 5.3 | — | 3.3 V CMOS | 1 |
+| ~~变压器~~ | ~~MACOM `MABA-007159-000000`~~ **2026-10-06 取消**（CMOS 单端直连） | — | — | — | 0 |
 
 无 `TPS62913-Q1`。车规要齐时 5 V/3.3 V 可改同族 Q1（封装可能不同，须重画）。`TPS62913` Vin **≤17 V**，与 PD 上限 15 V 对齐。
 
@@ -71,17 +71,19 @@ ADRV9009 Rev.B Table 2（LO 2.6 GHz）：
 
 ---
 
-## 4. VCXO（样板原方案，已锁）
+## 4. VCXO
 
-| 项 | 值 |
-|---|---|
-| MPN | Taitien **`A0145-O-002-3-122.88000MHz`** |
-| 封装 | YSML276W197H71（约 14×9） |
-| 供电 | **3.3 V PECL/LVDS**，网名 `3P3V_VCXO`，由 **5V_CLK → LDO** 供给（与 `3P3V_CLK1` 分网，同 CLK buck） |
-| 进 AD9528 | **MACOM `MABA-007159-000000` 1:1** → `VCXO_IN±` |
-| 控制 | `VCXO_EN`、`VCXO_CON` → `VCXO_VT` |
+> **2026-10-06 再改锁：Crystek `CVHD-950X-122.880`**（3.3 V HCMOS，APR ±20 ppm min，−40~85 °C，14.2 × 9.14 × 5.3 mm），用户决定。它是 AD9528 手册 Fig 12 / Table 11 的基准 VCXO，PLL1 直出相噪比 A0145 好 3–9 dB，Digi-Key 有现货；评估见 [`vcxo-crystek-cdi-2026-10-06.md`](vcxo-crystek-cdi-2026-10-06.md)。当日上午临时锁的 Taitien `VTEMALJANF-122.880000`（倍频型，相噪差约 18 dB）作废。输出仍为 CMOS 单端，不用 `MABA-007159` 变压器，AD9528 `VCXO_IN` 设单端 CMOS 模式。
 
-不做第三颗 VIN→3.3 V buck；不做 Crystek CMOS 替代（会改耦合、去掉变压器）。OCXO 加热与 VCXO **不得共 LDO 输出**，可共 5V_CLK 母线。
+| 项 | 现行（2026-10-06 下午） | ~~VTEM（10-06 上午）~~ | ~~原方案（09-24）~~ |
+|---|---|---|---|
+| MPN | Crystek **`CVHD-950X-122.880`** | ~~`VTEMALJANF-122.880000`~~ | ~~`A0145-O-002-3-122.88000MHz`~~ |
+| 封装 | 14.2 × 9.14 × 5.3 mm max，4 焊盘，`pascal:Oscillator_Crystek_CVHD-950_14.2x9.14mm` | ~~7.0 × 5.0 6 焊盘~~ | ~~YSML276W197H71（7.0 × 5.0）~~ |
+| 供电 | 3.3 V，15 mA typ / 25 mA max，`3P3V_VCXO`（与 `3P3V_CLK1` 分网），铁氧体 + 0.1 µF + 10 µF | ~~≤ 40 mA~~ | ~~3.3 V PECL/LVDS~~ |
+| 进 AD9528 | 脚 3 CMOS → 串 22–33 Ω → `VCXO_IN`（脚 11）；`~VCXO_IN`（脚 12）按评估板核实后经 0.1 µF 接地 | ~~脚 4 CMOS~~ | ~~`MABA-007159-000000` 1:1 → `VCXO_IN±`~~ |
+| 控制 | 脚 1 VC ← `VCXO_VT`（0–3.3 V，中心 1.65 V，+25 ppm/V，Zin 51 kΩ）；预留串阻 ≤ 1 kΩ + C0G 对地电容，首版 0 Ω / 不贴；**无 E/D 脚，删除 `VCXO_EN`** | ~~OE 脚 + `VCXO_EN`~~ | ~~`VCXO_EN`、`VCXO_CON`~~ |
+
+不做第三颗 VIN→3.3 V buck。OCXO 加热与 VCXO **不得共 LDO 输出**，可共 5V_CLK 母线。
 
 ---
 
@@ -101,10 +103,12 @@ ADRV9009 Rev.B Table 2（LO 2.6 GHz）：
 |---|---|---|
 | `TPS62913RPUR` | LCSC **C5189914**，页写 **7205** 现货，约 $3.03/1k；手册 https://www.ti.com/lit/ds/symlink/tps62913.pdf | 可下单；贴片 Extended |
 | `TPS62916QRPYRQ1` | TI 产品页 ACTIVE，AEC-Q100；**用户确认可获取（2026-09-24）** | ✅ 可采购 |
-| `A0145-O-002-3-122.88000MHz` | 仅出现在 ADI BOM；公开目录近乎无货 | **USER_REVIEW** 向 Taitien / ADI 渠道询交期 |
-| `MABA-007159-000000` | 样板已用；MACOM 目录件 | 随 VCXO 一起询 |
+| ~~`A0145-O-002-3-122.88000MHz`~~ | 2026-10-06 不再采用 | — |
+| ~~`VTEMALJANF-122.880000`~~ | 10-06 上午临时锁，下午作废 | — |
+| `CVHD-950X-122.880` | 规格书 Rev Z 已入库（`Crystek-VCXO/`）；Digi-Key 3,820 现货，$24.39 @1（2026-10-06，Strip 包装） | ✅ 可采购；卷带料号 / 交期待问 Crystek |
+| ~~`MABA-007159-000000`~~ | 2026-10-06 取消 | — |
 
-门禁：1.3 V / 5 V buck **PASS**（`TPS62916` 用户已确认可买）。VCXO `A0145` 交期仍 **USER_REVIEW**。不挡符号预建。
+门禁：1.3 V / 5 V buck **PASS**（`TPS62916` 用户已确认可买）。VCXO `CVHD-950X-122.880` **PASS**（有现货）；5.3 mm 高度对壳体 **USER_REVIEW**。不挡符号预建。
 
 ---
 

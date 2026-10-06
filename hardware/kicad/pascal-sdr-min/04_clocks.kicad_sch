@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "e60df32d-dc17-4c7e-a83c-59b1a22155d1")
+	(paper "A3")
+	(title_block
+		(title "04 Clocks: OCXO, AD9545, AD9528, VCXO, 9FGV0241")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "04 Clocks: OCXO, AD9545, AD9528, VCXO, 9FGV0241 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "baf1d324-ce7b-4d02-bf7e-364f1adfa87a")
+	)
+	(embedded_fonts no)
+)

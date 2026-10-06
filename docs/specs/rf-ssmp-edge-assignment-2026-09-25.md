@@ -1,6 +1,6 @@
 # 射频口边位冻结：8×SSMP，短边 7+1（2026-09-25）
 
-> **已决。** 放弃板端直拧 SMA。ORx×2 保留。全部 `JL-SSMP-JHD02B`。  
+> **已决。** 放弃板端直拧 SMA。ORx×2 保留。全部 ~~`JL-SSMP-JHD02B`~~ **`GPPO-JHD12`**（2026-10-05 改锁，JHD02B 为同外形第二货源，见 [`rf-connector-gppo-jhd-eval-2026-10-05.md`](rf-connector-gppo-jhd-eval-2026-10-05.md)）。  
 > 对外仍是 **SSMP 跳线 → 壳体 SMA**。  
 > 前一页评估（2.4/2.92-KHD46S）见 [`rf-edge-sma-square-layout-2026-09-25.md`](rf-edge-sma-square-layout-2026-09-25.md)，直拧方案作废。
 
@@ -10,7 +10,7 @@
 
 | 项 | 值 |
 |---|---|
-| 板端座 | **`JL-SSMP-JHD02B` ×8**，禁止混装 SMP / 2.92 / 板端 SMA |
+| 板端座 | **`GPPO-JHD12` ×8**（第二货源 `JL-SSMP-JHD02B`，同封装；同一块板 8 口用同一厂家），禁止混装 SMP / 2.92 / 板端 SMA |
 | 对外 | 壳体 SMA；机内 SSMP 跳线 |
 | 2.4 / 2.92-KHD46S | **不做** |
 | ORx×2 | **保留**（可 DNP 贴片，焊盘与屏蔽腔要留） |

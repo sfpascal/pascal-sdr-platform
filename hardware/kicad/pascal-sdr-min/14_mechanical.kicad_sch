@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "2666b300-87a0-4baa-967b-a7457915b377")
+	(paper "A3")
+	(title_block
+		(title "14 Mounting holes, shields, test points")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "14 Mounting holes, shields, test points - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "a770fe8a-c3d1-4a43-81ae-2f8c2cdbaab2")
+	)
+	(embedded_fonts no)
+)

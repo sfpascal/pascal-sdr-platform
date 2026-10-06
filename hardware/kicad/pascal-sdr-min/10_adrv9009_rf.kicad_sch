@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "bbea0128-7dd9-4d74-8807-a552a3152a06")
+	(paper "A3")
+	(title_block
+		(title "10 ADRV9009 RF: baluns, matching, SSMP")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "10 ADRV9009 RF: baluns, matching, SSMP - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "c959a84a-ddc2-45e5-b0c9-a07bfe1c96a4")
+	)
+	(embedded_fonts no)
+)

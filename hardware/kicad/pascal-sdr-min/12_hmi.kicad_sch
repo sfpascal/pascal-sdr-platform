@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "e0ccef94-3b02-4360-a6cb-e8c94c87501f")
+	(paper "A3")
+	(title_block
+		(title "12 HMI: AMOLED 33P + SGM3833B, keys, LEDs, fan, sensors")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "12 HMI: AMOLED 33P + SGM3833B, keys, LEDs, fan, sensors - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "db29dad9-2d07-4a77-8020-e7683b745af1")
+	)
+	(embedded_fonts no)
+)

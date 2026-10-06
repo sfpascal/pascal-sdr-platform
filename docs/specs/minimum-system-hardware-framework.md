@@ -13,9 +13,9 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 > | 本文内容 | 手持终端定案 |
 > |---|---|
 > | 12 V 桶座入口 | **双 Type-C PD 9–15 V** + Nano-Fit `105314-1204` 测试口（09-21/09-22） |
-> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `LP87524-Q1` + `TPS82085` + `NCV59748`**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)） |
+> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `MPM3860` + `TPS82085` ×7 + `NCV59748`**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)；`LP87524-Q1` 于 2026-10-01 撤，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)） |
 > | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
-> | SMA 板端座 | **SSMP `JL-SSMP-JHD02B` ×8**（09-25 改定，原 GPPO-JHD1），壳体端 SMA；板框近正方形 95–105 mm |
+> | SMA 板端座 | **Gwave `GPPO-JHD12` ×8**（10-05 改锁；09-25 的极连 `JL-SSMP-JHD02B` 同外形，作第二货源），壳体端 SMA；板框近正方形 95–105 mm |
 > | 风扇、板框描述 | 见草案 §4.14 / §14 |
 > | QSPI 单片 | **`RW320` ×2 dual-parallel = 256 MB**，QSPI32，占 13 根 MIO（09-24 改定） |
 >
@@ -219,12 +219,12 @@ flowchart TB
 |------|------|------|
 | LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；库存无 LPDDR4，LPDDR2/DDR3 禁用 |
 | QSPI | 必须，**2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）** | 1.8 V，1 Gbit/片，dual-parallel = 256 MB；用户有料 |
-| PS_REF_CLK | 必须 | 库存 **33.333 MHz** VCC1-A3B |
+| PS_REF_CLK | 必须 | ~~库存 33.333 MHz VCC1-A3B~~（5 V 料）→ **`VCC1-H3D-33M3333000`**（1.8 V，2026-10-01 改） |
 | JTAG | 必须 | 库存 FTSH-105 + TC2030；或 J-Trace 头 |
 | UART0 | 必须 | 第一版库存 FT232RQ Type-C 模块；板上预留焊盘 |
 | GEM + RGMII PHY | 必须，外购 | 库存无 PHY；BCM5396 不用 |
 | SD | 可选 | 库存矿机 micro SD 座 |
-| BOOT 拨码 | 必须 | 库存 4 位 1.27 mm 拨码，默认 QSPI |
+| BOOT 拨码 | 必须 | ~~库存 4 位 1.27 mm 拨码~~ → Nidec `CVS-04TB`（2026-10-06），默认 QSPI32 |
 
 ## 9. 射频最小模拟
 
@@ -268,6 +268,8 @@ flowchart TB
 JESD 与 LPDDR4 禁止跨分割；时钟四对与 SERDES 交叉时垂直换层并补回流过孔。
 
 ## 12. KiCad 原理图分页
+
+> **2026-10-01：下表为 09-16 旧电源链（LP87525 / LTM / ADP5056 / MAX8902B / ETH PHY / SMA），已作废。** 现行分页见 [`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md) §5。
 
 工程名：`hardware/kicad/pascal-sdr-min/`
 

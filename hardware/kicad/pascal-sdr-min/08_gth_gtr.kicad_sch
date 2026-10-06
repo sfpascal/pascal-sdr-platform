@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "994a5ad0-cbcc-46a3-a150-c2870555eafc")
+	(paper "A3")
+	(title_block
+		(title "08 GTH 224 <-> JESD204B, PS-GTR -> USB3 / M.2")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "08 GTH 224 <-> JESD204B, PS-GTR -> USB3 / M.2 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "d0e9c624-f256-432f-9218-9b9f008bb283")
+	)
+	(embedded_fonts no)
+)

@@ -1,0 +1,93 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "pascal-sdr-min.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "69c972df-5c66-45a5-9c95-f5e6be31673d",
+      "Root"
+    ],
+    [
+      "7ad85eea-b51e-4ae5-a741-7218019dd8ac",
+      "01_power_entry"
+    ],
+    [
+      "0efd29e6-375d-4c8d-87d4-b5a247711ec7",
+      "02_power_digital"
+    ],
+    [
+      "e5f456de-6c10-428f-8ab5-1eeb35ad6670",
+      "03_power_rf_clk"
+    ],
+    [
+      "6e7242b6-934d-4e5e-8a31-528574f38da2",
+      "04_clocks"
+    ],
+    [
+      "cab12dbf-715b-43bd-9692-cdb38f4902b8",
+      "05_mpsoc_power_cfg"
+    ],
+    [
+      "12b95773-87cd-4d8f-a35a-268a4e398b4f",
+      "06_ps_mio"
+    ],
+    [
+      "d4f14ccf-fa60-4e2c-a89b-72c39dcf226f",
+      "07_lpddr4"
+    ],
+    [
+      "9e01113f-7b84-4c0a-9d29-4b1a495ae6ce",
+      "08_gth_gtr"
+    ],
+    [
+      "3c479ba6-2c31-4b41-8c2e-0e06a75e8cb4",
+      "09_adrv9009_digital"
+    ],
+    [
+      "f1bfcf24-9190-4216-ae8d-4bf94a8d5367",
+      "10_adrv9009_rf"
+    ],
+    [
+      "3cc17f43-2178-46f6-95fe-74b3487ebabd",
+      "11_gnss"
+    ],
+    [
+      "e881a031-a9c8-42f0-a3b3-b3683833be4e",
+      "12_hmi"
+    ],
+    [
+      "611ce0f8-b28a-48db-af13-d08c4e249556",
+      "13_storage_m2"
+    ],
+    [
+      "a17c89fd-f669-43fa-aa9e-6be0fe87bfb2",
+      "14_mechanical"
+    ]
+  ],
+  "text_variables": {}
+}

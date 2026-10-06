@@ -142,5 +142,5 @@ VDDIO 要等于所接 PL bank 的 VCCO（HP bank 1.8 V 或 HD bank 3.3 V 均在 
 
 1. Linux `st_lsm6dsx` 驱动对 ISM330DHCX 的支持始于哪个内核版本、PetaLinux 2025.2 的内核是否包含 —— 按驱动源码核。
 2. `LIS2MDL` 挂传感器 hub 时的寄存器配置流程（ISM330DHCX 的 `SENSOR_HUB` 页）在固件契约中写明。
-3. **I²C 地址表**：本方案 IMU 走 SPI，**不占主 I²C 地址**；若将来改回 I²C，地址 0x6A/0x6B 需与 `LP87524-Q1`、`TPS65400-Q1`（PMBus）核对。
+3. **I²C 地址表**：本方案 IMU 走 SPI，**不占主 I²C 地址**；若将来改回 I²C，地址 0x6A/0x6B 需与 `TPS65400-Q1`（PMBus）核对（`LP87524-Q1` 已于 2026-10-01 撤）。
 4. 库存与价格：本轮按用户此前的要求**未查嘉立创库存**，只锁原厂订货号。

@@ -1,0 +1,988 @@
+"""Generate the Pascal SDR project library (pascal.kicad_sym + pascal.pretty).
+
+Every pin list and land pattern comes from a datasheet file in docs/datasheet;
+the source page is written into each symbol / footprint description.
+
+Inputs
+  ../src/pins/*.csv          number,name,type,side[,unit]   ("-" row = gap)
+  ../src/land/TI_*.json      TI land / stencil vectors (extract_ti_land.py)
+  docs/datasheet/MPSOC/xczu4evsfvc784pkg.txt   AMD package file (XAZU4EV)
+
+Conventions
+  * 2.54 mm grid, 2.54 mm pins, inputs/power left, outputs right.
+  * Repeated pin names in one unit are stacked: the first keeps its electrical
+    type, the rest are hidden passive pins on the same spot (hidden power_in
+    pins would otherwise create implicit global nets).  no_connect pins are
+    never stacked.
+  * Footprints use the manufacturer's dimensions only; nothing is borrowed
+    from a "similar" package.
+
+    py -3 gen_pascal_lib.py
+"""
+import csv
+import math
+import os
+import re
+import uuid
+import json
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+LIB = os.path.abspath(os.path.join(HERE, ".."))
+SRC = os.path.join(LIB, "src")
+REPO = os.path.abspath(os.path.join(LIB, "..", "..", ".."))
+SYM_OUT = os.path.join(LIB, "pascal.kicad_sym")
+FP_OUT = os.path.join(LIB, "pascal.pretty")
+DS = "${KIPRJMOD}/../../../docs/datasheet/"
+NS = uuid.UUID("6f1c2d3e-8a4b-4c5d-9e6f-7a8b9c0d1e2f")
+
+GRID = 2.54
+FONT = 1.27
+CHAR_W = 1.05
+
+
+def fmt(v):
+    s = f"{v:.4f}".rstrip("0").rstrip(".")
+    return "0" if s in ("-0", "") else s
+
+
+def q(s):
+    return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+# --------------------------------------------------------------------------- symbols
+
+class Pin:
+    def __init__(self, number, name, etype):
+        self.number, self.name, self.type = number, name, etype
+
+
+def read_csv(fname):
+    units = {}
+    with open(os.path.join(SRC, "pins", fname), encoding="utf-8") as f:
+        for r in csv.DictReader(f):
+            u = int(r.get("unit") or 1)
+            side = r["side"].strip()
+            d = units.setdefault(u, {"L": [], "R": []})
+            if r["number"].strip() == "-":
+                d[side].append(None)
+            else:
+                d[side].append(Pin(r["number"].strip(), r["name"].strip(), r["type"].strip()))
+    return [units[k] for k in sorted(units)]
+
+
+def text_w(name):
+    return len(re.sub(r"[~{}]", "", name)) * CHAR_W
+
+
+def tidy(seq):
+    out = []
+    for p in seq:
+        if p is None and (not out or out[-1] is None):
+            continue
+        out.append(p)
+    while out and out[-1] is None:
+        out.pop()
+    return out
+
+
+def layout_unit(unit, plen=GRID):
+    """Return (pins as (Pin, x, y, rot, hidden), body rect)."""
+    seen = {}
+    rows = {"L": [], "R": []}
+    for side in ("L", "R"):
+        for p in tidy(unit[side]):
+            if p is None:
+                rows[side].append(None)
+            elif p.type != "no_connect" and p.name in seen:
+                seen[p.name][1].append(p)
+            else:
+                seen[p.name] = (p, [])
+                rows[side].append(p)
+    wl = max([text_w(p.name) for p in rows["L"] if p] or [0])
+    wr = max([text_w(p.name) for p in rows["R"] if p] or [0])
+    w = max(10.16, math.ceil((wl + wr + 2 * 1.016 + GRID) / (2 * GRID)) * 2 * GRID)
+    n = max(len(rows["L"]), len(rows["R"]), 1)
+    ytop = math.ceil((n - 1) / 2) * GRID
+    out = []
+    for side, x, rot in (("L", -w / 2 - plen, 0), ("R", w / 2 + plen, 180)):
+        for i, p in enumerate(rows[side]):
+            if p is None:
+                continue
+            y = ytop - i * GRID
+            out.append((p, x, y, rot, False))
+            dups = seen[p.name][1] if p.type != "no_connect" else []
+            for d in dups:
+                out.append((Pin(d.number, d.name, "passive"), x, y, rot, True))
+    body = (-w / 2, ytop + GRID, w / 2, ytop - (n - 1) * GRID - GRID)
+    return out, body
+
+
+def sym_text(sym):
+    name = sym["name"]
+    plen = sym.get("pin_len", GRID)
+    units = [layout_unit(u, plen) for u in sym["units"]]
+    b0 = units[0][1]
+    L = []
+    L.append(f'\t(symbol {q(name)}')
+    L.append('\t\t(pin_names (offset 1.016))')
+    L.append('\t\t(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)')
+
+    def prop(k, v, x=0.0, y=0.0, hide=True, justify=None):
+        j = f" (justify {justify})" if justify else ""
+        h = " (hide yes)" if hide else ""
+        L.append(f'\t\t(property {q(k)} {q(v)} (at {fmt(x)} {fmt(y)} 0){h} (effects (font (size {FONT} {FONT})){j}))')
+
+    prop("Reference", sym.get("ref", "U"), b0[0], b0[1] + 1.27, hide=False, justify="left bottom")
+    prop("Value", sym.get("value", name), b0[0], b0[3] - 1.27, hide=False, justify="left top")
+    prop("Footprint", sym.get("footprint", ""))
+    prop("Datasheet", sym.get("datasheet", ""))
+    prop("Description", sym.get("descr", ""))
+    if len(units) > 1:
+        prop("ki_locked", "")
+    if sym.get("keywords"):
+        prop("ki_keywords", sym["keywords"])
+    if sym.get("fp_filters"):
+        prop("ki_fp_filters", sym["fp_filters"])
+    for ui, (pins, body) in enumerate(units, start=1):
+        L.append(f'\t\t(symbol {q(f"{name}_{ui}_1")}')
+        L.append(f'\t\t\t(rectangle (start {fmt(body[0])} {fmt(body[1])}) (end {fmt(body[2])} {fmt(body[3])})'
+                 ' (stroke (width 0.254) (type default)) (fill (type background)))')
+        if len(units) > 1 and sym.get("unit_titles"):
+            L.append(f'\t\t\t(text {q(sym["unit_titles"][ui - 1])} (at 0 {fmt(body[1] + 1.27)} 0)'
+                     f' (effects (font (size {FONT} {FONT})) (justify bottom)))')
+        for p, x, y, rot, hidden in pins:
+            h = " (hide yes)" if hidden else ""
+            L.append(f'\t\t\t(pin {p.type} line (at {fmt(x)} {fmt(y)} {rot}) (length {fmt(plen)}){h}'
+                     f' (name {q(p.name)} (effects (font (size {FONT} {FONT}))))'
+                     f' (number {q(p.number)} (effects (font (size {FONT} {FONT})))))')
+        L.append('\t\t)')
+    L.append('\t\t(embedded_fonts no)')
+    L.append('\t)')
+    return "\n".join(L)
+
+
+def pin_count(sym):
+    return sum(1 for u in sym["units"] for s in ("L", "R") for p in u[s] if p)
+
+
+# ---- XAZU4EV from the AMD package file
+
+def zu_rows():
+    rows, started = [], False
+    with open(os.path.join(REPO, "docs", "datasheet", "MPSOC", "xczu4evsfvc784pkg.txt"), encoding="utf-8", errors="replace") as f:
+        for line in f:
+            if line.startswith("Pin "):
+                started = True
+                continue
+            if started and line.strip() and not line.startswith("Total"):
+                fld = line.split()
+                rows.append({"pin": fld[0], "name": fld[1], "bank": fld[3], "io": fld[4]})
+    assert len(rows) == 784, len(rows)
+    return rows
+
+
+ZU_CFG = {
+    "PS_DONE": "output", "PS_ERROR_OUT": "output", "PS_ERROR_STATUS": "output", "PS_INIT_B": "bidirectional",
+    "PS_JTAG_TCK": "input", "PS_JTAG_TDI": "input", "PS_JTAG_TMS": "input", "PS_JTAG_TDO": "tri_state",
+    "PS_PADI": "passive", "PS_PADO": "passive", "PS_POR_B": "input", "PS_PROG_B": "input",
+    "PS_REF_CLK": "input", "PS_SRST_B": "input", "PUDC_B": "input", "POR_OVERRIDE": "input",
+    "PS_DDR_ZQ": "passive", "PS_DDR_ALERT_N": "input",
+}
+
+
+def zu_type(n):
+    if n in ZU_CFG:
+        return ZU_CFG[n]
+    if n.startswith("PS_MODE"):
+        return "input"
+    if n in ("MGTRREF_R", "MGTAVTTRCAL_R", "PS_MGTRREF_505", "DXP", "DXN", "VREFP", "VREFN", "VP", "VN") or n.startswith("VREF_"):
+        return "passive"
+    if n.startswith("GND") or n.startswith("VCC") or n in ("MGTAVCC_R", "MGTAVTT_R", "MGTVCCAUX_R", "PS_MGTRAVCC", "PS_MGTRAVTT"):
+        return "power_in"
+    if re.match(r"(MGTHRX|MGTREFCLK|PS_MGTRRX|PS_MGTREFCLK)", n):
+        return "input"
+    if re.match(r"(MGTHTX|PS_MGTRTX)", n):
+        return "output"
+    if n.startswith("PS_DDR_"):
+        if re.match(r"PS_DDR_(DQ|DQS|DM)", n):
+            return "bidirectional"
+        return "output"
+    if n.startswith("IO_") or n.startswith("PS_MIO"):
+        return "bidirectional"
+    raise ValueError(n)
+
+
+def nkey(s):
+    return [int(t) if t.isdigit() else t for t in re.split(r"(\d+)", s)]
+
+
+def balance(groups, left_fixed=None):
+    """Split ordered groups into L/R columns with the most even row count."""
+    sizes = [len({p.name for p in g}) for g in groups]
+    best, bk = None, 1
+    for k in range(1, len(groups)):
+        a = sum(sizes[:k]) + k - 1
+        b = sum(sizes[k:]) + len(groups) - k - 1
+        if best is None or max(a, b) < best:
+            best, bk = max(a, b), k
+    return join(groups[:bk]), join(groups[bk:])
+
+
+def join(groups):
+    out = []
+    for g in groups:
+        if out:
+            out.append(None)
+        out.extend(g)
+    return out
+
+
+def zu_symbol():
+    rows = zu_rows()
+    P = {}
+    for r in rows:
+        P.setdefault(r["bank"], []).append(Pin(r["pin"], r["name"], zu_type(r["name"])))
+    used = set()
+
+    def take(pred, src=None):
+        lst = [p for p in (src if src is not None else [p for v in P.values() for p in v]) if pred(p) and p.number not in used]
+        for p in lst:
+            used.add(p.number)
+        return sorted(lst, key=lambda p: nkey(p.name))
+
+    units, titles = [], []
+
+    def hp(bank):
+        b = P[bank]
+        pw = take(lambda p: p.name.startswith(("VCCO", "VREF")), b)
+        io = take(lambda p: True, b)
+        bytes_ = []
+        for t in range(4):
+            g = [p for p in io if re.search(rf"_T{t}[LU]?_", p.name) or re.search(rf"IO_T{t}U_", p.name)]
+            g.sort(key=lambda p: int(re.search(r"_N(\d+)", p.name).group(1)))
+            bytes_.append(g)
+        assert sum(map(len, bytes_)) == len(io), bank
+        l, r = balance([pw] + bytes_)
+        units.append({"L": l, "R": r})
+        titles.append(f"HP bank {bank}")
+
+    for b in ("64", "65", "66"):
+        hp(b)
+
+    def hd_side(bank):
+        b = P[bank]
+        pw = take(lambda p: p.name.startswith("VCCO"), b)
+        io = take(lambda p: True, b)
+        io.sort(key=lambda p: (int(re.match(r"IO_L(\d+)", p.name).group(1)), "N" in p.name.split("_")[1]))
+        return join([pw, io[:12], io[12:]])
+
+    for a, c in (("43", "44"), ("45", "46")):
+        units.append({"L": hd_side(a), "R": hd_side(c)})
+        titles.append(f"HD banks {a} / {c}")
+
+    mio_pw = take(lambda p: p.name.startswith("VCCO_PSIO") and p.name[-3:] in ("500", "501", "502"))
+    mio = take(lambda p: p.name.startswith("PS_MIO"))
+    mio.sort(key=lambda p: int(p.name[6:]))
+    grp = [mio[i:i + 13] for i in range(0, 78, 13)]
+    units.append({"L": join([[p for p in mio_pw if p.name.endswith(("500", "501"))]] + grp[:3]),
+                  "R": join([[p for p in mio_pw if p.name.endswith("502")]] + grp[3:])})
+    titles.append("PS MIO banks 500 / 501 / 502")
+
+    names = lambda *ns: take(lambda p: p.name in ns)
+    cfg_groups = [
+        take(lambda p: p.name == "VCCO_PSIO3_503"),
+        names("PS_REF_CLK", "PS_PADI", "PS_PADO"),
+        names("PS_POR_B", "PS_SRST_B", "PS_PROG_B", "PS_INIT_B", "PS_DONE", "PS_ERROR_OUT", "PS_ERROR_STATUS"),
+        take(lambda p: p.name.startswith("PS_MODE")),
+        take(lambda p: p.name.startswith("PS_JTAG")),
+        names("PUDC_B", "POR_OVERRIDE"),
+        names("VCC_PSBATT", "VCC_PSADC", "GND_PSADC"),
+        names("VCCADC", "GNDADC", "VREFP", "VREFN", "VP", "VN", "DXP", "DXN"),
+    ]
+    l, r = balance(cfg_groups)
+    units.append({"L": l, "R": r})
+    titles.append("PS config 503 / bank 0 / SYSMON")
+
+    ddr_pw = take(lambda p: p.name.startswith("VCCO_PSDDR"))
+    ddr = take(lambda p: p.name.startswith("PS_DDR_"))
+    lanes = []
+    for k in range(9):
+        lane = [p for p in ddr if p.name in [f"PS_DDR_DQ{8 * k + i}" for i in range(8)] + [f"PS_DDR_DM{k}", f"PS_DDR_DQS_P{k}", f"PS_DDR_DQS_N{k}"]]
+        lane.sort(key=lambda p: nkey(p.name))
+        lanes.append(lane)
+    lane_set = {p.number for g in lanes for p in g}
+    ctrl = [p for p in ddr if p.number not in lane_set]
+    assert sum(map(len, lanes)) == 99 and len(ctrl) == 37
+    units.append({"L": join([ddr_pw] + lanes[:5]), "R": join(lanes[5:] + [ctrl])})
+    titles.append("PS DDR bank 504")
+
+    gth_pw = take(lambda p: p.name in ("MGTAVCC_R", "MGTAVTT_R", "MGTVCCAUX_R"))
+    gth = take(lambda p: p.name.endswith("_224"))
+    gth_cal = take(lambda p: p.name in ("MGTRREF_R", "MGTAVTTRCAL_R"))
+    rx = [p for p in gth if "RX" in p.name]
+    tx = [p for p in gth if "TX" in p.name]
+    rc = [p for p in gth if "REFCLK" in p.name]
+    units.append({"L": join([gth_pw, rx, rc]), "R": join([tx, gth_cal])})
+    titles.append("GTH quad 224")
+
+    gtr_pw = take(lambda p: p.name in ("PS_MGTRAVCC", "PS_MGTRAVTT"))
+    gtr = take(lambda p: p.name.endswith("_505") and p.name != "PS_MGTRREF_505")
+    gtr_cal = take(lambda p: p.name == "PS_MGTRREF_505")
+    rx = [p for p in gtr if "RX" in p.name]
+    tx = [p for p in gtr if "TX" in p.name]
+    rc = [p for p in gtr if "REFCLK" in p.name]
+    units.append({"L": join([gtr_pw, rx, rc]), "R": join([tx, gtr_cal])})
+    titles.append("PS-GTR bank 505")
+
+    core = take(lambda p: p.name.startswith("VCC"))
+    gnd = take(lambda p: p.name == "GND")
+    order = ["VCCINT", "VCCINT_IO", "VCCBRAM", "VCCINT_VCU", "VCCAUX", "VCCAUX_IO",
+             "VCC_PSINTFP", "VCC_PSINTFP_DDR", "VCC_PSINTLP", "VCC_PSAUX", "VCC_PSPLL", "VCC_PSDDR_PLL"]
+    core.sort(key=lambda p: order.index(p.name))
+    units.append({"L": core, "R": gnd})
+    titles.append("Core power / GND")
+
+    left = [r["pin"] for r in rows if r["pin"] not in used]
+    assert not left, left
+    return {
+        "name": "XAZU4EV-1SFVC784Q", "ref": "U", "units": units, "unit_titles": titles, "pin_len": 2 * GRID,
+        "footprint": "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD",
+        "datasheet": DS + "MPSOC/xczu4evsfvc784pkg.txt",
+        "descr": "AMD XA Zynq UltraScale+ ZU4EV, SFVC784 (784 balls). Pins from AMD package file xczu4evsfvc784pkg.txt; 11 units by bank",
+        "keywords": "Zynq UltraScale+ MPSoC XAZU4EV SFVC784",
+        "fp_filters": "*SFVC784*",
+    }
+
+
+# ---- Micron D9WRW (MT53D512M32D2DS, x32 dual channel)
+
+def d9wrw_symbol():
+    with open(os.path.join(SRC, "pins", "MT53D512M32D2DS-x32-ballout.csv"), encoding="utf-8") as f:
+        balls = [(r["ball"], r["name"]) for r in csv.DictReader(f)]
+    assert len(balls) == 200
+
+    def typ(n):
+        if n in ("VDD1", "VDD2", "VDDQ", "VSS"):
+            return "power_in"
+        if n in ("NC", "DNU"):
+            return "no_connect"
+        if n == "ZQ0":
+            return "passive"
+        if re.match(r"(DQ|DQS|DMI)", n):
+            return "bidirectional"
+        return "input"
+
+    pins = [Pin(b, "~{RESET}" if n == "RESET_n" else n, typ(n)) for b, n in balls]
+    units = []
+    for ch in ("A", "B"):
+        sel = [p for p in pins if p.name.endswith("_" + ch)]
+        ca = sorted([p for p in sel if not re.match(r"(DQ|DMI)", p.name)], key=lambda p: nkey(p.name))
+        b0 = [p for p in sel if re.match(r"(DQ[0-7]_|DMI0|DQS0)", p.name)]
+        b1 = [p for p in sel if re.match(r"(DQ([89]|1[0-5])_|DMI1|DQS1)", p.name)]
+        b0.sort(key=lambda p: nkey(p.name))
+        b1.sort(key=lambda p: nkey(p.name))
+        assert (len(ca), len(b0), len(b1)) == (11, 11, 11) and len(sel) == 33, (ch, len(ca), len(b0), len(b1))
+        units.append({"L": ca, "R": join([b0, b1])})
+    rest = [p for p in pins if not p.name.endswith(("_A", "_B"))]
+    pw = [p for p in rest if p.type == "power_in" and p.name != "VSS"]
+    pw.sort(key=lambda p: nkey(p.name))
+    units.append({
+        "L": join([pw, [p for p in rest if p.name in ("ZQ0", "~{RESET}")]]),
+        "R": join([[p for p in rest if p.name == "VSS"], [p for p in rest if p.type == "no_connect"]]),
+    })
+    return {
+        "name": "MT53D512M32D2DS-053", "ref": "U", "units": units, "pin_len": 2 * GRID,
+        "unit_titles": ["Channel A", "Channel B", "Power / ZQ / RESET"],
+        "footprint": "pascal:Micron_WFBGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_Pad0.35mm",
+        "datasheet": DS + "D9WRW/MT53D512M32D2DS-053-automotive-lpddr4.pdf",
+        "descr": "Micron LPDDR4 16Gb x32 dual-channel single-rank (FBGA code D9WRW), 200-ball WFBGA. Ballout Figure 6 p22",
+        "keywords": "LPDDR4 DRAM Micron D9WRW",
+        "fp_filters": "*WFBGA*200*",
+    }
+
+
+SIMPLE = [
+    # csv, symbol name (orderable code as written in current-bom-min-system-map.md), footprint, datasheet, description
+    ("ADRV9009.csv", "ADRV9009BBCZ", "pascal:ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD",
+     "ADRV9009/ADRV9009.pdf", "ADI ADRV9009 wideband transceiver, 196-ball CSP_BGA BC-196-13. Pin table Table 5 p17-22",
+     ["RF / analog", "JESD204B / SPI / GPIO", "Power / ground"]),
+    ("MT25QU01GBBB.csv", "MT25QU01GBBB8E12-0AUT", "pascal:Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm",
+     "MT25QU01G/mt25q_qlkt_u_01g_bbb_0.pdf", "Micron 1Gb 1.8V serial NOR flash, TBGA-24 (code 12). Ballout Fig 4 p9", None),
+    ("TPS65400-Q1.csv", "TPS65400QRGZRQ1", "Package_DFN_QFN:VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
+     "TPS65400-Q1/tps65400-q1.pdf", "TI 4-channel buck PMIC with PMBus, VQFN-48 RGZ. Pin functions p4-5; thermal pad = SW3/SW4 PGND", None),
+    ("AD9545.csv", "AD9545", "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm",
+     "AD9545/ad9545.pdf", "ADI quad-input 10-output digital PLL, LFCSP-48 7x7. Pin table p37-40; EP = GND", None),
+    ("AD9528.csv", "AD9528BCPZ", "Package_CSP:LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm",
+     "AD9528/AD9528.pdf", "ADI JESD204B clock generator, LFCSP-72 CP-72-6. Pin table p17-19; EP = GND", None),
+    ("NCV59748.csv", "NCV59748MWADJTBG", "Package_DFN_QFN:WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm",
+     "NCV59748/ncv59748-d.pdf", "onsemi 1.5A low-noise LDO with bias input, WDFN-10 3x3. EP to ground plane", None),
+    ("SGM3833B.csv", "SGM3833BYTQ16G", "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
+     "SGM3833/SGM3833A-B.pdf", "SG Micro triple-output AMOLED supply, TQFN-3x3-16L. EP to AGND/PGND1/PGND2", None),
+    ("9FGV0241.csv", "9FGV0241AKILFT", "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+     "9FGV0241/9fgv0241.pdf", "Renesas 2-output 1.8V PCIe clock generator, VFQFPN-24 4x4. EP = GND", None),
+    ("USB3320C.csv", "USB3320C-EZK-TR", "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm",
+     "USB3320/usb3320.pdf", "Microchip USB 2.0 ULPI PHY, QFN-32 5x5. Table 2-1; VDD33 tied to VBAT on external 3.3V", None),
+    ("ADS7953.csv", "ADS7953-Q1", "Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm",
+     "ADS7953-Q1/ads7953-q1.pdf", "TI 12-bit 1MSPS 16-channel SAR ADC, TSSOP-38 DBT", None),
+    ("TPS70933.csv", "TPS70933DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+     "TPS70933/tps709.pdf", "TI 150mA 30V low-Iq LDO 3.3V fixed, SOT-23-5 DBV", None),
+    ("HD3SS3212.csv", "HD3SS3212IRKSR", "pascal:TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm",
+     "HD3SS3212/hd3ss3212.pdf", "TI 2:1 / 1:2 USB3 / PCIe passive mux, VQFN-20 RKS0020A. EP = GND", None),
+    ("TPS82085.csv", "TPS82085SILR", "Package_LGA:Texas_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm",
+     "TPS82085/tps82085.pdf", "TI 3A step-down module with inductor, MicroSiP-8 SIL0008C. EP 9 = GND", None),
+    ("MPM3860.csv", "MPM3860GQW-Z", "pascal:MPS_MPM3860_QFN-24_4x6mm",
+     "MPM3860/MPM3860.pdf", "MPS 6A 16V power module with inductor, QFN-24 4x6. Pins p3-4, land p19", None),
+    ("TPS62916.csv", "TPS62916QRPYRQ1", "pascal:TI_RPY0014A_VQFN-HR-14_3x2.5mm",
+     "TPS62916-Q1/tps62916-q1.pdf", "TI 3A low-noise buck with NR/SS, VQFN-HR-14 RPY0014A. Pins p3, land p36, stencil p37", None),
+    ("TPS259474L.csv", "TPS259474LRPWR", "pascal:TI_RPW0010A_VQFN-HR-10_2x2mm",
+     "TPS25947/tps25947.pdf", "TI 2.7-23V 5.5A eFuse, latch-off, VQFN-HR-10 RPW0010A. Land p73, stencil p74", None),
+    ("TPD2S300.csv", "TPD2S300YFFR", "pascal:TI_YFF0009_DSBGA-9_1.36x1.36mm_Layout3x3_P0.4mm",
+     "TPD2S300/tpd2s300.pdf", "TI USB Type-C CC/SBU protection, DSBGA-9 YFF0009. Pins p3, land p35", None),
+    ("SK6805-1515.csv", "SK6805-1515", "pascal:LED_SK6805-1515_1.5x1.5mm",
+     "SK6805-1515/SK6805-1515-LED-Datasheet.pdf",
+     "Normand SK6805-1515 (EC15) addressable RGB LED 1.5x1.5, VDD 3.5-5.5 V, VIH 0.7 VDD. Pins p3", None),
+    ("ROM1490X.csv", "ROM1490X", "pascal:OCXO_ROM1490X_14.2x9.2mm",
+     "ROM1490X/OCXO-ROM1490X.pdf", "ROM1490X 14x9 SMD OCXO (6.5 mm height model). Pad layout p7", None),
+    ("CVHD-950.csv", "CVHD-950X-122.880", "pascal:Oscillator_Crystek_CVHD-950_14.2x9.14mm",
+     "Crystek-VCXO/CVHD-950.pdf",
+     "Crystek CVHD-950X 122.88 MHz ultra-low phase noise VCXO, 3.3 V HCMOS, -40~85 C, 9x14 4-pad, 5.3 mm max. "
+     "VC 0-3.3 V (1.65 V centre, +25 ppm/V, Zin 51 kOhm), APR +-20 ppm min. No E/D pin. Rev Z", None),
+    ("VCC1.csv", "VCC1-H3D-33M3333000", "pascal:Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm",
+     "VCC1/VCC1-DS20007124.pdf",
+     "Microchip VCC1 CMOS XO 1.8 V 15 pF tri-state, +-50 ppm -40..85 C, 33.3333 MHz, LDFN-4 7x5. Pins p10, land p13", None),
+    ("TCM1-83X.csv", "TCM1-83X+", "RF_Mini-Circuits:Mini-Circuits_DB1627",
+     "TCM1-83X/TCM1-83X+.pdf", "Mini-Circuits 1:1 RF balun transformer 10-8000 MHz, case DB1627 (PL-395)", None),
+    ("V15P8HM3.csv", "V15P8HM3", "Package_TO_SOT_SMD:TO-277A",
+     "V15P8HM3/v15p8.pdf", "Vishay 15A 80V TMBS Schottky rectifier, TO-277A (SMPC). Pins 1,2 = anode, tab = cathode", None),
+]
+
+
+def find_ds(rel):
+    if rel.startswith("repo:"):
+        rel = rel[5:]
+        if not os.path.exists(os.path.join(REPO, *rel.split("/"))):
+            raise FileNotFoundError(rel)
+        return "${KIPRJMOD}/../../../" + rel
+    if not os.path.exists(os.path.join(REPO, "docs", "datasheet", *rel.split("/"))):
+        raise FileNotFoundError(rel)
+    return DS + rel
+
+
+def all_symbols():
+    syms = [zu_symbol(), d9wrw_symbol()]
+    for csvf, name, fp, ds, descr, titles in SIMPLE:
+        s = {"name": name, "units": read_csv(csvf), "footprint": fp, "datasheet": find_ds(ds), "descr": descr}
+        if "BGA" in fp:
+            s["pin_len"] = 2 * GRID
+        if titles:
+            s["unit_titles"] = titles
+        if name.startswith("V15P8"):
+            s["ref"] = "D"
+        elif name.startswith("TCM1"):
+            s["ref"] = "T"
+        elif name.startswith("SK68"):
+            s["ref"] = "D"
+        elif name.startswith(("ROM1490", "CVHD", "VCC1")):
+            s["ref"] = "Y"
+        syms.append(s)
+    return syms
+
+
+# --------------------------------------------------------------------------- footprints
+
+class FP:
+    def __init__(self, name, descr, tags, body, pin1="tl", bga=False, attr="smd"):
+        self.name, self.descr, self.tags, self.body = name, descr, tags, body
+        self.pin1, self.bga, self.attr = pin1, bga, attr
+        self.pads, self.gfx = [], []
+        self.ext = list(body)
+        self.n = 0
+
+    def uid(self):
+        self.n += 1
+        return str(uuid.uuid5(NS, f"{self.name}/{self.n}"))
+
+    def grow(self, x0, y0, x1, y1):
+        self.ext = [min(self.ext[0], x0), min(self.ext[1], y0), max(self.ext[2], x1), max(self.ext[3], y1)]
+
+    def rect(self, num, x, y, w, h, layers=("F.Cu", "F.Mask", "F.Paste"), r=None, mask=None, paste=None):
+        shape = "roundrect" if r else "rect"
+        self.grow(x - w / 2, y - h / 2, x + w / 2, y + h / 2)
+        lay = " ".join(q(l) for l in layers)
+        s = f'\t(pad {q(num)} smd {shape} (at {fmt(x)} {fmt(y)}) (size {fmt(w)} {fmt(h)}) (layers {lay})'
+        if r:
+            s += f' (roundrect_rratio {fmt(min(0.25, r / min(w, h)))})'
+        if mask is not None:
+            s += f' (solder_mask_margin {fmt(mask)})'
+        if paste is not None:
+            s += f' (solder_paste_margin {fmt(paste)})'
+        self.pads.append(s + f' (uuid {q(self.uid())}))')
+
+    def ball(self, num, x, y, d, mask, paste):
+        self.grow(x - d / 2, y - d / 2, x + d / 2, y + d / 2)
+        s = (f'\t(pad {q(num)} smd circle (at {fmt(x)} {fmt(y)}) (size {fmt(d)} {fmt(d)}) (property pad_prop_bga)'
+             f' (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin {fmt(mask)})')
+        if paste:
+            s += f' (solder_paste_margin {fmt(paste)})'
+        self.pads.append(s + f' (uuid {q(self.uid())}))')
+
+    def poly(self, num, pts, layers=("F.Cu", "F.Mask", "F.Paste")):
+        xs = [p[0] for p in pts]
+        ys = [p[1] for p in pts]
+        self.grow(min(xs), min(ys), max(xs), max(ys))
+        ax, ay = anchor_point(pts)
+        rel = " ".join(f"(xy {fmt(x - ax)} {fmt(y - ay)})" for x, y in pts)
+        lay = " ".join(q(l) for l in layers)
+        self.pads.append(f'\t(pad {q(num)} smd custom (at {fmt(ax)} {fmt(ay)}) (size 0.1 0.1) (layers {lay})'
+                         f' (options (clearance outline) (anchor rect))'
+                         f' (primitives (gr_poly (pts {rel}) (width 0) (fill yes))) (uuid {q(self.uid())}))')
+
+    def line(self, layer, x0, y0, x1, y1, w):
+        self.gfx.append(f'\t(fp_line (start {fmt(x0)} {fmt(y0)}) (end {fmt(x1)} {fmt(y1)})'
+                        f' (stroke (width {fmt(w)}) (type solid)) (layer {q(layer)}) (uuid {q(self.uid())}))')
+
+    def gpoly(self, layer, pts, w, fill):
+        p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in pts)
+        self.gfx.append(f'\t(fp_poly (pts {p}) (stroke (width {fmt(w)}) (type solid)) (fill {"yes" if fill else "no"})'
+                        f' (layer {q(layer)}) (uuid {q(self.uid())}))')
+
+    def text(self):
+        x0, y0, x1, y1 = self.body
+        bx0, by0, bx1, by1 = self.ext
+        cl = 1.0 if self.bga else 0.25
+        cx0, cy0 = math.floor((min(x0, bx0) - cl) * 100) / 100, math.floor((min(y0, by0) - cl) * 100) / 100
+        cx1, cy1 = math.ceil((max(x1, bx1) + cl) * 100) / 100, math.ceil((max(y1, by1) + cl) * 100) / 100
+        for a, b in (((cx0, cy0), (cx1, cy0)), ((cx1, cy0), (cx1, cy1)), ((cx1, cy1), (cx0, cy1)), ((cx0, cy1), (cx0, cy0))):
+            self.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
+        # fab: body with pin-1 chamfer
+        c = min(1.0, 0.25 * min(x1 - x0, y1 - y0))
+        pts = [(x0, y0), (x1, y0), (x1, y1), (x0, y1)]
+        idx = {"tl": 0, "tr": 1, "br": 2, "bl": 3}[self.pin1]
+        out = []
+        for i, (px, py) in enumerate(pts):
+            if i == idx:
+                prev, nxt = pts[i - 1], pts[(i + 1) % 4]
+                def towards(a, b, d):
+                    L = math.dist(a, b)
+                    return (a[0] + (b[0] - a[0]) * d / L, a[1] + (b[1] - a[1]) * d / L)
+                out += [towards((px, py), prev, c), towards((px, py), nxt, c)]
+            else:
+                out.append((px, py))
+        for i in range(len(out)):
+            a, b = out[i], out[(i + 1) % len(out)]
+            self.line("F.Fab", a[0], a[1], b[0], b[1], 0.1)
+        # silk: corner marks outside copper, plus pin-1 tick
+        o = 0.2
+        sx0, sy0, sx1, sy1 = min(x0, bx0 - o), min(y0, by0 - o), max(x1, bx1 + o), max(y1, by1 + o)
+        if self.bga:
+            sx0, sy0, sx1, sy1 = x0 - 0.11, y0 - 0.11, x1 + 0.11, y1 + 0.11
+        m = min(0.6, 0.3 * (sx1 - sx0), 0.3 * (sy1 - sy0))
+        corners = {"tl": (sx0, sy0, 1, 1), "tr": (sx1, sy0, -1, 1), "br": (sx1, sy1, -1, -1), "bl": (sx0, sy1, 1, -1)}
+        for k, (cx, cy, dx, dy) in corners.items():
+            self.line("F.SilkS", cx, cy, cx + dx * m, cy, 0.12)
+            self.line("F.SilkS", cx, cy, cx, cy + dy * m, 0.12)
+        cx, cy, dx, dy = corners[self.pin1]
+        t = 0.4
+        self.gpoly("F.SilkS", [(cx, cy), (cx - dx * t, cy), (cx, cy - dy * t)], 0.12, True)
+        ts = 1.0 if (x1 - x0) > 4 else 0.5
+        h = []
+        h.append(f'\t(property "Reference" "REF**" (at 0 {fmt(cy0 - 0.8)} 0) (layer "F.SilkS") (uuid {q(self.uid())})'
+                 f' (effects (font (size 1 1) (thickness 0.15))))')
+        h.append(f'\t(property "Value" {q(self.name)} (at 0 {fmt(cy1 + 0.8)} 0) (layer "F.Fab") (uuid {q(self.uid())})'
+                 f' (effects (font (size 1 1) (thickness 0.15))))')
+        h.append(f'\t(property "Datasheet" "" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid {q(self.uid())})'
+                 f' (effects (font (size 1.27 1.27) (thickness 0.15))))')
+        h.append(f'\t(property "Description" "" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid {q(self.uid())})'
+                 f' (effects (font (size 1.27 1.27) (thickness 0.15))))')
+        self.gfx.append(f'\t(fp_text user "${{REFERENCE}}" (at 0 0 0) (layer "F.Fab") (uuid {q(self.uid())})'
+                        f' (effects (font (size {fmt(ts)} {fmt(ts)}) (thickness {fmt(ts * 0.15)}))))')
+        return h
+
+    def emit(self):
+        pads = list(self.pads)
+        props = self.text()
+        s = [f'(footprint {q(self.name)}', '\t(version 20260206)', '\t(generator "pascal_gen")', '\t(generator_version "10.0")',
+             '\t(layer "F.Cu")', f'\t(descr {q(self.descr)})', f'\t(tags {q(self.tags)})']
+        s += props
+        s.append(f'\t(attr {self.attr})')
+        s.append('\t(duplicate_pad_numbers_are_jumpers no)')
+        s += self.gfx + pads
+        s.append('\t(embedded_fonts no)')
+        s.append(')')
+        os.makedirs(FP_OUT, exist_ok=True)
+        with open(os.path.join(FP_OUT, self.name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
+            f.write("\n".join(s) + "\n")
+        return self
+
+
+def inside(pts, x, y):
+    c = False
+    n = len(pts)
+    for i in range(n):
+        (x1, y1), (x2, y2) = pts[i], pts[(i + 1) % n]
+        if (y1 > y) != (y2 > y) and x < x1 + (y - y1) * (x2 - x1) / (y2 - y1):
+            c = not c
+    return c
+
+
+def anchor_point(pts):
+    xs = [p[0] for p in pts]
+    ys = [p[1] for p in pts]
+    cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+    best = None
+    steps = 40
+    for i in range(steps + 1):
+        for j in range(steps + 1):
+            x = min(xs) + (max(xs) - min(xs)) * i / steps
+            y = min(ys) + (max(ys) - min(ys)) * j / steps
+            if all(inside(pts, x + dx, y + dy) for dx in (-0.05, 0.05) for dy in (-0.05, 0.05)):
+                d = (x - cx) ** 2 + (y - cy) ** 2
+                if best is None or d < best[0]:
+                    best = (d, round(x, 4), round(y, 4))
+    if best is None:
+        raise ValueError("no anchor inside polygon")
+    return best[1], best[2]
+
+
+ROWS = ["A", "B", "C", "D", "E", "F", "G", "H", "J", "K", "L", "M", "N", "P", "R", "T", "U", "V", "W", "Y",
+        "AA", "AB", "AC", "AD", "AE", "AF", "AG", "AH"]
+
+
+def ball_rc(b):
+    m = re.fullmatch(r"([A-Z]+)(\d+)", b)
+    return ROWS.index(m.group(1)), int(m.group(2))
+
+
+def bga(name, balls, nrows, ncols, px, py, body, d, mask, paste, descr, tags):
+    f = FP(name, descr, tags, (-body[0] / 2, -body[1] / 2, body[0] / 2, body[1] / 2), bga=True)
+    seen = set()
+    for b in balls:
+        r, c = ball_rc(b)
+        assert b not in seen and r < nrows and 1 <= c <= ncols, b
+        seen.add(b)
+        f.ball(b, (c - 1 - (ncols - 1) / 2) * px, (r - (nrows - 1) / 2) * py, d, mask, paste)
+    f.emit()
+    return len(seen)
+
+
+def ti_json(name, js, centers, body, descr, tags, rr=0.05):
+    d = json.load(open(os.path.join(SRC, "land", js + ".json"), encoding="utf-8"))
+    f = FP(name, descr, tags, (-body[0] / 2, -body[1] / 2, body[0] / 2, body[1] / 2))
+
+    def nearest(rect):
+        cx, cy = (rect[0] + rect[2]) / 2, (rect[1] + rect[3]) / 2
+        return min(centers, key=lambda k: (centers[k][0] - cx) ** 2 + (centers[k][1] - cy) ** 2)
+
+    used = []
+
+    def emit_shape(num, s, layers):
+        x0, y0, x1, y1 = s["rect"]
+        if s.get("poly"):
+            f.poly(num, [tuple(p) for p in s["poly"]], layers)
+        else:
+            f.rect(num, (x0 + x1) / 2, (y0 + y1) / 2, x1 - x0, y1 - y0, layers, r=rr)
+
+    for s in d["copper"]:
+        n = nearest(s["rect"])
+        used.append(n)
+        emit_shape(n, s, ("F.Cu", "F.Mask"))
+    for s in d["metal_under_mask"]:
+        n = nearest(s["rect"])
+        used.append(n)
+        emit_shape(n, s, ("F.Cu",))
+    for s in d["mask_opening"]:
+        emit_shape("", s, ("F.Mask",))
+    for s in d["paste"]:
+        emit_shape("", s, ("F.Paste",))
+    assert sorted(used, key=nkey) == sorted(centers, key=nkey), (name, sorted(used, key=nkey))
+    f.emit()
+
+
+class EdgeFP(FP):
+    """Board-edge part: origin on the board edge, +y into the board; no auto silk/courtyard."""
+
+    def __init__(self, *a, crtyd, silk, **k):
+        super().__init__(*a, **k)
+        self.crtyd, self.silk = crtyd, silk
+
+    def text(self):
+        cx0, cy0, cx1, cy1 = self.crtyd
+        for a, b in (((cx0, cy0), (cx1, cy0)), ((cx1, cy0), (cx1, cy1)), ((cx1, cy1), (cx0, cy1)), ((cx0, cy1), (cx0, cy0))):
+            self.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
+        x0, y0, x1, y1 = self.body
+        for a, b in (((x0, y0), (x1, y0)), ((x1, y0), (x1, y1)), ((x1, y1), (x0, y1)), ((x0, y1), (x0, y0))):
+            self.line("F.Fab", a[0], a[1], b[0], b[1], 0.1)
+        for seg in self.silk:
+            self.line("F.SilkS", *seg, 0.12)
+        h = [f'\t(property "Reference" "REF**" (at 0 {fmt(cy1 + 0.8)} 0) (layer "F.SilkS") (uuid {q(self.uid())})'
+             f' (effects (font (size 1 1) (thickness 0.15))))',
+             f'\t(property "Value" {q(self.name)} (at 0 {fmt(cy0 - 0.8)} 0) (layer "F.Fab") (uuid {q(self.uid())})'
+             f' (effects (font (size 1 1) (thickness 0.15))))',
+             f'\t(property "Datasheet" "" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid {q(self.uid())})'
+             f' (effects (font (size 1.27 1.27) (thickness 0.15))))',
+             f'\t(property "Description" "" (at 0 0 0) (unlocked yes) (layer "F.Fab") (hide yes) (uuid {q(self.uid())})'
+             f' (effects (font (size 1.27 1.27) (thickness 0.15))))']
+        self.gfx.append(f'\t(fp_text user "${{REFERENCE}}" (at 0 {fmt((y0 + y1) / 2)} 90) (layer "F.Fab") (uuid {q(self.uid())})'
+                        f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
+        return h
+
+    def keepout(self, layer, pts):
+        p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in pts)
+        self.gfx.append(f'\t(zone (layer {q(layer)}) (uuid {q(self.uid())}) (hatch full 0.5) (connect_pads (clearance 0))'
+                        f' (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed)'
+                        f' (copperpour not_allowed) (footprints allowed)) (placement (enabled no) (sheetname ""))'
+                        f' (fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 0)) (polygon (pts {p})))')
+
+
+def gppo_jhd12():
+    # Gwave GPPO-JHD12: body 3 x 3 x 5.6, sits in an edge notch 3.15 +-0.05 wide x 4.2 deep, 1.4 overhang.
+    # Ground solder area (side walls + around pin channel) follows the same-body JL-SSMP-JHD02B drawing:
+    # 5 min wide x 6.1 min deep, pin channel 1.3, pin pad 0.4.
+    w, d, gw, gd, ch, pin = 3.15, 4.2, 5.0, 6.1, 1.3, 0.4
+    f = EdgeFP("RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm",
+               "Gwave GPPO-JHD12 GPPO / Mini-SMP male end launch (also JL-SSMP-JHD02B, same body). Origin on board edge, "
+               "+y into board. Edge.Cuts notch 3.15 x 4.2 (cut the board outline across the notch mouth); notch walls are "
+               "solder area: order plated (castellated) notch walls. Ground area 5 x 6.1 min, pin pad 0.4 in 1.3 channel. "
+               "In1.Cu keepout under the pin pad assumes L2 is the L1 reference plane",
+               "GPPO Mini-SMP SSMP RF coax edge Gwave JL-SSMP",
+               (-1.5, -1.4, 1.5, d), attr="smd",
+               crtyd=(-gw / 2 - 0.25, -1.65, gw / 2 + 0.25, gd + 0.25),
+               silk=[(-gw / 2 - 0.15, 0.2, -gw / 2 - 0.15, gd + 0.15), (gw / 2 + 0.15, 0.2, gw / 2 + 0.15, gd + 0.15),
+                     (-gw / 2 - 0.15, gd + 0.15, -ch / 2 - 0.2, gd + 0.15), (ch / 2 + 0.2, gd + 0.15, gw / 2 + 0.15, gd + 0.15)])
+    for a, b in (((-w / 2, 0), (-w / 2, d)), ((-w / 2, d), (w / 2, d)), ((w / 2, d), (w / 2, 0))):
+        f.line("Edge.Cuts", a[0], a[1], b[0], b[1], 0.05)
+    f.line("F.Fab", 0, d, 0, d + 1.4, 0.3)
+    left = [(-gw / 2, 0), (-w / 2, 0), (-w / 2, d), (-ch / 2, d), (-ch / 2, gd), (-gw / 2, gd)]
+    right = [(-x, y) for x, y in left]
+    for pts in (left, right):
+        f.poly("2", pts, ("F.Cu", "F.Mask", "F.Paste"))
+        f.poly("2", pts, ("B.Cu", "B.Mask"))
+    for i in range(len(f.pads) - 4, len(f.pads)):
+        f.pads[i] = f.pads[i].replace(" (options", " (property pad_prop_castellated) (options")
+    f.rect("1", 0, (d + gd) / 2, pin, gd - d)
+    f.keepout("In1.Cu", [(-ch / 2, d), (ch / 2, d), (ch / 2, gd), (-ch / 2, gd)])
+    f.emit()
+
+
+def ut12113_1240h():
+    # FIT UT12113-1240H-7H, DWG 327-0000-3928 Rev A sheet 2 (vector PDF, 18 pt/mm in layout view).
+    # Origin: along-row centre of the connector, on the locating-hole line; +y toward the mating face.
+    f = FP("USB_C_Receptacle_FIT_UT12113-1240H-7H",
+           "FIT (Foxconn) UT12113-1240H-7H USB Type-C receptacle, 24P SMT + 6 plated shell slots, C/H 2.42. "
+           "DWG 327-0000-3928 Rev A sheet 2. Recommended PCB 1.2 mm (shell legs 1.10 +-0.15). "
+           "L-shaped rear slots built from two overlapping oval slots. Mating face toward +y",
+           "USB C Type-C receptacle FIT Foxconn UT12113 1240H",
+           (-4.70, -0.79, 4.70, 8.36), pin1="tl", attr="smd")
+    for i in range(12):
+        f.rect(f"A{i + 1}", -2.625 + 0.5 * i, -0.30, 0.27, 0.90)
+        f.rect(f"B{i + 1}", 2.625 - 0.5 * i, 1.33, 0.27, 0.90)
+
+    def slot(x, y, pw, ph, dw, dh):
+        f.grow(x - pw / 2, y - ph / 2, x + pw / 2, y + ph / 2)
+        f.pads.append(f'\t(pad "SH" thru_hole oval (at {fmt(x)} {fmt(y)}) (size {fmt(pw)} {fmt(ph)})'
+                      f' (drill oval {fmt(dw)} {fmt(dh)}) (layers "*.Cu" "*.Mask") (remove_unused_layers no)'
+                      f' (uuid {q(f.uid())}))')
+
+    for s in (-1, 1):
+        slot(s * 4.10, -1.55, 1.90, 0.90, 1.50, 0.50)
+        slot(s * 4.60, -0.92, 0.90, 2.16, 0.50, 1.76)
+        slot(s * 4.32, 1.55, 1.00, 1.70, 0.60, 1.30)
+        slot(s * 4.60, 5.15, 0.90, 2.20, 0.50, 1.80)
+    f.pads.append(f'\t(pad "" np_thru_hole circle (at -3.6 0) (size 0.7 0.7) (drill 0.7) (layers "*.Cu" "*.Mask")'
+                  f' (uuid {q(f.uid())}))')
+    f.pads.append(f'\t(pad "" np_thru_hole oval (at 3.6 0) (size 0.85 0.7) (drill oval 0.85 0.7) (layers "*.Cu" "*.Mask")'
+                  f' (uuid {q(f.uid())}))')
+    f.line("F.Fab", -4.70, 8.36, 4.70, 8.36, 0.2)
+    f.emit()
+
+
+def footprints():
+    rep = {}
+    zu = [r["pin"] for r in zu_rows()]
+    rep["SFVC784"] = bga("Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD", zu, 28, 28, 0.8, 0.8, (23.0, 23.0),
+                         0.40, 0.05, 0.05,
+                         "AMD SFVC784 flip-chip BGA, 23x23 mm, 28x28, 0.8 mm (UG1075 v1.13 Fig 5-9 p254). "
+                         "Land 0.40 NSMD, mask 0.50, stencil 0.50 per UG1075 Table 9-1 p297",
+                         "BGA 784 0.8mm SFVC784 Zynq UltraScale+")
+    with open(os.path.join(SRC, "pins", "ADRV9009.csv"), encoding="utf-8") as fh:
+        adrv = [r["number"] for r in csv.DictReader(fh) if r["number"] != "-"]
+    rep["BC-196-13"] = bga("ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD", adrv, 14, 14, 0.8, 0.8,
+                           (12.0, 12.0), 0.3556, 0.0635, None,
+                           "ADI BC-196-13 CSP_BGA 12x12 mm, 14x14, 0.8 mm (ADRV9009 datasheet p127, JEDEC MO-275-GGAB-1). "
+                           "Land = ADRV9009-W/PCBZ Rev B U101 (l1_primary / mask_prm / paste_prm): "
+                           "copper 0.014in, mask 0.019in NSMD, paste 0.014in 1:1",
+                           "BGA 196 0.8mm ADRV9009 BC-196-13")
+    with open(os.path.join(SRC, "pins", "MT53D512M32D2DS-x32-ballout.csv"), encoding="utf-8") as fh:
+        d9 = [r["ball"] for r in csv.DictReader(fh)]
+    rep["D9WRW"] = bga("Micron_WFBGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_Pad0.35mm", d9, 22, 12, 0.8, 0.65,
+                       (10.0, 14.5), 0.35, 0.05, None,
+                       "Micron LPDDR4 200-ball WFBGA 10x14.5 mm, 0.8 x 0.65 mm pitch (MT53D512M32D2DS p25). "
+                       "Land 0.35 = package SMD pad 1:1, NSMD",
+                       "BGA 200 LPDDR4 Micron D9WRW")
+    with open(os.path.join(SRC, "pins", "MT25QU01GBBB.csv"), encoding="utf-8") as fh:
+        mt = [r["number"] for r in csv.DictReader(fh) if r["number"] != "-"]
+    rep["TBGA24"] = bga("Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm", mt, 5, 5, 1.0, 1.0, (6.0, 8.0), 0.40, 0.05, None,
+                        "Micron TBGA-24 (package code 12) 6x8 mm, 5x5 (A1 depopulated), 1.0 mm pitch (MT25Q datasheet Fig 4 p9 / package p80+). "
+                        "Land 0.40",
+                        "BGA 24 1.0mm Micron MT25Q TBGA")
+
+    ti_json("TI_RPY0014A_VQFN-HR-14_3x2.5mm", "TI_RPY0014A",
+            {"1": (-1.39, -1.16), "2": (-1.41, -0.5), "3": (-1.41, 0), "4": (-1.41, 0.5), "5": (-1.39, 1.16),
+             "6": (-0.7, 1.16), "7": (-0.2, 1.16), "8": (0.35, 1.02), "9": (1.24, 1.02), "10": (0.9, 0),
+             "11": (1.24, -1.02), "12": (0.35, -1.02), "13": (-0.2, -1.16), "14": (-0.7, -1.16)},
+            (3.0, 2.5),
+            "TI RPY0014A VQFN-HR 3x2.5 mm (TPS62916-Q1 datasheet p35 outline, p36 land, p37 stencil; vectors via extract_ti_land.py). "
+            "Pad 10 solder-mask defined",
+            "VQFN-HR RPY0014A TPS62916")
+    ti_json("TI_RPW0010A_VQFN-HR-10_2x2mm", "TI_RPW0010A",
+            {"1": (-0.9, -0.875), "2": (-0.9, -0.225), "3": (-0.9, 0.225), "4": (-0.9, 0.875), "5": (-0.25, 0),
+             "6": (0.25, 0), "7": (0.9, 0.875), "8": (0.9, 0.225), "9": (0.9, -0.225), "10": (0.9, -0.875)},
+            (2.0, 2.0),
+            "TI RPW0010A VQFN-HR 2x2 mm (TPS25947 datasheet p72 outline, p73 land, p74 stencil; vectors via extract_ti_land.py)",
+            "VQFN-HR RPW0010A TPS25947")
+
+    # HD3SS3212 RKS0020A: p20 outline, p21 land (pads 0.6x0.25, columns (2.3) apart, EP 1x3), p22 stencil
+    f = FP("TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm",
+           "TI RKS0020A VQFN-20 2.5x4.5 mm, 0.5 mm pitch, EP 1x3 mm (HD3SS3212 datasheet p20 outline, p21 land, p22 stencil: "
+           "EP paste 2x 0.95x1.31 at y=+-0.76, 83%)", "VQFN RKS0020A HD3SS3212", (-1.25, -2.25, 1.25, 2.25))
+    for i in range(8):
+        y = -1.75 + 0.5 * i
+        f.rect(str(2 + i), -1.15, y, 0.6, 0.25, r=0.05)
+        f.rect(str(19 - i), 1.15, y, 0.6, 0.25, r=0.05)
+    f.rect("1", -0.25, -2.15, 0.25, 0.6, r=0.05)
+    f.rect("20", 0.25, -2.15, 0.25, 0.6, r=0.05)
+    f.rect("10", -0.25, 2.15, 0.25, 0.6, r=0.05)
+    f.rect("11", 0.25, 2.15, 0.25, 0.6, r=0.05)
+    f.rect("21", 0, 0, 1.0, 3.0, layers=("F.Cu", "F.Mask"))
+    for y in (-0.76, 0.76):
+        f.rect("", 0, y, 0.95, 1.31, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    # TPD2S300 YFF0009: 9x 0.23 NSMD, 0.4 pitch (p35 land), stencil 0.25 square R0.05
+    f = FP("TI_YFF0009_DSBGA-9_1.36x1.36mm_Layout3x3_P0.4mm",
+           "TI YFF0009 DSBGA-9 1.36 mm, 3x3, 0.4 mm (TPD2S300 datasheet p34 outline, p35 land 0.23 NSMD, stencil 0.25 square)",
+           "DSBGA YFF0009 TPD2S300", (-0.68, -0.68, 0.68, 0.68))
+    for ri, r in enumerate("ABC"):
+        for c in range(3):
+            x, y = (c - 1) * 0.4, (ri - 1) * 0.4
+            f.ball(f"{r}{c + 1}", x, y, 0.23, 0.0, None)
+            f.pads[-1] = f.pads[-1].replace('(layers "F.Cu" "F.Mask" "F.Paste")', '(layers "F.Cu" "F.Mask")')
+            f.rect("", x, y, 0.25, 0.25, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    # MPM3860 QFN-24 4x6: recommended land p19 (ordinate values, drawing not to scale)
+    f = FP("MPS_MPM3860_QFN-24_4x6mm",
+           "MPS MPM3860 QFN-24 4x6 mm module (MPM3860 datasheet p19 recommended land; pin map p2-4). "
+           "Multi-pin lands: full copper on first pin, F.Cu-only tie pads for the others; paste 1:1",
+           "MPM3860 QFN-24 power module", (-2.0, -3.0, 2.0, 3.0))
+    for n, yc in zip(range(2, 7), (2.10, 1.65, 1.20, 0.75, 0.30)):
+        f.rect(str(n), -1.65, -yc, 1.30, 0.20)
+    for n, yc in zip(range(15, 20), (0.30, 0.75, 1.20, 1.65, 2.10)):
+        f.rect(str(n), 1.65, -yc, 1.30, 0.20)
+    f.rect("23", -0.275, -2.275, 0.25, 2.05)
+    f.rect("22", 0.275, -2.275, 0.25, 2.05)
+    f.poly("20", [(1.00, -3.30), (1.25, -3.30), (1.25, -2.80), (1.80, -2.80), (1.80, -2.65), (2.30, -2.65), (2.30, -2.45), (1.00, -2.45)])
+    f.rect("21", 1.125, -3.05, 0.15, 0.15, layers=("F.Cu",))
+    f.poly("1", [(-1.25, -3.30), (-1.00, -3.30), (-1.00, -2.70), (-1.25, -2.45), (-2.30, -2.45), (-2.30, -2.65),
+                 (-1.80, -2.65), (-1.80, -2.80), (-1.25, -2.80)])
+    f.rect("24", -1.125, -3.05, 0.15, 0.15, layers=("F.Cu",))
+    f.poly("7", [(-2.30, 0.20), (2.30, 0.20), (2.30, 0.40), (1.80, 0.40), (1.80, 0.95), (2.30, 0.95), (2.30, 1.15),
+                 (-2.30, 1.15), (-2.30, 0.95), (-1.80, 0.95), (-1.80, 0.40), (-2.30, 0.40)])
+    for n, x, y in (("8", -2.15, 1.05), ("13", 2.15, 1.05), ("14", 2.15, 0.30)):
+        f.rect(n, x, y, 0.15, 0.15, layers=("F.Cu",))
+    f.poly("9", [(-2.30, 2.05), (2.30, 2.05), (2.30, 2.25), (1.80, 2.25), (1.80, 2.80), (1.25, 2.80), (1.25, 3.30),
+                 (1.00, 3.30), (1.00, 2.80), (-1.00, 2.80), (-1.00, 3.30), (-1.25, 3.30), (-1.25, 2.80), (-1.80, 2.80),
+                 (-1.80, 2.25), (-2.30, 2.25)])
+    for n, x, y in (("10", -1.125, 3.05), ("11", 1.125, 3.05), ("12", 2.15, 2.15)):
+        f.rect(n, x, y, 0.15, 0.15, layers=("F.Cu",))
+    f.emit()
+
+    f = FP("LED_SK6805-1515_1.5x1.5mm",
+           "Normand SK6805-1515 1.5x1.5 mm addressable LED (SPC/EC15 Rev 02 p3 welding plate: 0.5 pads, 0.4 gap). "
+           "Top view as p3 outline: 4 GND top-left, 3 DOUT top-right, 1 DIN bottom-left, 2 VDD bottom-right",
+           "LED SK6805 EC15 1515", (-0.75, -0.75, 0.75, 0.75), pin1="bl")
+    for n, x, y in (("4", -0.45, -0.45), ("3", 0.45, -0.45), ("1", -0.45, 0.45), ("2", 0.45, 0.45)):
+        f.rect(n, x, y, 0.5, 0.5)
+    f.emit()
+
+    f = FP("OCXO_ROM1490X_14.2x9.2mm",
+           "ROM1490X SMD OCXO 14.2x9.2 mm, 6-pad (OCXO-ROM1490X datasheet p7 pad layout: 1.6 wide, 2.54 pitch, rows +-3.75; "
+           "pad 1 2.25 tall)", "OCXO ROM1490X", (-7.1, -4.6, 7.1, 4.6), pin1="bl")
+    for n, x in (("1", -2.54), ("2", 0.0), ("3", 2.54)):
+        if n == "1":
+            f.rect(n, x, 3.525, 1.6, 2.25)
+        else:
+            f.rect(n, x, 3.75, 1.6, 1.8)
+    for n, x in (("6", -2.54), ("5", 0.0), ("4", 2.54)):
+        f.rect(n, x, -3.75, 1.6, 1.8)
+    f.emit()
+
+    f = FP("Oscillator_Crystek_CVHD-950_14.2x9.14mm",
+           "Crystek CVHD-950 VCXO 14.2x9.14 mm, 4-pad, 5.3 mm max (Rev Z p3 suggested pad layout: "
+           "1.27x2.28, 5.08 x 7.11 centre-to-centre)",
+           "VCXO Crystek CVHD-950 9x14", (-7.1, -4.57, 7.1, 4.57), pin1="bl")
+    for n, x, y in (("1", -2.54, 3.555), ("2", 2.54, 3.555), ("3", 2.54, -3.555), ("4", -2.54, -3.555)):
+        f.rect(n, x, y, 1.27, 2.28)
+    f.emit()
+
+    f = FP("Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm",
+           "Microchip VCC1 LDFN-4 7.0x5.0 mm (DS20007124A p13 recommended soldering pad layout: 1.8x2.0, 5.08 x 4.0)",
+           "oscillator VCC1 LDFN 7050", (-3.5, -2.5, 3.5, 2.5), pin1="bl")
+    for n, x, y in (("1", -2.54, 2.0), ("2", 2.54, 2.0), ("3", 2.54, -2.0), ("4", -2.54, -2.0)):
+        f.rect(n, x, y, 1.8, 2.0)
+    f.emit()
+
+    f = FP("SW_DIP_SPSTx04_Nidec_CVS-04TB_5.0x6.1mm_P1.0mm",
+           "Nidec CVS-04TB 1 mm pitch SMT slide DIP switch, 4 positions, 1.45 mm high (Nidec CVS catalogue p3 "
+           "recommended pads: 0.5x1.2, pitch 1.0, 4.7 between rows; earth terminals 0.7x0.7, 4.2 / 3.6 inner gaps). "
+           "Switch n = pins n and 9-n, ON towards pins 5-8. MP = metal cover earth terminals",
+           "DIP switch slide CVS-04TB 1mm", (-2.5, -3.05, 2.5, 3.05), pin1="bl")
+    for i in range(4):
+        x = -1.5 + 1.0 * i
+        f.rect(str(1 + i), x, 2.95, 0.5, 1.2)
+        f.rect(str(8 - i), x, -2.95, 0.5, 1.2)
+    for x in (-2.45, 2.45):
+        for y in (-2.15, 2.15):
+            f.rect("MP", x, y, 0.7, 0.7)
+    f.emit()
+
+    gppo_jhd12()
+    ut12113_1240h()
+
+    f = FP("Battery_ML414H_IV01E",
+           "Seiko ML414H with IV01E solder tabs, cell 4.8 mm (ML414H datasheet p13 land, relative to cell centre)",
+           "battery coin ML414H IV01E", (-2.4, -2.4, 2.4, 2.4), pin1="tr")
+    f.poly("1", [(0.3, -2.7), (2.7, -2.7), (2.7, -0.3)])
+    f.rect("2", 0.65, 1.85, 4.1, 1.7)
+    f.emit()
+
+    f = FP("Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm",
+           "Samtec FTSH-105-01-x-DV-K 2x5 1.27 mm SMT header (FTSH-1xx-DV footprint Rev H Fig 1: pads 0.74x2.79, "
+           "outer extent 6.86). Fab outline is nominal, not from the drawing",
+           "Samtec FTSH 1.27mm 2x5 SWD JTAG", (-1.715, -3.175, 1.715, 3.175))
+    for i in range(5):
+        y = -2.54 + 1.27 * i
+        f.rect(str(2 * i + 1), -2.035, y, 2.79, 0.74)
+        f.rect(str(2 * i + 2), 2.035, y, 2.79, 0.74)
+    f.emit()
+    return rep
+
+
+# --------------------------------------------------------------------------- main
+
+def main():
+    syms = all_symbols()
+    with open(SYM_OUT, "w", encoding="utf-8", newline="\n") as f:
+        f.write('(kicad_symbol_lib\n\t(version 20251024)\n\t(generator "pascal_gen")\n\t(generator_version "10.0")\n')
+        for s in syms:
+            f.write(sym_text(s) + "\n")
+        f.write(")\n")
+    for s in syms:
+        print(f"sym {s['name']:<22} units {len(s['units']):>2} pins {pin_count(s)}")
+    rep = footprints()
+    print("bga balls", rep)
+    print("footprints", len([x for x in os.listdir(FP_OUT) if x.endswith('.kicad_mod')]))
+
+
+if __name__ == "__main__":
+    main()

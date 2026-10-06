@@ -1,5 +1,7 @@
 # 原理图开工就绪度（2026-09-24）
 
+> **已被 [`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md) 取代。** 本页保留作历史；其中 5V_RF / 5V_CLK、`TPS82085` ×5、`NCV59748` ×N 等已过时。
+
 对照：`handheld-terminal-min-system.md` §11/§13、`bom-audit-2026-09-23.md`、`current-bom-min-system-map.md`、`power-architecture-2026-09-22.md`、各选型文档、`hardware/kicad/` 状态。
 
 ## 总结论

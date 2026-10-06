@@ -1,0 +1,5 @@
+number,name,type,side
+2,VDD,power_in,L
+1,DIN,input,L
+4,GND,power_in,L
+3,DOUT,output,R

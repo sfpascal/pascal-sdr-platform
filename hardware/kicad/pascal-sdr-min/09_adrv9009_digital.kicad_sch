@@ -1,0 +1,26 @@
+(kicad_sch
+	(version 20250610)
+	(generator "eeschema")
+	(generator_version "9.99")
+	(uuid "27511dc8-cdf9-4b45-befd-5cedaadd7efa")
+	(paper "A3")
+	(title_block
+		(title "09 ADRV9009 digital: SPI, GPIO, SYSREF, SERDES")
+		(date "2026-10-01")
+		(rev "A0")
+		(company "Pascal SDR")
+	)
+	(lib_symbols)
+	(text "09 ADRV9009 digital: SPI, GPIO, SYSREF, SERDES - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+		(exclude_from_sim no)
+		(at 20.32 25.4 0)
+		(effects
+			(font
+				(size 2.54 2.54)
+			)
+			(justify left bottom)
+		)
+		(uuid "fec4dd03-ab77-4927-a4bf-985c95c384b4")
+	)
+	(embedded_fonts no)
+)

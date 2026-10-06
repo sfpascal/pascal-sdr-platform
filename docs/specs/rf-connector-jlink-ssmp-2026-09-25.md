@@ -5,6 +5,10 @@
 > [JL-SMP-JHD01B-L](https://www.jlink-system.com/goods/2892981)（半擒纵）  
 > 图纸入库：[`docs/datasheet/JL-SSMP-JHD02B/`](../datasheet/JL-SSMP-JHD02B/) 、[`docs/datasheet/JL-SMP-JHD01B-L/`](../datasheet/JL-SMP-JHD01B-L/)（对照用，不装）。
 
+> **2026-10-05 改锁**：板端 8 口主料改为 Gwave **`GPPO-JHD12`**，本页的 `JL-SSMP-JHD02B` 降为同外形第二货源（同一封装）。理由与封装见 [`rf-connector-gppo-jhd-eval-2026-10-05.md`](rf-connector-gppo-jhd-eval-2026-10-05.md)。下文“锁 / 冻结 JHD02B”均以此为准。
+>
+> **2026-10-05 更正**：`JL-SSMP-JHD02B` 不是“板边表贴”，是**板边开槽嵌入式**（槽 3.2 × 4.2，槽壁为焊接区）；下表“壳体高 4.2”实为槽深，本体高约 3。Gwave `GPPO-JHD12` 与它同外形，评估见 [`rf-connector-gppo-jhd-eval-2026-10-05.md`](rf-connector-gppo-jhd-eval-2026-10-05.md)。
+
 **这两款不是「全擒纵 vs 半擒纵」的同族二选一。** 接口外径不同，跳线不互通，焊盘不是 drop-in。
 
 ---
@@ -82,8 +86,8 @@
 
 | 项 | 状态 |
 |---|---|
-| 板端 MPN | **冻结 `JL-SSMP-JHD02B` ×8** |
+| 板端 MPN | ~~冻结 `JL-SSMP-JHD02B` ×8~~ **2026-10-05 改锁 `GPPO-JHD12` ×8**；JHD02B 为第二货源 |
 | `JL-SMP-JHD01B-L` | **不冻**；不作板端、不作混装 |
-| 封装 | 可建库（描官网图） |
-| 跳线 MPN | **USER_REVIEW** |
+| 封装 | **已建** `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm`（JHD12 / JHD02B 共用） |
+| 跳线 MPN | **不阻塞**（2026-10-05）：用现有 SSMP / GPPO → SMA 转接线，型号暂不锁 |
 | 壳体口坐标 | 布局仍 BLOCKED（与座型号无关） |

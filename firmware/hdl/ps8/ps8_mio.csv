@@ -1,0 +1,79 @@
+mio,bank,peripheral,signal,pull
+0,500,Quad SPI Flash,sclk_out,pullup
+1,500,Quad SPI Flash,miso_mo1,pullup
+2,500,Quad SPI Flash,mo2,pullup
+3,500,Quad SPI Flash,mo3,pullup
+4,500,Quad SPI Flash,mosi_mi0,pullup
+5,500,Quad SPI Flash,n_ss_out,pullup
+6,500,Feedback Clk,clk_for_lpbk,pullup
+7,500,Quad SPI Flash,n_ss_out_upper,pullup
+8,500,Quad SPI Flash,mo_upper[0],pullup
+9,500,Quad SPI Flash,mo_upper[1],pullup
+10,500,Quad SPI Flash,mo_upper[2],pullup
+11,500,Quad SPI Flash,mo_upper[3],pullup
+12,500,Quad SPI Flash,sclk_out_upper,pullup
+13,500,GPIO0 MIO,gpio0[13],pullup
+14,500,I2C 0,scl_out,pullup
+15,500,I2C 0,sda_out,pullup
+16,500,GPIO0 MIO,gpio0[16],pullup
+17,500,GPIO0 MIO,gpio0[17],pullup
+18,500,UART 0,rxd,pullup
+19,500,UART 0,txd,pullup
+20,500,UART 1,txd,pullup
+21,500,UART 1,rxd,pullup
+22,500,GPIO0 MIO,gpio0[22],pulldown
+23,500,GPIO0 MIO,gpio0[23],pullup
+24,500,GPIO0 MIO,gpio0[24],pullup
+25,500,GPIO0 MIO,gpio0[25],pullup
+26,501,GPIO1 MIO,gpio1[26],pullup
+27,501,GPIO1 MIO,gpio1[27],pullup
+28,501,GPIO1 MIO,gpio1[28],pullup
+29,501,GPIO1 MIO,gpio1[29],pullup
+30,501,GPIO1 MIO,gpio1[30],pullup
+31,501,PCIE,reset_n,pulldown
+32,501,GPIO1 MIO,gpio1[32],pullup
+33,501,GPIO1 MIO,gpio1[33],pullup
+34,501,GPIO1 MIO,gpio1[34],pullup
+35,501,GPIO1 MIO,gpio1[35],pullup
+36,501,GPIO1 MIO,gpio1[36],pullup
+37,501,GPIO1 MIO,gpio1[37],pullup
+38,501,USB0 Reset,reset,pulldown
+39,501,SD 1,sdio1_data_out[4],pulldown
+40,501,SD 1,sdio1_data_out[5],pullup
+41,501,SD 1,sdio1_data_out[6],pullup
+42,501,SD 1,sdio1_data_out[7],pullup
+43,501,SD 1,sdio1_bus_pow,pulldown
+44,501,SD 1,sdio1_wp,pullup
+45,501,SD 1,sdio1_cd_n,pullup
+46,501,SD 1,sdio1_data_out[0],pullup
+47,501,SD 1,sdio1_data_out[1],pullup
+48,501,SD 1,sdio1_data_out[2],pullup
+49,501,SD 1,sdio1_data_out[3],pullup
+50,501,SD 1,sdio1_cmd_out,pullup
+51,501,SD 1,sdio1_clk_out,pullup
+52,502,USB 0,ulpi_clk_in,pullup
+53,502,USB 0,ulpi_dir,pullup
+54,502,USB 0,ulpi_tx_data[2],pullup
+55,502,USB 0,ulpi_nxt,pullup
+56,502,USB 0,ulpi_tx_data[0],pullup
+57,502,USB 0,ulpi_tx_data[1],pullup
+58,502,USB 0,ulpi_stp,pullup
+59,502,USB 0,ulpi_tx_data[3],pullup
+60,502,USB 0,ulpi_tx_data[4],pullup
+61,502,USB 0,ulpi_tx_data[5],pullup
+62,502,USB 0,ulpi_tx_data[6],pullup
+63,502,USB 0,ulpi_tx_data[7],pullup
+64,502,GPIO2 MIO,gpio2[64],pullup
+65,502,GPIO2 MIO,gpio2[65],pullup
+66,502,GPIO2 MIO,gpio2[66],pullup
+67,502,GPIO2 MIO,gpio2[67],pullup
+68,502,GPIO2 MIO,gpio2[68],pullup
+69,502,GPIO2 MIO,gpio2[69],pullup
+70,502,GPIO2 MIO,gpio2[70],pullup
+71,502,GPIO2 MIO,gpio2[71],pullup
+72,502,GPIO2 MIO,gpio2[72],pullup
+73,502,GPIO2 MIO,gpio2[73],pullup
+74,502,GPIO2 MIO,gpio2[74],pullup
+75,502,GPIO2 MIO,gpio2[75],pullup
+76,502,GPIO2 MIO,gpio2[76],pullup
+77,502,GPIO2 MIO,gpio2[77],pullup

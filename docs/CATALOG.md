@@ -68,7 +68,10 @@ enclosure/README.md
 | [adrv9009-full-duplex-200mhz-mpsoc.md](specs/adrv9009-full-duplex-200mhz-mpsoc.md) | 冻结        | 200 MHz 双工对 GTH/MPSoC 的约束                    |
 | [design-review-2026-09-22.md](specs/design-review-2026-09-22.md)                   | 评审记录      | A/B/C 级问题；后续电源/NOR 已在别页闭合                    |
 | [schematic-readiness-2026-09-24.md](specs/schematic-readiness-2026-09-24.md)       | **开工门**   | 器件分档；全面开画仍 BLOCKED                           |
-| [power-budget-2026-09-25.md](specs/power-budget-2026-09-25.md)                     | **电流预算** | 各轨最坏电流 + 效率 → SW1–4 占用、LP87524 分配、NCV59748 ×6、预轨 2.1/3.6 V、M.2 独立 3.3 V、PS_MGTRAVTT 1.8 V 更正、三档功率 |
+| [power-budget-2026-09-25.md](specs/power-budget-2026-09-25.md)                     | **电流预算** | 各轨最坏电流 + 效率 → SW1–4 占用、核电分配（10-01 改 MPM3860 + TPS82085 ×7）、NCV59748 ×6、预轨 2.1/3.6 V、M.2 独立 3.3 V、PS_MGTRAVTT 1.8 V 更正、三档功率 |
+| [schematic-readiness-2026-10-01.md](specs/schematic-readiness-2026-10-01.md) | **就绪度** | 取代 09-24 版：P0（引脚规划、上电时序；LP87524 OTP 已闭合）+ 小器件 / 连接器缺口 + 每页就绪度 |
+| [kicad-library-readiness-2026-10-01.md](specs/kicad-library-readiness-2026-10-01.md) | **库就绪度** | 符号 / 封装逐颗核对：现成 14、缺符号 13、须改 10、全自建 11；TPS65400 / AD9545 / TPD2S300 默认封装与手册冲突。**§8：项目库 `pascal` 已脚本生成**（25 符号 / 16 封装，kicad-cli + ERC 冒烟通过）；ADRV9009 焊盘按评估板 Ø0.3556；PS_REF_CLK 改 `VCC1-H3D-33M3333000`；只剩 Type-C 座 / SSMP 封装须向厂家要 |
+| [mpsoc-core-power-2026-10-01.md](specs/mpsoc-core-power-2026-10-01.md) | **核电改定** | 撤 `LP87524-Q1`（无 0.85 V OTP 变体）；`MPM3860GQW-Z` + `TPS82085` ×3，同 TE0820 |
 | [amoled-power-sgm3833-2026-09-25.md](specs/amoled-power-sgm3833-2026-09-25.md) | **屏电源**   | `SGM3833` ELVDD/ELVSS（SWIRE）：QT18 参考电路转录 + 本板改法（3.3 V 输入、IOVCC 1.8 V）；B 版（NRND 锁货）；屏接口改 QSPI、33P FPC 直连 |
 | [design-review-2026-09-25.md](specs/design-review-2026-09-25.md)                   | **复盘**     | 文档漂移 A/B 类 + 电气边界 C1–C8（GTH 40-bit、XOA 幅度、OCXO LDO 热、TPS62916 15 V→1.3 V）+ 原理图前 10 步 |
 | [si-free-tools-2026-09-24.md](specs/si-free-tools-2026-09-24.md)                   | 工具对照      | 免费 SI：PyBERT/Qucs/FEMM/Saturn/Sonnet Lite    |
@@ -82,21 +85,29 @@ enclosure/README.md
 | 文档                                                                         | 状态   | 一句话                                   |
 | -------------------------------------------------------------------------- | ---- | ------------------------------------- |
 | [power-architecture-2026-09-22.md](specs/power-architecture-2026-09-22.md) | 定案稿  | 9–15 V PD、双口保护 ×2、两级三域、**ADS7953 ×1** |
-| [rf-clk-buck-vcxo-2026-09-24.md](specs/rf-clk-buck-vcxo-2026-09-24.md) | 已锁 | `TPS62913`×2 + `TPS62916`（可获取）+ A0145 原方案 |
+| [rf-clk-buck-vcxo-2026-09-24.md](specs/rf-clk-buck-vcxo-2026-09-24.md) | 已锁 | `TPS62913`×2 + `TPS62916`（可获取）；VCXO 10-06 改 `CVHD-950X-122.880` |
 | [mpsoc-te0820-tps82085-2026-09-24.md](specs/mpsoc-te0820-tps82085-2026-09-24.md) | 已锁 | MPSoC 点负载 `TPS82085SILR` ×5（含 MGTAVCC） |
 | [usb-ulpi-ss-protect-2026-09-24.md](specs/usb-ulpi-ss-protect-2026-09-24.md) | 已锁 | `USB3320C` 评估 + C1 SS 保护栈 |
 | [rtc-rv3028-2026-09-24.md](specs/rtc-rv3028-2026-09-24.md) | 已锁 | `RV-3028-C7` + `ML414H IV01E` |
 | [pwr-stm6601-tps25947-2026-09-24.md](specs/pwr-stm6601-tps25947-2026-09-24.md) | 已锁 | `STM6601AQ2B` + `TPS259474L` + `TPS70933` |
 | [gtr-refclk-9fgv0241-2026-09-24.md](specs/gtr-refclk-9fgv0241-2026-09-24.md) | 已锁 | USB3+PCIe 共 100 MHz，`9FGV0241AKILFT` |
-| [tps65400-mpsoc-feasibility-2026-09-24.md](specs/tps65400-mpsoc-feasibility-2026-09-24.md) | 可行 | `TPS65400Q` 只做数字第一级，不撤 LP87524 |
+| [tps65400-mpsoc-feasibility-2026-09-24.md](specs/tps65400-mpsoc-feasibility-2026-09-24.md) | 可行 | `TPS65400Q` 只做数字第一级（核电 10-01 改 MPM3860 + TPS82085） |
 | [rf-balun-tcm1-83x-2026-09-24.md](specs/rf-balun-tcm1-83x-2026-09-24.md) | 已锁 | 全频谱 `TCM1-83X+` ×6 焊盘 |
 | [port-tvs-2026-09-24.md](specs/port-tvs-2026-09-24.md) | 已锁 | Type-C 口级：`TVS2200` + `TPD2S300` + `TPD2E2U06` |
-| [typec-foxconn-ut12113-2026-09-24.md](specs/typec-foxconn-ut12113-2026-09-24.md) | 已锁 | Type-C 座 `UT12113-1240H-7H` ×2（有客户图） |
+| [typec-foxconn-ut12113-2026-09-24.md](specs/typec-foxconn-ut12113-2026-09-24.md) | 已锁 | Type-C 座 `UT12113-1240H-7H` ×2（有客户图）；10-05 封装已建并确认（§6） |
 | [ocxo-rom1490x-2026-09-24.md](specs/ocxo-rom1490x-2026-09-24.md) | 电气已锁 | `ROM1490X` @ 38.88 / 3.3 V CMOS / 6.5 mm；厂码询 Rakon |
+| [vcxo-taitien-vtem-2026-10-06.md](specs/vcxo-taitien-vtem-2026-10-06.md) | 作废 | ~~Taitien `VTEMALJANF-122.880000`（10-06 上午锁）~~，当日下午改 `CVHD-950X-122.880`；`VTEMDLJANF` 第 5 位查不到 |
+| [vcxo-crystek-cdi-2026-10-06.md](specs/vcxo-crystek-cdi-2026-10-06.md) | 已锁 | CDI 页面无 Crystek；**10-06 改锁 Crystek `CVHD-950X-122.880`**（相噪达标、Digi-Key 现货，库已改）；备选 `VLEUWLJTNF-122.880000` / `CVPD-922X-122.880` |
+| [boot-mode-bank503-2026-10-06.md](specs/boot-mode-bank503-2026-10-06.md) | 已锁 | 拨码 Nidec **`CVS-04TB`**；JTAG / QSPI32 / SD1-LS（需电平转换器）/ USB0；bank 503 = 1.8 V |
+| [unlocked-items-audit-2026-10-07.md](specs/unlocked-items-audit-2026-10-07.md) | 审计 | 全板未锁定项总表（设计输入 / 小器件 / 连接器 / 订货 / 用户决策） |
+| [ps-mio-plan-2026-10-07.md](specs/ps-mio-plan-2026-10-07.md) | Vivado 验证 | MIO 逐脚（QSPI / SD1 / USB0 / UART / I²C / 按键 / 掉电握手 / PERST#）+ bank 503 按键拨码 + GTR lane |
+| [pl-bank-plan-2026-10-07.md](specs/pl-bank-plan-2026-10-07.md) | 锁定 | HD bank 3.3 V / HP 1.8 V；PL 各 bank 归属（65 = 9009/AD9528，64 = 屏/IMU，66 + 45 = DF40，44 = 板载 3.3 V） |
+| [sd-levelshift-gbe-2026-10-06.md](specs/sd-levelshift-gbe-2026-10-06.md) | 已锁 | TF 电平转换 **`NXS0506GU`** + VCCB 选择器 `TPS2116DRLR` + 卡电源开关 `TPS22918DBVR`（后两颗推荐）；MIO39 = sel（1 = 1.8 V）、MIO43 = bus_pow；扩展板网口 **EMIO + PL RGMII**，回收 14 根 MIO |
 | [enclosure-rf-ports-eval-2026-09-24.md](specs/enclosure-rf-ports-eval-2026-09-24.md) | 评法 | 壳体 8 口草图如何过布局门 |
-| [rf-connector-jlink-ssmp-2026-09-25.md](specs/rf-connector-jlink-ssmp-2026-09-25.md) | 已锁 | 板端 `JL-SSMP-JHD02B` ×8；否决 SMP |
+| [rf-connector-jlink-ssmp-2026-09-25.md](specs/rf-connector-jlink-ssmp-2026-09-25.md) | 被取代 | 板端 `JL-SSMP-JHD02B` ×8（10-05 降为第二货源）；否决 SMP |
+| [rf-connector-gppo-jhd-eval-2026-10-05.md](specs/rf-connector-gppo-jhd-eval-2026-10-05.md) | 已锁 | Gwave GPPO-JHD10/12/20R 三选一：**锁 JHD12 ×8**（= JHD02B 外形，JHD02B 作第二货源）；封装已建；三款与 JHD02B 都要板边开槽 |
 | [rf-edge-sma-square-layout-2026-09-25.md](specs/rf-edge-sma-square-layout-2026-09-25.md) | 关闭 | 直拧 SMA 评估（已否） |
-| [rf-ssmp-edge-assignment-2026-09-25.md](specs/rf-ssmp-edge-assignment-2026-09-25.md) | 已锁 | 8×SSMP；射频短边 7 口 + 人机边铷钟；近正方形 |
+| [rf-ssmp-edge-assignment-2026-09-25.md](specs/rf-ssmp-edge-assignment-2026-09-25.md) | 已锁 | 8 口（10-05 起为 GPPO-JHD12）；射频短边 7 口 + 人机边铷钟；近正方形 |
 | [current-bom-min-system-map.md](specs/current-bom-min-system-map.md)       | 活    | 库存采用/实验室/禁用/外购                        |
 | [bom-audit-2026-09-23.md](specs/bom-audit-2026-09-23.md)                   | 活    | 已锁 MPN、缺口、风险、处置顺序                     |
 | [adrv9009-silk-verify.md](specs/adrv9009-silk-verify.md)                   | ✅ 闭合 | 库存 **ADRV9009BBCZ**                   |
@@ -176,7 +187,19 @@ enclosure/README.md
 | [TCM1-63AX/](datasheet/TCM1-63AX/)     | 同封装 6 GHz 备选巴伦                                                                                |
 | [USB-TYPE-C/](datasheet/USB-TYPE-C/)   | Type-C 座 `UT12113-1240H-7H` 客户图                                                                  |
 | [ROM1490X/](datasheet/ROM1490X/)       | AD9545 系统时钟 OCXO，Issue D                                                                        |
-| [JL-SSMP-JHD02B/](datasheet/JL-SSMP-JHD02B/) | 板端 SSMP 全擒纵（本板锁） |
+| [VCC1/](datasheet/VCC1/)               | PS_REF_CLK 振荡器规格书 + Microchip PCN（料号证据）                                                    |
+| [VTEM/](datasheet/VTEM/)               | Taitien VT-M 型倍频 VCXO 规格书 + VCXO 编码规则（评估用，未采用）                                       |
+| [Taitien-OY/](datasheet/Taitien-OY/)   | Taitien OY 型固定频率 XO（不是 VCXO，仅对照）                                                          |
+| [Crystek-VCXO/](datasheet/Crystek-VCXO/) | Crystek VCXO：CVHD-950（**本板 VCXO，10-06 锁 `CVHD-950X-122.880`**）、CVPD-922、CVHD-037X 等 |
+| [Taitien-VL/](datasheet/Taitien-VL/)   | Taitien VL 系列 14×9 低相噪 VCXO（VLEU / VLCU）                                                        |
+| [SK6805-1515/](datasheet/SK6805-1515/) | 状态灯 `SK6805-1515`（BOM 写 SK6812 1515）                                                            |
+| [GDH04S04/](datasheet/GDH04S04/)       | TE GDH 拨码目录页（10-06 起不用，改 CVS-04TB）                                                          |
+| [CVS-04TB/](datasheet/CVS-04TB/)       | `PS_MODE` 拨码 Nidec CVS 系列目录（含推荐焊盘，10-06 锁 `CVS-04TB`）                                     |
+| [NXS0506/](datasheet/NXS0506/)         | Nexperia SD 3.0 电平转换器（TF 卡，10-06 锁 `NXS0506GU`）                                               |
+| [TPS2116/](datasheet/TPS2116/)         | TI 电源多路器（TF VCCB 3.3/1.8 V 切换）                                                                  |
+| [TPS22918/](datasheet/TPS22918/)       | TI 负载开关（TF 卡 VDD 可断电）                                                                          |
+| [DM3AT/](datasheet/DM3AT/)             | Hirose microSD 卡座 2D 图纸（10-06 锁 `DM3AT-SF-PEJM5`，官方封装已核对）                                 |
+| [JL-SSMP-JHD02B/](datasheet/JL-SSMP-JHD02B/) | 板端 SSMP 全擒纵（第二货源，与 GPPO-JHD12 同外形） |
 | [JL-SMP-JHD01B-L/](datasheet/JL-SMP-JHD01B-L/) | 对照 SMP，不装 |
 | 根目录 PDF                                | ADI 应用笔记（相控阵、DPD、相位噪声、开关等）                                                                      |
 | `MT53D512M32D2DS053AUTD-datasheet.pdf` | LPDDR4 D9WRW 手册                                                                                 |
@@ -224,6 +247,7 @@ enclosure/README.md
 | [imports/amd-docs/](../hardware/imports/amd-docs/)                                         | ZCU102/104 用户手册镜像；Allegro 因出口合规未下到          |
 | [imports/mpsoc-open-hardware/](../hardware/imports/mpsoc-open-hardware/)                   | 开源 MPSoC 板                                  |
 | [firmware/README.md](../firmware/README.md) / [NO-OS.md](../firmware/NO-OS.md)             | 固件树、Talise/no-OS                            |
+| [firmware/hdl/ps8/README.md](../firmware/hdl/ps8/README.md) | PS8 配置脚本（Vivado 2025.2 已验证）、BD 重建 tcl、MIO 树导出、LPDDR4-2133 时钟设定 |
 | [enclosure/README.md](../enclosure/README.md)                                              | SolidWorks；壳体射频口草图仍缺                        |
 
 
@@ -289,6 +313,22 @@ enclosure/README.md
 ### 2026-09-24
 
 `1-micron-ibis-verify` · `2-lpddr4-sim-readiness` · `3-lpddr4-corner-sim` · `4-schematic-readiness` · `5-adrv9009-silk-checklist` · `6-adrv9009-silk-closed` · `7-dual-port-protection-x2` · `8-ads7953-x1` · `9-docs-catalog` · `10-si-free-tools` · `11-rf-clk-buck-vcxo` · `12-tps62916-available` · `13-mpsoc-tps82085` · `14-usb-ulpi-ss` · `15-rw320-nor` · `16-lock-rw320` · `17-lock-rv3028` · `18-lock-stm6601` · `19-tps70933-gtr-clk-tps65400` · `20-lock-balun-tcm1-83x`
+
+### 2026-10-01
+
+`schematic-readiness` · `2-core-power-kicad` · `3-kicad-library-audit` · `4-kicad-project-library` · `5-vcc1-adrv-land-sk6805`
+
+### 2026-10-05
+
+`gppo-jhd-eval` · `2-lock-gppo-jhd12` · `3-rf-closed-typec-footprint` · `4-vcxo-oy-check`
+
+### 2026-10-06
+
+`vcxo-taitien-vtem` · `2-lock-vtem` · `3-vcxo-crystek-cdi` · `4-lock-cvhd950` · `5-boot-mode-bank503` · `6-vcxo-pinout-vctrl` · `7-refa-30m72-check` · `8-vcxo-pull-range` · `9-sd-levelshift-gbe` · `10-sd-power-mio` · `11-lock-tf-dm3at` · `12-keys-confirm`
+
+### 2026-10-07
+
+`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config`
 
 ---
 

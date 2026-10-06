@@ -1,0 +1,13 @@
+number,name,type,side
+1,IN,power_in,L
+2,IN,power_in,L
+4,BIAS,power_in,L
+5,EN,input,L
+-,,,L
+6,GND,power_in,L
+11,GND,power_in,L
+9,OUT,power_out,R
+10,OUT,power_out,R
+8,FB,input,R
+7,SS,passive,R
+3,PG,open_collector,R

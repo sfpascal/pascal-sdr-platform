@@ -1,0 +1,7 @@
+number,name,type,side
+3,PRI_DOT,passive,L
+2,PRI,passive,L
+5,SEC_DOT,passive,R
+4,SEC,passive,R
+1,NU,no_connect,R
+6,NU,no_connect,R

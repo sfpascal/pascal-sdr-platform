@@ -1,0 +1,6 @@
+number,name,type,side
+1,IN,power_in,L
+3,EN,input,L
+2,GND,power_in,L
+5,OUT,power_out,R
+4,NC,no_connect,R

@@ -55,8 +55,10 @@ AD9250 是 ADC，见 [`ad9528-vs-ad9250.md`](ad9528-vs-ad9250.md)。
 手持终端方案在 AD9528 **之前**加一级 **AD9545**，与本文上表「可放在 AD9528 参考入口之前」的判断一致：
 
 ```
-GNSS 1 PPS / 外部铷钟 10 MHz → AD9545（DPLL 窄环 + holdover）→ 10 MHz → AD9528 REFA → PLL1 → 122.88 MHz VCXO
+GNSS 1 PPS / 外部铷钟 10 MHz → AD9545（DPLL 窄环 + holdover）→ 30.72 MHz → AD9528 REFA → PLL1 → 122.88 MHz VCXO
 ```
+
+（2026-10-06：AD9545 → AD9528 由 10 MHz 改 30.72 MHz。AD9528 PLL1 N1 最大 1023，10 MHz 锁 122.88 MHz 需 N1 = 1536；30.72 MHz 与 ADI no-OS ADRV9009 默认配置 `refa_r_div = 1`、`pll1_feedback_div = 4` 一致。见 [`vcxo-crystek-cdi-2026-10-06.md`](vcxo-crystek-cdi-2026-10-06.md) §5.3。）
 
 - AD9545 的参考输入**能直接吃 1 PPS**，这是加它的主要理由；AD9528 的 PLL1 参考频率下限吃不了 1 Hz。
 - 两级分工不可合并：AD9545 管**长期频率准确度与 holdover**，AD9528 管**低相噪与 JESD SYSREF**。AD9545 仍然**不能替代 SYSREF 发生器**。

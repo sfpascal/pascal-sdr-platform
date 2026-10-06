@@ -1,5 +1,7 @@
 # 电源架构：PD 智能协商 + 分区供电 + 全轨监测（2026-09-22 定案稿）
 
+> **2026-10-01 更正：核电 `LP87524-Q1` 已撤**（所有 OTP 变体默认电压都不是 0.85 V），改为 `MPM3860GQW-Z`（VCCINT）+ `TPS82085` ×3（PSINTFP / PSINTLP / VCCINT_IO+BRAM），见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)。下文凡写 `LP87524` 处按此替换；5 V 中间轨的结论不变（新器件 VIN 同样 ≤ 7 V / 6 V）。
+
 本页回应 [`design-review-2026-09-22.md`](design-review-2026-09-22.md) 的 **A1 / A2**，并落实用户指定的器件族。替代 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §5 的单一 12 V 方案；框架 [`minimum-system-hardware-framework.md`](minimum-system-hardware-framework.md) §7 / §7.1 仍为拓扑与 9009 子轨依据。
 
 ---

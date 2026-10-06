@@ -1,0 +1,12 @@
+number,name,type,side
+5,IN,power_in,L
+1,EN/UVLO,input,L
+2,OVLO,input,L
+-,,,L
+8,GND,power_in,L
+6,OUT,power_out,R
+3,PG,open_collector,R
+4,PGTH,input,R
+7,DVDT,passive,R
+9,ILM,passive,R
+10,ITIMER,passive,R

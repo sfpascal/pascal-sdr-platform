@@ -1,0 +1,7 @@
+number,name,type,side
+6,VCC,power_in,L
+3,GND,power_in,L
+4,FOUT,output,R
+5,NC,no_connect,R
+1,DNC,no_connect,R
+2,DNC,no_connect,R

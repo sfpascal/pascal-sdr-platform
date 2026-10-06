@@ -1,0 +1,10 @@
+number,name,type,side
+C2,VPWR,power_in,L
+A2,VBIAS,passive,L
+B1,CC1,passive,L
+B3,CC2,passive,L
+C1,FLT,open_collector,L
+B2,GND,power_in,L
+A1,C_CC1,passive,R
+A3,C_CC2,passive,R
+C3,VM,passive,R

@@ -6,7 +6,7 @@
 >
 > 上一版（2026-09-16/17）是按旧的「`XAZU3TEG-SFVD784` + 12 V 桶座 + 有网口 + `ADP5056`/`LTM` 电源链」抽料的，与 09-20~23 的定案冲突 7 处，**已作废**。差异清单见 §7。
 >
-> **本版基线**：`XAZU4EV-1SFVC784Q` / 4 GTH(2TX+2RX) / 1×D9WRW / 10 层 / **双 Type-C PD 9–15 V** / 无网口 / `TPS65400-Q1`+`LP87524-Q1`+`NCV59748` 电源链。见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §13 已决表与 [`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)。
+> **本版基线**：`XAZU4EV-1SFVC784Q` / 4 GTH(2TX+2RX) / 1×D9WRW / 10 层 / **双 Type-C PD 9–15 V** / 无网口 / `TPS65400-Q1`+`MPM3860`+`TPS82085`+`NCV59748` 电源链（`LP87524-Q1` 10-01 撤）。见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §13 已决表与 [`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)。
 
 ## 怎么用
 
@@ -29,7 +29,7 @@
 | C1-0043 | `TYPE-C 母头标准插件座` | 20 | 双 Type-C 需 2 个；此批可做打样与夹具 |
 | C1-0093 | `MPU-6500`（QFN-24，丝印 MP65，六轴） | 4 | ~~加速度计候选~~ → **用户决定不用库存**（2026-09-23），产品件已选 `ISM330DHCXTR`。库存 MPU 系列（含 `MPU6050`×23、`MPU-9250`×3）只作台架对照 |
 | C1-0090 | `ADXL203CE`（模拟双轴加速度计） | 4 | 同上，不进产品 |
-| C1-0044 | **`GDH04S04`（ALCO 1571983-4，4 位 1.27 mm 贴片拨码）** + `GDA04S04` | 2 + 2 | **`PS_MODE[3:0]` 四位拨码**（§4.9 要求四位，2P 不够）——库存正好是 4 位 |
+| C1-0044 | `GDH04S04`（ALCO 1571983-4，4 位 1.27 mm 贴片拨码）+ `GDA04S04` | 2 + 2 | ~~`PS_MODE[3:0]` 四位拨码~~ → **2026-10-06 产品件改外购 Nidec `CVS-04TB`**（用户指定，4 位 1 mm 节距，1.45 mm 高）；库存件只做打样备份 |
 | C1-0024 | `SAMSUNG AMS326PM01 REV6.1` AMOLED | 2 | 可做**显示链路实验室验证**；产品面板仍按 `QT18-1D91B-20P` 规格书选，两者不等价 |
 | C1-0021 | `TPS65311` / `tps65311A` | 4+4+10 | `power-architecture` §3.1 列的**备选入口 PMIC** `TPS65311-Q1` 同族在库（注意库存件可能非 `-Q1`，须核） |
 
@@ -45,17 +45,17 @@
 |---|---|---|---|---|
 | C1-0088 | **`ADRV9009BBCZ`** | 25 | 射频主芯片 | ✅ 丝印已确认（2026-09-24），见 §6.1 / [`adrv9009-silk-verify.md`](adrv9009-silk-verify.md) |
 | C1-0007 | `AD9528` | 4 | JESD 时钟 + SYSREF | 产品用 `AD9528BCPZ`，核封装 |
-| C1-0048 | `VCC1-A3B 33.333 MHz` | 4 | **PS_REF_CLK** | 不是 9009 DEV_CLK |
+| C1-0048 | ~~`VCC1-A3B 33.333 MHz`~~ → **外购 `VCC1-H3D-33M3333000`** | 4（库存件不用） | **PS_REF_CLK** | 不是 9009 DEV_CLK。库存 A3B 代码 A = 5.0 V 供电，不能用。**2026-10-01 晚定：Microchip `VCC1-H3D-33M3333000`**（1.8 V / 15 pF / 三态 / ±50 ppm / −40~85 °C / 33.3333 MHz，同 7 × 5 LDFN-4），前提 bank 503 `VCCO_PSIO3` = 1.8 V（**2026-10-06 已评估定 1.8 V**，与 TE0820 相同，见 [`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md) §4）；若 bank 503 改 3.3 V 则用 `VCC1-B3D-33M3330000`。依据见 [`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) §8.3 |
 
 ### 2.2 接插件与人机
 
 | 盒号 | 料 | 库存 | 用在 |
 |---|---|---|---|
 | C1-0044 | JAE `DX07S024XJ1R1100` / 24P 超厚 Type-C 母座 | 3 / 5 | **双 Type-C**（需 2 个，须核沉板高度与 5 A 等级） |
-| C1-0044 | `GDH04S04` / `GDA04S04` 4 位 1.27 mm 拨码 | 2 / 2 | **`PS_MODE[3:0]` BOOT 模式** |
+| 外购 | **Nidec `CVS-04TB`** 4 位 1 mm 拨码（~~库存 `GDH04S04` / `GDA04S04`~~） | — | **`PS_MODE[3:0]` BOOT 模式**（2026-10-06 改；编码见 [`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md)） |
 | C1-0046 | 轻触开关 `6×6×3.1` / `3×4×3.2`（各一包） | — | ~~3 颗按键~~ → **产品件改为 ALPS `SKRTLAE010`（白色，用户 2026-09-25 指定）**，4.5×3.4×3.3 mm 侧按；库存通用件只做打样备份。⚠ 用户写「3×4×3.5」与 ALPS 手册不符，待确认 |
-| C1-0012 | **`SK6812` 1515 RGB（5 V）** | 100 | 2 颗状态灯（+ 电平转换） |
-| C1-0087 | micro SD 卡槽（矿机型号） | 15 | TF 槽候选。⚠ **须核 CD 脚**，否则仍按 `R41-A576A`/`DM3AT-SF-PEJ` 外购 |
+| C1-0012 | **`SK6812` 1515 RGB（5 V）**，订货型号 **`SK6805-1515`**（Normand，2026-10-01 用户确认） | 100 | 2 颗状态灯（+ 电平转换）。VDD 3.5–5.5 V，VIH = 0.7 VDD；脚 1 DIN / 2 VDD / 3 DOUT / 4 GND |
+| C1-0087 | micro SD 卡槽（矿机型号） | 15 | ~~TF 槽候选~~ 10-06 **不用**：TF 座已锁 Hirose `DM3AT-SF-PEJM5` |
 | C1-0043 | Samtec `FTSH-105` 系列（9 种各 2） | 各 2 | 10 pin 调试头（配 TC2030/TC2050） |
 
 ### 2.3 无源与散热
@@ -128,11 +128,11 @@
 
 ### 5.2 时钟与授时
 
-`AD9545` ×1 ｜ **OCXO `ROM1490X` @ 38.88 MHz**（3.3 V / §7.0 CMOS 3.3 V / 6.5 mm；工厂订货号询 Rakon）｜ **122.88 MHz VCXO：Taitien `A0145-O-002-3-122.88000MHz`**（5V_CLK→LDO，样板原方案）｜ `ZED-F9P-15B-00` ×1 ｜ F9P 备份电芯 ｜ 外部铷钟输入座 ｜ **`9FGV0241AKILFT`**（GTR 100 MHz ×2；25 MHz 晶体未锁）
+`AD9545` ×1 ｜ **OCXO `ROM1490X` @ 38.88 MHz**（3.3 V / §7.0 CMOS 3.3 V / 6.5 mm；工厂订货号询 Rakon）｜ **122.88 MHz VCXO：Crystek `CVHD-950X-122.880`**（3.3 V CMOS，9×14 / 5.3 mm，10-06 改锁；原 A0145 + MABA、VTEM 均取消；`3V6_PRE`→`NCV59748`）｜ `ZED-F9P-15B-00` ×1 ｜ F9P 备份电芯 ｜ 外部铷钟输入座 ｜ **`9FGV0241AKILFT`**（GTR 100 MHz ×2；25 MHz 晶体未锁）
 
 ### 5.3 电源与保护（整条链全外购）
 
-`TPS25730DREFR` ×**2**｜ **`TPS65400QRGZRQ1`**（数字第一级，不能单独喂 VCCINT）｜ `LP87524-Q1`（**≠ 库存 `LP87525A-Q1`**）｜ `TPS82085` ｜ `NCV59748MWADJTBG` ×N ｜ `ADS7953-Q1` ×**1**｜ `SQJ479EP` ×**2** ｜ `BZB84-B16` ×**2** ｜ `V15P8HM3` ×1 ｜ Molex `105314-1204` ｜ **`TPS62913RPUR` ×3**（`2V1_PRE` / `3V6_PRE` / `3V3_SSD`，2026-09-25 锁）｜ **`TPS62916QRPYRQ1`**（1P3_RF，可获取）｜ **`TPS82085SILR` ×4**（VCU / MGTAVCC / MGTAVTT / PS_MGTRAVCC；#5 释放）｜ **`SGM3833BYTQ16G/TR`**（屏 ELVDD/ELVSS，用户指定 B 版；NRND，须锁货，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)）｜ OVP/UVLO/OCP 比较器 ｜ 分流放大器 + 采样电阻 ｜ **`STM6601AQ2BDM6F`**｜ **`TPS259474LRPWR`**｜ **`TPS70933DBVR`**（常电 3.3 V）｜ `PSHOLD` 转换（未锁）｜ **`9FGV0241AKILFT`**（GTR 钟）｜ 新电源链的全部电感与输出电容 ｜ **口级 TVS：`TVS2200DRVR` ×2 + `TPD2S300YFFR` ×2 + `TPD2E2U06DRLR` ×2 焊盘**
+`TPS25730DREFR` ×**2**｜ **`TPS65400QRGZRQ1`**（数字第一级，不能单独喂 VCCINT）｜ **`MPM3860GQW-Z`**（VCCINT；~~`LP87524-Q1`~~ 10-01 撤）｜ `NCV59748MWADJTBG` ×**6** ｜ `VCC_PSPLL` 1.2 V LDO（未锁）｜ F9P / RTC 3.0 V LDO（未锁）｜ `ADS7953-Q1` ×**1**｜ `SQJ479EP` ×**2** ｜ `BZB84-B16` ×**2** ｜ `V15P8HM3` ×1 ｜ Molex `105314-1204` ｜ **`TPS62913RPUR` ×3**（`2V1_PRE` / `3V6_PRE` / `3V3_SSD`，2026-09-25 锁）｜ **`TPS62916QRPYRQ1`**（1P3_RF，可获取）｜ **`TPS82085SILR` ×7**（VCU / MGTAVCC / MGTAVTT / PS_MGTRAVCC / PSINTFP / PSINTLP / VCCINT_IO+BRAM）｜ **`SGM3833BYTQ16G/TR`**（屏 ELVDD/ELVSS，用户指定 B 版；NRND，须锁货，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)）｜ OVP/UVLO/OCP 比较器 ｜ 分流放大器 + 采样电阻 ｜ **`STM6601AQ2BDM6F`**｜ **`TPS259474LRPWR`**｜ **`TPS70933DBVR`**（常电 3.3 V）｜ `PSHOLD` 转换（未锁）｜ **`9FGV0241AKILFT`**（GTR 钟）｜ 新电源链的全部电感与输出电容 ｜ **口级 TVS：`TVS2200DRVR` ×2 + `TPD2S300YFFR` ×2 + `TPD2E2U06DRLR` ×2 焊盘**
 
 ### 5.4 接口与人机
 
@@ -140,7 +140,7 @@
 
 ### 5.5 射频与结构
 
-**`JL-SSMP-JHD02B` ×8** + SSMP→SMA 跳线 ×8（跳线料号未锁）｜ **`TCM1-83X+` ×6 焊盘**（TX/RX 实贴，ORx 可 DNP）｜ 匹配网络 0402/0201 ｜ 多腔屏蔽罩 ｜ 9009 导热垫 ｜ 外接天线 ×2（主射频 + 多频测量型 GNSS）｜ 0201 去耦
+**`GPPO-JHD12` ×8**（2026-10-05 改锁；第二货源 `JL-SSMP-JHD02B`）+ SSMP / GPPO→SMA 跳线 ×8（用现有转接线，料号暂不锁）｜ **`TCM1-83X+` ×6 焊盘**（TX/RX 实贴，ORx 可 DNP）｜ 匹配网络 0402/0201 ｜ 多腔屏蔽罩 ｜ 9009 导热垫 ｜ 外接天线 ×2（主射频 + 多频测量型 GNSS）｜ 0201 去耦
 
 ### 5.6 传感器
 
@@ -166,7 +166,7 @@ XA 车规、长周期、库存零覆盖，渠道/货期/价格/出口审查全�
 
 ### 6.4 新电源链的电感与电容要重算
 
-库存电感（`DFE252010P-R47` 0.47 µH、`IHLP` 6.8/1.0 µH）是按 `ADP5056`/`LTM` 选的。新链是 `TPS65400-Q1`（4/4/2/2 A）+ `LP87524-Q1`（合计 10 A）+ `TPS82085`，开关频率与纹波要求不同，**必须按新器件数据手册重算**，不能照搬。同理 0603 10 µF 只有 6.3 V 耐压，**不能用在 5 V 以上轨的输入侧**。
+库存电感（`DFE252010P-R47` 0.47 µH、`IHLP` 6.8/1.0 µH）是按 `ADP5056`/`LTM` 选的。新链是 `TPS65400-Q1`（4/4/2/2 A）+ `MPM3860`（内置电感）+ `TPS82085`（内置电感）+ `TPS6291x`，开关频率与纹波要求不同，**必须按新器件数据手册重算**，不能照搬。同理 0603 10 µF 只有 6.3 V 耐压，**不能用在 5 V 以上轨的输入侧**。
 
 ### 6.5 加速度计：✅ 已闭合（2026-09-23）
 
@@ -191,7 +191,7 @@ XA 车规、长周期、库存零覆盖，渠道/货期/价格/出口审查全�
 | 1 | 外购 MPSoC = `XAZU3TEG-1SFVD784Q` | **`XAZU4EV-1SFVC784Q`** | 基线冻结改为 XAZU4EV；C784≠D784，**按旧表会买错主控** |
 | 2 | 库存注释「不能代替 `XAZU3TEG-SFVD784`」 | 改为「不能代替 `XAZU4EV-1SFVC784Q`」 | 同上 |
 | 3 | 采用表列 `PJ-002` 12 V 桶座作入口 | **移入禁用**；入口改 Type-C PD ×2 + Nano-Fit | 2026-09-21 定案 |
-| 4 | 电源链 `LTM4630`/`ADP5056`/`LP87525A-Q1`/`MAX8902B`/`LP3981`/`FAN53541`/`TLV62569`/`TPS3106` | 整条换 **`TPS65400-Q1`+`LP87524-Q1`+`TPS82085`+`NCV59748`**（全外购） | 2026-09-22 电源架构定案。注意 `LP87525A-Q1`≠`LP87524-Q1` |
+| 4 | 电源链 `LTM4630`/`ADP5056`/`LP87525A-Q1`/`MAX8902B`/`LP3981`/`FAN53541`/`TLV62569`/`TPS3106` | 整条换 **`TPS65400-Q1`+`LP87524-Q1`+`TPS82085`+`NCV59748`**（全外购；**2026-10-01** `LP87524-Q1` 再换为 `MPM3860GQW-Z` + `TPS82085` ×3） | 2026-09-22 电源架构定案；10-01 核电改定见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)。库存 `LP87525A-Q1` 同样禁用 |
 | 5 | 外购表列 GbE PHY（`RTL8211FI`/`DP83867`） | **删除**；`BCM5396` 移入禁用 | 网口已取消（2026-09-20）。`minimum-system-hardware-framework.md` 正文仍保留 RGMII 描述（它是上游基线文档），已在其顶部「已被取代」对照表中声明网口不做，**正文有意不改** |
 | 6 | 「0402/0603 RGB LED，**不要用 SK68xx**」 | **改为采用库存 `SK6812`（5 V）**；普通 RGB 移入禁用 | 已定用 SK6812；并因此新增电平转换器件 |
 | 7 | 采用表列 micro SD 卡槽（无条件） | 降为**候选**，须先核 CD 脚 | 与待定的 `R41-A576A`/`DM3AT-SF-PEJ` 对齐 |

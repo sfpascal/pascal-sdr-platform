@@ -25,11 +25,12 @@
 | [TPD4E02B04/](TPD4E02B04/) | USB3 SS ESD（C1） |
 | [USB-TYPE-C/](USB-TYPE-C/) | Type-C 座 `UT12113-1240H-7H` 客户图 |
 | [ROM1490X/](ROM1490X/) | AD9545 系统时钟 OCXO（Issue D） |
-| [JL-SSMP-JHD02B/](JL-SSMP-JHD02B/) | 板端射频座（本板锁） |
+| [JL-SSMP-JHD02B/](JL-SSMP-JHD02B/) | 板端射频座（第二货源；主料 `GPPO-JHD12`，见 `GPPO-JHD/`） |
 | [JL-SMP-JHD01B-L/](JL-SMP-JHD01B-L/) | 对照用 SMP，本板不装 |
 | [D9WRW/](D9WRW/) | Micron 200b 汽车级 LPDDR4/4X（`MT53D512M32D2DS-053`）完整手册，IDD 表 p.28。根目录旧的 3 页 `MT53D…-datasheet.pdf` 是分销商摘要，勿作依据（其「Obsolete」标注不采信，用户 2026-09-25 确认 `AUT:D` 在产） |
 | [AD9545/](AD9545/) | 数字 PLL / 授时（OCXO → AD9528 REFA）；核电 **1.8 V** |
-| [LP87524-Q1/](LP87524-Q1/) | MPSoC 核电四路单相 buck |
+| [LP87524-Q1/](LP87524-Q1/) | ~~MPSoC 核电~~（**2026-10-01 撤**）。留手册 + 五份 OTP 变体 TRM（SNVU606A / 663A / 798 / 912 / 913）作否决证据 |
+| [MPM3860/](MPM3860/) | 6 A 电源模块，`VCCINT` 0.85 V（同 TE0820 U5），2.75–7 V 输入，非车规 |
 | [TPS82085/](TPS82085/) | 3 A MicroSiP 点负载 |
 | [TPS62913/](TPS62913/) | 低噪 buck（射频/时钟预轨、SSD 3.3 V） |
 | [TPS62916-Q1/](TPS62916-Q1/) | 6 A 低噪 buck（9009 1.3 V） |
@@ -44,6 +45,28 @@
 | [amoled/](amoled/) | 1.91" AMOLED：`HD191001C33` 面板 / FPC、`QT18-1D91B-20P` 模组规格（p.10 应用电路）、RM67162、QT17 转接板 Gerber |
 | [SGM3833/](SGM3833/) | AMOLED ELVDD / ELVSS 电源（SWIRE）。A/B 两版均 **NRND**，本屏需 B 版（ELVSS −4.9 V） |
 | [SKRTLAE010/](SKRTLAE010/) | ALPS SKRT 侧按轻触开关，4.5 × 3.4 × 3.3 mm（本板 3 颗按键） |
+| [SQJ479EP/](SQJ479EP/) | Vishay P 沟道 MOSFET（PowerPAK SO-8L），电源入口反接 / 理想二极管 |
+| [V15P8HM3/](V15P8HM3/) | Vishay 15 A 80 V TMBS 肖特基，TO-277A（SMPC） |
+| [BZB84/](BZB84/) | BZB84 系列双稳压管（本板 `BZB84-B16`，SOT-23 KKA） |
+| [TUSB1044/](TUSB1044/) | Type-C C2 预留 redriver（首版不贴） |
+| [VCC1/](VCC1/) | Microchip VCC1 系列振荡器规格书 + PCN GBNG-08SJPK200（受影响料号表，证明 `VCC1-H3D-33M3333000` / `VCC1-B3D-33M3330000` 是真实料号）。BOM 的 `VCC1-A3B` 是 5 V 料，PS_REF_CLK 改用 `VCC1-H3D-33M3333000`，见库就绪度文档 §8.3 |
+| [VTEM/](VTEM/) | Taitien VT-M 型 7×5 mm VCXO（内部倍频）：CMOS 规格书 XO-0052、LVPECL/LVDS 规格书 XO-0048、VCXO 编码规则 XO-0131。评估 `VTEMALJANF` / `VTEMDLJANF-122.880000` 用，见 `specs/vcxo-taitien-vtem-2026-10-06.md`；~~2026-10-06 上午锁 `VTEMALJANF-122.880000`~~，当日下午改 Crystek `CVHD-950X-122.880` |
+| [Taitien-OY/](Taitien-OY/) | Taitien OY 型 2.5×2.0 固定频率 XO（无 VC 脚，不是 VCXO），2026-10-05 用户提供，仅作对照 |
+| [Crystek-VCXO/](Crystek-VCXO/) | Crystek VCXO 规格书：CVHD-950（AD9528 手册基准件，122.88 MHz 选型首选推荐）、CVPD-922、CVHD-037X、CVPD-037X、CVPD-920。2026-10-06 选型用，见 `specs/vcxo-crystek-cdi-2026-10-06.md`；**2026-10-06 锁 `CVHD-950X-122.880`**（本板 VCXO） |
+| [Taitien-VL/](Taitien-VL/) | Taitien VL 系列 14×9 低相噪 VCXO：VLEU（3.3 V CMOS，`VLEUWLJTNF-122.880000` 备选）、VLCU（5 V 正弦，对照）。2026-10-06 从 CDI 下载 |
+| [SK6805-1515/](SK6805-1515/) | Normand `SK6805-1515`（EC15）规格书 SPC/EC15 Rev 02：p3 脚位与焊盘。**本板 SK6812 1515 的实际订货型号** |
+| [SK6812/](SK6812/) | `SK68XX-EC15` 1.5 × 1.5 系列文档（REV06），仅作对照；以 `SK6805-1515/` 为准 |
+| [GDH04S04/](GDH04S04/) | TE GDH 系列目录页（Catalogue 8-1773450-9，p A11 含 PCB 布局）。2026-10-06 起拨码改 `CVS-04TB`，本目录只作历史 |
+| [CVS-04TB/](CVS-04TB/) | Nidec CVS 系列 1 mm 节距贴片拨码目录（p3 推荐焊盘）；**2026-10-06 锁 `CVS-04TB`**（`PS_MODE[3:0]`），见 `specs/boot-mode-bank503-2026-10-06.md` |
+| [NXS0506/](NXS0506/) | Nexperia SD 3.0 自动方向电平转换器规格书 + AN90037（**10-06 锁 `NXS0506GU`**，TF 卡 SD1-LS），见 `specs/sd-levelshift-gbe-2026-10-06.md` |
+| [TPS2116/](TPS2116/) | TI 电源多路器（TF 卡 VCCB 3.3/1.8 V 切换，推荐 `TPS2116DRLR`） |
+| [TPS22918/](TPS22918/) | TI 负载开关（TF 卡 VDD 可断电，推荐 `TPS22918DBVR`） |
+| [DM3AT/](DM3AT/) | Hirose microSD 卡座 2D 图纸（推荐焊盘、禁布区、回流曲线）+ PCN 430-19009；**10-06 锁 `DM3AT-SF-PEJM5`**，KiCad 官方封装已核对 |
+| [FTSH/](FTSH/) | Samtec `FTSH-1xx-DV` 推荐焊盘图（Rev H） |
+
+`AD9528/cp_72_6-package.pdf` 是 ADI CP-72-6 封装图（EP 5.30 SQ 标称）；`MPSOC/ug1075-zynq-ultrascale-pkg-pinout-v1.13.pdf` 是 SFVC784 封装与 PCB 焊盘依据（Fig 5-9 p254、Table 9-1 p297）。
+
+（2026-10-06：VCXO 由无公开规格书的 `A0145-O-002-3` 先改 `VTEMALJANF-122.880000`，当日再改 Crystek `CVHD-950X-122.880`，规格书见 `Crystek-VCXO/`。）（2026-10-05：射频座改锁 `GPPO-JHD12`、FIT `UT12113-1240H-7H` 均已按图纸建封装；1240H 图纸是矢量 PDF，坐标可直接取。）
 
 时钟选型见 [`docs/specs/ad9528-vs-ad9250.md`](../specs/ad9528-vs-ad9250.md)。**后续下载的芯片手册一律放 `docs/datasheet/<器件名称>/`，不要摊在这一层。**
 
@@ -52,6 +75,8 @@
 | 文件 | 版本 | 用途 | 来源 |
 |------|------|------|------|
 | `ug583-ultrascale-pcb-design.pdf` | **v1.29，2025-12-23，381 页** | UltraScale+ PCB 设计指南；本仓 LPDDR4 走线规则的唯一依据 | <https://docs.amd.com/r/en-US/ug583-ultrascale-pcb-design/> |
+| `xczu4evsfvc784pkg.txt` | Rev 1.1，2017-10-26 | ZU4EV SFVC784 全 784 脚（脚号 / 名称 / bank / I/O 类型）。XA 版无单独文件；已与 Vivado 2025.2 `xazu4ev-sfvc784` 导出逐脚核对一致（导出见 `hardware/kicad/lib/src/`） | <https://www.xilinx.com/support/packagefiles/zuppackages/xczu4evsfvc784pkg.txt> |
+| `ug1075-zynq-ultrascale-pkg-pinout-v1.13.pdf` | v1.13 | 封装外形与 PCB 焊盘：SFVC784 Fig 5-9 p254；0.8 mm 球距焊盘 0.40 NSMD / 阻焊 0.50 / 钢网 0.50（Table 9-1 p297） | <https://docs.amd.com/r/en-US/ug1075-zynq-ultrascale-pkg-pinout> |
 | `ds925-zynq-ultrascale-plus.pdf` | v1.17（2020-03，镜像；AMD 直链下载被拒） | DC/AC 特性：Table 2 供电电压、Table 9/10 静态与上电电流、Table 30 DDR 速率、Table 97 GTH 线速与数据路径宽度。本仓引用的 GTH/供电数值已按在线 v1.23/v1.30 复核 | <https://docs.amd.com/r/en-US/ds925-zynq-ultrascale-plus> |
 
 UG583 常用章节页码：
