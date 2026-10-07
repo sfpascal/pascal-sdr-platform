@@ -23,8 +23,8 @@
 | 16 / 17 | `I2C1_SCL` / `I2C1_SDA`（预留） | 双向 | 空 | PS8 中 I2C1 未使能，当前为 GPIO0；需要时再在 Vivado 打开 I2C1（MIO 16..17），保留给后续 PD / 电量计 |
 | 18 / 19 | `UART0_RX` / `UART0_TX` | 入 / 出 | 调试串口（排针 / TC2050） | 同 ZCU102 |
 | 20 / 21 | `UART1_TX` / `UART1_RX` | 出 / 入 | ZED-F9P UART1，经 **1.8↔3.0 V 2 bit 转换器**（带 Ioff） | 同 ZCU106 |
-| 22 | `PSHOLD` | 出 | → 1.8→3.3 V 非反相转换 → STM6601 `PSHOLD` | **外部 4.7 kΩ 下拉**；FSBL 在 5.6 s 内拉高 |
-| 23 | `PB_INT_N` | 入 | STM6601 `INT`（短按 / 关机请求） | 开漏，10 kΩ 上拉 1.8 V（STM6601 侧电平须核） |
+| 22 | `PSHOLD` | 出 | 经 0 Ω 直连 STM6601 `PSHOLD`（**无转换器**，门限 VIH 1.05 V，见 §7） | **外部 4.7 kΩ 下拉**；FSBL 在 5.6 s 内拉高 |
+| 23 | `PB_INT_N` | 入 | STM6601 `INT`（短按 / 关机请求） | 开漏，10 kΩ 上拉 1.8 V，直连（已核，见 §7） |
 | 24 | `TEMP_ALERT_N` | 入 | TMP1075 ×3 `ALERT` 线与 | 开漏，10 kΩ 上拉 1.8 V；PL 未加载也能报过温 |
 | 25 | `RTC_INT_N` | 入 | RV-3028 `INT`（经转换或开漏上拉 1.8 V） | 定时唤醒 / 闹钟 |
 
@@ -90,6 +90,31 @@
 
 与 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §3.3 的 ~63 相比减少约 11 根：9009 控制、风扇、显示、AD9545 状态已按 PL 规划移出。
 
+## 6.1 原理图输入：MIO 外围无源元件清单（第 06 页照此放置）
+
+阻值依据：DS925 Table 5 规定 MIO 上电内部上拉电流 15–65 µA，所以要求"FSBL 前保持低"的脚一律用 4.7 kΩ 下拉（最坏约 0.31 V）。上拉均到 `1V8`（bank 500–502 VCCO），另注明的除外。
+
+| MIO | 网络 | 元件 | 接到 | 备注 |
+|---|---|---|---|---|
+| 6 | `QSPI_FBCLK` | 无 | 悬空 | 不得它用 |
+| 13 | `USER_KEY_N` | 10 kΩ 上拉 + 100 nF 到 GND + ESD | `SKRTLAE010` #2 | 按下 = 0 |
+| 14 / 15 | `I2C0_SCL` / `I2C0_SDA` | 2.2 kΩ 上拉 ×2 | 1.8 V 主 I²C | 3.0 V 段由转换器另行上拉 |
+| 16 / 17 | 预留 I2C1 | 不放 | 测试点 | |
+| 22 | `PSHOLD` | **4.7 kΩ 下拉** + 0 Ω 串阻 | STM6601 `PSHOLD` | 直驱，无转换器 |
+| 23 | `PB_INT_N` | 10 kΩ 上拉 | STM6601 `INT`（开漏） | |
+| 24 | `TEMP_ALERT_N` | 10 kΩ 上拉 | TMP1075 ×3 `ALERT` 线与 | |
+| 25 | `RTC_INT_N` | 10 kΩ 上拉 | RV-3028 `INT` | RV-3028 在 3.0 V 域，`INT` 开漏，上拉只接 1.8 V |
+| 30 | `M2_CLKREQ_N` | 10 kΩ 上拉 | M.2 `CLKREQ#` | |
+| 31 | `M2_PERST_N` | **4.7 kΩ 下拉** | M.2 `PERST#` | |
+| 38 | `USB_PHY_RESET_N` | **4.7 kΩ 下拉** | `USB3320C` `RESETB` | |
+| 39 | `SDIO1_SEL` | **4.7 kΩ 下拉** | `TPS2116` `PR1` | 低 = 3.3 V |
+| 40–42 | `SDIO1_DIR_*` | 不放（可选 100 kΩ 下拉） | 悬空 | |
+| 43 | `SDIO1_BUS_POW` | **4.7 kΩ 下拉** + DNP 10 kΩ 上拉 | `TPS22918` `ON` | 贴上拉时同时拆下拉 |
+| 44 | `SDIO1_WP` | 4.7 kΩ 下拉 | GND | microSD 无 WP |
+| 45 | `SDIO1_CD_N` | 4.7 kΩ 上拉 | DM3AT CD | 插卡 = 0 |
+| 46–51 | `SDIO1_DAT0–3` / `CMD` / `CLK` | 0 Ω 串阻 ×6（预留） | NXS0506 A 侧 | NXS0506 内部已有上拉，不再外加 |
+| 52–63 | USB0 ULPI | 按 `USB3320C` 参考设计 | | `CLK` 由 PHY 输出 |
+
 ## 7. Gate / 待办
 
 | 项 | 状态 |
@@ -100,7 +125,10 @@
 | PS8 配置（MIO、SD 3.0、USB0 / PCIe 复位脚、GTR lane、LPDDR4） | **PASS**（10-07），见 [`firmware/hdl/ps8/`](../../firmware/hdl/ps8/README.md) |
 | MIO 内部上拉 vs 外部下拉 | **DONE**（10-07）：DS925 Table 5 上拉 15–65 µA；MIO22 / 31 / 38 / 39 / 43 一律 4.7 kΩ（MIO43 由 10 kΩ 改） |
 | GTR 参考钟频率与 lane 组合 | **PASS**（10-07）：Ref Clk0 / Ref Clk2 均 100 MHz |
-| STM6601 `INT` / `PSHOLD` 电平（3.3 V 域），`PB_INT_N` 是否也需转换 | OPEN |
+| STM6601 `INT` / `PSHOLD` 电平（3.3 V 域），是否需转换 | **DONE（10-07）：两根都不用转换**。STM6601 Table 5：`PSHOLD` VIL ≤ 0.99 V / VIH ≥ 1.05 V（固定门限），MIO VOH ≥ 1.26 V；`INT` 开漏，上拉到 1.8 V 即可（输出耐压 VCC + 0.3 V）。原 `PSHOLD` 1.8→3.3 V 转换器取消 |
+| PS8 + 全部 PL 引脚 + GEM3 RGMII + GTH ×4 实现 / 功耗 | **PASS**（10-07）：DRC 0、时序满足；见 [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md) |
+| ROM 在 SD1-LS 启动时是否驱动 `bus_pow`（MIO43） | **首板验证**（DNP 10 kΩ 上拉退路） |
+| LPDDR4 DQ / DQS 交换（DQMAP）回填 PS8 | **PCB 布线后** |
 
 注：
 

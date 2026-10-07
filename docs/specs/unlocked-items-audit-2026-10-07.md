@@ -1,13 +1,13 @@
 # 硬件设计未锁定项总表（2026-10-07）
 
-范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；**无** Vivado I/O 规划工程、**无** XPE、**无** `.pcba-workflow/sourcing-lock.csv`、**无**上电时序文档。
+范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；~~无 Vivado I/O 规划工程、无 XPE~~（10-07 已补，见 §1 #1 / #3）、**无** `.pcba-workflow/sourcing-lock.csv`、**无**上电时序文档。
 
 ## 0. 结论
 
 | 类别 | 状态 |
 |---|---|
 | 主芯片、电源主链、时钟链、射频链、USB、启动、TF、按键、Type-C 座、射频座 | **已锁** |
-| 挡全面连线的**设计输入**（引脚规划、上电时序、XPE） | **未做**，是当前最大缺口 |
+| 挡全面连线的**设计输入**（引脚规划、上电时序、XPE） | 引脚规划（PL 逐球 + PS8 MIO）与功耗复核 **10-07 已完成**；**上电时序仍未做**，是当前最大缺口 |
 | 小器件（LDO / 电平转换 / 比较器 / 晶体 / MOSFET / 磁珠 / 电感） | **约 20 项无料号** |
 | 连接器 | M.2 座、33P FPC 座、DF40、风扇座未锁 |
 | 需用户拍板 | 7 项（§5） |
@@ -17,14 +17,14 @@
 
 | # | 项 | 现状 | 输出 |
 |---|---|---|---|
-| 1 | **MPSoC 逐脚 / bank 规划** | **PL bank 级已定**（[`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md)：65 = 9009/AD9528，64 = 屏/IMU/AD9545，66 + 45 = DF40，44 = 板载 3.3 V）；**PL 逐球 v1 已出**（`hardware/pinout/`，Vivado DRC 0 违例 / SSN 通过）；**MIO 推荐表**见 [`ps-mio-plan-2026-10-07.md`](ps-mio-plan-2026-10-07.md)，待 PS8 validate | PS8 配置 + `validate_bd_design` |
+| 1 | **MPSoC 逐脚 / bank 规划** | **PL bank 级已定**（[`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md)：65 = 9009/AD9528，64 = 屏/IMU/AD9545，66 + 45 = DF40，44 = 板载 3.3 V）；**PL 逐球 v1 已出**（`hardware/pinout/`，Vivado DRC 0 违例 / SSN 通过）；**MIO 表**见 [`ps-mio-plan-2026-10-07.md`](ps-mio-plan-2026-10-07.md)，✅ PS8 已 validate（10-07，`firmware/hdl/ps8/`）；✅ PS8 + 全部 PL 引脚 + GTH 布线通过（[`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md)） | — |
 | 1a | ↳ ~~HD bank 是否设 3.3 V~~ | ✅ **3.3 V 已锁（10-07）**；HP = 1.8 V | 风扇省转换；F9P UART 仍需转换（F9P VCC 3.0 V）；SK6805 仍需 → 5 V |
 | 1b | ↳ GTH Quad 224 ↔ 9009 lane / 极性 / REFCLK | 未定 | 08 页表格 |
 | 1c | ↳ PS-GTR：GTR0/1 → M.2、GTR2 → USB3、参考钟脚 | `[待定]` 以 Vivado 合法组合为准 | 同上 |
 | 1d | ↳ 扩展 B2B 的 RGMII（G2：EMIO → PL GMII-to-RGMII）所在 HP bank | ✅ **bank 66**（RXC 进 GC 对，10-07） | 引脚表 |
 | 2 | **上电 / 掉电时序 + EN / PG 链** | 无整板时序图（约 20 颗电源器件） | `power-sequence-2026-xx.md` |
 | 2a | ↳ `PS_POR_B` 监控器 | **MPN 未锁**（仍写“TPS3106 类”） | 随时序文档锁 |
-| 3 | **XPE 复核** | VCCINT 3.0 A / PSINTFP 2.5 A 是估算；> 2.7 A 则 PSINTFP 改第二颗 `MPM3860` | XPE 报告（`xazu4ev-sfvc784-1Q-q`） |
+| 3 | ~~**XPE 复核**~~ | ✅ **10-07 用 Vivado `report_power` 复核**（routed，`-1Q`，50 °C）：片上 4.15 / 4.78 W；PSINTFP + DDR 最坏 1.97 A < 2.7 A → `TPS82085` #5 不改；VCU 0.30 A、MGTAVTT 0.45 A、PSPLL 0.10 A 上调。完整 PL HDL 后复跑 | [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md) |
 
 ## 2. 无料号的小器件
 
@@ -32,9 +32,9 @@
 |---|---|---|
 | 01 | 汇流后 OVP / UVLO / OCP 比较器 | 未选型 |
 | 01 | 总电流分流放大器 + 采样电阻（ADS7953 ch15） | 未选型 |
-| 01 | `PSHOLD` 1.8 → 3.3 V 非反相转换 | 未选型 |
+| 01 | ~~`PSHOLD` 1.8 → 3.3 V 非反相转换~~ | **取消（10-07）**：STM6601 `PSHOLD` VIH ≥ 1.05 V，MIO22 直驱 |
 | 01 | `TPS25730D` 范围模式“取最高功率 PDO”行为 + strap 码值 | `[待核]`；不支持则换 `TPS25730S` / `TPS25751`，01 页重画 |
-| 02 | `VCC_PSPLL` 1.2 V 低噪 LDO（≈ 60 mA） | 未选型 |
+| 02 | `VCC_PSPLL` 1.2 V 低噪 LDO（Vivado 0.069 A → 额定 ≥ 150 mA） | 未选型 |
 | 02/03 | 新电源链全部电感 / 输出电容 | 须按 `TPS65400` ×4、`TPS62913` ×3、`TPS62916`、`SGM3833` ×3 重算，库存件不可照搬 |
 | 03 | 9009 七个子域铁氧体（阻抗 / DCR）+ 去耦配方 | 框架 §7 `[待办]` |
 | 04 | `9FGV0241` 25 MHz 晶体、`USB3320` 24 MHz 晶体 | 未锁订货号 |
@@ -110,8 +110,8 @@
 
 ## 8. 建议闭合顺序
 
-1. ~~用户先定 §5 #4（HD bank 电压）~~ ✅ 10-07 定 3.3 V；下一步按 [`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md) 做 **Vivado I/O 规划**（§1.1）。
-2. **XPE**（§1.3）→ **上电时序文档**，顺带锁 `PS_POR_B` 监控器（§1.2）。
+1. ~~用户先定 §5 #4（HD bank 电压）~~ ✅ 10-07 定 3.3 V；~~Vivado I/O 规划~~ ✅ 10-07 完成（PL 逐球 + PS8 + 布线验证）。
+2. ~~XPE~~ ✅ 10-07（Vivado `report_power`）→ **上电时序文档**，顺带锁 `PS_POR_B` 监控器（§1.2）。
 3. `TPS25730D` strap 复核 + 01 页保护链选型。
 4. §2 小器件批量选型 → `$qualify-pcba-sourcing` 出 `sourcing-lock.csv`（含 §4）。
 5. 连接器（M.2 / 33P / DF40）与 9009 磁珠在画对应页时闭合。

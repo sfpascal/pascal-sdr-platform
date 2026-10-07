@@ -573,7 +573,7 @@ flowchart LR
 - 高侧：eFuse 串在 VIN→SYS，**不用**口级那颗 `SQJ479EP` 兼 SYS。
 - t1（有序）：`INT` 消抖后给 MIO，**2 s 由软件数**。
 - t2（强制）：`CSRD=0.82 µF` ≈ 8 s，长按撤 EN，无视 `PSHOLD`。
-- `PSHOLD`：**FSBL 拉高**（`tON_BLANK` 5.6 s），不要等 Linux。1.8 V MIO **必须经非反相电平转换** 到 3.3 V。
+- `PSHOLD`：**FSBL 拉高**（`tON_BLANK` 5.6 s），不要等 Linux。~~1.8 V MIO 必须经非反相电平转换到 3.3 V。~~ 10-07 更正：STM6601 `PSHOLD` 是固定门限（VIH ≥ 1.05 V），1.8 V MIO22 直驱，不加转换器（[`pwr-stm6601-tps25947-2026-09-24.md`](pwr-stm6601-tps25947-2026-09-24.md)）。
 - `SR` 与 `PB` 短接，单键完成手册要求的双键长按。
 
 ~~分立自锁~~ 不再作本版方案。
@@ -1739,7 +1739,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 11j | **射频座 ×8** | **已定 `GPPO-JHD12`**：射频短边 7 口（2T2R+ORx+GNSS），人机短边铷钟。放弃直拧 SMA |
 | 12 | 屏幕排线座 | **面板 `HD191001C33` 33P FPC**（2026-09-25 改，原 20P 作废），从面板机械图 / QT17 Gerber 取间距，`[待定]` 型号与翻盖方向 |
 | 13 | 关机键 | 与复位/用户键同型号（`SKRTLAE010` 侧按，行程 0.2 mm），需确认壳体按键帽行程与防误触 |
-| 14 | **按键开关机控制器** | **已锁：`STM6601AQ2BDM6F` + `TPS70933DBVR`**。仍须 `PSHOLD` 1.8→3.3 非反相转换；FSBL 5.6 s 内拉高 |
+| 14 | **按键开关机控制器** | **已锁：`STM6601AQ2BDM6F` + `TPS70933DBVR`**。`PSHOLD` 由 1.8 V MIO22 直驱（10-07 取消转换器）；FSBL 5.6 s 内拉高 |
 | 15 | 高侧负载开关 | **已锁：`TPS259474LRPWR`**，ILIM ≈ 5 A（`RILM=665 Ω`）；OVLO 接地 |
 | 16 | **外置 I²C RTC** | **已锁：`RV-3028-C7-32.768kHz-1ppm-TA-QC`**，I²C **0x52**。仍须：3.0–3.1 V LDO、1.8↔3.0 V I²C 转换（§4.13） |
 | 17 | **可充电纽扣电芯** | **已锁：`ML414H IV01E`**，可回流。与 F9P `V_BCKP` 分开 |
@@ -1812,7 +1812,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | **MPSoC 核电** | **已定：`MPM3860GQW-Z`** → `VCCINT` 0.85 V（6 A，同 TE0820）。~~`LP87524-Q1`~~ 撤：全部 OTP 变体默认非 0.85 V。见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md) | **2026-10-01** |
 | **USB ULPI / SS 保护** | **已定评估**：ULPI = `USB3320C-EZK-TR`。C1 SuperSpeed = `HD3SS3212IRKSR` + `TPD4E02B04DQAR`（不与 `TPS25730` 抢 CC）。口级慢速套件见下行。见 [`usb-ulpi-ss-protect-2026-09-24.md`](usb-ulpi-ss-protect-2026-09-24.md) | 2026-09-24 |
 | **RTC 料号** | **已定：`RV-3028-C7-32.768kHz-1ppm-TA-QC` + `ML414H IV01E`**。VDD 3.0–3.1 V；I²C 0x52。见 [`rtc-rv3028-2026-09-24.md`](rtc-rv3028-2026-09-24.md) | 2026-09-24 |
-| **开关机 / SYS 高侧** | **已定：`STM6601AQ2BDM6F` + `TPS259474LRPWR` + `TPS70933DBVR`**。`PSHOLD` 须电平转换。见 [`pwr-stm6601-tps25947-2026-09-24.md`](pwr-stm6601-tps25947-2026-09-24.md) | 2026-09-24 |
+| **开关机 / SYS 高侧** | **已定：`STM6601AQ2BDM6F` + `TPS259474LRPWR` + `TPS70933DBVR`**。`PSHOLD` 由 MIO 直驱（10-07 取消转换器）。见 [`pwr-stm6601-tps25947-2026-09-24.md`](pwr-stm6601-tps25947-2026-09-24.md) | 2026-09-24 |
 | **GTR 参考钟** | **已定：`9FGV0241AKILFT`**，USB3+PCIe 共 **100 MHz**。见 [`gtr-refclk-9fgv0241-2026-09-24.md`](gtr-refclk-9fgv0241-2026-09-24.md) | 2026-09-24 |
 | **射频巴伦** | **已定：`TCM1-83X+`**，75 MHz–6 GHz 全端口同一颗。见 [`rf-balun-tcm1-83x-2026-09-24.md`](rf-balun-tcm1-83x-2026-09-24.md) | 2026-09-24 |
 | **口级 TVS** | **已定：** 每口 `TVS2200DRVR` + `TPD2S300YFFR` + `TPD2E2U06DRLR`；C1 SS 仍 `TPD4E02B04DQAR`。SBU 1 MΩ 下拉。见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) | 2026-09-24 |

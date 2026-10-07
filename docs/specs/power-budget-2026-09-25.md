@@ -21,7 +21,7 @@
 | 7 | **M.2 NVMe 2230 峰值 2.5–2.8 A @ 3.3 V** 不能挂 `TPS65400` SW4（2 A），也不能再挂 5V_DIG（SW1 会到 4.1 A）。**新增一路 VIN→3.3 V**：把第 5 颗 `TPS82085` 改为 5V_DIG→3.3 V 会顶满 SW1，故用 **`TPS62913` 第 3 颗 @ 3.3 V / 3 A 从 VIN** 供 M.2 + TF | §3.4 |
 | 8 | **屏 4 轨落定**：IOVCC = 1.8V_DIG；VCI（2.7–3.6 V）**直接用 3.3 V**，不必 2.8 V LDO；ELVDD +4.6 / ELVSS 由 **`SGM3833`**（用户 2026-09-25 指定）产生，**从 3.3V_DIG 取电**（该芯片 VIN 2.9–4.5 V，不能挂 5 V） | HD191001C33 §5/§6；SGM3833A/B 手册 |
 | 9 | 9 V 档（27 W）只够 数字 + 时钟 + 存储 ≈ 26 W，**射频必须关**；12 V 档（36 W）全射频可开，**NVMe 峰值须限**；15 V 全开。与电源架构页 §1.1 的三档一致，数字更新见 §6 | §6 |
-| 10 | MPSoC 各轨为 `[XPE]` 估值（合计 ≈ 7.5 W）。**冻结前必须跑 XPE**（ZU4EV、-1、0.85 V、4 GTH @ 9.83、LPDDR4 ×32 @ 2400、APU 4×1.2 GHz） | §3.1 |
+| 10 | MPSoC 各轨原为 `[XPE]` 估值（合计 ≈ 7.5 W）。**2026-10-07 已用 Vivado `report_power`（routed，`-1Q`，50 °C，典型 / 最坏工艺）复核**：片上 4.15 / 4.78 W（不含 PL 数据通路）；PSINTFP + DDR 最坏 1.97 A < 2.7 A → `TPS82085` #5 锁定；**`VCCINT_VCU` 0.10 → 0.30 A、`MGTAVTT` 0.40 → 0.45 A、`VCC_PSPLL` 0.06 → 0.10 A、VCCINT_IO + BRAM 0.25 → 0.30 A** 上调，合计 ≈ 7.8 W。见 [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md) | §1.3、§3.1 |
 
 ---
 
@@ -63,21 +63,21 @@
 | 轨 | 电压 | 静态 | 动态估 | **最坏取值** | 备注 |
 |---|---|---|---|---|---|
 | VCCINT | 0.85 | 0.68 A | 2.3 A | **3.0 A** | JESD204B ×4 + DMA + 200 MHz 数据通路 + DSP；TJ 100 °C 静态会升到 ~0.9 A |
-| VCCINT_IO + VCCBRAM | 0.85 | 0.07 A | 0.18 A | **0.25 A** | |
+| VCCINT_IO + VCCBRAM | 0.85 | 0.07 A | 0.18 A | ~~0.25 A~~ **0.30 A** | 10-07 Vivado：稳态 0.09 A，**上电 0.30 A** |
 | VCC_PSINTFP（+ `_DDR`） | 0.85 | — | — | **2.5 A** | APU 4×1.2 GHz（−1 上限 1200 MHz，Table 25）+ DDRC + 互连 |
 | VCC_PSINTLP | 0.85 | — | — | **0.35 A** | RPU + LPD 外设 |
-| VCCINT_VCU | 0.90 | — | — | **0.10 A** | VCU 不用，仅漏电；仍须独立供电 |
+| VCCINT_VCU | 0.90 | — | — | ~~0.10 A~~ **0.30 A** | VCU 不用，仅漏电；仍须独立供电。10-07 Vivado 最坏工艺 50 °C 已 0.237 A |
 | MGTAVCC | 0.90 | — | 4 lane × 0.13 + QPLL | **0.70 A** | |
-| MGTAVTT | 1.20 | — | 4 lane × 0.07 | **0.40 A** | |
+| MGTAVTT | 1.20 | — | 4 lane × 0.07 | ~~0.40 A~~ **0.45 A** | 10-07 Vivado 0.378 A（4 lane @ 9.8304 G） |
 | MGTVCCAUX | 1.80 | — | — | **0.05 A** | 1.8V_DIG 铁氧体 |
 | PS_MGTRAVCC | 0.85 | — | 1 lane USB3 + 1 lane PCIe | **0.20 A** | |
 | **PS_MGTRAVTT** | **1.80** | — | — | **0.10 A** | **1.8 V**（DS925 Table 2），不是 1.2 V |
-| VCC_PSPLL | 1.20 | — | — | **0.06 A** | 需干净 1.2 V，小 LDO |
+| VCC_PSPLL | 1.20 | — | — | ~~0.06 A~~ **0.10 A** | 需干净 1.2 V，小 LDO；10-07 Vivado 0.069 A → LDO 额定 ≥ 150 mA |
 | VCCAUX + VCCAUX_IO | 1.80 | 0.12 A | 0.13 A | **0.25 A** | MMCM/PLL |
 | VCC_PSAUX + PSADC + PSDDR_PLL | 1.80 | — | — | **0.15 A** | |
 | VCCO 1.8 V（MIO 500/501/502 + HP bank 给 9009 SPI/GPIO/SYSREF） | 1.80 | — | — | **0.30 A** | QSPI x8 + SD + ULPI 驱动 |
 | VCCO_PSDDR | 1.10 | — | — | **0.40 A** | LPDDR4 ×32 PHY I/O |
-| **MPSoC 合计** | | | | **≈ 7.5 W** | 0.85 V 域 6.3 A ≈ 5.4 W |
+| **MPSoC 合计** | | | | ~~≈ 7.5 W~~ **≈ 7.8 W** | 0.85 V 域 6.35 A ≈ 5.4 W。10-07 Vivado 片上 4.15 / 4.78 W（典型 / 最坏工艺，不含 PL 数据通路），见 [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md) |
 
 ### 1.4 LPDDR4 `MT53D512M32D2DS-053 AUT:D`（`docs/datasheet/D9WRW/…automotive-lpddr4.pdf` Table 5，3733 Mb/s 单 die）`[SPEC]`
 
@@ -139,15 +139,15 @@ D2 = 2 die，×32 两 die 同时工作，按 **2×** 取；本板 −1 档 SFVC7
 | `MPM3860` VCCINT 3.0 A @ 0.85 | 2.55 W | 0.83 | 3.07 W |
 | `TPS82085` #5 PSINTFP + _DDR 2.5 A @ 0.85 | 2.13 W | 0.82 | 2.59 W |
 | `TPS82085` #6 PSINTLP 0.35 A @ 0.85 | 0.30 W | 0.80 | 0.37 W |
-| `TPS82085` #7 VCCINT_IO + VCCBRAM 0.25 A @ 0.85 | 0.21 W | 0.80 | 0.27 W（核电四颗合计 6.30 W；原 `LP87524` 5.96 W） |
-| `TPS82085` #1 VCCINT_VCU 0.10 A @ 0.9 | 0.09 W | 0.85 | 0.11 W |
+| `TPS82085` #7 VCCINT_IO + VCCBRAM 0.30 A @ 0.85 | 0.26 W | 0.80 | 0.32 W（核电四颗合计 6.35 W；原 `LP87524` 5.96 W） |
+| `TPS82085` #1 VCCINT_VCU 0.30 A @ 0.9 | 0.27 W | 0.85 | 0.32 W |
 | `TPS82085` #2 MGTAVCC 0.70 A @ 0.9 | 0.63 W | 0.85 | 0.74 W |
-| `TPS82085` #3 MGTAVTT 0.40 A @ 1.2 | 0.48 W | 0.87 | 0.55 W |
+| `TPS82085` #3 MGTAVTT 0.45 A @ 1.2 | 0.54 W | 0.87 | 0.62 W |
 | `TPS82085` #4 PS_MGTRAVCC 0.20 A @ 0.85 | 0.17 W | 0.85 | 0.20 W |
 | SK6812 ×2 | 0.60 W | 1 | 0.60 W |
 | 风扇（滤波 + 低边开关） | 1.50 W | 1 | 1.50 W（启动 2.5 W） |
 | ~~AMOLED 电源 IC 输入~~ | — | — | 移到 SW4（`SGM3833` VIN ≤ 4.5 V，不能吃 5 V） |
-| **合计** | | | **9.99 W → 2.00 A**（风扇启动 2.2 A）→ **SW1 占 50 %**（10-01 核电改定后） |
+| **合计** | | | **10.32 W → 2.06 A**（风扇启动 2.3 A）→ **SW1 占 52 %**（10-07 按 Vivado 复核上调 VCU / MGTAVTT / INT_IO；10-01 为 9.99 W、50 %） |
 
 > **禁止再往 5V_DIG 挂 M.2**：+9.9 W 峰值会把 SW1 推到 4.1 A。
 
@@ -297,11 +297,11 @@ VIN 9–15 V
 
 | 器件 | 数量 | 设置 / 分配 |
 |---|---|---|
-| `TPS65400QRGZRQ1` | 1 | SW1 5.0 V（50 %）；SW2 1.1 V（30 %）；SW3 1.8 V（57 %）；SW4 3.3 V（33 %，含 `SGM3833`） |
+| `TPS65400QRGZRQ1` | 1 | SW1 5.0 V（52 %）；SW2 1.1 V（30 %）；SW3 1.8 V（57 %）；SW4 3.3 V（33 %，含 `SGM3833`） |
 | ~~`LP87524-Q1`~~ | 0 | **2026-10-01 撤**，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md) |
 | **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（10.0 k / 24.0 k），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
-| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | ≈ 60 mA，从 1.8V_DIG；低噪 LDO（如 `TPS7A02`/`TLV757P` 类，待锁） |
+| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；低噪 LDO（如 `TPS7A02`/`TLV757P` 类，待锁） |
 | `TPS62916QRPYRQ1` | 1 | 1.3 V，**f<sub>SW</sub> = 1 MHz** |
 | `TPS62913RPUR` | **3** | #1 **2.1 V**；#2 **3.6 V**；#3 **3.3 V**（`3V3_SSD`） |
 | `NCV59748MWADJTBG` | **6** | 1.8V_TX、1.8V_BB+IF、1.8V_AD9545、3P3V_CLK1、3P3V_VCXO、3P3V_OCXO；VBIAS 全部接 3V6_PRE |
@@ -340,7 +340,7 @@ VIN 9–15 V
 
 ## 9. 未决（挡冻结）
 
-1. **XPE**（`xazu4ev-sfvc784-1Q-q`）：ZU4EV 六条核电/收发器轨的动态电流；`MPM3860` 余量充足，主要看 PSINTFP 是否 > 2.7 A（超则 #5 改第二颗 `MPM3860`）。~~`LP87524` 是否换 `LP87523`~~（已撤）。
+1. ~~**XPE**（`xazu4ev-sfvc784-1Q-q`）~~ ✅ **2026-10-07 用 Vivado `report_power` 复核**：PSINTFP + DDR 最坏 1.97 A < 2.7 A，`TPS82085` #5 不改；VCU / MGTAVTT / PSPLL / INT_IO 预算上调。见 [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md)。剩余：完整 PL HDL（JESD204B + DMA + DSP）出来后复跑，收紧 VCCINT 3.0 A。
 2. ~~§5.2 预轨方案、§3.4 M.2 方案~~ ✅ **已锁（2026-09-25）**：`TPS62913` #1 = 2.1 V、#2 = 3.6 V，AD9545 挂 `2V1_PRE`；M.2 用**案 A**（`TPS62913` #3 @ 3.3 V → `3V3_SSD`）。
 3. ~~AMOLED 电源 IC~~ ✅ `SGM3833B`（2026-09-25）；F9P 3.0 V LDO、RTC 3.0 V LDO、`VCC_PSPLL` 1.2 V LDO 的 MPN 仍待锁。
 4. VCXO A0145 与 9FGV0241 电流补核（手册入库）。
