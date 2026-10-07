@@ -1,0 +1,110 @@
+# 上电 / 掉电时序（2026-10-07）
+
+> **状态：硬件链已定（10-07），`PS_POR_B` 监控器留空待议。** 全部用 EN / PG 硬连线完成，**不依赖 `TPS65400` 的 PMBus 配置**（出厂默认即可用）。器件与编号沿用 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §7；小料见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。
+
+## 1. 约束来源
+
+| 来源 | 要求 |
+|---|---|
+| DS925 低功耗域 LPD | `VCC_PSINTLP` → `VCC_PSAUX` / `VCC_PSADC` / `VCC_PSPLL` → `VCCO_PSIO` |
+| DS925 全功耗域 FPD | `VCC_PSINTFP`（+ `_DDR`）→ `VCC_PS_MGTRAVCC` / `VCC_PSDDR_PLL` → `VCC_PS_MGTRAVTT` / `VCCO_PSDDR`；LPD 先于或同时于 FPD；`PS_POR_B` 释放前 FPD 须已上电 |
+| DS925 PL | `VCCINT` → `VCCINT_IO` / `VCCBRAM` / `VCCINT_VCU` → `VCCAUX` → `VCCO` |
+| DS925 GTH | `VCCINT` → `MGTAVCC` → `MGTAVTT` |
+| DS925 | PS 与 PL 互相独立；掉电建议逆序（非强制） |
+| LPDDR4（JESD209-4） | VDD1 1.8 V 先于（或同时）VDD2 1.1 V |
+| ADRV9009 手册 p99 | `VDDD1P3_DIG` 与 `VDDA1P3_*` 先上，再上 `VDDA_3P3`、`VDDA1P8_BB`、`VDDA1P8_TX`、`VDDA1P3_DES/SER`；`VDD_INTERFACE` 任意时刻；电源稳定后再拉 `RESET` |
+| `TPS720` | VIN 不得高于 VBIAS，故 BIAS 接 5V_DIG（`small-parts-lock` §2.1） |
+| M.2 | `PERST#` 在 3.3 V 稳定后保持 ≥ 100 ms |
+
+## 2. 关键引脚限制（决定 PG 上拉怎么接）
+
+| 器件 | 引脚 | 限制 | 来源 |
+|---|---|---|---|
+| `TPS65400` | ENSW1–4 | 精密阈值 **1.20 V**（1.12–1.28），迟滞 130 mV；内部 **2 µA 上拉到 VDDD**；绝对最大 **VDDD 或 3.6 V** | 手册 §7.1 / §7.5 |
+| `TPS65400` | CE | VIH 1.3 V，2 µA 上拉；绝对最大 **3.6 V** | 同上 |
+| `TPS65400` | 每路 PG | 出厂默认 SSx 引脚是软启动电容，**单路 PG 要 PMBus 改配置** → 本方案不用；ENSW 置位后有默认 t<sub>ON_DELAY</sub> **5 ms** | §8.3.1 |
+| `TPS82085` | EN / PG | EN VIH 1.0 V、低电平时内部 400 kΩ 下拉；PG 开漏、上拉 < 6 V；**0.5 V < VIN < UVLO 时 PG 主动拉低**，VIN ≤ 0.5 V 才高阻 | 手册 §6.5、Table 1 |
+| `MPM3860` | PG | 开漏，**绝对最大 4 V**（"All other pins −0.3 to +4 V"）；漏电 ≤ 10 µA | 手册 p3 / p5 |
+| `MPM3860` | EN | 阈值 1.23 V，绝对最大 = VIN | 手册 |
+
+**统一做法**：从 5V_DIG 分压出 **`PG_PU` ≈ 3.0 V**（10.0 kΩ / 15.0 kΩ），所有 PG 网络经 47 kΩ 上拉到 `PG_PU`。这样：
+- 5V_DIG 未起时 `PG_PU` = 0，PG 线与节点不会因"下游芯片没电、PG 高阻"而误判为好；
+- 高电平 3.0 V，低于 `MPM3860` PG 的 4 V 与 `TPS65400` ENSW 的 VDDD（3.3 V）上限；
+- PG 网络直接接 `TPS65400` ENSWx 时，内部 2 µA 上拉与外部 47 kΩ 并存，无冲突。
+
+## 3. 上电链
+
+```
+VIN(PD 9–15 V)
+ └─ TPS70933 → 3.3V_ALWAYS ─ STM6601（按键 / PSHOLD）
+      └─ STM6601 EN ─(线与 UVLO 分压)→ TPS259474L EN → SYS
+           └─ TPS259474L PG → SYS_PG（上拉 3.3V_ALWAYS）
+                ├─ TPS65400 CE ; ENSW1 悬空(内部上拉) ──→ ① 5V_DIG
+                └─ RC 10 ms → TPS62913 #2 EN ──→ ⑨ 3V6_PRE
+① 5V_DIG ─ 分压 PG_PU 3.0 V
+   ├─ EN_CORE 分压 → TPS82085 #6 ──→ ② VCC_PSINTLP
+   └─ EN_CORE 分压 → MPM3860     ──→ ② VCCINT
+② PG#6 ──→ #5 ③ VCC_PSINTFP(+DDR)
+   PG_MPM ─→ #7 ③ VCCINT_IO+BRAM ; #1 ③ VCCINT_VCU ; #2 ③ MGTAVCC
+③ PG#5 ──→ #4 ④ VCC_PS_MGTRAVCC
+   PG#2 ──→ #3 ④ MGTAVTT
+④ PG#6 ∧ PG#7 ∧ PG#4（线与）→ TPS65400 ENSW3 ──→ ⑤ 1.8V_DIG
+⑤ 1.8V_DIG 分压 → ENSW2 ──→ ⑥ 1.1V（LPDDR4 VDD2 + VCCO_PSDDR）
+                 → ENSW4 ──→ ⑥ 3.3V_DIG
+⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（bank 44/45）
+           ─ 分压 → TPS62913 #3 EN ──→ ⑦ 3V3_SSD（M.2 + microSD）
+⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
+             ─→ NCV59748 3P3V_OCXO / 3P3V_VCXO EN（OCXO 立刻开始预热）
+   2V1_PRE PG ─→ NCV59748 1.8V_AD9545 EN
+RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
+⑩ 1P3_RF PG ─→ NCV59748 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 1.8V_TX / 1.8V_BB+IF EN
+```
+
+### 3.1 各级说明
+
+| 级 | 电源 | 由谁使能 | 满足的约束 |
+|---|---|---|---|
+| ① | 5V_DIG（SW1） | SYS_PG → CE；ENSW1 悬空 | SYS_PG 上拉 3.3V_ALWAYS ≤ CE 的 3.6 V |
+| ② | PSINTLP（#6）、VCCINT（MPM3860） | `EN_CORE` = 5V_DIG × 24.9 kΩ / 10.0 kΩ 分压（5 V 时 1.43 V） | MPM3860 在 5V_DIG ≈ 4.3 V 时开启；#6 VIH ≤ 1.0 V → 不晚于 3.5 V（同时受其 2.4 V UVLO）。PS 与 PL 独立，先后不限 |
+| ③ | PSINTFP（#5） | PG#6 | LPD 先于 FPD |
+| ③ | INT_IO+BRAM（#7）、VCU（#1）、MGTAVCC（#2） | PG_MPM（`PG_PU` 上拉，≤ 4 V） | VCCINT 先 |
+| ④ | PS_MGTRAVCC（#4） | PG#5 | PSINTFP 先 |
+| ④ | MGTAVTT（#3） | PG#2 | MGTAVCC 先 |
+| ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | PG#6 ∧ PG#7 ∧ PG#4 线与直接接 ENSW3 | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
+| ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
+| ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
+| ⑦ | 3V3_SSD | 3.3V_DIG 分压 → `TPS62913` #3 EN | M.2 `PERST#` 由 MIO 在 FSBL 中保持 ≥ 100 ms 后释放 |
+| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN；OCXO 与数字域并行预热 |
+| ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
+
+### 3.2 与 DS925 推荐顺序的小偏差（可接受）
+
+| 偏差 | 说明 |
+|---|---|
+| `VCC_PSAUX` 与 `VCCO_PSIO` 同在 1.8V_DIG，同时上电 | DS925 允许同电压同源的 VCCAUX 与 VCCO 同时上电；TE0820 同做法 |
+| `VCC_PS_MGTRAVTT` 与 `VCC_PSDDR_PLL` 同时上电 | 两者都在 1.8V_DIG，PS_MGTRAVCC 已先就绪，满足 FPD 内部"RAVCC 先于 RAVTT" |
+| `VCCAUX` 与 `VCCO_HP`（1.8 V）同时上电 | 同上，同电压同源 |
+
+## 4. 复位与时钟释放（固件侧）
+
+1. `PS_POR_B`：**监控器待议**。输入应覆盖全部 PS 轨（#6、#5、#4、1.8V_DIG、1.1V）的 PG，且 `PS_REF_CLK` 已稳定；保持时间按 DS925 定。在此之前原理图留一个 `PS_POR_B` 网络 + 上拉位 + 测试点。
+2. `9FGV0241`（GTR 参考时钟）须在 FSBL 初始化 PS-GTR 之前稳定输出。
+3. `RF_EN` 之前，PL 驱动 9009 的 SPI、`RESET`、`TX/RX_ENABLE`、`SYSREF`、`SYNC` 必须为低或高阻，避免向未上电的 9009 灌电流（`pl-bank-plan` §5 第 3 条已要求这些脚板上下拉）。
+4. 1P3_RF 及三颗 LDO 稳定 → AD9528 配置并锁定 → 拉低再释放 9009 `RESET` → Talise 初始化。
+
+## 5. 掉电
+
+1. 软件先拉低 `RF_EN`：9009 / AD9528 各轨随 1P3 PG 失效一起关断（LDO EN 跟 PG 走）。
+2. Linux 关机流程结束后释放 `PSHOLD` → `STM6601` 拉低 `TPS259474L` EN → SYS 掉电，下游各级随输入塌陷而关闭。
+3. DS925 的逆序掉电只是建议；`TPS82085` / `TPS62913` 均有输出放电，掉电时间短，不另做逆序电路。
+4. 异常掉电（拔线、eFuse 过流 / OVLO）同第 2 步，属可接受的非受控掉电。
+
+## 6. 门禁
+
+| 项 | 状态 |
+|---|---|
+| EN / PG 链与 DS925 / LPDDR4 / ADRV9009 顺序一致 | **PASS** |
+| 引脚电压上限（ENSW、CE、MPM3860 PG） | **PASS**（统一 `PG_PU` 3.0 V） |
+| 分压阻值 | 已给出；画原理图时按 E96 复核 |
+| `PS_POR_B` 监控器 | **TBD**（用户 10-07 指示后续讨论） |
+| 上电实测（各级延时、过冲） | 首板 bring-up |

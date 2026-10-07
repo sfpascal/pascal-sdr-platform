@@ -297,17 +297,17 @@ VIN 9–15 V
 
 | 器件 | 数量 | 设置 / 分配 |
 |---|---|---|
-| `TPS65400QRGZRQ1` | 1 | SW1 5.0 V（52 %）；SW2 1.1 V（30 %）；SW3 1.8 V（57 %）；SW4 3.3 V（33 %，含 `SGM3833`） |
+| `TPS65400QRGZRQ1` | 1 | SW1 5.0 V（52 %）；SW2 1.1 V（30 %）；SW3 1.8 V（57 %）；SW4 3.3 V（33 %，含 `SGM3833`）；**f<sub>SW</sub> = 400 kHz**（10-07，t<sub>ON(min)</sub> 限制，[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §3.1） |
 | ~~`LP87524-Q1`~~ | 0 | **2026-10-01 撤**，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md) |
 | **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（10.0 k / 24.0 k），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
-| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；低噪 LDO（如 `TPS7A02`/`TLV757P` 类，待锁） |
+| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁，BIAS 接 5V_DIG） |
 | `TPS62916QRPYRQ1` | 1 | 1.3 V，**f<sub>SW</sub> = 1 MHz** |
 | `TPS62913RPUR` | **3** | #1 **2.1 V**；#2 **3.6 V**；#3 **3.3 V**（`3V3_SSD`） |
 | `NCV59748MWADJTBG` | **6** | 1.8V_TX、1.8V_BB+IF、1.8V_AD9545、3P3V_CLK1、3P3V_VCXO、3P3V_OCXO；VBIAS 全部接 3V6_PRE |
 | **`SGM3833BYTQ16G/TR`**（B 版已定，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） | 1 | VO1 = ELVDD 4.6 V、VO2 = ELVSS，VO3（AVDD）不用；**输入 3.3V_DIG 经 P-FET 负载开关**（VIN 2.9–4.5 V） |
-| ZED-F9P 3.0 V LDO | 1（待锁） | 0.25 A，从 3.3V_DIG |
-| RTC 3.0 V LDO | 1（待锁） | µA 级 |
+| ZED-F9P 3.0 V LDO **`LP5907MFX-3.0/NOPB`** | 1（10-07 锁） | 0.25 A，从 3.3V_DIG |
+| RTC 3.0 V LDO **`TPS70930QDBVRQ1`** | 1（10-07 锁） | µA 级 |
 | OCXO → AD9545 XOA 衰减 | 1 组 | 3.3 V CMOS → ≈ 0.8 V p-p，交流耦合，瞬时 ≤ 1.2 V；**实贴，不是 DNP** |
 
 ---
@@ -342,6 +342,6 @@ VIN 9–15 V
 
 1. ~~**XPE**（`xazu4ev-sfvc784-1Q-q`）~~ ✅ **2026-10-07 用 Vivado `report_power` 复核**：PSINTFP + DDR 最坏 1.97 A < 2.7 A，`TPS82085` #5 不改；VCU / MGTAVTT / PSPLL / INT_IO 预算上调。见 [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md)。剩余：完整 PL HDL（JESD204B + DMA + DSP）出来后复跑，收紧 VCCINT 3.0 A。
 2. ~~§5.2 预轨方案、§3.4 M.2 方案~~ ✅ **已锁（2026-09-25）**：`TPS62913` #1 = 2.1 V、#2 = 3.6 V，AD9545 挂 `2V1_PRE`；M.2 用**案 A**（`TPS62913` #3 @ 3.3 V → `3V3_SSD`）。
-3. ~~AMOLED 电源 IC~~ ✅ `SGM3833B`（2026-09-25）；F9P 3.0 V LDO、RTC 3.0 V LDO、`VCC_PSPLL` 1.2 V LDO 的 MPN 仍待锁。
+3. ~~AMOLED 电源 IC~~ ✅ `SGM3833B`（2026-09-25）；~~F9P 3.0 V LDO、RTC 3.0 V LDO、`VCC_PSPLL` 1.2 V LDO 的 MPN~~ ✅ 10-07 锁；上电时序见 [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)。
 4. VCXO A0145 与 9FGV0241 电流补核（手册入库）。
 5. ~~D9WRW `AUT:D` 生命周期~~ ✅ 用户确认在产（2026-09-25）。

@@ -96,7 +96,7 @@
 
 剩余：
 
-1. 33P FPC 座间距与型号：从 `HD191001C33` 机械图 / `QT17` Gerber 读出后锁 MPN，并定翻盖方向。
+1. ~~33P FPC 座间距与型号~~ ✅ 10-07：Hirose **`FH26W-33S-0.3SHW(60)`**（C424654），见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §1；接触面 / 翻盖方向画 PCB 时对照 `QT17` Gerber。
 2. QSPI 模式下 4 根数据线对应哪几个 FPC 脚，以及 RM67162 QSPI 最高 SCL（60 Hz 全屏需 ≥ 31 MHz）：查 `RM67162.pdf`。
-3. Q1 / Q2 具体 MPN（`SI2301` / `SI2302` 类），Q2 的 VGS(th) max ≤ 1.2 V。
-4. 三颗电感的饱和电流与 DCR 按 `SGM3833` 手册推荐表选型。
+3. ~~Q1 / Q2 具体 MPN~~ ✅ 10-07：Q1 **`SI2301CDS-T1-GE3`**，Q2 **`Si2302CDS-T1-GE3`**（VGS(th) 0.40–0.85 V）。
+4. ~~三颗电感~~ ✅ 10-07：L1 / L2 **`DFE322520FD-4R7M=P2`**，L3 **`LQH3NPN100MMEL`**，见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。

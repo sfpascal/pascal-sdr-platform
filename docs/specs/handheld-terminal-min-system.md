@@ -24,6 +24,11 @@
 > | 屏接法 | **面板 33P FPC 直连主板**，`SGM3833` 贴主板 | QT18 20P 模组 / 20P FPC 座 |
 > | MPSoC 核电 | **`MPM3860GQW-Z`**（VCCINT）+ `TPS82085` ×7（含 PSINTFP / PSINTLP / VCCINT_IO+BRAM） | `LP87524-Q1` |
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
+> | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-100S-0.5SV`，扩展板 `FX23L-100P-0.5SV8`（8 mm），100 信号 + 4 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。正文与网名中的 "DF40" 均指此座 | Hirose DF40 |
+> | 屏 FPC 座 | **Hirose `FH26W-33S-0.3SHW(60)`**（2026-10-07） | 型号未锁 |
+> | 风扇 | 选型中，先留 4 个 Ø1 mm 测试点（GND / FAN_5V / TACH / PWM） | 4P 座、库存 AAVID |
+> | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器待议 | 各节"未选型"字样 |
+> | 屏蔽罩 / 导热垫 / 散热片 | 本轮不考虑（2026-10-07 用户） | — |
 
 ---
 

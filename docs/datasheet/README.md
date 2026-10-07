@@ -63,6 +63,12 @@
 | [TPS22918/](TPS22918/) | TI 负载开关（TF 卡 VDD 可断电，推荐 `TPS22918DBVR`） |
 | [DM3AT/](DM3AT/) | Hirose microSD 卡座 2D 图纸（推荐焊盘、禁布区、回流曲线）+ PCN 430-19009；**10-06 锁 `DM3AT-SF-PEJM5`**，KiCad 官方封装已核对 |
 | [FTSH/](FTSH/) | Samtec `FTSH-1xx-DV` 推荐焊盘图（Rev H） |
+| [FX23L/](FX23L/) | Hirose FX23 / FX23L 浮动 B2B 目录（**10-07 锁扩展 B2B `FX23L-100S-0.5SV` / `-100P-0.5SV8`**） |
+| [FH26W/](FH26W/) | Hirose FH26W 0.3 mm FPC 座（**10-07 锁屏 33P `FH26W-33S-0.3SHW(60)`**） |
+| [TPS72012/](TPS72012/) · [LP5907/](LP5907/) | 10-07 锁的 LDO：`VCC_PSPLL` 1.2 V、ZED-F9P 3.0 V |
+| [PCA9306/](PCA9306/) · [SN74LVC1T45/](SN74LVC1T45/) · [SN74LVC2G17/](SN74LVC2G17/) | 10-07 锁的电平转换 / 缓冲（RTC I²C、F9P UART、SK6805、TIMEPULSE） |
+| [Si2302CDS/](Si2302CDS/) · [SI2301CDS/](SI2301CDS/) | 10-07 锁的 N / P 沟道小 MOSFET |
+| [TPS2552/](TPS2552/) · [TPD1E10B06/](TPD1E10B06/) · [PESD5V0F1BL/](PESD5V0F1BL/) | GNSS 天线馈电限流开关、按键 ESD、GNSS 射频座 ESD（10-07） |
 
 `AD9528/cp_72_6-package.pdf` 是 ADI CP-72-6 封装图（EP 5.30 SQ 标称）；`MPSOC/ug1075-zynq-ultrascale-pkg-pinout-v1.13.pdf` 是 SFVC784 封装与 PCB 焊盘依据（Fig 5-9 p254、Table 9-1 p297）。
 

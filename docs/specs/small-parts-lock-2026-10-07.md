@@ -1,0 +1,191 @@
+# 电源与小器件选型锁定（2026-10-07）
+
+> **状态：已锁（10-07）**，`PS_POR_B` 监控器除外（用户：留空后续讨论）。本页闭合 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md) §2 的全部小器件。库存为 2026-10-07 嘉立创元件库 API 实查；"C 号"为嘉立创 / LCSC 编号。连接器另见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)，时序见 [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)。
+
+## 0. 汇总
+
+| 页 | 功能 | 料号 | C 号 / 库存 | 数量 |
+|---|---|---|---|---|
+| 01 | 汇流后 OVP / UVLO / OCP + 总电流 | **取消分立比较器与分流放大器**，用已锁 `TPS259474LRPWR` 的 OVLO / EN-UVLO / ILM | — | 0 |
+| 02 | `VCC_PSPLL` 1.2 V LDO | TI **`TPS72012QDRVRQ1`** | C3751795 / 221 | 1 |
+| 11 | ZED-F9P 3.0 V LDO | TI **`LP5907MFX-3.0/NOPB`** | C475492 / 28 856 | 1 |
+| 12 | RTC 3.0 V LDO | TI **`TPS70930QDBVRQ1`**（与已锁 `TPS70933` 同族同封装） | C2864240 / 2 501 | 1 |
+| 12 | RTC I²C 1.8 ↔ 3.0 V | TI **`PCA9306DCUR`** | C33196 / 11 915 | 1 |
+| 11 / 12 | F9P UART ×2 向、`SK6805` 数据 3.3 → 5 V | TI **`SN74LVC1T45DBVR`** | C7843 / 377 744 | **3** |
+| 11 | TIMEPULSE / TIMEPULSE2 缓冲（Ioff） | TI **`SN74LVC2G17DCKR`** | C50714 / 38 073 | 1 |
+| 11 / 12 | 1.8 V 驱动的开漏 N-MOS（F9P `RESET_N` / `SAFEBOOT_N`、风扇 PWM、`SGM3833` Q2） | Vishay **`Si2302CDS-T1-GE3`**，VGS(th) **0.40–0.85 V** | C10488 / 84 963 | **4** |
+| 12 | `SGM3833` Q1（P-MOS 开关） | Vishay **`SI2301CDS-T1-GE3`** | C10487 / 185 302（基础库） | 1 |
+| 11 | GNSS 天线馈电限流 + 短路标志 | TI **`TPS2552DBVR-1`**（EN 低有效、锁存） | C140331 / 2 436 | 1 |
+| 04 | `9FGV0241` 25 MHz 晶体 | JGHC **`S3225000081040`**（3225，8 pF，40 Ω，±10 ppm，−40~85 °C） | C479202 / 2 697 | 1 |
+| 04 | `USB3320` 参考时钟 | YXC **`OT322524MJBA4SL`** 24 MHz 有源（1.8–3.3 V CMOS，3225，±10 ppm） | C717686 / 10 268 | 1 |
+| 04 | `AD9545` 订货号 | **`AD9545BCPZ`**（托盘；编带 `-REEL7`） | C653562 / 2 → 走代理 | 1 |
+| 03 | 9009 1.3 V DIG / ANLG 主磁珠 | Murata **`BLM31KN121SN1L`**（120 Ω，9 mΩ，6 A，1206） | C337884 / 56 012 | 2 |
+| 03 | 9009 `VDDA1P3_SER` 磁珠 | Taiyo Yuden **`FBMJ2125HS420-T`**（42 Ω，8 mΩ，4 A，0805） | C92884 / 6 909 | 1 |
+| 03 | 9009 `VDDA_3P3` 磁珠 | Murata **`BLM18KG471SN1D`**（470 Ω，0603） | C413961 / 43 422 | 1 |
+| 多页 | 按键 ESD | TI **`TPD1E10B06DPYR`** | C48260 / 299 655 | 3（电源 / 用户 / 复位） |
+| 11 | GNSS 射频口 ESD | Nexperia **`PESD5V0F1BL,315`**（0.4 pF，VRWM 5.5 V） | C45961 / 51 094 | 1 |
+| 04 | 铷钟输入钳位 | Nexperia **`BAT54S,215`** | C47546 / 278 191 | 1 |
+| 01 / 11 | UVLO 线与、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 2 |
+
+电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
+
+---
+
+## 1. 01 页保护链：取消分立比较器
+
+`TPS259474LRPWR`（已锁，VIN → SYS eFuse）本身带三样东西，手册 `docs/datasheet/TPS25947/tps25947.pdf` p9–p10：
+
+| 功能 | 引脚 | 门限 | 本板接法 |
+|---|---|---|---|
+| OVP | `OVLO` | 上升 1.20 V / 下降 1.09 V | VIN 分压 **2.49 MΩ / 196 kΩ** → 上升 **16.4 V**、恢复 14.9 V（PD 15 V +5 % = 15.75 V 不误动作；`passive-cap-policy` 的 16.5 V 口径） |
+| UVLO | `EN/UVLO` | 上升 1.20 V / 下降 1.09 V；< 0.74 V 进最低关断电流 | VIN 分压 **1.00 MΩ / 174 kΩ** → 上升 **8.1 V**、下降 7.4 V；同一节点经 **`BAT54J,115`** 二极管（阳极在节点、阴极接 STM6601 `EN`）做线与：STM6601 `EN` = 0 时节点被钳到 ≈ 0.15 V（< 0.74 V，进 4.4 µA 关断），`EN` = 3.3 V 时二极管反偏、由分压决定 |
+| OCP | `ILM` | 665 Ω → I<sub>LIM</sub> ≈ 5.0 A（已定） | 不变 |
+| 总电流检测 | `ILM` 电压 = 182 µA/A × I<sub>OUT</sub> × 665 Ω = **0.121 V/A**（增益 ±10 %） | — | `ILM` → 1 kΩ 串阻 → ADS7953 ch15，ADC 侧 1 nF 到地；`ILM` 脚本身**不加电容**。3 A 对应 0.36 V，12 bit / 2.5 V 量程分辨率约 5 mA |
+
+结论：审计 §2 前两行（比较器、分流放大器 + 采样电阻）**取消**；只多 4 颗 0402 电阻 + 1 颗 Nexperia **`BAT54J,115`**（SOD-323F，C130415，10 131）。精度换来的代价：OCP 是 eFuse 的 ±10 %，总电流读数 ±10 %，对"掉电诊断 / 功耗趋势"足够。
+
+`TPS25730D` 范围模式与 strap 复核仍是独立待办（审计 §2，本页未动）。
+
+---
+
+## 2. LDO
+
+### 2.1 `VCC_PSPLL` 1.2 V — `TPS72012QDRVRQ1`
+
+- TE0820（同 ZU4EV SFVC784）实际用 `TPS72012`；本板选 Q1 版（WSON-6 2×2，库存 221）。
+- 手册 `docs/datasheet/TPS72012/tps720-q1.pdf` p3 / p5：IN 最大 4.5 V 且 **V<sub>IN</sub> 不得高于 V<sub>BIAS</sub>**；V<sub>BIAS</sub> − V<sub>OUT</sub> ≥ 1.4 V（max）；350 mA 时 IN 压差 ≤ 200 mV。
+- 接法：**IN = 1.8V_DIG**（压差 0.6 V ≫ 0.2 V），**BIAS = 5V_DIG**（不是 3.3V_DIG——时序上 1.8 V 先于 3.3 V，用 3.3 V 当 BIAS 会在上电窗口里违反 V<sub>IN</sub> ≤ V<sub>BIAS</sub>；5V_DIG 先于 1.8 V，见时序文档）。EN 接 BIAS。负载 0.069 A（Vivado）/ 预算 0.10 A，额定 350 mA。
+
+### 2.2 ZED-F9P 3.0 V — `LP5907MFX-3.0/NOPB`
+
+- 手册 p5（SOT-23）：250 mA 时压差 ≤ 250 mV，100 mA 时 50 mV typ；6.5 µVrms 级低噪。
+- 输入 **3.3V_DIG**（`TPS65400` SW4，±1 %）。负载：F9P 本体 + 天线偏置（经 F9P `VCC_RF` 输出，见 §6.2）≈ 0.18 A，压差 ≤ 180 mV，余量约 80 mV；即便进压差，F9P VCC 下限 2.7 V 仍满足。
+- 不加磁珠（u-blox 要求低阻供电，已定）。EN 接 IN。
+
+### 2.3 RTC 3.0 V — `TPS70930QDBVRQ1`
+
+- 与已锁常电 LDO `TPS70933DBVR` 同族同封装（SOT-23-5，Iq 1 µA）。TI 原厂 `TPS70930DBVR`（C133981）只有 603 片，取 Q1 版 2 501 片。
+- 输入 **3.3V_DIG**（关机由 `ML414H` 经 RV-3028 内部切换供电）；3.0 V 是为了让 RV-3028 涓流充电把 `ML414H` 充到约 3.0 V，不过充。
+- I²C：**`PCA9306DCUR`**，VREF1 = 1.8V_DIG、VREF2 = RTC 3.0 V（EN 经 200 kΩ 接 VREF2，按手册典型接法）；两侧各自上拉。
+
+---
+
+## 3. 电感（新电源链）
+
+开关频率与 t<sub>ON(min)</sub> 核算用 V<sub>IN,max</sub> = 15.75 V（PD 15 V + 5 %）。
+
+### 3.1 `TPS65400` — f<sub>SW</sub> 锁 **400 kHz**（R<sub>OSC</sub> = **475 kΩ**）
+
+手册 p7：t<sub>ON_min</sub> **max 150 ns**，f<sub>SW</sub> 精度 ±10 %。SW2 1.1 V：D<sub>min</sub> = 1.1 / 15.75 = 0.070；500 kHz 时 140 ns（违规），**400 kHz 时 175 ns，+10 % 频偏仍 159 ns**。R<sub>OSC</sub> 按手册式 (3) F<sub>SW</sub>(kHz) = 138664 · R<sup>−0.948</sup> → 475 kΩ ≈ 402 kHz。四路共用主时钟，分频比保持默认 1。
+
+| 路 | 输出 / 负载 | 电感 | 纹波 ΔI | 峰值 | 器件额定（I<sub>rms</sub> / I<sub>sat</sub> / DCR） |
+|---|---|---|---|---|---|
+| SW1 | 5.0 V / 2.3 A（风扇起转） | **Vishay `IHLP2525CZER6R8M01` 6.8 µH**（C506575，2 990；**另有用户库存 ×50**） | 1.25 A | 2.93 A | 4.5 A / 8 A / 54 mΩ |
+| SW2 | 1.1 V / 1.2 A | 同上 | 0.38 A | 1.39 A | 同上 |
+| SW3 | 1.8 V / 1.14 A | **Vishay `IHLP2525CZER100M01` 10 µH**（C540965，13 354） | 0.40 A | 1.34 A | 3 A / 7 A / 102 mΩ |
+| SW4 | 3.3 V / 0.66 A | 同上 | 0.65 A | 0.99 A | 同上 |
+
+限流（PMBus 可选，默认值不改也不会损坏电感，I<sub>sat</sub> ≥ 7 A）：SW1 4 A、SW2 3 A、SW3 / SW4 2 A。
+
+### 3.2 `TPS62913` ×3 — 统一 **2.2 µH Würth `74438356022`**（C5521727，1 989；TI 手册 Table 8-4 推荐件，4.1×4.1×2.1 mm，I<sub>sat</sub> 6.2 A / 35 mΩ）
+
+| # | 输出 | f<sub>SW</sub> | 依据（手册 p24–p25） |
+|---|---|---|---|
+| 1 | 2V1_PRE（≈ 1.0 A） | **1 MHz** | 2.2 MHz 时 t<sub>ON</sub> = 2.1 / (15.75 × 0.95) / 2.2 MHz = 64 ns < 70 ns，必须 1 MHz；D<sub>max</sub> = 2.1 / (8.55 × 0.9) = 27 % < 45 %，V<sub>OUT</sub> > 2 V → 手册允许"2.2 µH，降额输出"——负载 1 A ≪ 3 A，取 2.2 µH 与另两颗同料 |
+| 2 | 3V6_PRE（≤ 0.86 A） | **2.2 MHz** | t<sub>ON</sub> = 115 ns ≥ 70 ns；2.2 MHz 只许 2.2 µH；低噪优先（时钟 LDO 预轨） |
+| 3 | 3V3_SSD（3 A 峰） | **2.2 MHz** | t<sub>ON</sub> = 100 ns；ΔI = 0.58 A，峰值 3.29 A，+20 % = 3.95 A < 6.2 A |
+
+### 3.3 `TPS62916` — **1 µH Coilcraft `XGL4020-102MEC`**（C5357696，1 841；手册 Table 7-4 推荐件，I<sub>sat</sub> 8.8 A / 8.2 mΩ）
+
+1 MHz，t<sub>ON</sub> = 1.3 / (15.75 × 0.95) / 1 MHz = 87 ns ≥ 70 ns。ΔI = 1.31 A，I<sub>PEAK</sub> = 3.61 + 0.65 = 4.26 A，+20 % = 5.1 A。用户库存 `IHLP4040DZER1R0M01`（1 µH，10.8×10.2 mm）电气上可用，面积太大，仅作应急。
+
+### 3.4 `SGM3833B` — 按手册 Figure 1
+
+| 位 | 值 | 料号 | 依据 |
+|---|---|---|---|
+| L1（SW1，ELVDD boost） | 4.7 µH | **Murata `DFE322520FD-4R7M=P2`**（C2045343，1 481；I<sub>sat</sub> 3.4 A / 98 mΩ） | SW1 谷值限流 max 1.4 A |
+| L2（SW2，ELVSS 反相） | 4.7 µH | 同上 | SW2 峰值限流 max 2.1 A < 3.4 A |
+| L3（SW3，VO3 / AVDD） | 10 µH | **Murata `LQH3NPN100MMEL`**（C703779，4 810；I<sub>sat</sub> 0.81 A） | SW3 限流 max 0.5 A；VO3 不用但按 QT18 参考保留 |
+
+---
+
+## 4. 电平转换、缓冲与开关
+
+| 信号 | 器件 | 接法 |
+|---|---|---|
+| MIO UART TX → F9P `RXD` | `SN74LVC1T45DBVR` #1 | VCCA = 1.8V_DIG，VCCB = F9P 3.0 V，DIR = 高（A→B） |
+| F9P `TXD` → MIO UART RX | `SN74LVC1T45DBVR` #2 | VCCA = F9P 3.0 V，VCCB = 1.8V_DIG，DIR = 高 |
+| `SK6805` DIN | `SN74LVC1T45DBVR` #3 | VCCA = 3.3 V（HD 44），VCCB = 5V_DIG，DIR = 高；B 侧 33 Ω 串阻 |
+| TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P |
+| F9P `RESET_N` / `SAFEBOOT_N` | `Si2302CDS` ×2 | 栅极 MIO（1.8 V）+ 100 kΩ 下拉；漏极直接接模组脚（内部上拉） |
+| 风扇 PWM | `Si2302CDS` ×1 | 见连接器文档 §3 |
+| `SGM3833` Q2 / Q1 | `Si2302CDS` / `SI2301CDS` | 按 QT18 p10：OL_EN（1.8 V）→ 10 kΩ → Q2 栅；Q1 G–S 100 kΩ |
+
+`SN74LVC1T45` 任一侧 V<sub>CC</sub> = 0 时输出全高阻，F9P 备份模式下 UART 脚满足"浮空或高阻"。`BSS138` 不再使用：1.8 V 栅驱时 VGS(th) max 1.5 V 不够，全板统一 `Si2302CDS`。
+
+---
+
+## 5. 时钟小件
+
+- **`9FGV0241` 晶体 `S3225000081040`**：手册 p11 推荐 25 MHz、ESR ≤ 50 Ω、C<sub>L</sub> ≤ 8 pF、C<sub>0</sub> ≤ 7 pF、±20 ppm、驱动 ≤ 0.3 mW。本件 40 Ω / 8 pF / ±10 ppm / −40~85 °C。外部负载电容按 0402 DNP 预留，首板测频偏后定。
+- **`USB3320` 改有源晶振**：手册 Table 4-11 要求晶体 ESR ≤ 30 Ω、驱动 ≥ 0.5 mW，3225 档 24 MHz 晶体普遍达不到。§5.4.2 允许 REFCLK 直接吃 0–VDD18 方波 → `OT322524MJBA4SL` 由 1.8V_DIG 供电，输出 22 Ω 串阻进 `REFCLK`，`XO` 悬空，`REFSEL[2:0]` 按 24 MHz 档拉。
+- **OCXO → AD9545 `XOA` 衰减（实贴）**：`AD9545` Table 5：XOA 内部偏置 0.75 V、输入阻抗 5 kΩ，**任一脚瞬时 ≤ 1.2 V**，推荐 800 mV p-p。OCXO CMOS 输出 → **1.50 kΩ 串联 → 560 Ω 到地** → 0.1 µF → XOA；XOB 0.1 µF 到地。下臂 560 Ω ∥ 5 kΩ = 504 Ω → 3.3 × 504 / 2004 = **0.83 V p-p**，摆幅 0.34–1.16 V。OCXO 负载约 2 kΩ（手册只限容性 ≤ 50 pF）。戴维南源阻 377 Ω × ≈ 5 pF ≈ 1.9 ns，38.88 MHz 下边沿约 200 V/µs ≫ 31 V/µs。
+- **铷钟 10 MHz 输入**：SSMP → 49.9 Ω 到地端接 → 0.1 µF 隔直 → 100 Ω 串联 → `BAT54S` 钳到 1.8 V / GND → AD9545 REF 输入（单端交流耦合）。允许输入 ≤ +13 dBm，端接电阻 0402 足够（+13 dBm = 20 mW）。
+- **`AD9545BCPZ`**：嘉立创仅 2 片，样机走 Digi-Key / Mouser 或客供。
+
+---
+
+## 6. 磁珠、ESD 与 GNSS
+
+### 6.1 9009 七个 1.3 V 子域（按 ADI `ADRV9009-W/PCBZ` Rev B BOM + IPC-356 网表还原）
+
+| 节点 | 样板 | 本板 | 说明 |
+|---|---|---|---|
+| 1P3_RF → `VDD1P3_DIG` | E902 `BLM18KG471SN1D`（470 Ω，130 mΩ） | **`BLM31KN121SN1L`** | 本板 DIG 最坏 1.54 A：样板件压降 0.2 V，超出 9009 允许范围 |
+| 1P3_RF → `VDDA1P3_ANLG` | E901 `BLM18KG121TN1D`（120 Ω，30 mΩ） | **`BLM31KN121SN1L`** | 2.07 A 时 19 mV（样板件 62 mV） |
+| ANLG → `BB` / `RX_TX` / `DES` | 0 Ω（R601 / R606 / R611） | 0402 0 Ω | |
+| ANLG → `SER` | E611 `FBMJ2125HS420-T` | **同** | |
+| ANLG → `RX_RF` | 0 Ω + DNP 电感位（L612，0201） | 0402 0 Ω + 0402 DNP | |
+| ANLG → `RF_LO` | 0.1 Ω（R613，量电流用） | 0402 0 Ω，旁边留 0.1 Ω 位 | 首板要量 RF_LO 电流时换 0.1 Ω |
+| 3P3V_CLK1 → `VDDA_3P3` | E903 470 Ω | **`BLM18KG471SN1D`**（10 mA） | |
+
+电压预算：9009 手册 Table 2，VDDA1P3 / VDDD1P3_DIG = **1.267–1.33 V**。`TPS62916` 设 **1.315 V**（±1 % → 1.302–1.328 V），最坏 DIG 磁珠压降 14 mV + 走线约 5 mV → 1.283 V，仍在范围内。去耦按样板配方、一律 0402（`passive-cap-policy`）。
+
+### 6.2 GNSS 天线馈电
+
+u-blox 标准做法：F9P **`VCC_RF`**（pin 7，= VCC 3.0 V，手册 abs max 300 mA）→ **`TPS2552DBVR-1`** → 偏置电感 → RF_IN。
+
+- R<sub>ILIM</sub> = **210 kΩ** → 限流 110–150 mA（手册 p7 表）。
+- `EN`（低有效）← F9P `ANT_OFF`（默认高有效 = 关天线）：默认低电平 = 开。
+- `FAULT`（开漏）→ F9P `ANT_SHORT_N`，10 kΩ 上拉到 F9P VCC。`-1` 版锁存，由 F9P 天线监控自动翻转 `ANT_OFF` 重试。
+- `ANT_DETECT`（开路检测）首版不做，10 kΩ 上拉到 VCC（视为在位）。
+- 若最终天线要求 > 3.0 V 偏置：`TPS2552` 输入改接 3.3V_DIG（0 Ω 二选一预留），ESD 件 VRWM 5.5 V 不用换。
+- ESD：**`PESD5V0F1BL,315`**（0.4 pF，1.6 GHz 下约 −j250 Ω）贴射频座。
+- 审计里的"GNSS 前端 SAW 预留位"改为 **0402 π 型预留（串 0 Ω + 两并 DNP）**：`ZED-F9P-15B` 模组内已有 SAW + LNA，L1/L5 双频段 SAW 无现成单颗件，需要时用 π 位做带外陷波。
+
+### 6.3 F9P 备份电芯
+
+再用一颗 **Seiko `ML414H IV01E`**（与 RTC 电芯同料，已有封装 / 手册）。F9P 硬件备份电流约 45 µA（`handheld` §4.16）→ 1 mAh 约 22 h 热启动保持，满足"当天热启动"；要更久就换 `MS920SE`（11 mAh，Φ9.5 mm），焊盘不兼容，布局前定。充电：F9P 3.0 V → `BAT54J,115` → 1 kΩ → `V_BCKP`，`ML414H` 充到约 2.7 V（手册 2.8–3.3 V 充电区下沿，容量略降，换来不过充）。嘉立创不备电芯，**客供**。
+
+### 6.4 ESD
+
+| 口 | 料号 | 说明 |
+|---|---|---|
+| 电源 / 用户 / 复位键 | `TPD1E10B06DPYR` ×3 | 3 颗 `SKRTLAE010`（10-06 用户确认），每键一颗贴键脚 |
+| TF | **不另加** | `NXS0506GU` 卡侧已带 IEC 61000-4-2 4 级 ESD（`sd-levelshift-gbe-2026-10-06.md`） |
+| GNSS 射频座 | `PESD5V0F1BL,315` | §6.2 |
+| 9009 主射频 SSMP ×8 | **不加** | `port-tvs` §6：6 GHz 下 pF 级电容不可接受 |
+| 铷钟输入 | `BAT54S` 钳位 | §5 |
+| 风扇测试点 | 不加 | 板内测试点，非用户可触 |
+
+---
+
+## 7. 门禁
+
+| 项 | 状态 |
+|---|---|
+| §2 小器件 MPN | **PASS**（`PS_POR_B` 监控器除外，用户留空） |
+| 手册入库 | PASS（§0 列出的目录） |
+| 嘉立创库存 | PASS，例外：`AD9545BCPZ`（2 片）、`TPS72012QDRVRQ1`（221 片够样机）、`ML414H`（客供） |
+| `sourcing-lock.csv` | 仍不存在；本表是其输入 |
+| 首板实测项 | 9FGV0241 晶体负载电容、9009 1.3 V 各子域压降、RF_LO 电流、`ILM` 读数标定 |
