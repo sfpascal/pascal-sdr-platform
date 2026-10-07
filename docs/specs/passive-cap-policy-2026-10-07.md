@@ -105,7 +105,7 @@
 | 11 | ZED-F9P 3.0 V LDO；UART 1.8 ↔ 3.0 V 转换；TIMEPULSE 缓冲；`RESET_N` / `SAFEBOOT_N` MOSFET；天线馈电限流；备份电芯；SAW 预留 | ✅ 10-07 |
 | 12 | RTC 3.0 V LDO + I²C 转换；`SK6805` 3.3 → 5 V；风扇 N-MOSFET；`SGM3833B` 外围 Q1 / Q2 | ✅ 10-07 |
 | 多页 | 按键 / TF / 射频座 ESD | ✅ 10-07 |
-| 连接器 | M.2 座 TE `1-2199230-5`；屏 `FH26W-33S-0.3SHW(60)`；扩展 B2B FX23L；风扇测试点 | ✅ 10-07，见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)；M.2 螺柱高度首板后锁 |
+| 连接器 | M.2 座 TE `1-2199230-5`；屏 `FH26W-33S-0.3SHW(60)`；扩展 B2B FX23L；风扇座 `Molex 53261-0471`（10-08） | ✅ 见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)；M.2 螺柱高度首板后锁 |
 | 机械 | 屏蔽罩、9009 导热垫、MPSoC / 9009 散热片 | 本轮不考虑（用户 10-07） |
 | 订货确认 | `ROM1490X`、`CVHD-950X`、`UT12113`、`TPD2S300` 装配等级、`XAZU4EV` 货源、`SGM3833B`（NRND）、~~`CVS-04TB`~~（10-08 取消） / `TPS2116` / `TPS22918`、NVMe SSD | 待确认 |
 

@@ -27,3 +27,7 @@
 ## 续：Vivado 复跑（10-08）
 
 - 风扇移出 bank 44、补 bank 46 后复跑 `build_pl.tcl`：DRC 0、WNS +0.520 ns、WHS +0.012 ns、SSN Passed，功耗 4.142 / 4.773 W。已写入 `pl-build-power` 与 `pcb-readiness-audit`。
+
+## 续：风扇接口（10-08）
+
+- 用户确认台达 4pin 1.27 mm。锁定为 PicoBlade **1.25 mm**（市面称 1.27 mm），板端 `Molex 53261-0471`（C696092，SMT 卧贴）；脚序 GND / FAN_5V / TACH / PWM。取消 Ø1 mm 测试点。供电仍 5 V；若风扇为 12 V 须另开轨。风扇本体型号未定。
