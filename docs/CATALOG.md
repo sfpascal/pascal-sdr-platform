@@ -101,7 +101,8 @@ enclosure/README.md
 | [boot-mode-bank503-2026-10-06.md](specs/boot-mode-bank503-2026-10-06.md) | 已锁 | 拨码 Nidec **`CVS-04TB`**；JTAG / QSPI32 / SD1-LS（需电平转换器）/ USB0；bank 503 = 1.8 V |
 | [unlocked-items-audit-2026-10-07.md](specs/unlocked-items-audit-2026-10-07.md) | 审计 | 全板未锁定项总表（设计输入 / 小器件 / 连接器 / 订货 / 用户决策）；10-07 第二轮：小器件、连接器、上电时序已闭合，仅 `PS_POR_B` 监控器待议 |
 | [small-parts-lock-2026-10-07.md](specs/small-parts-lock-2026-10-07.md) | 已锁 | 全部小器件：01 页比较器 / 分流放大器取消（`TPS259474L` OVLO / UVLO / ILM）；LDO `TPS72012` / `LP5907-3.0` / `TPS70930`；电感（`TPS65400` 改 400 kHz）；电平转换 / MOSFET；晶体 / 有源晶振；9009 铁氧体；GNSS 馈电 `TPS2552-1`；ESD |
-| [supervisor-mcu-2026-10-08.md](specs/supervisor-mcu-2026-10-08.md) | 推荐待锁 | 监管 MCU `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR` 1.8 V 常电；引脚分配；救砖与 PD 预判 |
+| [pcb-readiness-audit-2026-10-08.md](specs/pcb-readiness-audit-2026-10-08.md) | BLOCKED | PCB 布线就绪度审计：原理图 14 页全空、无 `.kicad_pcb`、壳体射频口与板框未定；符号缺口约 8 个；`sdr-gates` 逐项 |
+| [supervisor-mcu-2026-10-08.md](specs/supervisor-mcu-2026-10-08.md) | 已锁 | 监管 MCU `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR` 1.8 V 常电；引脚分配；救砖与 PD 预判 |
 | [external-mcu-eval-2026-10-08.md](specs/external-mcu-eval-2026-10-08.md) | 已改：加 MCU | 原建议不加 MCU；`PS_POR_B` 单路监控器；FSBL 读 PD 合约判档；SSD / OCXO 改 GPIO 门控 |
 | [tps25730-strap-eval-2026-10-07.md](specs/tps25730-strap-eval-2026-10-07.md) | 已核 | `TPS25730D` 9–15 V 范围择优（共同最高功率）；strap 1/5/3/1；VIN + `CAP_MIS` 定档；兼容 `TPS25730A` |
 | [connectors-fpc-b2b-fan-2026-10-07.md](specs/connectors-fpc-b2b-fan-2026-10-07.md) | 已锁 | 屏 33P `FH26W-33S-0.3SHW(60)`；扩展 B2B 改 Hirose FX23L 浮动（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，宽边左右各一共 120 芯，12 mm；`pascal` 封装已建）；风扇 4 个 Ø1 mm 测试点 |
@@ -343,7 +344,7 @@ enclosure/README.md
 
 ### 2026-10-08
 
-`te0820-cpld-mcu-eval` · `supervisor-mcu`
+`te0820-cpld-mcu-eval` · `supervisor-mcu` · `pcb-readiness-audit`
 
 ---
 

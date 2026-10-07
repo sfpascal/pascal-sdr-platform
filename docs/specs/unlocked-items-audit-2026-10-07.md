@@ -25,7 +25,7 @@
 | 1c | ↳ PS-GTR：GTR0/1 → M.2、GTR2 → USB3、参考钟脚 | ✅ PS8 已 validate（Ref Clk0 / Ref Clk2 = 100 MHz）；**GTR3 → 扩展 B2B J1302**（10-07，[`connectors`](connectors-fpc-b2b-fan-2026-10-07.md) §2.4） | 同上 |
 | 1d | ↳ 扩展 B2B 的 RGMII（G2：EMIO → PL GMII-to-RGMII）所在 HP bank | ✅ **bank 66**（RXC 进 GC 对，10-07） | 引脚表 |
 | 2 | ~~**上电 / 掉电时序 + EN / PG 链**~~ | ✅ **10-07**：纯硬件 EN / PG 链，不依赖 `TPS65400` PMBus；PG 统一上拉到 5V_DIG 分压的 `PG_PU` 3.0 V（`MPM3860` PG ≤ 4 V、ENSW ≤ VDDD） | [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md) |
-| 2a | ↳ `PS_POR_B` 监控器 | **MPN 未锁，用户 10-07 指示后续讨论**；原理图先留网络 + 上拉位 + 测试点 | 待议 |
+| 2a | ↳ ~~`PS_POR_B` 监控器~~ | ✅ **10-08 锁 `TPS3808G01DBVR`**（测 1.1 V，MR 接监管 MCU） | [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §5.1 |
 | 3 | ~~**XPE 复核**~~ | ✅ **10-07 用 Vivado `report_power` 复核**（routed，`-1Q`，50 °C）：片上 4.15 / 4.78 W；PSINTFP + DDR 最坏 1.97 A < 2.7 A → `TPS82085` #5 不改；VCU 0.30 A、MGTAVTT 0.45 A、PSPLL 0.10 A 上调。完整 PL HDL 后复跑 | [`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md) |
 
 ## 2. 无料号的小器件
@@ -37,7 +37,7 @@
 | 01 | ~~汇流后 OVP / UVLO / OCP 比较器~~ | ✅ 取消：`TPS259474L` OVLO（2.49 MΩ / 196 kΩ → 16.4 V）+ EN/UVLO（1.00 MΩ / 174 kΩ → 8.1 V）+ 内部限流 |
 | 01 | ~~总电流分流放大器 + 采样电阻（ADS7953 ch15）~~ | ✅ 取消：`ILM` 182 µA/A 经 1 kΩ 直接进 ch15（0.121 V/A） |
 | 01 | ~~`PSHOLD` 1.8 → 3.3 V 非反相转换~~ | **取消（10-07）**：STM6601 `PSHOLD` VIH ≥ 1.05 V，MIO22 直驱 |
-| 01 | **监管 MCU（10-08 新增）** | **10-08 锁定** `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR`；已取代 `CVS-04TB` 拨码。剩余：WLCSP 封装/引脚核验、TPS70918 库存价格、固件（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)） |
+| 01 | **监管 MCU（10-08 新增）** | **10-08 锁定** `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR`；已取代 `CVS-04TB` 拨码；10-08 引脚核验完成，`PS_POR_B` 监控器锁 `TPS3808G01DBVR`。剩余：固件。布线就绪度见 [`pcb-readiness-audit-2026-10-08.md`](pcb-readiness-audit-2026-10-08.md)（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)） |
 | 01 | `TPS25730D` 范围模式“取最高功率 PDO”行为 + strap 码值 | ✅ **10-07 已核**：取共同最高功率合约，MPN 不换；strap 1/5/3/1；27 脚接 GND 兼容 `TPS25730A`；新增 `CAP_MIS` ×2 → PS GPIO（[`tps25730-strap-eval-2026-10-07.md`](tps25730-strap-eval-2026-10-07.md)） |
 | 02 | `VCC_PSPLL` 1.2 V 低噪 LDO（Vivado 0.069 A → 额定 ≥ 150 mA） | ✅ `TPS72012QDRVRQ1`（IN 1.8V_DIG，BIAS 5V_DIG） |
 | 02/03 | 新电源链全部电感 / 输出电容 | ✅ 电容口径见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)；电感 10-07 锁：`TPS65400` SW1/2 `IHLP2525CZER6R8M01`、SW3/4 `IHLP2525CZER100M01`（f<sub>SW</sub> 改 **400 kHz**，t<sub>ON(min)</sub> 限制）；`TPS62913` `74438356022`（2V1 改 1 MHz）；`TPS62916` `XGL4020-102MEC`；`SGM3833` `DFE322520FD-4R7M` ×2 + `LQH3NPN100MMEL` |
