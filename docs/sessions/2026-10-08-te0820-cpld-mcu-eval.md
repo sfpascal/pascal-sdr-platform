@@ -42,3 +42,5 @@
 
 - 用户确认"不加 MCU"及 §4 的硬件改动后，修改 `power-sequence`、`ps-mio-plan`、`tps25730-strap-eval`。
 - `PS_POR_B` 监控器型号（候选 `TPS3808G01` 一类）待用户确认并查库存。
+
+- **10-08 用户确认锁定 `STM32G071EBY6TR`**（不用库存 F411 打样）。已同步：`supervisor-mcu` 状态行与 §7 表头、`unlocked-items-audit` 01 行、`sourcing-lock.csv` U0110 备注（状态仍为 `USER_REVIEW`，因封装/引脚/CAD 未核验）。
