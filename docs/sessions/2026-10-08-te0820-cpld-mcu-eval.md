@@ -24,11 +24,18 @@
   - MCU 空片时所有输出高阻，行为等同无 MCU 方案。
   - 待用户定：是否用 MCU 取代 `CVS-04TB` 拨码。
 
+- **用户确认 MCU 取代拨码**。`PS_MODE` 默认电阻固定为 QSPI32（MODE1 上拉，其余下拉）。插电时按住电源键超过 5 s 进 SD1-LS，超过 10 s 进 USB0；JTAG 由 PS 命令选择。MCU 只在 `PS_PG` 为高时把 MODE 驱动为高，以防倒灌。
+- **替代型号评估**：
+  - `STM32F411CEY6TR`（库存 C1-0093 有 10 片）：可替代但有条件。内部复位只保证 1.8–3.6 V，POR 上升门限最高 1.80 V，而 1.8 V LDO 最低 1.764 V，因此需 `PDR_ON` 接地并加外部监控器。另外需要 VCAP 电容，面积是 G071 的 1.7 倍、内圈球 25 个。适合用库存料打样。
+  - `STM32L496VGY6TR`：不建议。面积 3.4 倍、100 球，库存与 LCSC 都没有。
+  - 首选仍是 `STM32G071EBY6TR`。
+
 ## 修改文件
 
 - 新增 `docs/specs/external-mcu-eval-2026-10-08.md`、`docs/specs/supervisor-mcu-2026-10-08.md`。
 - `unlocked-items-audit-2026-10-07.md`：新增监管 MCU 行。
 - `.pcba-workflow/sourcing-lock.csv`：新增 U0110（MCU）、U0111（LDO），状态 `USER_REVIEW`。
+- 取消拨码的同步修改：`boot-mode-bank503`（§0 / §2 重写）、`handheld-terminal-min-system`（§3 表、§4.4、bring-up、可做性表）、`ps-mio-plan`、`current-bom-min-system-map`、`kicad-library-readiness`、`passive-cap-policy`、`docs/specs/README.md`。
 - `docs/specs/README.md`、`docs/CATALOG.md`：索引与会话条目。
 
 ## 待办

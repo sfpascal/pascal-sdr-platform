@@ -57,7 +57,7 @@
 
 | 脚 | 接法 | 来源 |
 |---|---|---|
-| `PS_MODE[3:0]` | `CVS-04TB` 4 位拨码，4.7 kΩ 上拉 1.8 V，ON = 0 | [`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md) |
+| `PS_MODE[3:0]` | **10-08 改**：监管 MCU 控制；默认电阻 QSPI32（MODE1 上拉、其余下拉，4.7 kΩ）；取消 `CVS-04TB` | [`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md) |
 | `PS_SRST_B` | **复位键 `SKRTLAE010` #3** 经 RC，与 JTAG `SRST` 线与；4.7 kΩ 上拉 1.8 V；**不直接短地** | §4.5 |
 | `PS_POR_B` | 开漏 POR 监控器（MPN 未锁），4.7 kΩ 上拉 1.8 V；**不挂按键** | §4.5 / 审计 §1.2 |
 | `PS_PROG_B` / `PS_INIT_B` | 4.7 kΩ 上拉 1.8 V | TE0820 同 |

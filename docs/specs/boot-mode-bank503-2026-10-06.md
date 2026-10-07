@@ -3,9 +3,11 @@
 > 用户指定：启动模式拨码改用 **Nidec `CVS-04TB`**（4 位，1 mm 节距，贴片），替代原库存件 TE `GDH04S04`。同时评估 MPSoC 能否从 JTAG、SD、NOR Flash 等方式启动，以及 bank 503（`VCCO_PSIO3`）用哪种电压更合适，参考 Trenz `TE0820-05-4DI81MA`。
 > 资料：Nidec CVS 目录 [`docs/datasheet/CVS-04TB/nidec-cvs.pdf`](../datasheet/CVS-04TB/nidec-cvs.pdf)；UG1085（TRM）Table 11-1 / 11-2 / 11-3 与 SD 启动说明；UG583 v1.29 第 5 章 p207–210；DS925 v1.17；TE0820 原理图 `hardware/imports/trenz-te0820-05-4di81ma/Documents/SCH-TE0820-05-4DI81MA.PDF` p5–7、p12。
 
+> **2026-10-08 更新：拨码开关取消，`PS_MODE[3:0]` 改由监管 MCU 控制**（用户确认）。默认用电阻固定 QSPI32；MCU 按键组合或 PS 命令切换模式。新接法见 §2；§1 与结论第 1 条仅作历史记录。MCU 见 [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)。
+
 ## 0. 结论
 
-1. **拨码锁 `CVS-04TB`**（2000 片/卷；500 片/卷为 `CVS-04TB-1`）。4 位刚好对应 `PS_MODE[3:0]`；1.45 mm 高，−40~85 °C，触点 DC 6 V / 100 mA，最小 DC 20 mV / 1 µA，适合 4.7 kΩ 上拉的逻辑电平。库已建封装 `pascal:SW_DIP_SPSTx04_Nidec_CVS-04TB_5.0x6.1mm_P1.0mm`，符号沿用 KiCad 自带 `Switch:SW_DIP_x04`。`GDH04S04` 封装已从库删除。
+1. ~~**拨码锁 `CVS-04TB`**~~（**10-08 取消**，改 MCU 控制，见 §2）（2000 片/卷；500 片/卷为 `CVS-04TB-1`）。4 位刚好对应 `PS_MODE[3:0]`；1.45 mm 高，−40~85 °C，触点 DC 6 V / 100 mA，最小 DC 20 mV / 1 µA，适合 4.7 kΩ 上拉的逻辑电平。库已建封装 `pascal:SW_DIP_SPSTx04_Nidec_CVS-04TB_5.0x6.1mm_P1.0mm`，符号沿用 KiCad 自带 `Switch:SW_DIP_x04`。`GDH04S04` 封装已从库删除。
 2. **启动方式**（以本板现有硬件为准）：
 
 | 方式 | `PS_MODE[3:0]` | 本板是否支持 | 条件 |
@@ -44,21 +46,25 @@
 
 手持装配提示：拨杆只凸出 0.2 mm，需用镊子/细笔拨动；只在维修窗口或工装状态可见，不对用户开放。
 
-## 2. 拨码电路与编码
+## 2. 模式电路与编码（10-08 改：MCU 控制，无拨码）
 
-- 每位：4.7 kΩ 上拉到 `VCCO_PSIO3`（1.8 V），开关另一端接 GND。**ON = 0，OFF = 1**（与 ZCU216 等 AMD 评估板相同）。
-- 拨码第 1 位接 `PS_MODE0`，第 4 位接 `PS_MODE3`。
-- 模式脚只在 `PS_POR_B` 释放时采样，改拨码后须重新上电或拉一次 `PS_POR_B`（`PS_SRST_B` 不重新采样）。
-- 不要出现 1111（保留编码）。
+- 默认电阻（MCU 空片、复位或高阻时生效）= **QSPI32（0010）**：
+  - `PS_MODE1`：4.7 kΩ 上拉到 `VCCO_PSIO3`；
+  - `PS_MODE0` / `PS_MODE2` / `PS_MODE3`：各 4.7 kΩ 下拉到 GND。
+- MCU（1V8_AON 供电）推挽直接覆盖：MODE0 = PB0，MODE1 = PB1，MODE2 = PA4，MODE3 = PA7（球位见 `supervisor-mcu` §3）。
+- **防倒灌**：MCU 只在 `PS_PG` 为高（PS 轨已上电）时才把 MODE 驱动为高，其余时间高阻或驱动低。
+- 模式脚只在 `PS_POR_B` 释放时采样。MCU 先设好 MODE，再拉一次 `PS_POR_B`（MCU 与监控器线与），新模式即生效，不需要重新上电。
+- 不会出现 1111（保留编码）：固件只允许下表四种值。
 
-| 模式 | `PS_MODE[3:0]` | SW1（MODE0） | SW2（MODE1） | SW3（MODE2） | SW4（MODE3） |
-|------|---------------|-------------|-------------|-------------|-------------|
-| JTAG | 0000 | ON | ON | ON | ON |
-| **QSPI32（出厂）** | 0010 | ON | **OFF** | ON | ON |
-| USB0 DFU | 0111 | OFF | OFF | OFF | ON |
-| SD1-LS | 1110 | ON | OFF | OFF | OFF |
+| 模式 | `PS_MODE[3:0]` | 进入方式 |
+|------|---------------|---------|
+| **QSPI32（出厂）** | 0010 | 默认电阻；MCU 不动作 |
+| SD1-LS（救砖） | 1110 | 插电时按住电源键 > 5 s；或 PS 经 I²C 下发"下次 SD 启动" |
+| USB0 DFU | 0111 | 插电时按住电源键 > 10 s；或 PS 命令 |
+| JTAG | 0000 | PS 命令；空片首烧不需要（非安全启动下任何模式 JTAG 都可连） |
 
-丝印必须印出上表四行。
+- `MCU_LED` 闪码显示当前选择的模式（同 TE0820 CPLD 的做法）。
+- 每次启动后 MCU 恢复为 QSPI32，除非 PS 写入"保持"标志。
 
 ## 3. 各启动方式的硬件要点
 
