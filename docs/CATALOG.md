@@ -101,7 +101,7 @@ enclosure/README.md
 | [boot-mode-bank503-2026-10-06.md](specs/boot-mode-bank503-2026-10-06.md) | 已锁 | 拨码 Nidec **`CVS-04TB`**；JTAG / QSPI32 / SD1-LS（需电平转换器）/ USB0；bank 503 = 1.8 V |
 | [unlocked-items-audit-2026-10-07.md](specs/unlocked-items-audit-2026-10-07.md) | 审计 | 全板未锁定项总表（设计输入 / 小器件 / 连接器 / 订货 / 用户决策）；10-07 第二轮：小器件、连接器、上电时序已闭合，仅 `PS_POR_B` 监控器待议 |
 | [small-parts-lock-2026-10-07.md](specs/small-parts-lock-2026-10-07.md) | 已锁 | 全部小器件：01 页比较器 / 分流放大器取消（`TPS259474L` OVLO / UVLO / ILM）；LDO `TPS72012` / `LP5907-3.0` / `TPS70930`；电感（`TPS65400` 改 400 kHz）；电平转换 / MOSFET；晶体 / 有源晶振；9009 铁氧体；GNSS 馈电 `TPS2552-1`；ESD |
-| [connectors-fpc-b2b-fan-2026-10-07.md](specs/connectors-fpc-b2b-fan-2026-10-07.md) | 已锁 | 屏 33P `FH26W-33S-0.3SHW(60)`；扩展 B2B 改 Hirose FX23L 浮动（`FX23L-60S-0.5SV` / `-60P-0.5SV12`，60 芯，12 mm，4 电源触点；`pascal` 封装已建）；风扇 4 个 Ø1 mm 测试点 |
+| [connectors-fpc-b2b-fan-2026-10-07.md](specs/connectors-fpc-b2b-fan-2026-10-07.md) | 已锁 | 屏 33P `FH26W-33S-0.3SHW(60)`；扩展 B2B 改 Hirose FX23L 浮动（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，宽边左右各一共 120 芯，12 mm；`pascal` 封装已建）；风扇 4 个 Ø1 mm 测试点 |
 | [power-sequence-2026-10-07.md](specs/power-sequence-2026-10-07.md) | 已定 | 整板上电 / 掉电 EN-PG 链（DS925 / LPDDR4 / ADRV9009），不依赖 PMBus；PG 统一上拉 `PG_PU` 3.0 V；`PS_POR_B` 监控器待议 |
 | [ps-mio-plan-2026-10-07.md](specs/ps-mio-plan-2026-10-07.md) | Vivado 验证 | MIO 逐脚（QSPI / SD1 / USB0 / UART / I²C / 按键 / 掉电握手 / PERST#）+ bank 503 按键拨码 + GTR lane |
 | [ddr-tf-headroom-2026-10-07.md](specs/ddr-tf-headroom-2026-10-07.md) | 结论 | LPDDR4 上限 2400（DS925，PCB 按 2400 设计，首板 2133）；TF（UHS-I SDR104）够用于启动 / 系统 / 窄带录制，宽带走 NVMe |
@@ -336,7 +336,7 @@ enclosure/README.md
 
 ### 2026-10-07
 
-`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config` · `5-ddr-tf-headroom` · `6-pl-build-power` · `7-passive-cap-policy` · `8-m2-socket` · `9-m2-footprint-3d` · `10-m2-standoff-ssd` · `11-small-parts-power-seq` · `12-sourcing-lock-new-parts` · `13-fx23l-60p`
+`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config` · `5-ddr-tf-headroom` · `6-pl-build-power` · `7-passive-cap-policy` · `8-m2-socket` · `9-m2-footprint-3d` · `10-m2-standoff-ssd` · `11-small-parts-power-seq` · `12-sourcing-lock-new-parts` · `13-fx23l-60p` · `14-b2b-dual-60p`
 
 ---
 

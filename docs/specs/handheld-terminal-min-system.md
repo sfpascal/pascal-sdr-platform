@@ -24,7 +24,7 @@
 > | 屏接法 | **面板 33P FPC 直连主板**，`SGM3833` 贴主板 | QT18 20P 模组 / 20P FPC 座 |
 > | MPSoC 核电 | **`MPM3860GQW-Z`**（VCCINT）+ `TPS82085` ×7（含 PSINTFP / PSINTLP / VCCINT_IO+BRAM） | `LP87524-Q1` |
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
-> | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV`，扩展板 `FX23L-60P-0.5SV12`（12 mm），60 信号 + 4 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。正文与网名中的 "DF40" 均指此座 | Hirose DF40 |
+> | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV` ×2（宽边左右各一），扩展板 `FX23L-60P-0.5SV12` ×2（12 mm），共 120 信号 + 8 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。正文与网名中的 "DF40" 均指此座 | Hirose DF40 |
 > | 屏 FPC 座 | **Hirose `FH26W-33S-0.3SHW(60)`**（2026-10-07） | 型号未锁 |
 > | 风扇 | 选型中，先留 4 个 Ø1 mm 测试点（GND / FAN_5V / TACH / PWM） | 4P 座、库存 AAVID |
 > | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器待议 | 各节"未选型"字样 |
@@ -1709,7 +1709,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 
 若布局面积允许再恢复 **2 × 100P**（§14 摆动 +100 mm²）。
 
-> **2026-10-07 修订**：扩展 B2B 定为 Hirose **FX23L 60 芯**（`FX23L-60S-0.5SV` / `-60P-0.5SV12`，12 mm，4 × 3 A 电源触点另计）。60 信号建议 42 PL I/O（bank 66 30 根含 RGMII + MDIO，bank 45 12 根）+ 2 VCCO + 16 GND，低于上面"60–80 根"的目标；PS-GTR 不引出。详见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2。
+> **2026-10-07 修订**：扩展 B2B 定为 **2 × Hirose FX23L 60 芯**（`FX23L-60S-0.5SV` / `-60P-0.5SV12`，12 mm），沿板宽边左右各一颗、同向，共 120 信号 + 8 × 3 A 电源触点。J1301 = bank 66 42 根（含 RGMII + MDIO），J1302 = bank 45 + 46 共 44 根，合计 **86 PL I/O** + 2 VCCO + 32 GND；PS-GTR 不引出。详见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2。
 
 约束：
 

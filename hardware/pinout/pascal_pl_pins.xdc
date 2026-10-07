@@ -82,44 +82,34 @@ set_property -dict {PACKAGE_PIN A7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports rgm
 set_property -dict {PACKAGE_PIN A6 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports rgmii_txd3] ; # IO_L21N_T3L_N5_AD8N_66
 set_property -dict {PACKAGE_PIN C8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports mdio_mdc] ; # IO_L22P_T3U_N6_DBC_AD0P_66
 set_property -dict {PACKAGE_PIN B8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports mdio_mdio] ; # IO_L22N_T3U_N7_DBC_AD0N_66 pull-up 1.5k on PHY side
-set_property -dict {PACKAGE_PIN G1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L1P] ; # IO_L1P_T0L_N0_DBC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L1N] ; # IO_L1N_T0L_N1_DBC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L2P] ; # IO_L2P_T0L_N2_66 DF40 expansion
-set_property -dict {PACKAGE_PIN D1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L2N] ; # IO_L2N_T0L_N3_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L3P] ; # IO_L3P_T0L_N4_AD15P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L3N] ; # IO_L3N_T0L_N5_AD15N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN G3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L4P] ; # IO_L4P_T0U_N6_DBC_AD7P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L4N] ; # IO_L4N_T0U_N7_DBC_AD7N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L5P] ; # IO_L5P_T0U_N8_AD14P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L5N] ; # IO_L5N_T0U_N9_AD14N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN G5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L6P] ; # IO_L6P_T0U_N10_AD6P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L6N] ; # IO_L6N_T0U_N11_AD6N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L7P] ; # IO_L7P_T1L_N0_QBC_AD13P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN B1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L7N] ; # IO_L7N_T1L_N1_QBC_AD13N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L8P] ; # IO_L8P_T1L_N2_AD5P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L8N] ; # IO_L8N_T1L_N3_AD5N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN B3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L9P] ; # IO_L9P_T1L_N4_AD12P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L9N] ; # IO_L9N_T1L_N5_AD12N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN B4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L10P] ; # IO_L10P_T1U_N6_QBC_AD4P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L10N] ; # IO_L10N_T1U_N7_QBC_AD4N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN D4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L11P] ; # IO_L11P_T1U_N8_GC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L11N] ; # IO_L11N_T1U_N9_GC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L12P] ; # IO_L12P_T1U_N10_GC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L12N] ; # IO_L12N_T1U_N11_GC_66 DF40 expansion
-set_property -dict {PACKAGE_PIN G8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L16P] ; # IO_L16P_T2U_N6_QBC_AD3P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L16N] ; # IO_L16N_T2U_N7_QBC_AD3N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN F8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17P] ; # IO_L17P_T2U_N8_AD10P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17N] ; # IO_L17N_T2U_N9_AD10N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L18P] ; # IO_L18P_T2U_N10_AD2P_66 DF40 expansion
-set_property -dict {PACKAGE_PIN D9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L18N] ; # IO_L18N_T2U_N11_AD2N_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L23P] ; # IO_L23P_T3U_N8_66 DF40 expansion
-set_property -dict {PACKAGE_PIN A8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L23N] ; # IO_L23N_T3U_N9_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L24P] ; # IO_L24P_T3U_N10_66 DF40 expansion
-set_property -dict {PACKAGE_PIN B9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L24N] ; # IO_L24N_T3U_N11_66 DF40 expansion
-set_property -dict {PACKAGE_PIN G4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_T0U] ; # IO_T0U_N12_VRP_66 DF40 expansion
-set_property -dict {PACKAGE_PIN D2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_T1U] ; # IO_T1U_N12_66 DF40 expansion
-set_property -dict {PACKAGE_PIN E7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_T2U] ; # IO_T2U_N12_66 DF40 expansion
-set_property -dict {PACKAGE_PIN C7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_T3U] ; # IO_T3U_N12_66 DF40 expansion
+set_property -dict {PACKAGE_PIN G1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L1P] ; # IO_L1P_T0L_N0_DBC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L1N] ; # IO_L1N_T0L_N1_DBC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN E1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L2P] ; # IO_L2P_T0L_N2_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN D1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L2N] ; # IO_L2N_T0L_N3_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L3P] ; # IO_L3P_T0L_N4_AD15P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN E2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L3N] ; # IO_L3N_T0L_N5_AD15N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN G3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L4P] ; # IO_L4P_T0U_N6_DBC_AD7P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L4N] ; # IO_L4N_T0U_N7_DBC_AD7N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN E4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L5P] ; # IO_L5P_T0U_N8_AD14P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN E3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L5N] ; # IO_L5N_T0U_N9_AD14N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN G5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L6P] ; # IO_L6P_T0U_N10_AD6P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F5 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L6N] ; # IO_L6N_T0U_N11_AD6N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN C1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L7P] ; # IO_L7P_T1L_N0_QBC_AD13P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN B1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L7N] ; # IO_L7N_T1L_N1_QBC_AD13N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN A2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L8P] ; # IO_L8P_T1L_N2_AD5P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN A1 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L8N] ; # IO_L8N_T1L_N3_AD5N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN B3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L9P] ; # IO_L9P_T1L_N4_AD12P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN A3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L9N] ; # IO_L9N_T1L_N5_AD12N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN B4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L10P] ; # IO_L10P_T1U_N6_QBC_AD4P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN A4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L10N] ; # IO_L10N_T1U_N7_QBC_AD4N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN D4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L11P] ; # IO_L11P_T1U_N8_GC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN C4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L11N] ; # IO_L11N_T1U_N9_GC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN C3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L12P] ; # IO_L12P_T1U_N10_GC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN C2 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L12N] ; # IO_L12N_T1U_N11_GC_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN G8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L16P] ; # IO_L16P_T2U_N6_QBC_AD3P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L16N] ; # IO_L16N_T2U_N7_QBC_AD3N_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN F8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17P] ; # IO_L17P_T2U_N8_AD10P_66 B2B J1301 expansion
+set_property -dict {PACKAGE_PIN E8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17N] ; # IO_L17N_T2U_N9_AD10N_66 B2B J1301 expansion
 set_property -dict {PACKAGE_PIN AE15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports fan_pwm] ; # IO_L1P_AD15P_44 -> N-MOSFET gate, pull-down
 set_property -dict {PACKAGE_PIN AE14 IOSTANDARD LVCMOS33} [get_ports fan_tach] ; # IO_L1N_AD15N_44 10k pull-up 3V3 + 1k series
 set_property -dict {PACKAGE_PIN AG14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports fan_en] ; # IO_L2P_AD14P_44 pull-down
@@ -143,27 +133,47 @@ set_property -dict {PACKAGE_PIN AA13 IOSTANDARD LVCMOS33} [get_ports pwr_status4
 set_property -dict {PACKAGE_PIN AB13 IOSTANDARD LVCMOS33} [get_ports pwr_status5] ; # IO_L7N_HDGC_44 open-drain PG/fault, pull-up 3V3; mapping TBD
 set_property -dict {PACKAGE_PIN AB15 IOSTANDARD LVCMOS33} [get_ports pwr_status6] ; # IO_L8P_HDGC_44 open-drain PG/fault, pull-up 3V3; mapping TBD
 set_property -dict {PACKAGE_PIN AB14 IOSTANDARD LVCMOS33} [get_ports pwr_status7] ; # IO_L8N_HDGC_44 open-drain PG/fault, pull-up 3V3; mapping TBD
-set_property -dict {PACKAGE_PIN J11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L1P] ; # IO_L1P_AD15P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN J10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L1N] ; # IO_L1N_AD15N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN K13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L2P] ; # IO_L2P_AD14P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN K12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L2N] ; # IO_L2N_AD14N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN H11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L3P] ; # IO_L3P_AD13P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN G10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L3N] ; # IO_L3N_AD13N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN J12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L4P] ; # IO_L4P_AD12P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN H12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L4N] ; # IO_L4N_AD12N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN G11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L5P] ; # IO_L5P_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN F10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L5N] ; # IO_L5N_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN F12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L6P] ; # IO_L6P_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN F11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L6N] ; # IO_L6N_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN E10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L7P] ; # IO_L7P_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN D10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L7N] ; # IO_L7N_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN E12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L8P] ; # IO_L8P_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN D11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L8N] ; # IO_L8N_HDGC_45 DF40 expansion
-set_property -dict {PACKAGE_PIN C11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L9P] ; # IO_L9P_AD11P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN B10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L9N] ; # IO_L9N_AD11N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN B11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L10P] ; # IO_L10P_AD10P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN A10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L10N] ; # IO_L10N_AD10N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN A12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L11P] ; # IO_L11P_AD9P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN A11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L11N] ; # IO_L11N_AD9N_45 DF40 expansion
-set_property -dict {PACKAGE_PIN D12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L12P] ; # IO_L12P_AD8P_45 DF40 expansion
-set_property -dict {PACKAGE_PIN C12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L12N] ; # IO_L12N_AD8N_45 DF40 expansion
+set_property -dict {PACKAGE_PIN J11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L1P] ; # IO_L1P_AD15P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN J10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L1N] ; # IO_L1N_AD15N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN K13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L2P] ; # IO_L2P_AD14P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN K12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L2N] ; # IO_L2N_AD14N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN H11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L3P] ; # IO_L3P_AD13P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN G10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L3N] ; # IO_L3N_AD13N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN J12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L4P] ; # IO_L4P_AD12P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN H12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L4N] ; # IO_L4N_AD12N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN G11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L5P] ; # IO_L5P_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN F10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L5N] ; # IO_L5N_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN F12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L6P] ; # IO_L6P_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN F11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L6N] ; # IO_L6N_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN E10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L7P] ; # IO_L7P_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN D10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L7N] ; # IO_L7N_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN E12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L8P] ; # IO_L8P_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN D11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L8N] ; # IO_L8N_HDGC_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN C11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L9P] ; # IO_L9P_AD11P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN B10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L9N] ; # IO_L9N_AD11N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN B11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L10P] ; # IO_L10P_AD10P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A10 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L10N] ; # IO_L10N_AD10N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L11P] ; # IO_L11P_AD9P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A11 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L11N] ; # IO_L11N_AD9N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN D12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L12P] ; # IO_L12P_AD8P_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN C12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b45_L12N] ; # IO_L12N_AD8N_45 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN B15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L1P] ; # IO_L1P_AD11P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L1N] ; # IO_L1N_AD11N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN B14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L2P] ; # IO_L2P_AD10P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L2N] ; # IO_L2N_AD10N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN B13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L3P] ; # IO_L3P_AD9P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN A13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L3N] ; # IO_L3N_AD9N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN C14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L4P] ; # IO_L4P_AD8P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN C13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L4N] ; # IO_L4N_AD8N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN D15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L5P] ; # IO_L5P_HDGC_AD7P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN D14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L5N] ; # IO_L5N_HDGC_AD7N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN E14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L6P] ; # IO_L6P_HDGC_AD6P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN E13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L6N] ; # IO_L6N_HDGC_AD6N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN G13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L7P] ; # IO_L7P_HDGC_AD5P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN F13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L7N] ; # IO_L7N_HDGC_AD5N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN F15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L8P] ; # IO_L8P_HDGC_AD4P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN E15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L8N] ; # IO_L8N_HDGC_AD4N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN G15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L9P] ; # IO_L9P_AD3P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN G14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L9N] ; # IO_L9N_AD3N_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN H14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L10P] ; # IO_L10P_AD2P_46 B2B J1302 expansion
+set_property -dict {PACKAGE_PIN H13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports df40_b46_L10N] ; # IO_L10N_AD2N_46 B2B J1302 expansion

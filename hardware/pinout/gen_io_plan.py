@@ -120,9 +120,9 @@ def all_locs(bank, hd=False):
         locs += ["T0U", "T1U", "T2U", "T3U"]
     return locs
 
-for loc in all_locs("66"):
-    if loc not in used66:
-        se(f"df40_b66_{loc}", "INOUT", "LVCMOS18", "66:" + loc, "DF40 expansion")
+# J1301 (FX23L-60S, 1.8 V): RGMII/MDIO + 14 pairs; L18/L23/L24 pairs and T0U-T3U stay spare.
+for loc in [f"L{i}{s}" for i in list(range(1, 13)) + [16, 17] for s in "PN"]:
+    se(f"df40_b66_{loc}", "INOUT", "LVCMOS18", "66:" + loc, "B2B J1301 expansion")
 
 # ---------------- bank 44 : on-board 3.3 V (HD) ----------------
 b44 = [
@@ -147,9 +147,12 @@ for i, loc in enumerate(["L11P", "L11N", "L12P", "L12N", "L7P", "L7N", "L8P", "L
 for port, d, loc, note in b44:
     se(port, d, "LVCMOS33", "44:" + loc, note)
 
-# ---------------- bank 45 : DF40 group B (HD 3.3 V) ----------------
+# ---------------- banks 45 + 46 : B2B J1302 (HD 3.3 V) ----------------
 for loc in all_locs("45", hd=True):
-    se(f"df40_b45_{loc}", "INOUT", "LVCMOS33", "45:" + loc, "DF40 expansion")
+    se(f"df40_b45_{loc}", "INOUT", "LVCMOS33", "45:" + loc, "B2B J1302 expansion")
+# bank 46 L11/L12 pairs stay spare.
+for loc in [f"L{i}{s}" for i in range(1, 11) for s in "PN"]:
+    se(f"df40_b46_{loc}", "INOUT", "LVCMOS33", "46:" + loc, "B2B J1302 expansion")
 
 # ---------------- GTH 224 / refclk (documentation; lane order may be swapped in layout) ----
 GT = [
