@@ -1,0 +1,7 @@
+number,name,type,side
+1,IN,power_in,L
+3,~{EN},input,L
+5,ILIM,passive,L
+2,GND,power_in,L
+6,OUT,power_out,R
+4,~{FAULT},open_collector,R

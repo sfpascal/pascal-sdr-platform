@@ -58,7 +58,8 @@
 | [SK6812/](SK6812/) | `SK68XX-EC15` 1.5 × 1.5 系列文档（REV06），仅作对照；以 `SK6805-1515/` 为准 |
 | [GDH04S04/](GDH04S04/) | TE GDH 系列目录页（Catalogue 8-1773450-9，p A11 含 PCB 布局）。2026-10-06 起拨码改 `CVS-04TB`，本目录只作历史 |
 | [CVS-04TB/](CVS-04TB/) | Nidec CVS 系列 1 mm 节距贴片拨码目录（p3 推荐焊盘）；**2026-10-06 锁 `CVS-04TB`**（`PS_MODE[3:0]`），见 `specs/boot-mode-bank503-2026-10-06.md` |
-| [NXS0506/](NXS0506/) | Nexperia SD 3.0 自动方向电平转换器规格书 + AN90037（**10-06 锁 `NXS0506GU`**，TF 卡 SD1-LS），见 `specs/sd-levelshift-gbe-2026-10-06.md` |
+| [NXS0506/](NXS0506/) | Nexperia SD 3.0 自动方向电平转换器规格书 Rev 4.1 + SOT1161-1 焊盘图 + AN90037（**10-06 锁 `NXS0506GU`**，TF 卡 SD1-LS），见 `specs/sd-levelshift-gbe-2026-10-06.md` |
+| [TPS3808/](TPS3808/) · [TPS70930/](TPS70930/) | 10-08 入库：`PS_POR_B` 监控 `TPS3808G01DBVR`、RTC 3.0 V LDO `TPS70930QDBVRQ1`（`tps709-q1`） |
 | [TPS2116/](TPS2116/) | TI 电源多路器（TF 卡 VCCB 3.3/1.8 V 切换，推荐 `TPS2116DRLR`） |
 | [TPS22918/](TPS22918/) | TI 负载开关（TF 卡 VDD 可断电，推荐 `TPS22918DBVR`） |
 | [DM3AT/](DM3AT/) | Hirose microSD 卡座 2D 图纸（推荐焊盘、禁布区、回流曲线）+ PCN 430-19009；**10-06 锁 `DM3AT-SF-PEJM5`**，KiCad 官方封装已核对 |

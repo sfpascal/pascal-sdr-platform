@@ -1,0 +1,7 @@
+number,name,type,side
+1,VIN,power_in,L
+3,ON,input,L
+4,CT,passive,L
+2,GND,power_in,L
+6,VOUT,power_out,R
+5,QOD,passive,R

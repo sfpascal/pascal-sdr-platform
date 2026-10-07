@@ -7,6 +7,8 @@
 > **2026-10-01 下午更新：项目库已建。** 23 个符号 + 13 个封装由脚本从手册数据生成，kicad-cli 解析 / ERC 冒烟通过，见 §8。下面 §0–§6 是建库前的审计原文，保留作对照；各档"要做的事"的当前状态以 §8 为准。
 >
 > **2026-10-01 晚更新：25 个符号 + 16 个封装。** ADRV9009 焊盘按 ADI 评估板 Gerber 改为 Ø0.3556 NSMD；SK6812 1515 定为 `SK6805-1515`（已核手册）；新增 VCXO `A0145`、PS_REF_CLK `VCC1-H3D-33M3333000`、拨码 `GDH04S04`。只剩 Type-C 座、SSMP 两种封装须向厂家要，见 §8.3。
+> **2026-10-08 更新：33 个符号 + 22 个封装。** 新增 `TPS70918DBVR`、`TPS70930QDBVRQ1`、`TPS72012QDRVRQ1`、`TPS2552DBVR-1`、`TPS22918DBVR`、`TPS3808G01DBVR`、`NXS0506GU`、`TUSB1044RNQR` 符号，`Nexperia_SOT1161-1_XQFN-16`、`TI_RNQ0040A_WQFN-40` 封装；`74LVC2G17`、`SHT4x` 用官方符号（已核）。见 `pcb-readiness-audit-2026-10-08.md` §2。
+>
 > **2026-10-05 更新：25 个符号 + 18 个封装。** 板端射频座锁 Gwave `GPPO-JHD12`，封装已建；Type-C 座 `UT12113-1240H-7H` 封装按入库图纸（矢量 PDF，直接取坐标）建成。首版所需封装已全部就绪，只剩 C2 预留的 `TUSB1044` 未建。
 
 ## 0. 结论（建库前）
@@ -128,8 +130,8 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 
 | 路径 | 内容 |
 |---|---|
-| `hardware/kicad/lib/pascal.kicad_sym` | 25 个符号（生成物，勿手改） |
-| `hardware/kicad/lib/pascal.pretty/` | 18 个封装（生成物，勿手改） |
+| `hardware/kicad/lib/pascal.kicad_sym` | 33 个符号（生成物，勿手改） |
+| `hardware/kicad/lib/pascal.pretty/` | 22 个封装（生成物，勿手改） |
 | `hardware/kicad/lib/src/pins/*.csv` | 每颗器件的引脚表：`number,name,type,side[,unit]`，`-` 行 = 符号上空一格；均从手册引脚表逐脚录入 |
 | `hardware/kicad/lib/src/land/TI_*.json` | TI 推荐焊盘 / 钢网矢量（mm），由 `extract_ti_land.py` 从手册 PDF 抽取 |
 | `hardware/kicad/lib/tools/gen_pascal_lib.py` | 生成器：CSV + JSON + AMD `xczu4evsfvc784pkg.txt` → 符号库 + 封装库 |
@@ -187,7 +189,7 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 
 | 器件 | 卡点 | 下一步 |
 |---|---|---|
-| `TUSB1044`（C2 预留） | 手册已下载，未建库 | 首版不贴，后补 |
+| `TUSB1044`（C2 预留） | **10-08 已建**符号 + RNQ0040A 封装 | 首版不贴，PCB 留岛 |
 
 已关闭（2026-10-06）：
 - **VCXO 改锁 `CVHD-950X-122.880`**（当日下午，替代上午的 `VTEMALJANF`）：按 Crystek CVHD-950 Rev Z 建符号与封装；A0145 与 VTEM 的符号、封装、脚表均已删除。见 [`vcxo-crystek-cdi-2026-10-06.md`](vcxo-crystek-cdi-2026-10-06.md)。

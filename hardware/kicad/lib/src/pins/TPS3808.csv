@@ -1,0 +1,7 @@
+number,name,type,side
+6,VDD,power_in,L
+5,SENSE,input,L
+3,~{MR},input,L
+4,CT,passive,L
+2,GND,power_in,L
+1,~{RESET},open_collector,R

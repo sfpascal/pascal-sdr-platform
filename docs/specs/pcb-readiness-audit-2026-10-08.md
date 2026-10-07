@@ -14,8 +14,8 @@
 | 叠层与阻抗 | **完成（待板厂回签）** | `JLCH101611Y1-2116`，netclass 见 `stackup-impedance-10l` §6；激光孔 0.125 mm / 盘 0.275 mm；叠孔可做 |
 | 布线规则文档 | **有** | `lpddr4-routing-rules-ug583`、`jlcpcb-hdi-prototype-process`、`pl-bank-plan` §7（GTH lane） |
 | **原理图** | **0 %** | 14 个子页每页 0.6 KB：元件 0、连线 0。根页只有页框 |
-| 符号库 | **约 90 %** | 自建 25 个符号 + KiCad 官方库覆盖大部分；见 §2 |
-| 封装库 | **首版齐** | 自建 20 个封装（MPSoC、LPDDR4、9009、M.2、FX23L、GPPO、Type-C 等）；只缺 C2 预留 `TUSB1044` |
+| 符号库 | **齐（10-08 补完）** | 自建 33 个符号 + KiCad 官方库；见 §2 |
+| 封装库 | **齐（10-08 补完）** | 自建 22 个封装（MPSoC、LPDDR4、9009、M.2、FX23L、GPPO、Type-C、`NXS0506GU` SOT1161-1、`TUSB1044` RNQ0040A 等） |
 | 锁料核验 | **未过** | `sourcing-lock.csv` 32 行：31 `USER_REVIEW` + 1 `BLOCKED`（`AD9545BCPZ` 缺货）；引脚核验 1 / 32；主芯片（MPSoC / 9009 / AD9528 / LPDDR4 等）尚未写入 |
 | **PCB 文件** | **不存在** | 无 `.kicad_pcb`；板框只有"近正方形 95–105 mm"的范围，安装孔 / 连接器绝对坐标未定 |
 | **壳体** | **空** | `enclosure/` 只有占位文件；射频口坐标（布局的首要输入）未出 |
@@ -24,14 +24,22 @@
 
 KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EBYx`、`ZED-F9P`、`PCA9306`、`SN74LVC1T45`、`LP5907`、`TPS62913`、`RV-3028-C7`、`TMP1075`、`TPD2E2U06`、`TVS2200`、`TC2050`、`TC2030-NL`、`DM3AT`。
 
-需要自建或改用通用符号：
+**10-08 已补完**（`gen_pascal_lib.py` 生成，引脚逐颗对手册；ERC 冒烟只有不连线的预期违规）：
 
-| 器件 | 处理 |
-|---|---|
-| `TPS2552DBVR-1`、`NXS0506GU`、`TPS22918DBVR`、`TPS3808G01DBVR`、`TPS72012QDRVRQ1` | **自建**（专用引脚） |
-| `TPS70918` / `TPS70930` / `TPS70933`（同一 SOT-23-5 引脚） | 自建 1 个 `TPS709xx` 符号，三颗共用 |
-| `SN74LVC2G17DCKR`、`SHT40` | 先查官方库通用名（`74LVC2G17`、`SHT4x`），没有再自建 |
-| `Si2302CDS` / `SI2301CDS`、电感、磁珠、`SKRTLAE010`、`FH26W-33S` | 通用符号（`Q_NMOS_GSD`、`L`、`FerriteBead`、`SW_Push`、`Conn_01x33`）+ 指定封装 |
+| 器件 | 符号 | 封装 | 依据 |
+|---|---|---|---|
+| `TPS2552DBVR-1` | `pascal:TPS2552DBVR-1` | `SOT-23-6` | tps2552 p5（EN 低有效） |
+| `TPS22918DBVR` | `pascal:TPS22918DBVR` | `SOT-23-6` | tps22918 p3 |
+| `TPS3808G01DBVR` | `pascal:TPS3808G01DBVR` | `SOT-23-6` | tps3808 Table 5-1（新入库） |
+| `TPS72012QDRVRQ1` | `pascal:TPS72012QDRVRQ1` | `WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`（EP = 7） | tps720-q1 p3 / DRV0006A p25–26 |
+| `TPS70918DBVR` / `TPS70930QDBVRQ1` / `TPS70933DBVR` | 各一个，共用 `TPS70933.csv` | `SOT-23-5` | tps709 Table 5-1、tps709-q1 Table 4-1（新入库）。**只适用无后缀 TPS709**：709A / 709B 的 DBV 引脚不同 |
+| `NXS0506GU` | `pascal:NXS0506GU` | **自建** `pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm` | NXS0506 Rev 4.1 Table 3；Nexperia SOT1161-1 回流焊盘图（矢量取坐标） |
+| `TUSB1044RNQR`（C2 预留） | `pascal:TUSB1044RNQR` | **自建** `pascal:TI_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm` | tusb1044 p3–5、p65–67 |
+| `SN74LVC2G17DCKR` | 官方 `74xGxx:74LVC2G17`（已核 DCK 引脚） | `SOT-363_SC-70-6`（官方符号无默认封装，放置时指定） | sn74lvc2g17 p3 |
+| `SHT40` | 官方 `Sensor_Humidity:SHT4x`（已核） | 官方默认 `Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad` | sht4x §5.4 |
+| `Si2302CDS` / `SI2301CDS`、电感、磁珠、`SKRTLAE010`、`FH26W-33S` | 通用符号（`Q_NMOS_GSD` / `Q_PMOS_GSD`、`L`、`FerriteBead`、`SW_Push`、`Conn_01x33`） | 按 `sourcing-lock.csv` 指定 | — |
+
+> 文件纠错：`docs/datasheet/NXS0506/NXS0506-2933463.pdf` 原为 Rev 2（只有 WLCSP 的 `NXS0506UP`），10-08 换成 Rev 4.1（含 `NXS0506GU` XQFN16），另存 `SOT1161-1.pdf`（封装与焊盘图）。
 
 ## 3. `sdr-gates` 逐项
 
@@ -63,7 +71,7 @@ KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EB
 ## 6. 建议顺序
 
 1. 用户给出壳体射频口坐标 / 板框（可先给 2D 草图）与天线频段。
-2. 补 §2 的约 8 个符号（Vivado 复跑已于 10-08 完成）。
+2. ~~补 §2 的约 8 个符号~~ → **10-08 完成**（另补 `NXS0506GU`、`TUSB1044` 封装；Vivado 复跑同日完成）。
 3. 画原理图 01–14 页（工作量最大），同步把主芯片写入 `sourcing-lock.csv`、逐行核引脚。
 4. ERC + `$design-and-review-circuit` 审查（时序、POR、9009 `RESETB`、SPI 片选、电平域）。
 5. 建 `.kicad_pcb`：板框、叠层、netclass、禁布区 → 布局（数字岛 / 射频岛）→ MPSoC / LPDDR4 / 9009 扇出 → 关键线手工布线。

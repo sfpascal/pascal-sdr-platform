@@ -1,0 +1,8 @@
+number,name,type,side
+6,IN,power_in,L
+4,BIAS,power_in,L
+3,EN,input,L
+5,GND,power_in,L
+7,GND,passive,L
+1,OUT,power_out,R
+2,NC,no_connect,R

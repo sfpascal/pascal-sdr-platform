@@ -173,4 +173,4 @@ Vivado PS 配置建议：
 | SEL 极性 | **DONE** | 1 = 1.8 V（ZCU102 MIO39 → IP4856 SEL，SEL 高 = 1.8 V） |
 | ROM 是否驱动 bus_pow | **OPEN（首板验证）** | 预留 DNP 上拉退路 |
 | 网口路径 | **LOCKED = G2** | MIO 余约 15 根；B2B 上 RGMII 12 + MDIO 2 从同一 HP bank（1.8 V）引出；载板 PHY 须支持 1.8 V RGMII |
-| NXS0506 封装与符号 | OPEN | 待规格书 PDF 入库后按 SOT1161-1 图建库 |
+| NXS0506 封装与符号 | **DONE（10-08）** | `pascal:NXS0506GU` + `pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm`（Nexperia 回流焊盘图） |

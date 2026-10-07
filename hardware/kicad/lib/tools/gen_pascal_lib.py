@@ -427,6 +427,26 @@ SIMPLE = [
      "ADS7953-Q1/ads7953-q1.pdf", "TI 12-bit 1MSPS 16-channel SAR ADC, TSSOP-38 DBT", None),
     ("TPS70933.csv", "TPS70933DBVR", "Package_TO_SOT_SMD:SOT-23-5",
      "TPS70933/tps709.pdf", "TI 150mA 30V low-Iq LDO 3.3V fixed, SOT-23-5 DBV", None),
+    ("TPS70933.csv", "TPS70918DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+     "TPS70933/tps709.pdf", "TI 150mA 30V low-Iq LDO 1.8V fixed, SOT-23-5 DBV (TPS709 pinout, not 709A/709B). Table 5-1 p3", None),
+    ("TPS70933.csv", "TPS70930QDBVRQ1", "Package_TO_SOT_SMD:SOT-23-5",
+     "TPS70930/tps709-q1.pdf", "TI 150mA 30V low-Iq LDO 3.0V fixed, AEC-Q100, SOT-23-5 DBV. Table 4-1 p3", None),
+    ("TPS72012-Q1.csv", "TPS72012QDRVRQ1", "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+     "TPS72012/tps720-q1.pdf", "TI 350mA LDO with bias rail 1.2V fixed, AEC-Q100, WSON-6 DRV0006A. VIN <= VBIAS. Pins p3; EP 7 = GND", None),
+    ("TPS2552-1.csv", "TPS2552DBVR-1", "Package_TO_SOT_SMD:SOT-23-6",
+     "TPS2552/tps2552-tps2553.pdf", "TI adjustable current-limited power switch, EN active low, latch-off, SOT-23-6 DBV. "
+     "RILIM 15k-232k. Pin functions p5", None),
+    ("TPS22918.csv", "TPS22918DBVR", "Package_TO_SOT_SMD:SOT-23-6",
+     "TPS22918/tps22918.pdf", "TI 5.5V 2A 52mOhm load switch with CT and QOD, SOT-23-6 DBV. Pin functions p3", None),
+    ("TPS3808.csv", "TPS3808G01DBVR", "Package_TO_SOT_SMD:SOT-23-6",
+     "TPS3808/tps3808.pdf", "TI adjustable-threshold supervisor (VIT 0.405V), manual reset, open-drain RESET, SOT-23-6 DBV. "
+     "Table 5-1 p4", None),
+    ("NXS0506GU.csv", "NXS0506GU", "pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm",
+     "NXS0506/NXS0506-2933463.pdf", "Nexperia SD 3.0 auto-direction level translator with EMI filter and ESD, XQFN16 SOT1161-1. "
+     "VCCA 1.1-1.95V host, VCCB 1.7-3.6V card. Rev 4.1 Table 3 p5; CLKFB may float", None),
+    ("TUSB1044.csv", "TUSB1044RNQR", "pascal:TI_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm",
+     "TUSB1044/tusb1044.pdf", "TI USB-C 10Gbps linear redriver crosspoint switch with DP alt mode, WQFN-40 RNQ0040A. "
+     "Pin functions p3-5; EP 41 = GND", None),
     ("HD3SS3212.csv", "HD3SS3212IRKSR", "pascal:TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm",
      "HD3SS3212/hd3ss3212.pdf", "TI 2:1 / 1:2 USB3 / PCIe passive mux, VQFN-20 RKS0020A. EP = GND", None),
     ("TPS82085.csv", "TPS82085SILR", "Package_LGA:Texas_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm",
@@ -933,6 +953,40 @@ def footprints():
     f.rect("21", 0, 0, 1.0, 3.0, layers=("F.Cu", "F.Mask"))
     for y in (-0.76, 0.76):
         f.rect("", 0, y, 0.95, 1.31, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    # TUSB1044 RNQ0040A: p65 outline, p66 land (pads 0.6x0.2, centres x +-2.9 / y +-1.9, EP 4.7x2.7), p67 stencil
+    f = FP("TI_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm",
+           "TI RNQ0040A WQFN-40 6x4 mm, 0.4 mm pitch, EP 4.7x2.7 mm (TUSB1044 datasheet p65 outline, p66 land, p67 stencil: "
+           "EP paste 6x 1.3x1.19 at x=0/+-1.5, y=+-0.695, 73%)", "WQFN RNQ0040A TUSB1044", (-3.0, -2.0, 3.0, 2.0))
+    for i in range(8):
+        f.rect(str(1 + i), -2.9, -1.4 + 0.4 * i, 0.6, 0.2, r=0.05)
+        f.rect(str(21 + i), 2.9, 1.4 - 0.4 * i, 0.6, 0.2, r=0.05)
+    for i in range(12):
+        f.rect(str(9 + i), -2.2 + 0.4 * i, 1.9, 0.2, 0.6, r=0.05)
+        f.rect(str(29 + i), 2.2 - 0.4 * i, -1.9, 0.2, 0.6, r=0.05)
+    f.rect("41", 0, 0, 4.7, 2.7, layers=("F.Cu", "F.Mask"))
+    for x in (-1.5, 0.0, 1.5):
+        for y in (-0.695, 0.695):
+            f.rect("", x, y, 1.3, 1.19, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    # NXS0506GU SOT1161-1: Nexperia SOT1161-1 package information (15 June 2022) Fig 2 reflow footprint;
+    # pads 0.22x0.55, pin 1 lengthened inwards to 0.65, paste -0.02 around copper (vectors scaled from the 0.4 pitch)
+    f = FP("Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm",
+           "Nexperia SOT1161-1 XQFN16 1.8x2.6 mm, 0.4 mm pitch, no EP (NXS0506 Rev 4.1 p16 outline; SOT1161-1 package "
+           "information Fig 2: Cu 2.1 x 2.9 outer, 1.0 / 1.8 inner gaps, pads 0.22x0.55, pin 1 0.65 long, paste -0.02)",
+           "XQFN16 SOT1161-1 NXS0506", (-0.9, -1.3, 0.9, 1.3))
+    for i in range(4):
+        y = -0.6 + 0.4 * i
+        if i == 0:
+            f.rect("1", -0.725, y, 0.65, 0.22, paste=-0.02)
+        else:
+            f.rect(str(1 + i), -0.775, y, 0.55, 0.22, paste=-0.02)
+        f.rect(str(12 - i), 0.775, y, 0.55, 0.22, paste=-0.02)
+        x = -0.6 + 0.4 * i
+        f.rect(str(5 + i), x, 1.175, 0.22, 0.55, paste=-0.02)
+        f.rect(str(16 - i), x, -1.175, 0.22, 0.55, paste=-0.02)
     f.emit()
 
     # TPD2S300 YFF0009: 9x 0.23 NSMD, 0.4 pitch (p35 land), stencil 0.25 square R0.05
