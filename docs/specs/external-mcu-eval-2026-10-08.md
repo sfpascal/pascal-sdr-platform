@@ -1,6 +1,6 @@
 # 是否需要外部 MCU（上电时序 / `PS_POR_B` / PD 功率判断）评估（2026-10-08）
 
-> 状态：**建议不加 MCU，待用户确认**。依据：[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)、[`tps25730-strap-eval-2026-10-07.md`](tps25730-strap-eval-2026-10-07.md)、[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §6、TE0820 CPLD 说明（它也不管上电时序）。
+> 状态：~~建议不加 MCU~~ → **10-08 用户确认增加 MCU，按"监管者"方式接（§5a）**；选型与引脚见 [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)。§3 的电压监控器与 §4 的 SSD / OCXO GPIO 门控仍然保留。依据：[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)、[`tps25730-strap-eval-2026-10-07.md`](tps25730-strap-eval-2026-10-07.md)、[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §6、TE0820 CPLD 说明（它也不管上电时序）。
 
 ## 1. 结论
 

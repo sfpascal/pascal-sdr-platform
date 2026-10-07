@@ -16,9 +16,19 @@
 
 - 用户追问"加 MCU 是否提高灵活性"：结论是能提高，体现在 SYS 上电前判档、关机态行为、故障记录、看门狗、启动模式救砖、独立热保护。代价是常电功耗、第二套固件，以及固件 bug 可能导致无法上电。若要加，建议做"监管者"：硬件 EN / PG 链保留，MCU 只管总开关、PD I²C、`PS_POR_B`（与监控器线与）、`PS_MODE`、风扇。已补入评估文档 §5a。
 
+- **用户确认增加 MCU 作为监管者**，要求尽可能小、优先 WLCSP。
+  - 推荐 `STM32G071EBY6TR`（WLCSP-25，2.30 × 2.48 mm，1.7–3.6 V，2 路硬件 I²C，22 GPIO，LCSC C529344），配 `TPS70918DBVR` 1.8 V 常电 LDO（LCSC C779346）。
+  - 落选：`MSPM0C1104`（I/O 太少）、`STM32C0`（最低 2.0 V）、`STM32G031` WLCSP18（I/O 不足）、`STM32L031`（1 路 I²C）。
+  - MCU 跑 1.8 V，原因是要直接接 `PS_POR_B` / `PS_MODE` / PS I2C0。总开关 EN 节点最高 2.43 V，接 FT 脚开漏。
+  - C1 口 PD 走硬件 I2C2，C2 口 PD 走软件 I²C（两颗地址同为 0x21）。MCU 作为从机挂在 PS I2C0 上。
+  - MCU 空片时所有输出高阻，行为等同无 MCU 方案。
+  - 待用户定：是否用 MCU 取代 `CVS-04TB` 拨码。
+
 ## 修改文件
 
-- 新增 `docs/specs/external-mcu-eval-2026-10-08.md`。
+- 新增 `docs/specs/external-mcu-eval-2026-10-08.md`、`docs/specs/supervisor-mcu-2026-10-08.md`。
+- `unlocked-items-audit-2026-10-07.md`：新增监管 MCU 行。
+- `.pcba-workflow/sourcing-lock.csv`：新增 U0110（MCU）、U0111（LDO），状态 `USER_REVIEW`。
 - `docs/specs/README.md`、`docs/CATALOG.md`：索引与会话条目。
 
 ## 待办

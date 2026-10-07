@@ -37,6 +37,7 @@
 | 01 | ~~汇流后 OVP / UVLO / OCP 比较器~~ | ✅ 取消：`TPS259474L` OVLO（2.49 MΩ / 196 kΩ → 16.4 V）+ EN/UVLO（1.00 MΩ / 174 kΩ → 8.1 V）+ 内部限流 |
 | 01 | ~~总电流分流放大器 + 采样电阻（ADS7953 ch15）~~ | ✅ 取消：`ILM` 182 µA/A 经 1 kΩ 直接进 ch15（0.121 V/A） |
 | 01 | ~~`PSHOLD` 1.8 → 3.3 V 非反相转换~~ | **取消（10-07）**：STM6601 `PSHOLD` VIH ≥ 1.05 V，MIO22 直驱 |
+| 01 | **监管 MCU（10-08 新增）** | 推荐 `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR`，待用户确认；另待定：是否取代 `CVS-04TB` 拨码（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)） |
 | 01 | `TPS25730D` 范围模式“取最高功率 PDO”行为 + strap 码值 | ✅ **10-07 已核**：取共同最高功率合约，MPN 不换；strap 1/5/3/1；27 脚接 GND 兼容 `TPS25730A`；新增 `CAP_MIS` ×2 → PS GPIO（[`tps25730-strap-eval-2026-10-07.md`](tps25730-strap-eval-2026-10-07.md)） |
 | 02 | `VCC_PSPLL` 1.2 V 低噪 LDO（Vivado 0.069 A → 额定 ≥ 150 mA） | ✅ `TPS72012QDRVRQ1`（IN 1.8V_DIG，BIAS 5V_DIG） |
 | 02/03 | 新电源链全部电感 / 输出电容 | ✅ 电容口径见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)；电感 10-07 锁：`TPS65400` SW1/2 `IHLP2525CZER6R8M01`、SW3/4 `IHLP2525CZER100M01`（f<sub>SW</sub> 改 **400 kHz**，t<sub>ON(min)</sub> 限制）；`TPS62913` `74438356022`（2V1 改 1 MHz）；`TPS62916` `XGL4020-102MEC`；`SGM3833` `DFE322520FD-4R7M` ×2 + `LQH3NPN100MMEL` |
