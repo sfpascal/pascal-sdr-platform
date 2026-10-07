@@ -105,7 +105,7 @@
 | 11 | ZED-F9P 3.0 V LDO；UART 1.8 ↔ 3.0 V 转换；TIMEPULSE 缓冲；`RESET_N` / `SAFEBOOT_N` MOSFET；天线馈电限流；备份电芯；SAW 预留 | 未选型 |
 | 12 | RTC 3.0 V LDO + I²C 转换；`SK6805` 3.3 → 5 V（候选 `SN74LVC1T45DBVR`）；风扇 N-MOSFET；`SGM3833B` 外围 Q1 / Q2 | 未选型 |
 | 多页 | 按键 / TF / 射频座 ESD | 未锁 |
-| 连接器 | M.2 2230 座、屏 33P FPC 座、DF40、风扇座 | 未锁 |
+| 连接器 | ~~M.2 2230 座~~（10-07 锁 `AS0BC21-S40BM-7H`）；M.2 螺柱、屏 33P FPC 座、DF40、风扇座 | 未锁 |
 | 机械 | 屏蔽罩、9009 导热垫、MPSoC / 9009 散热片 | 未选型 |
 | 订货确认 | `ROM1490X`、`CVHD-950X`、`UT12113`、`TPD2S300` 装配等级、`XAZU4EV` 货源、`SGM3833B`（NRND）、`CVS-04TB` / `TPS2116` / `TPS22918`、NVMe SSD | 待确认 |
 
