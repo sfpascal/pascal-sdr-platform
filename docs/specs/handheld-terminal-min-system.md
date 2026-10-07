@@ -26,7 +26,7 @@
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
 > | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV` ×2（宽边左右各一），扩展板 `FX23L-60P-0.5SV12` ×2（12 mm），共 120 信号 + 8 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。正文与网名中的 "DF40" 均指此座 | Hirose DF40 |
 > | 屏 FPC 座 | **Hirose `FH26W-33S-0.3SHW(60)`**（2026-10-07） | 型号未锁 |
-> | 风扇 | **10-08**：接口锁台达 4 线 / PicoBlade 1.25 mm，板端 `Molex 53261-0471`；本体型号 / 5 V·12 V 待定 | 库存 AAVID 仅作热验证参考 |
+> | 风扇 | **10-08**：接口锁台达 4 线 / PicoBlade 1.25 mm，板端 `Molex 53261-0471`，5 V / 0.5 A；本体（50×50×3 mm 涡轮扇 + CNC 铝散热器）归结构 | 库存 AAVID 仅作热验证参考 |
 > | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器待议 | 各节"未选型"字样 |
 > | 屏蔽罩 / 导热垫 / 散热片 | 本轮不考虑（2026-10-07 用户） | — |
 
