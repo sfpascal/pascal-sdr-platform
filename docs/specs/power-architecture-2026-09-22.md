@@ -42,7 +42,7 @@
 | ADCIN3 | Operating Current | 按 15 V/3 A 档设 |
 | ADCIN4 | Maximum Current | **3 A** |
 
-> `[待核]` TPS25730D 在范围模式下的"取最高功率 PDO"行为与各 strap 码值，画板前须对 TI 手册 Table 8-4/8-5/8-6 逐项复核；若该器件不支持范围内自动择优，改用 I²C 可配版本（`TPS25730S` / `TPS25751`）。
+> ✅ **10-07 已核**（[`tps25730-strap-eval-2026-10-07.md`](tps25730-strap-eval-2026-10-07.md)）：9–15 V 为 Table 8-3 合法组合，范围内取**共同最高功率**合约，`TPS25730DREFR` 不换。strap 码 ADCIN1/2/3/4 = 1/5/3/1。**新增约束**：15 V/2 A 源会谈到 15 V 并置 Capability Mismatch，固件须用 VIN + `CAP_MIS` 定档，不能只看 VIN。
 
 **协商结果由固件读取**：无需 I²C——`ADS7953-Q1` 的一路专门分压测 VIN（§4），PS 上电后读 VIN 判断落在 15 / 12 / 9 V 哪一档，据此设置性能档并写进固件契约（[`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §6）。
 
