@@ -21,7 +21,7 @@
 | 13 | `USER_KEY_N` | 入 | `SKRTLAE010` #2 → GND；10 kΩ 上拉 1.8 V、100 nF 消抖、TVS | 按下 = 0 |
 | 14 / 15 | `I2C0_SCL` / `I2C0_SDA` | 双向 | 1.8 V 主总线：AD9545、TMP1075 ×3、SHT40；经 1.8↔3.0 V 转换挂 RV-3028 | 2.2 kΩ 上拉 1.8 V；同 ZCU102 |
 | 16 / 17 | `I2C1_SCL` / `I2C1_SDA`（预留） | 双向 | 空 | PS8 中 I2C1 未使能，当前为 GPIO0；需要时再在 Vivado 打开 I2C1（MIO 16..17），保留给后续 PD / 电量计 |
-| 18 / 19 | `UART0_RX` / `UART0_TX` | 入 / 出 | 调试串口（排针 / TC2050） | 同 ZCU102 |
+| 18 / 19 | `UART0_RX` / `UART0_TX` | 入 / 出 | 调试串口：TC2050 第 9 脚（RX）/ 第 7 脚（TX），与 PS JTAG 合一（10-07） | 同 ZCU102 |
 | 20 / 21 | `UART1_TX` / `UART1_RX` | 出 / 入 | ZED-F9P UART1，经 **1.8↔3.0 V 2 bit 转换器**（带 Ioff） | 同 ZCU106 |
 | 22 | `PSHOLD` | 出 | 经 0 Ω 直连 STM6601 `PSHOLD`（**无转换器**，门限 VIH 1.05 V，见 §7） | **外部 4.7 kΩ 下拉**；FSBL 在 5.6 s 内拉高 |
 | 23 | `PB_INT_N` | 入 | STM6601 `INT`（短按 / 关机请求） | 开漏，10 kΩ 上拉 1.8 V，直连（已核，见 §7） |
@@ -63,7 +63,7 @@
 | `PS_PROG_B` / `PS_INIT_B` | 4.7 kΩ 上拉 1.8 V | TE0820 同 |
 | `PS_DONE` / `PS_ERROR_OUT` / `PS_ERROR_STATUS` | 经 MOSFET 驱动状态 LED | TE0820 同 |
 | `PS_REF_CLK` | `VCC1-H3D-33M3333000`（1.8 V）经 33 Ω | 已锁 |
-| `PS_JTAG_*` | FTSH-105 10 pin（VREF = 1.8 V） | |
+| `PS_JTAG_*` | **TC2050**（与 UART0 合一，VREF = 1.8 V，脚位见 `handheld-terminal-min-system` §4.7）；10-07 取消 FTSH-105 | |
 | `PS_PADI/PADO` | 32.768 kHz（若用 PS RTC）或悬空 | 板上已有 RV-3028 |
 
 **电源键（`SKRTLAE010` #1）不接 MPSoC**：接 STM6601 `PB`，MPSoC 只通过 MIO22 `PSHOLD` 和 MIO23 `PB_INT_N` 与它握手。

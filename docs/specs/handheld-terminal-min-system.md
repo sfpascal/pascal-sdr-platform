@@ -110,7 +110,7 @@
 | 电源 | **USB-C PD 受电**（替代 12 V 桶座） | **改** |
 | 人机 | 1.91" AMOLED + 2 × RGB 灯珠 + **3 颗按键**（复位 / 用户 / 关机） | **新增** |
 | 存储 | microSD（TF） | 从「可选」升为**必须** |
-| 调试 | UART（JST GH 3P）+ JTAG（TC2050） | **改接插件** |
+| 调试 | **UART0 + PS JTAG 合用一个 TC2050**（10-07，§4.7） | **改接插件** |
 | 启动模式 | 4 位拨码 → `PS_MODE[3:0]` | **改型号：Nidec `CVS-04TB`（10-06 锁）** |
 | 开关机 | **独立长按关机键 + `STM6601AQ2B` + `TPS259474L`**（不经 CPU） | **已锁**，见 §4.12 |
 | RTC | **`RV-3028-C7` + `ML414H IV01E`**（不用 `VCC_PSBATT`） | **已锁**，见 §4.13 |
@@ -469,18 +469,30 @@ Molex Nano-Fit 105314-1204（测试 12V）─┘      ▲
 
 ### 4.6 UART 调试
 
-选型：JST **BM03B-GHS-TBT**（GH 系列，1.25 mm，3P 弯针）。
+> **2026-10-07 定：UART0 与 PS JTAG 合用一个 TC2050**（§4.7），取消 JST `BM03B-GHS-TBT`。UART0 = MIO18（RX，入）/ MIO19（TX，出），bank 500 **1.8 V**；两脚 PS8 默认上拉，不插线时 RX 不悬空。外接 USB-TTL 必须是 1.8 V 电平（见 §4.7 转接线）。不出 VCC，只出 VREF 作电平参考。
 
-- 引脚：GND / PS UART0 TX / PS UART0 RX。**不出 VCC**，避免外接调试器倒灌。
-- 电平 `[待定]`：MIO bank 500 若为 1.8 V，则 UART 也是 1.8 V，外接 USB-TTL 必须支持 1.8 V，或板上加转换。这一条容易在第一次调试时踩坑，要写进调试说明。
-- GH 是**带锁扣**的，比排针适合手持机内部走线。
+### 4.7 JTAG + UART0（Tag-Connect TC2050，合一）
 
-### 4.7 JTAG（Tag-Connect TC2050）
+**2026-10-07 用户确认**：PS JTAG 与调试串口共用一个 TC2050，取消 `FTSH-105` 与 JST GH 3P。两组信号同为 1.8 V（bank 503 / bank 500），一根 VREF 共用。
 
-- 10 pin、0.050" 间距，`PS_JTAG`（TCK/TMS/TDI/TDO）+ `PS_SRST_B` + VREF + GND。
-- `[SPEC]` 封装需求：焊盘区**正面无元件、无丝印**，并按 Tag-Connect 图纸留 3 个定位孔（无腿夹具 TC2050-NL）或腿孔（TC2050-IDC）。手持机内部空间紧，**推荐 NL 版本 + 定位孔**，背面对应区域也要留空。
-- VREF 接 PS JTAG bank 的 VCCO，不要接 3.3 V 常电。
-- 库存 C1-0014 已有 TC2030/TC2050 夹具。
+| 脚 | 信号 | 说明 |
+|---|---|---|
+| 1 | VREF | `VCCO_PSIO3`（1.8 V），只作参考，不给外部供电 |
+| 2 | `PS_JTAG_TMS` | 4.7 kΩ 上拉 `VCCO_PSIO3`（UG583 p207） |
+| 3 | GND | |
+| 4 | `PS_JTAG_TCK` | 4.7 kΩ 上拉 |
+| 5 | GND | |
+| 6 | `PS_JTAG_TDO` | |
+| 7 | `UART0_TX`（MIO19，板 → 主机） | ARM 10 针此脚为 KEY / 空，调试器不连 |
+| 8 | `PS_JTAG_TDI` | 4.7 kΩ 上拉 |
+| 9 | `UART0_RX`（MIO18，主机 → 板） | ARM 10 针此脚为 GNDDetect；误插标准 ARM 调试器只会被拉低（串口 break），不伤器件 |
+| 10 | `PS_SRST_B` | 与 ARM nRESET 同位，调试器开漏拉低；板上复位键照旧并联 |
+
+- JTAG 四线与 VREF / GND / 复位位置与 **ARM Cortex 10 针**一致，`TC2050-IDC-NL` → ARM 10 针转接可直接给 JTAG 用。
+- 封装：KiCad 10 官方 **`Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip`**（无腿版，3 个定位孔，背面留 `TC2050-CLIP` 夹子区）。焊盘区**正面无元件、无丝印**，背面夹子区同样留空。库存 C1-0014 已有 TC2050 夹具。
+- 下载 / 串口转接（主板不放料）：
+  - **推荐**：自制小转接板 `TC2050-IDC-NL` → **FT4232H / FT2232H**，A 通道用 Vivado `program_ftdi` 写成 Xilinx 兼容 JTAG，B 通道做 1.8 V UART（VCCIO 取 VREF），一根 USB 同时下载与看串口（同 ZCU102 板载做法）。
+  - 临时：TC2050 转接到 Digilent JTAG-HS2 / HS3（支持 1.8 V）+ FTDI `TTL-232RG-VREG1V8`（1.8 V USB-TTL）。
 
 ### 4.8 显示：1.91" AMOLED / RM67162 / 240×536
 
@@ -1259,7 +1271,7 @@ flowchart TB
 
 9. TC2050 夹具能压上并被 Vivado/XSDB 认到 XAZU4EV（**验证 TC2050 封装与周边留空是否正确**）。
 10. `PS_MODE[3:0]` 三种拨码位置分别进入 QSPI / SD / JTAG 模式。
-11. JST GH UART 出字；确认电平与外部 USB-TTL 匹配。
+11. TC2050 第 7 / 9 脚 UART0 出字（1.8 V 转接线）；确认 JTAG 与串口可同时工作。
 12. `PS_SRST_B` 按键复位有效；用户键在 Linux 下读到电平变化。三颗按键功能**互不串台**。
 13. FSBL 从 QSPI 启动。
 14. **温度传感**：每颗都能按各自 I²C 地址读到合理温度；局部加热时对应那颗先动（验证贴装位置没搞反）。
@@ -2003,8 +2015,8 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 3 | SK6812 ×2 | §4.3 | 可做，**电平与驱动方式必须先定** |
 | 4 | 启动模式开关 | §4.4 | **已锁 Nidec `CVS-04TB`（4 位）**，2P 覆盖不了 `PS_MODE[3:0]` |
 | 5 | 复位 / 用户键 | §4.5 / §4.12 | 可做，**另需补开关机键** |
-| 6 | UART（JST GH 3P） | §4.6 | 可做，注意 1.8 V 电平坑 |
-| 7 | JTAG TC2050 | §4.7 | 可做，需正反面留空 + 定位孔 |
+| 6 | UART0（与 JTAG 合用 TC2050，10-07） | §4.6 / §4.7 | 可做，1.8 V 转接线 |
+| 7 | JTAG + UART0 合一 TC2050（NL 版 + 背面夹子区） | §4.7 | 可做，需正反面留空 + 定位孔 |
 | 8 | 1.91" AMOLED | §4.8 / §14 | **QSPI**（原 MIPI 作废）；**面板贴透明壳，不占主板**；33P FPC 直连 |
 | 9 | NVMe 评估 | §8 / §3.1 | **剩余 GTR → Gen2 ×2**；**2230 卡座可插拔** |
 | 10 | 剩余管脚引出 | §10 | **首版 1 × DF40**（收板）；第 2 条可选 |

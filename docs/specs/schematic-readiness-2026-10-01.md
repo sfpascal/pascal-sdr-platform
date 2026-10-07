@@ -93,7 +93,7 @@
 | TF 座 | **10-06 已解决**：锁 `DM3AT-SF-PEJM5`（KiCad 官方库）；UHS-I 切换已定（NXS0506GU + TPS2116 + TPS22918），见 `sd-levelshift-gbe-2026-10-06.md` |
 | M.2 2230 M-key 座 + 固定螺柱 | 座子 ✅ TE `1-2199230-5`，二供 Foxconn `AS0BC21-S40BM-7H`（10-07，[`m2-socket`](m2-socket-2026-10-07.md)）；螺柱未锁 |
 | 屏 33P FPC 座 | 间距待从面板图 / QT17 Gerber 读出 |
-| 风扇 4P、UART、JTAG（TC2050 / FTSH） | 未锁 / 库存可用 |
+| 风扇 4P、UART、JTAG（TC2050 / FTSH） | 未锁 / 库存可用；**10-07：UART0 + JTAG 合用一个 TC2050**，FTSH 与 JST GH 取消 |
 | DF40 扩展座 | **10-06 起必须保留**：网口定 G2（EMIO → PL RGMII → B2B）；pin 数 / 堆叠高度未定 |
 | SSMP→SMA 跳线 | 不挡原理图 |
 

@@ -176,7 +176,8 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | `TCM1-83X+` | `pascal:` | 自带 `RF_Mini-Circuits:Mini-Circuits_DB1627`（与 PL-395 一致） | 3 一次侧同名端、2 一次侧（地）、5/4 二次侧、1/6 不用 |
 | `V15P8HM3` | `pascal:`（A, A, K） | 自带 `TO-277A`（与 Vishay 推荐焊盘一致） | 1/2 = 阳极，片 = 阴极 |
 | `ML414H IV01E` | 自带 `Device:Battery_Cell` | `pascal:Battery_ML414H_IV01E` | p13 焊片布局（相对电芯中心） |
-| Samtec `FTSH-105-01-x-DV-K` | 自带 `Conn_ARM_JTAG_SWD_10` | `pascal:Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm` | Rev H Fig 1：焊盘 0.74 × 2.79，外缘 6.86；-K 无定位柱 |
+| Samtec `FTSH-105-01-x-DV-K` | 自带 `Conn_ARM_JTAG_SWD_10` | `pascal:Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm` | Rev H Fig 1：焊盘 0.74 × 2.79，外缘 6.86；-K 无定位柱。**10-07 起本板不用**（改 TC2050，封装保留在库） |
+| Tag-Connect TC2050（JTAG + UART0 合一，10-07） | 自建 10 脚符号或 `Conn_02x05_Odd_Even` | KiCad 官方 `Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip` | 无料焊盘；脚位见 `handheld-terminal-min-system` §4.7 |
 | `SQJ479EP` | 自带 `Transistor_FET:SQJ409EP` 改值 | 自带 `PowerPAK_SO-8L_Single` | 手册已下载核对：1–3 S / 4 G / 5 D |
 | `BZB84-B16` | 自带 `Device:D_Zener_Dual_CommonAnode_KKA` | 自带 `SOT-23` | 1 K1 / 2 K2 / 3 公共阳极 |
 | Type-C 座 `UT12113-1240H-7H` ×2 | 自带 `Connector:USB_C_Receptacle`（外壳 `SH`） | `pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H` | DWG 327-0000-3928 第 2 页（矢量，坐标直接取自图形路径并与标注核对）：24 × 0.27 × 0.90 两排错位 0.25，定位孔 Ø0.70 圆 + 0.85 × 0.70 长圆，8 条金属化外壳槽（L 形用两条长圆叠成）。推荐板厚 1.2，本板 1.55（用户已接受）；0.50 金属化槽嘉立创可做。见 [`typec-foxconn-ut12113-2026-09-24.md`](typec-foxconn-ut12113-2026-09-24.md) §6 |

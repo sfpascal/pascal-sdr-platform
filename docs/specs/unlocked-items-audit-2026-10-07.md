@@ -67,7 +67,7 @@
 | 屏 33P FPC 座 | ✅ **Hirose `FH26W-33S-0.3SHW(60)`**（C424654，0.3 mm 交错双排，0.2 mm FPC，面板 FPC 宽 10.2 mm 与手册一致）；KiCad 官方封装 + STEP |
 | ~~DF40~~ **扩展 B2B** | ✅ **Hirose FX23L 浮动式**（用户 10-07 指定广濑浮动 0.5 mm）：主板 `FX23L-60S-0.5SV`（C598071）×2，扩展板 `FX23L-60P-0.5SV12`（C6563523，12 mm）×2，板宽边左右各一、同向；2 × 60 信号（J1301 bank 66 42 I/O；J1302 bank 45/46 36 I/O + **PS-GTR Lane3 + REFCLK3 高速口**；+ 2 VCCO + 34 GND）+ 2 × 4 电源触点（每座 SYS ×2 / 3.3V_DIG / 5V_DIG，3 A/触点）；5 × M2 12 mm 铜柱（四角 + 两座之间，角孔偏 3 mm 防呆）；封装 `pascal:Hirose_FX23L-60S-0.5SV` 已建 |
 | 风扇 + 4P 座 | ✅ 风扇选型中，先留 **4 个 Ø1 mm 测试点**（GND / FAN_5V / TACH / PWM） |
-| UART / JTAG 座（TC2050 / FTSH） | 未锁 / 库存可用 |
+| UART / JTAG 座 | ✅ **10-07 用户确认合用一个 TC2050**（KiCad 官方 `Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip`，主板无料）；取消 `FTSH-105` 与 JST GH 3P；脚位见 `handheld-terminal-min-system` §4.7 |
 | ~~多腔屏蔽罩、9009 导热垫、MPSoC / 9009 散热片~~ | 用户 10-07：**本轮不考虑** |
 | SSMP → SMA 跳线 | 用现有转接线，不挡原理图 |
 

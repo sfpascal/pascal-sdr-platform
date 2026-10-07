@@ -10,7 +10,7 @@
 
 | 方式 | `PS_MODE[3:0]` | 本板是否支持 | 条件 |
 |------|---------------|-------------|------|
-| **PS JTAG** | 0000 | **支持** | FTSH-105 10 脚 JTAG 座（`PS_JTAG_*`，bank 503）；下载器需支持 1.8 V VREF |
+| **PS JTAG** | 0000 | **支持** | **TC2050**（10-07 改，与 UART0 合一；`PS_JTAG_*`，bank 503）；下载器需支持 1.8 V VREF |
 | **QSPI NOR（QSPI32）** | 0010 | **支持，出厂默认** | `MT25QU01GBBB8E12-0AUT` ×2 dual-parallel x8，MIO0–12（bank 500，1.8 V）；ROM 支持 x8 双片、32 位地址，镜像搜索上限 512 MB |
 | **SD 卡（SD1-LS）** | 1110 | **有条件支持** | MIO 是 1.8 V，ROM 的 SD0/SD1（2.0）模式只支持 3.3 V I/O，所以必须走 SD1-LS 模式，并在 MIO 与 TF 座之间加 **SD 3.0 兼容电平转换器**；占 MIO39–51 共 13 根（原规划 7 根） |
 | USB0 DFU | 0111 | 可支持（附加） | USB0 ULPI（`USB3320C`）必须放在 MIO52–63；作为恢复手段，不需要额外器件 |
@@ -64,7 +64,7 @@
 
 ### 3.1 JTAG
 
-- 专用脚 `PS_JTAG_TCK/TMS/TDI/TDO`（bank 503）→ FTSH-105 2×5 1.27 mm 座。UG583 p207：TMS、TCK、TDI 各 4.7 kΩ 上拉。VREF 脚接 `VCCO_PSIO3`。
+- 专用脚 `PS_JTAG_TCK/TMS/TDI/TDO`（bank 503）→ **TC2050**（10-07 改：与 UART0 合用，ARM 10 针兼容脚位，见 `handheld-terminal-min-system` §4.7；原 FTSH-105 取消）。UG583 p207：TMS、TCK、TDI 各 4.7 kΩ 上拉。VREF 脚接 `VCCO_PSIO3`。
 - 非安全启动时，不论拨码在哪个模式，JTAG 都能连接调试；JTAG 启动模式（0000）用于空片首次烧写或救砖。
 - 下载器要能工作在 1.8 V：AMD Platform Cable USB II、SmartLynq、Digilent JTAG-HS2/HS3 都按 VREF 自适应；只支持 3.3 V 的廉价适配器不能用。
 
@@ -139,7 +139,7 @@ TE0820 把 SD 放在 3.3 V 的 bank 501，用 SD1（2.0）模式启动；本板 
 | `CVS-04TB` 规格书入库 | PASS | `docs/datasheet/CVS-04TB/nidec-cvs.pdf` |
 | `CVS-04TB` 封装 | PASS | 目录 p3 焊盘，矢量坐标核对；kicad-cli 加载通过 |
 | 4 位覆盖 `PS_MODE[3:0]` | PASS | §2 编码表 |
-| JTAG 启动 | PASS | 专用脚 + FTSH-105 |
+| JTAG 启动 | PASS | 专用脚 + TC2050（10-07，与 UART0 合一） |
 | QSPI32 双片启动 | PASS | UG1085 Table 11-1 / 11-2 / 11-3 |
 | SD 启动 | **PASS（10-06）** | 转换器锁 `NXS0506GU`；MIO39 = sel、MIO43 = bus_pow；MIO +6 根由网口改 EMIO 抵消 |
 | USB0 DFU | PASS（附加） | ULPI 放 MIO52–63 |
