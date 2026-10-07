@@ -9,7 +9,7 @@
 | 层 | 状态 | 证据 / 缺口 |
 |---|---|---|
 | 器件选型 | **基本完成** | 主芯片、电源链、时钟、射频、连接器、小器件全部有 MPN（`unlocked-items-audit` §0–§3、`small-parts-lock`、`supervisor-mcu`）。剩 0402 阻容批量锁料 |
-| 引脚 / bank 规划 | **完成，需复跑一次** | PS8 已 validate；PL 逐球 v3 Vivado DRC 0。10-08 风扇移出 bank 44 后重新生成了 `pascal_pl_pins.*` 与 `pascal_top.v`，**Vivado 尚未复跑** |
+| 引脚 / bank 规划 | **完成，需复跑一次** | PS8 已 validate；PL 逐球 v3 Vivado DRC 0。10-08 风扇移出 bank 44 后重新生成了 `pascal_pl_pins.*` 与 `pascal_top.v`，**同日 Vivado 复跑通过**：DRC 0、WNS +0.520 ns / WHS +0.012 ns、SSN Passed，片上功耗 4.14 / 4.77 W（典型 / 最大，50 °C） |
 | 上电时序 / POR | **完成** | `power-sequence`（10-08 补 `TPS3808G01`、SSD / OCXO 门控） |
 | 叠层与阻抗 | **完成（待板厂回签）** | `JLCH101611Y1-2116`，netclass 见 `stackup-impedance-10l` §6；激光孔 0.125 mm / 盘 0.275 mm；叠孔可做 |
 | 布线规则文档 | **有** | `lpddr4-routing-rules-ug583`、`jlcpcb-hdi-prototype-process`、`pl-bank-plan` §7（GTH lane） |
@@ -63,7 +63,7 @@ KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EB
 ## 6. 建议顺序
 
 1. 用户给出壳体射频口坐标 / 板框（可先给 2D 草图）与天线频段。
-2. 补 §2 的约 8 个符号；Vivado 复跑 PL 引脚工程确认 DRC。
+2. 补 §2 的约 8 个符号（Vivado 复跑已于 10-08 完成）。
 3. 画原理图 01–14 页（工作量最大），同步把主芯片写入 `sourcing-lock.csv`、逐行核引脚。
 4. ERC + `$design-and-review-circuit` 审查（时序、POR、9009 `RESETB`、SPI 片选、电平域）。
 5. 建 `.kicad_pcb`：板框、叠层、netclass、禁布区 → 布局（数字岛 / 射频岛）→ MPSoC / LPDDR4 / 9009 扇出 → 关键线手工布线。

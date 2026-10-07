@@ -23,3 +23,7 @@
 - 用户：壳体射频口坐标 / 板框、主射频天线频段。
 - 补符号 → Vivado 复跑 PL 引脚工程 → 画原理图 01–14 → ERC 与电路审查 → 建 PCB。
 - 可并行：MPSoC + LPDDR4 + 9009 扇出与面积试排。
+
+## 续：Vivado 复跑（10-08）
+
+- 风扇移出 bank 44、补 bank 46 后复跑 `build_pl.tcl`：DRC 0、WNS +0.520 ns、WHS +0.012 ns、SSN Passed，功耗 4.142 / 4.773 W。已写入 `pl-build-power` 与 `pcb-readiness-audit`。
