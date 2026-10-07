@@ -336,7 +336,7 @@ enclosure/README.md
 
 ### 2026-10-07
 
-`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config` · `5-ddr-tf-headroom` · `6-pl-build-power` · `7-passive-cap-policy` · `8-m2-socket` · `9-m2-footprint-3d` · `10-m2-standoff-ssd` · `11-small-parts-power-seq`
+`unlocked-items-audit` · `2-pl-bank-plan` · `3-io-plan-mio` · `4-ps8-config` · `5-ddr-tf-headroom` · `6-pl-build-power` · `7-passive-cap-policy` · `8-m2-socket` · `9-m2-footprint-3d` · `10-m2-standoff-ssd` · `11-small-parts-power-seq` · `12-sourcing-lock-new-parts`
 
 ---
 
