@@ -1,6 +1,6 @@
 # 硬件设计未锁定项总表（2026-10-07）
 
-范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；~~无 Vivado I/O 规划工程、无 XPE~~（10-07 已补，见 §1 #1 / #3）、**无** `.pcba-workflow/sourcing-lock.csv`、~~无上电时序文档~~（10-07 已补，见 §1 #2）。
+范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；~~无 Vivado I/O 规划工程、无 XPE~~（10-07 已补，见 §1 #1 / #3）、~~无 `.pcba-workflow/sourcing-lock.csv`~~（10-07 已建，见 §4 / §6）、~~无上电时序文档~~（10-07 已补，见 §1 #2）。
 
 > **10-07 第二轮更新**：§2 小器件全部闭合（[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)），§3 连接器闭合（[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)），上电时序已出（[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)）。`PS_POR_B` 监控器按用户指示留空待议；屏蔽罩 / 导热垫 / 散热片本轮不考虑。
 
@@ -84,7 +84,7 @@
 | Nidec `CVS-04TB`、TI `TPS2116DRLR`、`TPS22918DBVR` | 分销库存 |
 | NVMe 2230 SSD | ~~型号~~ 10-07 用户定 Kingston NV3 2230 `SNV3SM3/*`（单面，0–70 °C 消费级）；持续写 / 高温降速待实测 |
 
-以上应由 `$qualify-pcba-sourcing` 一次性写入 `sourcing-lock.csv`（当前不存在）。
+以上应由 `$qualify-pcba-sourcing` 一次性写入 `sourcing-lock.csv`。**10-07 已建 [`.pcba-workflow/sourcing-lock.csv`](../../.pcba-workflow/sourcing-lock.csv)**，先收录本轮新料 29 行（按 10 套装配、嘉立创实时库存 / 阶梯价）；本表其余器件与主芯片尚未写入。
 
 ## 5. 需用户拍板（`handheld` §13 剩余 + 本次核出）
 
@@ -107,7 +107,7 @@
 | `SKRTLAE010` 自带封装 | 未按手册焊盘与禁止走线区逐项核对 |
 | §2 各小器件 | 10-07 已选型；多数为 SOT-23 / SOT-23-5 / SC-70 / DRV 标准封装，KiCad 官方库可覆盖，画原理图时逐个核 |
 | `FX23L-100S-0.5SV` | 官方库无，需按目录推荐焊盘新建 `pascal` 封装 |
-| `sourcing-lock.csv` | 不存在 |
+| `sourcing-lock.csv` | ✅ 10-07 建立（本轮新料 29 行）；校验 BLOCKED：符号 / 引脚未核（原理图未画），AD9545（嘉立创仅 2 片）、FX23L（无货）、F9P 备份电芯（客供数量待确认）缺货 |
 
 ## 7. 只能首板验证（现在无法锁）
 

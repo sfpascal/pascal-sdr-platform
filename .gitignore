@@ -70,8 +70,9 @@ fp-info-cache
 _autosave-*
 \#auto_saved_files#
 
-# PCBA agent working state (hashes, reviews, quotes)
-.pcba-workflow/
+# PCBA agent working state (hashes, reviews, quotes); the sourcing lock is tracked
+.pcba-workflow/*
+!.pcba-workflow/sourcing-lock.csv
 
 # Local upstream clones (MakerSkillTree PDFs, nested git); skills are vendored into .cursor/skills/
 .cursor/vendor/
