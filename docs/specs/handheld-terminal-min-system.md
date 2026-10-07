@@ -164,7 +164,7 @@
 | GTR0 | PCIe Gen2 → NVMe lane 0 | 100 MHz 差分 |
 | GTR1 | PCIe Gen2 → NVMe lane 1 | 同上 |
 | GTR2 | **USB0 SuperSpeed → Type-C（优先锁定）** | 26 / 52 / 100 MHz `[待定]` |
-| GTR3 | **剩余：不接 NVMe**；打盘 / 可选 B2B | — |
+| GTR3 | **10-07 定：引到扩展 B2B J1302**（SATA / DP 单 lane / SGMII，协议由扩展板定）；不接 NVMe | `PS_MGTREFCLK3` 由扩展板送入 |
 
 **明确禁止：** 为 NVMe ×4 关掉 USB3；用 PL GTH 冒充 USB/PCIe；PS-GTR 接 9009 SERDES。
 
@@ -1709,7 +1709,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 
 若布局面积允许再恢复 **2 × 100P**（§14 摆动 +100 mm²）。
 
-> **2026-10-07 修订**：扩展 B2B 定为 **2 × Hirose FX23L 60 芯**（`FX23L-60S-0.5SV` / `-60P-0.5SV12`，12 mm），沿板宽边左右各一颗、同向，共 120 信号 + 8 × 3 A 电源触点。J1301 = bank 66 42 根（含 RGMII + MDIO），J1302 = bank 45 + 46 共 44 根，合计 **86 PL I/O** + 2 VCCO + 32 GND；PS-GTR 不引出。详见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2。
+> **2026-10-07 修订**：扩展 B2B 定为 **2 × Hirose FX23L 60 芯**（`FX23L-60S-0.5SV` / `-60P-0.5SV12`，12 mm），沿板宽边左右各一颗、同向，共 120 信号 + 8 × 3 A 电源触点。J1301 = bank 66 42 根（含 RGMII + MDIO），J1302 = bank 45 + 46 共 36 根 + **PS-GTR Lane3 + REFCLK3**（SATA / DP 单 lane / SGMII 已在 PS8 validate），合计 **78 PL I/O** + 1 高速 lane + 2 VCCO + 34 GND。详见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2。
 
 约束：
 

@@ -150,8 +150,8 @@ for port, d, loc, note in b44:
 # ---------------- banks 45 + 46 : B2B J1302 (HD 3.3 V) ----------------
 for loc in all_locs("45", hd=True):
     se(f"df40_b45_{loc}", "INOUT", "LVCMOS33", "45:" + loc, "B2B J1302 expansion")
-# bank 46 L11/L12 pairs stay spare.
-for loc in [f"L{i}{s}" for i in range(1, 11) for s in "PN"]:
+# J1302 also carries PS-GTR lane 3 + REFCLK3 (bank 505, not in this list); bank 46 L7-L12 stay spare.
+for loc in [f"L{i}{s}" for i in range(1, 7) for s in "PN"]:
     se(f"df40_b46_{loc}", "INOUT", "LVCMOS33", "46:" + loc, "B2B J1302 expansion")
 
 # ---------------- GTH 224 / refclk (documentation; lane order may be swapped in layout) ----

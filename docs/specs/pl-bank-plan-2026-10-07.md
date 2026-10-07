@@ -116,12 +116,12 @@
 
 24 根 3.3 V GPIO（12 对，4 对 HDGC），`VCCO_45` 一并引出作 VIO 参考。与 bank 66 合计 **76 根**，落在 §10 规定的 60–80 根内。
 
-> **10-07 修订**：扩展 B2B 定为 **2 × FX23L 60 芯**（左右各一，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）。**J1301** = bank 66 的 42 根（RGMII 12 + MDC/MDIO 2 + L1–L12 / L16–L17 共 28），**J1302** = bank 45 整 bank 24 根 + **bank 46** L1–L10 共 20 根。合计 86 根。
+> **10-07 修订**：扩展 B2B 定为 **2 × FX23L 60 芯**（左右各一，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）。**J1301** = bank 66 的 42 根（RGMII 12 + MDC/MDIO 2 + L1–L12 / L16–L17 共 28），**J1302** = bank 45 整 bank 24 根 + **bank 46** L1–L6 共 12 根 + PS-GTR Lane3（bank 505，不占 PL）。合计 78 根 PL I/O。
 
 ### 4.6 Bank 43 / 46（HD 3.3 V）— 备用
 
 - 43：bank 44 溢出 + 板载测试排针（3.3 V）。
-- 46：**10-07 起 L1–L10（20 根）引到 J1302**，L11 / L12 两对备用。
+- 46：**10-07 起 L1–L6（12 根）引到 J1302**（J1302 另有 PS-GTR Lane3 高速区），L7–L12 共 12 根备用。
 - 两者 VCCO 照样接 `VCCO_HD_3V3` 并按常规去耦（与 ZCU102 / TE0820 一致，所有 bank 均上电），不悬空。
 
 ### 4.7 汇总
@@ -134,8 +134,8 @@
 | 43 | 3.3 | 0（溢出用） | 0 | 24 |
 | 44 | 3.3 | ~22 | 0 | ~2 |
 | 45 | 3.3 | 0 | 24（J1302） | 0 |
-| 46 | 3.3 | 0 | 20（J1302） | 4 |
-| **合计** | | **~87** | **86** | **~79** |
+| 46 | 3.3 | 0 | 12（J1302） | 12 |
+| **合计** | | **~87** | **78** | **~87** |
 
 （"DF40" 列 10-07 起指 2 × FX23L 扩展 B2B。）
 
@@ -158,15 +158,15 @@
 | HD bank 电压 = 3.3 V | **LOCKED**（2026-10-07 用户确认） |
 | HP bank 电压 = 1.8 V | PASS（屏 / 9009 / AD9528 / IMU / RGMII 全 1.8 V） |
 | ADRV9009 / AD9528 控制组 → bank 65 | PASS（与 ADI zcu102 信号集一致，45/52） |
-| 扩展 B2B = bank 66 + 45 + 46 | **PASS（10-07）**：2 × FX23L 60 芯，J1301 = bank 66 42 根，J1302 = bank 45 24 + bank 46 20 根（共 86，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）；XDC 已重生成 |
-| 逐球分配 | **v1 PASS（10-07）**：`hardware/pinout/pascal_pl_pins.xdc` / `.csv`（**v2 10-07**：174 个 PL 端口 + 20 个 GTH 脚，加入 bank 46），Vivado 2025.2 pin-planning `report_drc` **0 违例**、`report_ssn` **140/140 在余量内**；反向测试（HP 放 LVCMOS33、HD 放 LVDS 输出）能被 `BIVB-1` / `BIVC-1` 抓到，证明 DRC 有效 |
+| 扩展 B2B = bank 66 + 45 + 46 | **PASS（10-07）**：2 × FX23L 60 芯，J1301 = bank 66 42 根，J1302 = bank 45 24 + bank 46 12 根 + PS-GTR Lane3（共 78 PL I/O，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）；XDC 已重生成 |
+| 逐球分配 | **v1 PASS（10-07）**：`hardware/pinout/pascal_pl_pins.xdc` / `.csv`（**v3 10-07**：166 个 PL 端口 + 20 个 GTH 脚，bank 46 L1–L6），Vivado 2025.2 pin-planning `report_drc` **0 违例**、`report_ssn` **132/132 在余量内**；反向测试（HP 放 LVCMOS33、HD 放 LVDS 输出）能被 `BIVB-1` / `BIVC-1` 抓到，证明 DRC 有效 |
 
 ### 7.1 逐球 v1 要点
 
 - bank 65：T1 字节组 = 全部 LVDS（`adrv9009_sysref` L12 GC = L3/L2，`tx_sync` L11 GC = K4/K3，`tx_sync_1` L10，`rx_sync` L9，`rx_os_sync` L8）；T0 = SPI + AD9528 + 9009 复位/中断/TEST；T2 = 4 个 ENABLE + GPIO_00..08；T3 = GPIO_09..18；空 7（VRP W9、T1U H2、L7 对、L24 对、T3U）。
 - bank 64：T0 = 屏 QSPI 10 根；T3 = IMU 6 + AD9545 M0–M3。
 - bank 66：RX 组在 T2L（`rgmii_rxc` = L13P GC_QBC D7），TX 组在 T3L，MDC/MDIO = L22；`df40_b66_*` 28 根（L1–L12、L16–L17）→ J1301，L18 / L23 / L24 / T0U–T3U 备用。
-- bank 45：`df40_b45_*` 24 根、bank 46：`df40_b46_L1–L10` 20 根 → J1302。
+- bank 45：`df40_b45_*` 24 根、bank 46：`df40_b46_L1–L6` 12 根 → J1302。
 - bank 44：`gnss_timepulse` = L5P HDGC（AD15），`gnss_timepulse2` = L6P HDGC（AC14）；LVCMOS33 输出 `DRIVE 8 SLEW SLOW`。
 - GTH 224：默认 RX0–3 ← 9009 SERDOUT A–D、TX0–3 → SERDIN A–D，`MGTREFCLK0`（Y6/Y5）接 AD9528；**lane 顺序与极性允许在布线时调换**（JESD 框架里改映射即可）。
 - 同一 bank、同一电平标准的单端信号布线时可互换（改 XDC 回填）；LVDS 对、GC 脚、RGMII 字节组不要跨组调换。

@@ -11,7 +11,7 @@
 | 主芯片、电源主链、时钟链、射频链、USB、启动、TF、按键、Type-C 座、射频座 | **已锁** |
 | 挡全面连线的**设计输入**（引脚规划、上电时序、XPE） | **10-07 全部完成**；仅 `PS_POR_B` 监控器 MPN 待议 |
 | 小器件（LDO / 电平转换 / 比较器 / 晶体 / MOSFET / 磁珠 / 电感） | ✅ **10-07 全部锁定**（比较器 / 分流放大器取消，改用 eFuse 内置保护） |
-| 连接器 | ✅ M.2 TE `1-2199230-5`；屏 33P `FH26W-33S-0.3SHW(60)`；扩展 B2B `FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2（左右各一，共 120 芯，12 mm）；风扇先留 4 个 Ø1 mm 测试点 |
+| 连接器 | ✅ M.2 TE `1-2199230-5`；屏 33P `FH26W-33S-0.3SHW(60)`；扩展 B2B `FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2（左右各一，共 120 芯，12 mm，含 PS-GTR Lane3 高速口）；风扇先留 4 个 Ø1 mm 测试点 |
 | 需用户拍板 | 7 项（§5） |
 | 订货 / 库存确认 | 器件已选、订货号或库存待确认，约 10 项 |
 
@@ -19,10 +19,10 @@
 
 | # | 项 | 现状 | 输出 |
 |---|---|---|---|
-| 1 | **MPSoC 逐脚 / bank 规划** | **PL bank 级已定**（[`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md)：65 = 9009/AD9528，64 = 屏/IMU/AD9545，66 + 45 = DF40，44 = 板载 3.3 V）；**PL 逐球 v1 已出**（`hardware/pinout/`，Vivado DRC 0 违例 / SSN 通过）；**MIO 表**见 [`ps-mio-plan-2026-10-07.md`](ps-mio-plan-2026-10-07.md)，✅ PS8 已 validate（10-07，`firmware/hdl/ps8/`）；✅ PS8 + 全部 PL 引脚 + GTH 布线通过（[`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md)） | — |
+| 1 | **MPSoC 逐脚 / bank 规划** | **PL bank 级已定**（[`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md)：65 = 9009/AD9528，64 = 屏/IMU/AD9545，66 → J1301、45 + 46（L1–L6）→ J1302，44 = 板载 3.3 V）；**PL 逐球 v3 已出**（`hardware/pinout/`，Vivado DRC 0 违例 / SSN 通过）；**MIO 表**见 [`ps-mio-plan-2026-10-07.md`](ps-mio-plan-2026-10-07.md)，✅ PS8 已 validate（10-07，`firmware/hdl/ps8/`）；✅ PS8 + 全部 PL 引脚 + GTH 布线通过（[`pl-build-power-2026-10-07.md`](pl-build-power-2026-10-07.md)） | — |
 | 1a | ↳ ~~HD bank 是否设 3.3 V~~ | ✅ **3.3 V 已锁（10-07）**；HP = 1.8 V | 风扇省转换；F9P UART 仍需转换（F9P VCC 3.0 V）；SK6805 仍需 → 5 V |
-| 1b | ↳ GTH Quad 224 ↔ 9009 lane / 极性 / REFCLK | 未定 | 08 页表格 |
-| 1c | ↳ PS-GTR：GTR0/1 → M.2、GTR2 → USB3、参考钟脚 | `[待定]` 以 Vivado 合法组合为准 | 同上 |
+| 1b | ↳ GTH Quad 224 ↔ 9009 lane / 极性 / REFCLK | ✅ 默认 RX0–3 ← SERDOUT A–D、TX0–3 → SERDIN A–D、`MGTREFCLK0` 接 AD9528（`pl-bank-plan` §7.1；lane 顺序与极性允许布线时调换） | 08 页表格 |
+| 1c | ↳ PS-GTR：GTR0/1 → M.2、GTR2 → USB3、参考钟脚 | ✅ PS8 已 validate（Ref Clk0 / Ref Clk2 = 100 MHz）；**GTR3 → 扩展 B2B J1302**（10-07，[`connectors`](connectors-fpc-b2b-fan-2026-10-07.md) §2.4） | 同上 |
 | 1d | ↳ 扩展 B2B 的 RGMII（G2：EMIO → PL GMII-to-RGMII）所在 HP bank | ✅ **bank 66**（RXC 进 GC 对，10-07） | 引脚表 |
 | 2 | ~~**上电 / 掉电时序 + EN / PG 链**~~ | ✅ **10-07**：纯硬件 EN / PG 链，不依赖 `TPS65400` PMBus；PG 统一上拉到 5V_DIG 分压的 `PG_PU` 3.0 V（`MPM3860` PG ≤ 4 V、ENSW ≤ VDDD） | [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md) |
 | 2a | ↳ `PS_POR_B` 监控器 | **MPN 未锁，用户 10-07 指示后续讨论**；原理图先留网络 + 上拉位 + 测试点 | 待议 |
@@ -65,7 +65,7 @@
 |---|---|
 | M.2 2230 M-key 座 + 固定螺柱 | ✅ **座子锁 TE `1-2199230-5`（C590854，4.2 mm，模组底面 2.48 mm，支持双面盘）；第二货源 Foxconn `AS0BC21-S40BM-7H`**，见 [`m2-socket-2026-10-07.md`](m2-socket-2026-10-07.md)；螺柱中心 (0, +28.25)（M.2 规范 Fig 18/51），焊盘预留 Würth `9774025243R`（C22431115，2.5 mm），高度首板实测后锁；封装 `pascal:TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm` + TE STEP 已建（10-07，模组朝偶数排 +y 侧） |
 | 屏 33P FPC 座 | ✅ **Hirose `FH26W-33S-0.3SHW(60)`**（C424654，0.3 mm 交错双排，0.2 mm FPC，面板 FPC 宽 10.2 mm 与手册一致）；KiCad 官方封装 + STEP |
-| ~~DF40~~ **扩展 B2B** | ✅ **Hirose FX23L 浮动式**（用户 10-07 指定广濑浮动 0.5 mm）：主板 `FX23L-60S-0.5SV`（C598071）×2，扩展板 `FX23L-60P-0.5SV12`（C6563523，12 mm）×2，板宽边左右各一、同向；2 × 60 信号（J1301 bank 66 42 I/O、J1302 bank 45/46 44 I/O，+ 2 VCCO + 32 GND）+ 2 × 4 电源触点（每座 SYS ×2 / 3.3V_DIG / 5V_DIG，3 A/触点）；封装 `pascal:Hirose_FX23L-60S-0.5SV` 已建 |
+| ~~DF40~~ **扩展 B2B** | ✅ **Hirose FX23L 浮动式**（用户 10-07 指定广濑浮动 0.5 mm）：主板 `FX23L-60S-0.5SV`（C598071）×2，扩展板 `FX23L-60P-0.5SV12`（C6563523，12 mm）×2，板宽边左右各一、同向；2 × 60 信号（J1301 bank 66 42 I/O；J1302 bank 45/46 36 I/O + **PS-GTR Lane3 + REFCLK3 高速口**；+ 2 VCCO + 34 GND）+ 2 × 4 电源触点（每座 SYS ×2 / 3.3V_DIG / 5V_DIG，3 A/触点）；5 × M2 12 mm 铜柱（四角 + 两座之间，角孔偏 3 mm 防呆）；封装 `pascal:Hirose_FX23L-60S-0.5SV` 已建 |
 | 风扇 + 4P 座 | ✅ 风扇选型中，先留 **4 个 Ø1 mm 测试点**（GND / FAN_5V / TACH / PWM） |
 | UART / JTAG 座（TC2050 / FTSH） | 未锁 / 库存可用 |
 | ~~多腔屏蔽罩、9009 导热垫、MPSoC / 9009 散热片~~ | 用户 10-07：**本轮不考虑** |

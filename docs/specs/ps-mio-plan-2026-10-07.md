@@ -74,7 +74,7 @@
 |---|---|---|
 | 0、1 | M.2 NVMe PCIe Gen2 ×2 Root Port（5.0 Gb/s） | `PS_MGTREFCLK0`，9FGV0241 100 MHz |
 | 2 | USB 3.0（USB0 SS，经 HD3SS3212） | `PS_MGTREFCLK2`，9FGV0241 100 MHz |
-| 3 | 空 | |
+| 3 | **扩展 B2B J1302**（10-07）：PS8 默认不使能；扩展板定协议后打开。已逐项 validate：SATA1、DP 单 lane（`Single Higher`）、SGMII（GEM3，RGMII 改挂 GEM0–2 EMIO）、USB3_1（需 MIO64–75 ULPI，不推荐） | `PS_MGTREFCLK3`，扩展板经 J1302 送入 |
 
 ## 6. MIO 占用汇总
 
