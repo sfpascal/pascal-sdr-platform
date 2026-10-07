@@ -102,7 +102,7 @@ enclosure/README.md
 | [unlocked-items-audit-2026-10-07.md](specs/unlocked-items-audit-2026-10-07.md) | 审计 | 全板未锁定项总表（设计输入 / 小器件 / 连接器 / 订货 / 用户决策） |
 | [ps-mio-plan-2026-10-07.md](specs/ps-mio-plan-2026-10-07.md) | Vivado 验证 | MIO 逐脚（QSPI / SD1 / USB0 / UART / I²C / 按键 / 掉电握手 / PERST#）+ bank 503 按键拨码 + GTR lane |
 | [ddr-tf-headroom-2026-10-07.md](specs/ddr-tf-headroom-2026-10-07.md) | 结论 | LPDDR4 上限 2400（DS925，PCB 按 2400 设计，首板 2133）；TF（UHS-I SDR104）够用于启动 / 系统 / 窄带录制，宽带走 NVMe |
-| [m2-socket-as0bc21-2026-10-07.md](specs/m2-socket-as0bc21-2026-10-07.md) | 已锁 | M.2 2230 M-key 座 Foxconn `AS0BC21-S40BM-7H`（C410528，4.0 mm）：双面 SSD 可用（净空约 2.28 mm `[估]`）、2230 孔位 28.25 mm、模组下不放元件、螺柱随实测 |
+| [m2-socket-2026-10-07.md](specs/m2-socket-2026-10-07.md) | 已锁 | M.2 2230 M-key 座：主选 TE `1-2199230-5`（C590854，4.2 mm，模组底面 2.48 mm），二供 Foxconn `AS0BC21-S40BM-7H`；双面 SSD 可用、两家共用封装、螺柱 2.48 mm、模组下不放元件 |
 | [passive-cap-policy-2026-10-07.md](specs/passive-cap-policy-2026-10-07.md) | 规则 | 阻容最小 0402（原 0201 位全改）；主电源 1210 MLCC 组（三颗 Murata 料号）、不用电解；库存 POSCAP 分配：VCCINT `6TPE220MI`、PSINTFP `4TPB68M`、5V_DIG `10TPB220ML`；未锁器件复核；VCU 维持独立供电 |
 | [pl-build-power-2026-10-07.md](specs/pl-build-power-2026-10-07.md) | Vivado 验证 | PS8 + 全部 PL 引脚 + GEM3 RGMII + GTH ×4 布线通过（DRC 0、时序满足）；`report_power` 4.15 / 4.78 W，PSINTFP 1.97 A → `TPS82085` #5 锁定；VCU / MGTAVTT / PSPLL 预算上调 |
 | [pl-bank-plan-2026-10-07.md](specs/pl-bank-plan-2026-10-07.md) | 锁定 | HD bank 3.3 V / HP 1.8 V；PL 各 bank 归属（65 = 9009/AD9528，64 = 屏/IMU，66 + 45 = DF40，44 = 板载 3.3 V） |
