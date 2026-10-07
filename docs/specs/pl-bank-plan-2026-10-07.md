@@ -116,6 +116,8 @@
 
 24 根 3.3 V GPIO（12 对，4 对 HDGC），`VCCO_45` 一并引出作 VIO 参考。与 bank 66 合计 **76 根**，落在 §10 规定的 60–80 根内。
 
+> **10-07 修订**：扩展 B2B 定为 FX23L **60 芯**，§4.3 / §4.5 不再整 bank 引出：bank 66 引 30 根（RGMII 12 + MDC/MDIO 2 + 通用 16），bank 45 引 12 根，+ 2 VCCO + 16 GND（建议待确认，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）。§4.7 表中 DF40 列按 30 / 12 计，余量相应增加。
+
 ### 4.6 Bank 43 / 46（HD 3.3 V）— 备用
 
 - 43：bank 44 溢出 + 板载测试排针（3.3 V）。
@@ -154,7 +156,7 @@
 | HD bank 电压 = 3.3 V | **LOCKED**（2026-10-07 用户确认） |
 | HP bank 电压 = 1.8 V | PASS（屏 / 9009 / AD9528 / IMU / RGMII 全 1.8 V） |
 | ADRV9009 / AD9528 控制组 → bank 65 | PASS（与 ADI zcu102 信号集一致，45/52） |
-| DF40 = bank 66 + bank 45（76 根） | 推荐，DF40 pin 数未锁 |
+| DF40 = bank 66 + bank 45（76 根） | **10-07 改**：扩展 B2B 定为 FX23L 60 芯，只引出 bank 66 的 30 根 + bank 45 的 12 根（共 42 根，建议待确认，见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §2.1）；其余回为余量，下次回填 XDC 时删减 |
 | 逐球分配 | **v1 PASS（10-07）**：`hardware/pinout/pascal_pl_pins.xdc` / `.csv`（164 个 PL 端口 + 20 个 GTH 脚），Vivado 2025.2 pin-planning `report_drc` **0 违例**、`report_ssn` **130/130 在余量内**；反向测试（HP 放 LVCMOS33、HD 放 LVDS 输出）能被 `BIVB-1` / `BIVC-1` 抓到，证明 DRC 有效 |
 
 ### 7.1 逐球 v1 要点

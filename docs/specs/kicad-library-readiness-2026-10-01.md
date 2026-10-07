@@ -101,7 +101,7 @@
 
 ## 5. E 档：料号未锁，无法建库
 
-> **2026-10-07 第二轮**：本档除 `PS_POR_B` 监控器、TF 座外均已锁料（[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。比较器 / 分流放大器取消。屏 FPC 座与风扇测试点用 KiCad 官方封装；`FX23L-100S-0.5SV` 需自建。其余为 SOT-23 / SC-70 / DRV 等标准封装，画原理图时逐个核。
+> **2026-10-07 第二轮**：本档除 `PS_POR_B` 监控器、TF 座外均已锁料（[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。比较器 / 分流放大器取消。屏 FPC 座与风扇测试点用 KiCad 官方封装；`FX23L-60S-0.5SV` 已自建为 `pascal:Hirose_FX23L-60S-0.5SV`（Hirose STEP 不可再分发，仅本地）。其余为 SOT-23 / SC-70 / DRV 等标准封装，画原理图时逐个核。
 
 `VCC_PSPLL` 1.2 V LDO ｜ F9P 3.0 V LDO ｜ RTC 3.0 V LDO + I²C 电平转换 ｜ ~~`PSHOLD` 1.8→3.3 V~~（10-07 取消）｜ `SK6812` 1.8→5 V ｜ 风扇 PWM / TACH 电平转换 ｜ F9P UART 转换 ｜ `SGM3833B` 的 Q1 / Q2 ｜ OVP / UVLO / OCP 比较器 ｜ 总电流分流放大器 + 采样电阻 ｜ `PS_POR_B` 监控器 ｜ 25 MHz（`9FGV0241`）与 24 MHz（`USB3320`）晶体 ｜ 新电源链全部电感 ｜ 9009 子域磁珠 ｜ TF 座 ｜ M.2 2230 M-key 座（10-07 锁 TE `1-2199230-5`，二供 Foxconn 同焊盘；封装 `pascal:TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm` + TE STEP 已建（10-07）；自带 `Connector_PCBEdge:M.2_*` 是**卡侧金手指**，不是座子）｜ 屏 33P FPC 座 ｜ 风扇 4P 座 ｜ DF40（是否保留未定）｜ 按键 / TF / 射频口 ESD。
 

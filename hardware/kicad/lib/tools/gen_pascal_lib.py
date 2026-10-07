@@ -548,6 +548,13 @@ class FP:
         self.gfx.append(f'\t(fp_poly (pts {p}) (stroke (width {fmt(w)}) (type solid)) (fill {"yes" if fill else "no"})'
                         f' (layer {q(layer)}) (uuid {q(self.uid())}))')
 
+    def keepout(self, layer, pts):
+        p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in pts)
+        self.gfx.append(f'\t(zone (layer {q(layer)}) (uuid {q(self.uid())}) (hatch full 0.5) (connect_pads (clearance 0))'
+                        f' (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed)'
+                        f' (copperpour not_allowed) (footprints allowed)) (placement (enabled no) (sheetname ""))'
+                        f' (fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 0)) (polygon (pts {p})))')
+
     def text(self):
         x0, y0, x1, y1 = self.body
         bx0, by0, bx1, by1 = self.ext
@@ -732,13 +739,6 @@ class EdgeFP(FP):
                         f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
         return h
 
-    def keepout(self, layer, pts):
-        p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in pts)
-        self.gfx.append(f'\t(zone (layer {q(layer)}) (uuid {q(self.uid())}) (hatch full 0.5) (connect_pads (clearance 0))'
-                        f' (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) (pads allowed)'
-                        f' (copperpour not_allowed) (footprints allowed)) (placement (enabled no) (sheetname ""))'
-                        f' (fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 0)) (polygon (pts {p})))')
-
 
 def gppo_jhd12():
     # Gwave GPPO-JHD12: body 3 x 3 x 5.6, sits in an edge notch 3.15 +-0.05 wide x 4.2 deep, 1.4 overhang.
@@ -838,6 +838,38 @@ def te_m2_2199230_m():
     f.gfx.append(f'\t(fp_text user "2230 module / stand-off (0, 28.25)" (at 0 26 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.8 0.8) (thickness 0.12))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
+    f.emit()
+
+
+def hirose_fx23l_60s():
+    # Hirose FX23L-60S-0.5SV (CL0573-2303-4-00), EDC-358066-00-00 recommended PCB (t = 1.6), top view.
+    # Origin: connector centre. Contacts 1..30 on the -y row, 31..60 on the +y row, both left to right.
+    # Power contacts named from the drawing's bottom view mirrored to top view: P1/P2 on the pin-1 row.
+    # STEP (Hirose, not redistributable): origin at the connector centre on the board surface, Z up;
+    # its contact-1 tick mark sits at contact 60, so the model is turned 180 deg.
+    f = FP("Hirose_FX23L-60S-0.5SV",
+           "Hirose FX23L-60S-0.5SV floating B2B receptacle, 60 signal + 4 power, 0.5 mm, H5.8 "
+           "(EDC-358066-00-00: pads 0.3x1.8 rows y+-4.75; power PTH 1.2 drill / 1.6 land at (+-9.75, +-4.675); "
+           "metal fittings 2.45x3.2 at x+-14.825; note 8: no exposed copper in the hatched inner zones, F.Cu keepout). "
+           "Mates FX23L-60P-0.5SV8/10/12 for 8/10/12 mm stack. Paste 1:1 for 0.12 stencil (0.25 for 0.15). "
+           "3D model must be downloaded from hirose.com (licence forbids redistribution)",
+           "Hirose FX23L floating board-to-board receptacle 0.5mm 60P",
+           (-15.5, -5.25, 15.5, 5.25), pin1="tl", attr="smd")
+    for i in range(30):
+        f.rect(str(1 + i), -7.25 + 0.5 * i, -4.75, 0.3, 1.8)
+        f.rect(str(31 + i), -7.25 + 0.5 * i, 4.75, 0.3, 1.8)
+    for n, x, y in (("P1", -9.75, -4.675), ("P2", 9.75, -4.675), ("P3", -9.75, 4.675), ("P4", 9.75, 4.675)):
+        f.grow(x - 0.8, y - 0.8, x + 0.8, y + 0.8)
+        f.pads.append(f'\t(pad {q(n)} thru_hole circle (at {fmt(x)} {fmt(y)}) (size 1.6 1.6) (drill 1.2)'
+                      f' (layers "*.Cu" "*.Mask") (remove_unused_layers no) (uuid {q(f.uid())}))')
+    for x in (-14.825, 14.825):
+        f.rect("MP", x, 0, 2.45, 3.2)
+    for s in (-1, 1):
+        x0, x1 = sorted((s * 7.4, s * 13.6))
+        pts = [(x0, -3.85), (x1, -3.85), (x1, 3.85), (x0, 3.85)]
+        f.keepout("F.Cu", pts)
+        f.gpoly("Cmts.User", pts, 0.05, False)
+    f.model = ("Hirose_FX23L-60S-0.5SV.step", (0, 0, 0), (0, 0, 180))
     f.emit()
 
 
@@ -994,6 +1026,7 @@ def footprints():
     gppo_jhd12()
     ut12113_1240h()
     te_m2_2199230_m()
+    hirose_fx23l_60s()
 
     f = FP("Battery_ML414H_IV01E",
            "Seiko ML414H with IV01E solder tabs, cell 4.8 mm (ML414H datasheet p13 land, relative to cell centre)",
