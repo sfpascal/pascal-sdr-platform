@@ -11,4 +11,5 @@
 - 回流：峰值 250 °C max、230 °C 以上 50 s、预热 150–200 °C 90–120 s，**最多 2 次**；钢网 0.12 mm。
 - 不要整体清洗（弹出机构）；点胶只能在 p3 指定区域。
 - KiCad 官方库：符号 `Connector:Micro_SD_Card_Det_Hirose_DM3AT`，封装 `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5`（含 STEP）。2026-10-06 按 p1 推荐焊盘逐项核对，**焊盘与 5 个 F.Cu 禁布区全部一致**，可直接使用。仅右下屏蔽焊盘缺图纸上的 C0.15 倒角（可忽略），封装描述误写 “push-pull”（实为 push-push）。
+- 3D：用 KiCad 官方 `${KICAD10_3DMODEL_DIR}/Connector_Card.3dshapes/microSD_HC_Hirose_DM3AT-SF-PEJM5.step`（随 KiCad 10 安装，官方封装已挂）。Hirose 原厂 IGES（`DM3AT-SF-PEJM5_CL06090031000_3diges.zip`，2026-10-07 用户提供）**不入库**：附带 `Read me.pdf` 规定 3D 模型不得分发 / 发布 / 修改，仅限个人非商业使用；本地参考件放 `D:\pascal-build\dm3at\`。
 - 见 `docs/specs/handheld-terminal-min-system.md` §4.2、`docs/specs/sd-levelshift-gbe-2026-10-06.md`。

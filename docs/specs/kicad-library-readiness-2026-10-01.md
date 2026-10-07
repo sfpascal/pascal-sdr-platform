@@ -101,7 +101,7 @@
 
 ## 5. E 档：料号未锁，无法建库
 
-`VCC_PSPLL` 1.2 V LDO ｜ F9P 3.0 V LDO ｜ RTC 3.0 V LDO + I²C 电平转换 ｜ ~~`PSHOLD` 1.8→3.3 V~~（10-07 取消）｜ `SK6812` 1.8→5 V ｜ 风扇 PWM / TACH 电平转换 ｜ F9P UART 转换 ｜ `SGM3833B` 的 Q1 / Q2 ｜ OVP / UVLO / OCP 比较器 ｜ 总电流分流放大器 + 采样电阻 ｜ `PS_POR_B` 监控器 ｜ 25 MHz（`9FGV0241`）与 24 MHz（`USB3320`）晶体 ｜ 新电源链全部电感 ｜ 9009 子域磁珠 ｜ TF 座 ｜ M.2 2230 M-key 座（10-07 锁 TE `1-2199230-5`，二供 Foxconn 同焊盘；封装按 TE 图纸第 3 页自建，STEP 需从 TE 官网手动下载；自带 `Connector_PCBEdge:M.2_*` 是**卡侧金手指**，不是座子）｜ 屏 33P FPC 座 ｜ 风扇 4P 座 ｜ DF40（是否保留未定）｜ 按键 / TF / 射频口 ESD。
+`VCC_PSPLL` 1.2 V LDO ｜ F9P 3.0 V LDO ｜ RTC 3.0 V LDO + I²C 电平转换 ｜ ~~`PSHOLD` 1.8→3.3 V~~（10-07 取消）｜ `SK6812` 1.8→5 V ｜ 风扇 PWM / TACH 电平转换 ｜ F9P UART 转换 ｜ `SGM3833B` 的 Q1 / Q2 ｜ OVP / UVLO / OCP 比较器 ｜ 总电流分流放大器 + 采样电阻 ｜ `PS_POR_B` 监控器 ｜ 25 MHz（`9FGV0241`）与 24 MHz（`USB3320`）晶体 ｜ 新电源链全部电感 ｜ 9009 子域磁珠 ｜ TF 座 ｜ M.2 2230 M-key 座（10-07 锁 TE `1-2199230-5`，二供 Foxconn 同焊盘；封装 `pascal:TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm` + TE STEP 已建（10-07）；自带 `Connector_PCBEdge:M.2_*` 是**卡侧金手指**，不是座子）｜ 屏 33P FPC 座 ｜ 风扇 4P 座 ｜ DF40（是否保留未定）｜ 按键 / TF / 射频口 ESD。
 
 见 [`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md) 1.5 / 1.6 / 1.8。
 
@@ -208,7 +208,8 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | `kicad-cli sym upgrade --force` / `fp upgrade --force` | 全部解析并按 KiCad 10 格式回写，符号 25 / 封装 18（2026-10-05 加 GPPO-JHD12、UT12113-1240H；castellated 属性与 In1.Cu 禁布区回写后保留），焊盘数不变 |
 | SVG 目检 | MPM3860 与 p19 推荐焊盘逐块一致；RPY / RPW / RKS 形状与 TI 图一致；XAZU4EV HP bank 按字节组分列 |
 | ERC 冒烟（39 个单元同图，不连线） | 只有预期类型：pin_not_connected 1118、pin_not_driven 193、power_pin_not_driven 138、lib_symbol_issues 39（临时图无工程文件）；**无 pin_to_pin、无重复脚、无叠脚冲突** |
-| 未做 | 3D 模型未挂；封装未在 PCB 里做 DRC（须等布局） |
+| 2026-10-07 M.2 座 | 新增 `TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm`（封装 19）：fp upgrade 通过、71 焊盘；首个挂 3D 的项目封装（`pascal.3dshapes/TE_1-2199230-5.step`），kicad-cli 3D 渲染对位通过，见 `m2-socket-2026-10-07.md` §3 |
+| 未做 | 其余项目封装 3D 未挂；封装未在 PCB 里做 DRC（须等布局） |
 
 重跑：
 

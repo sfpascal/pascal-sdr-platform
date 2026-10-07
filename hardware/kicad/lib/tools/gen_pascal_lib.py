@@ -33,6 +33,7 @@ REPO = os.path.abspath(os.path.join(LIB, "..", "..", ".."))
 SYM_OUT = os.path.join(LIB, "pascal.kicad_sym")
 FP_OUT = os.path.join(LIB, "pascal.pretty")
 DS = "${KIPRJMOD}/../../../docs/datasheet/"
+MODEL_DIR = "${KIPRJMOD}/../lib/pascal.3dshapes/"
 NS = uuid.UUID("6f1c2d3e-8a4b-4c5d-9e6f-7a8b9c0d1e2f")
 
 GRID = 2.54
@@ -497,6 +498,7 @@ class FP:
         self.pads, self.gfx = [], []
         self.ext = list(body)
         self.n = 0
+        self.model = None
 
     def uid(self):
         self.n += 1
@@ -608,6 +610,10 @@ class FP:
         s.append('\t(duplicate_pad_numbers_are_jumpers no)')
         s += self.gfx + pads
         s.append('\t(embedded_fonts no)')
+        if self.model:
+            path, off, rot = self.model
+            s.append(f'\t(model {q(MODEL_DIR + path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
+                     f' (scale (xyz 1 1 1)) (rotate (xyz {" ".join(fmt(v) for v in rot)})))')
         s.append(')')
         os.makedirs(FP_OUT, exist_ok=True)
         with open(os.path.join(FP_OUT, self.name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
@@ -796,6 +802,33 @@ def ut12113_1240h():
     f.emit()
 
 
+def te_m2_2199230_m():
+    # TE C-2199230 Rev B3 sheet 3 (recommended PCB, top view) + sheet 1 (housing 21.9 x 7.75, peg-to-rear 2.5).
+    # Origin: connector centreline on the locating-hole line. Odd row (pin 1..75) at -y, even row at +y.
+    # The module extends towards +y (sheet 1 section: card enters on the 2.85 REF tail side; checked in 3D render).
+    # STEP (Creo, Y up): pegs at Z = -2.5, solder tails at Y = -2.21.
+    f = FP("TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm",
+           "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). "
+           "C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; "
+           "pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. "
+           "Module side is +y (even row). Same land as Foxconn AS0BC21-S40BM-7H",
+           "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21",
+           (-10.95, -5.25, 10.95, 2.5), pin1="tl")
+    for n in range(1, 76, 2):
+        if not 59 <= n <= 66:
+            f.rect(str(n), -9.25 + 0.5 * (n - 1) / 2, -5.275, 0.30, 1.55)
+    for n in range(2, 75, 2):
+        if not 59 <= n <= 66:
+            f.rect(str(n), -9.0 + 0.5 * (n - 2) / 2, 2.275, 0.30, 1.55)
+    for x in (-10.35, 10.35):
+        f.rect("MP", x, -4.5, 1.2, 2.75)
+    for x, d in ((-10.0, 1.1), (10.0, 1.6)):
+        f.pads.append(f'\t(pad "" np_thru_hole circle (at {fmt(x)} 0) (size {fmt(d)} {fmt(d)}) (drill {fmt(d)})'
+                      f' (layers "*.Cu" "*.Mask") (uuid {q(f.uid())}))')
+    f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
+    f.emit()
+
+
 def footprints():
     rep = {}
     zu = [r["pin"] for r in zu_rows()]
@@ -948,6 +981,7 @@ def footprints():
 
     gppo_jhd12()
     ut12113_1240h()
+    te_m2_2199230_m()
 
     f = FP("Battery_ML414H_IV01E",
            "Seiko ML414H with IV01E solder tabs, cell 4.8 mm (ML414H datasheet p13 land, relative to cell centre)",
