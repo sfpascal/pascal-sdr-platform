@@ -811,7 +811,8 @@ def te_m2_2199230_m():
            "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). "
            "C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; "
            "pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. "
-           "Module side is +y (even row). Same land as Foxconn AS0BC21-S40BM-7H",
+           "Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 "
+           "Fig 18/51. Same land as Foxconn AS0BC21-S40BM-7H",
            "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21",
            (-10.95, -5.25, 10.95, 2.5), pin1="tl")
     for n in range(1, 76, 2):
@@ -825,6 +826,17 @@ def te_m2_2199230_m():
     for x, d in ((-10.0, 1.1), (10.0, 1.6)):
         f.pads.append(f'\t(pad "" np_thru_hole circle (at {fmt(x)} 0) (size {fmt(d)} {fmt(d)}) (drill {fmt(d)})'
                       f' (layers "*.Cu" "*.Mask") (uuid {q(f.uid())}))')
+    # Type 2230 module on F.Fab: card edge on the seating plane 1.75 behind the hole line (M.2 spec r1.0
+    # Fig 51), length 30 to the screw notch centre (Fig 18) -> stand-off centre (0, 28.25).
+    for a, b in (((-11, -1.75), (11, -1.75)), ((11, -1.75), (11, 28.25)), ((11, 28.25), (-11, 28.25)),
+                 ((-11, 28.25), (-11, -1.75))):
+        f.line("F.Fab", a[0], a[1], b[0], b[1], 0.1)
+    f.line("F.Fab", -0.5, 28.25, 0.5, 28.25, 0.1)
+    f.line("F.Fab", 0, 27.75, 0, 28.75, 0.1)
+    f.gfx.append(f'\t(fp_circle (center 0 28.25) (end 2.75 28.25) (stroke (width 0.1) (type solid)) (fill no)'
+                 f' (layer "F.Fab") (uuid {q(f.uid())}))')
+    f.gfx.append(f'\t(fp_text user "2230 module / stand-off (0, 28.25)" (at 0 26 0) (layer "F.Fab") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.8 0.8) (thickness 0.12))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     f.emit()
 
