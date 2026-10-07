@@ -44,3 +44,15 @@
 - `PS_POR_B` 监控器型号（候选 `TPS3808G01` 一类）待用户确认并查库存。
 
 - **10-08 用户确认锁定 `STM32G071EBY6TR`**（不用库存 F411 打样）。已同步：`supervisor-mcu` 状态行与 §7 表头、`unlocked-items-audit` 01 行、`sourcing-lock.csv` U0110 备注（状态仍为 `USER_REVIEW`，因封装/引脚/CAD 未核验）。
+
+## 续：MCU 收尾五项（10-08 01:20）
+
+- WLCSP-25 引脚核验：KiCad 10 库符号 / 封装与球位表一致。修正 3 处：PC15 只能弱灌电流、不能拉电流，与 PA0 互换（`PWR_KEY` 改到 PC15，`MCU_LED` 改到 PA0 开漏）；`PS_POR_B` 改为 MCU 驱动 `TPS3808` 的 MR；`PS_PG` 改为检测 1.8V_DIG。
+- `PS_POR_B` 监控器锁 `TPS3808G01DBVR`（C19653）：测 1.1 V，140 kΩ / 100 kΩ 分压，门限 0.972 V，CT 悬空 20 ms，上拉改为 10 kΩ。
+- `TPS70918DBVR`：JLC 357 片，10+ 约 1.04 美元。
+- `Si2302CDS`：1.8 V 栅驱用于信号级负载够用，不换型。
+- AN2606：G07x bootloader 走 I2C1 PB6/PB7（0x51），PS 可在线升级；应用地址定 0x30。
+- PD `VIN_3V3` 接 3.3V_ALWAYS：手册允许。
+- SSD / OCXO 门控：MIO27 / MIO28，4.7 kΩ 下拉，EN 门限已核；`MCU_INT` 接 MIO26。
+- 风扇移到 MCU：`gen_io_plan.py` 删除 bank 44 风扇 3 脚，重新生成 `pascal_pl_pins.csv/.xdc` 与 `pascal_top.v`。顺带修正 `pascal_top.v` 此前未随 bank 46 更新的问题。Vivado 尚未重跑。
+- 修改：`supervisor-mcu`、`power-sequence`、`ps-mio-plan`、`pl-bank-plan`、`connectors-fpc-b2b-fan`、`sourcing-lock.csv`（U0111 价格、新增 U0112）、`hardware/pinout/*`、`firmware/hdl/pl/pascal_top.v`。

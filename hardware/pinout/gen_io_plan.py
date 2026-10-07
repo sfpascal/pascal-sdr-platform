@@ -125,10 +125,8 @@ for loc in [f"L{i}{s}" for i in list(range(1, 13)) + [16, 17] for s in "PN"]:
     se(f"df40_b66_{loc}", "INOUT", "LVCMOS18", "66:" + loc, "B2B J1301 expansion")
 
 # ---------------- bank 44 : on-board 3.3 V (HD) ----------------
+# Fan PWM/TACH/EN moved to the supervisor MCU (2026-10-08); 44:L1P/L1N/L2P are spare.
 b44 = [
-    ("fan_pwm", "OUT", "L1P", "-> N-MOSFET gate, pull-down"),
-    ("fan_tach", "IN", "L1N", "10k pull-up 3V3 + 1k series"),
-    ("fan_en", "OUT", "L2P", "pull-down"),
     ("led_din", "OUT", "L2N", "-> SN74LVC1T45 3V3->5V, pull-down"),
     ("gnss_reset_drv", "OUT", "L3P", "-> N-MOSFET to F9P RESET_N, pull-down"),
     ("gnss_safeboot_drv", "OUT", "L3N", "-> N-MOSFET to F9P SAFEBOOT_N, pull-down"),

@@ -107,9 +107,9 @@ FX18 也是 0.5 mm 浮动，但无独立电源触点、电流要靠信号脚并�
 | 测试点 | 网络 | 电路 |
 |---|---|---|
 | TP_FAN1 | `GND` | — |
-| TP_FAN2 | `FAN_5V` | 5V_DIG → `TPS22918DBVR`（与 VCCO_HD 开关同型号）→ FAN_5V；`ON` = `FAN_EN`（HD 44，100 kΩ 下拉 = 默认关）；输出 10 µF |
-| TP_FAN3 | `FAN_TACH` | 10 kΩ 上拉到 3.3 V + 1 kΩ 串阻 → HD 44；若定型风扇内部上拉到 5 V，再加肖特基钳位到 3.3 V |
-| TP_FAN4 | `FAN_PWM` | **`Si2302CDS`** 开漏，栅极 HD 44 + 100 kΩ 下拉；PL 未配置时 MOSFET 关、PWM 线由风扇内部上拉 → 全速（安全态） |
+| TP_FAN2 | `FAN_5V` | 5V_DIG → `TPS22918DBVR`（与 VCCO_HD 开关同型号）→ FAN_5V；`ON` = `FAN_EN`（**10-08 改：监管 MCU PA2**，100 kΩ 下拉 = 默认关，DNP 10 kΩ 上拉备 MCU 空片时常开）；输出 10 µF |
+| TP_FAN3 | `FAN_TACH` | **10-08 改**：10 kΩ 上拉到 1V8_AON + 1 kΩ 串阻 → 监管 MCU PA15（FT，TIM2_CH1 捕获）；若定型风扇内部上拉到 5 V，再加肖特基钳位到 1V8_AON |
+| TP_FAN4 | `FAN_PWM` | **`Si2302CDS`** 开漏，栅极 **监管 MCU PA6**（TIM3_CH1，1.8 V 栅驱已核）+ 100 kΩ 下拉；MCU 未运行时 MOSFET 关、PWM 线由风扇内部上拉 → 全速（安全态） |
 
 - 焊盘：**Ø1.0 mm 圆形 SMD 测试点**，用 KiCad 官方 `TestPoint:TestPoint_Pad_D1.0mm`；四点一字排开、间距 2.54 mm，便于飞线或焊排针。
 - 风扇定型后若改 4P 座，四个网络不变，直接换封装。
@@ -129,4 +129,4 @@ FX18 也是 0.5 mm 浮动，但无独立电源触点、电流要靠信号脚并�
 | 铜柱 | **PASS**（5 × M2 12 mm，四角 + 两座之间，角孔偏 3 mm 防呆）；绝对坐标待扩展板外形 |
 | B2B 封装 | **PASS**（`pascal:Hirose_FX23L-60S-0.5SV`，3D 仅本地） |
 | B2B 货源 | USER_REVIEW（插座 C598071 有货；扩展板插针 C6563523 仅 62 只） |
-| 风扇 | 测试点方案 PASS；风扇型号待定 |
+| 风扇 | 测试点方案 PASS；10-08 控制改由监管 MCU；风扇型号待定 |

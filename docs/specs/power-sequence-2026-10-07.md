@@ -1,6 +1,6 @@
 # 上电 / 掉电时序（2026-10-07）
 
-> **状态：硬件链已定（10-07），`PS_POR_B` 监控器留空待议。** 全部用 EN / PG 硬连线完成，**不依赖 `TPS65400` 的 PMBus 配置**（出厂默认即可用）。器件与编号沿用 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §7；小料见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。
+> **状态：硬件链已定（10-07）；10-08 补：`PS_POR_B` 监控器锁 `TPS3808G01DBVR`，SSD 与 OCXO 改为 MIO 门控（默认关），监管 MCU 在 SYS 之前做功率判档（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)）。** 全部用 EN / PG 硬连线完成，**不依赖 `TPS65400` 的 PMBus 配置**（出厂默认即可用）。器件与编号沿用 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §7；小料见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。
 
 ## 1. 约束来源
 
@@ -37,7 +37,8 @@
 ```
 VIN(PD 9–15 V)
  └─ TPS70933 → 3.3V_ALWAYS ─ STM6601（按键 / PSHOLD）
-      └─ STM6601 EN ─(线与 UVLO 分压)→ TPS259474L EN → SYS
+    │                       ─ TPS70918 → 1V8_AON → 监管 MCU（读 PD 合约，功率不足时拉 EN_SYS_N）
+      └─ STM6601 EN ─(线与 UVLO 分压 + EN_SYS_N)→ TPS259474L EN → SYS
            └─ TPS259474L PG → SYS_PG（上拉 3.3V_ALWAYS）
                 ├─ TPS65400 CE ; ENSW1 悬空(内部上拉) ──→ ① 5V_DIG
                 └─ RC 10 ms → TPS62913 #2 EN ──→ ⑨ 3V6_PRE
@@ -52,9 +53,10 @@ VIN(PD 9–15 V)
 ⑤ 1.8V_DIG 分压 → ENSW2 ──→ ⑥ 1.1V（LPDDR4 VDD2 + VCCO_PSDDR）
                  → ENSW4 ──→ ⑥ 3.3V_DIG
 ⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（bank 44/45）
-           ─ 分压 → TPS62913 #3 EN ──→ ⑦ 3V3_SSD（M.2 + microSD）
+SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（M.2 + microSD）
 ⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
-             ─→ NCV59748 3P3V_OCXO / 3P3V_VCXO EN（OCXO 立刻开始预热）
+             ─→ NCV59748 3P3V_VCXO EN
+OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59748 3P3V_OCXO EN（FSBL 判档后才预热）
    2V1_PRE PG ─→ NCV59748 1.8V_AD9545 EN
 RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 ⑩ 1P3_RF PG ─→ NCV59748 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 1.8V_TX / 1.8V_BB+IF EN
@@ -73,8 +75,9 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | PG#6 ∧ PG#7 ∧ PG#4 线与直接接 ENSW3 | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
-| ⑦ | 3V3_SSD | 3.3V_DIG 分压 → `TPS62913` #3 EN | M.2 `PERST#` 由 MIO 在 FSBL 中保持 ≥ 100 ms 后释放 |
-| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN；OCXO 与数字域并行预热 |
+| ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；之后 M.2 `PERST#` 保持 ≥ 100 ms 再释放 |
+| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN、3P3V_VCXO EN | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN |
+| ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59748` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V）；4.7 kΩ 下拉 | 3V6_PRE 在 SYS_PG 后约 10 ms 即有，远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
 | ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
 
 ### 3.2 与 DS925 推荐顺序的小偏差（可接受）
@@ -87,7 +90,8 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 
 ## 4. 复位与时钟释放（固件侧）
 
-1. `PS_POR_B`：**监控器待议**。输入应覆盖全部 PS 轨（#6、#5、#4、1.8V_DIG、1.1V）的 PG，且 `PS_REF_CLK` 已稳定；保持时间按 DS925 定。在此之前原理图留一个 `PS_POR_B` 网络 + 上拉位 + 测试点。
+1. `PS_POR_B`：**10-08 锁 `TPS3808G01DBVR`**。SENSE 经 140 kΩ / 100 kΩ 监测 1.1 V（PS 链最后一级，门限 0.972 V），CT 悬空 20 ms，VDD 接 3.3V_ALWAYS，RESET 10 kΩ 上拉 1.8V_DIG；`MR` 接监管 MCU 的 `POR_MR_N`。详见 `supervisor-mcu` §5.1。原理图保留 `PS_POR_B` 测试点。
+1a. **启动时自动上电的负载**：SSD、OCXO 改为 FSBL 判档后再开，避免 18 W 适配器在判档前被约 26 W 的瞬时负载拖垮重启（`external-mcu-eval` §1）。
 2. `9FGV0241`（GTR 参考时钟）须在 FSBL 初始化 PS-GTR 之前稳定输出。
 3. `RF_EN` 之前，PL 驱动 9009 的 SPI、`RESET`、`TX/RX_ENABLE`、`SYSREF`、`SYNC` 必须为低或高阻，避免向未上电的 9009 灌电流（`pl-bank-plan` §5 第 3 条已要求这些脚板上下拉）。
 4. 1P3_RF 及三颗 LDO 稳定 → AD9528 配置并锁定 → 拉低再释放 9009 `RESET` → Talise 初始化。
@@ -106,5 +110,6 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | EN / PG 链与 DS925 / LPDDR4 / ADRV9009 顺序一致 | **PASS** |
 | 引脚电压上限（ENSW、CE、MPM3860 PG） | **PASS**（统一 `PG_PU` 3.0 V） |
 | 分压阻值 | 已给出；画原理图时按 E96 复核 |
-| `PS_POR_B` 监控器 | **TBD**（用户 10-07 指示后续讨论） |
+| `PS_POR_B` 监控器 | **LOCKED（10-08）**：`TPS3808G01DBVR`，C19653 |
+| SSD / OCXO 门控 | **DONE（10-08）**：MIO27 / MIO28，4.7 kΩ 下拉，EN 门限已核 |
 | 上电实测（各级延时、过冲） | 首板 bring-up |

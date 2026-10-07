@@ -32,7 +32,10 @@
 
 | MIO | 信号 | 方向 | 器件 / 外部电路 | 备注 |
 |---|---|---|---|---|
-| 26–29 | 空 | | | PMU GPI 区，留作扩展 |
+| 26 | `MCU_INT` | 入 | 监管 MCU PA8（高有效推挽） | **10-08**；4.7 kΩ 下拉；PMU GPI0，可唤醒 |
+| 27 | `SSD_PWR_EN` | 出 | `TPS62913` #3 EN（3V3_SSD） | **10-08**；4.7 kΩ 下拉 = 默认关，FSBL 判档后拉高 |
+| 28 | `OCXO_EN` | 出 | `NCV59748` 3P3V_OCXO EN | **10-08**；4.7 kΩ 下拉 = 默认关 |
+| 29 | 空 | | | PMU GPI 区，留作扩展 |
 | 30 | `M2_CLKREQ_N` | 入 | M.2 `CLKREQ#` | 10 kΩ 上拉；不用 ASPM L1 时可只留焊盘 |
 | 31 | `M2_PERST_N` | 出 | M.2 `PERST#` | Vivado `PSU__PCIE__RESET__POLARITY = Active Low`；**外部 4.7 kΩ 下拉**，FSBL 前保持复位；MIO 号同 ZCU102 习惯 |
 | 32–37 | 空 | | | PMU GPO 区，留给 PMU 固件功能（如关机输出） |
@@ -59,7 +62,7 @@
 |---|---|---|
 | `PS_MODE[3:0]` | **10-08 改**：监管 MCU 控制；默认电阻 QSPI32（MODE1 上拉、其余下拉，4.7 kΩ）；取消 `CVS-04TB` | [`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md) |
 | `PS_SRST_B` | **复位键 `SKRTLAE010` #3** 经 RC，与 JTAG `SRST` 线与；4.7 kΩ 上拉 1.8 V；**不直接短地** | §4.5 |
-| `PS_POR_B` | 开漏 POR 监控器（MPN 未锁），4.7 kΩ 上拉 1.8 V；**不挂按键** | §4.5 / 审计 §1.2 |
+| `PS_POR_B` | **10-08 锁 `TPS3808G01DBVR`**（测 1.1 V，MR 接监管 MCU），**10 kΩ** 上拉 1.8 V；**不挂按键** | [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §5.1 |
 | `PS_PROG_B` / `PS_INIT_B` | 4.7 kΩ 上拉 1.8 V | TE0820 同 |
 | `PS_DONE` / `PS_ERROR_OUT` / `PS_ERROR_STATUS` | 经 MOSFET 驱动状态 LED | TE0820 同 |
 | `PS_REF_CLK` | `VCC1-H3D-33M3333000`（1.8 V）经 33 Ω | 已锁 |
@@ -85,8 +88,8 @@
 | USB0 ULPI | 12 |
 | UART0 + UART1 | 4 |
 | I2C0（+ I2C1 预留 2） | 2（+2） |
-| GPIO：用户键、`PSHOLD`、`PB_INT_N`、`TEMP_ALERT_N`、`RTC_INT_N`、`CLKREQ#`、`PERST#`、USB PHY 复位 | 8 |
-| **合计** | **52（含预留 54）/ 78**，余 24 |
+| GPIO：用户键、`PSHOLD`、`PB_INT_N`、`TEMP_ALERT_N`、`RTC_INT_N`、`CLKREQ#`、`PERST#`、USB PHY 复位、`MCU_INT`、`SSD_PWR_EN`、`OCXO_EN`（10-08 +3） | 11 |
+| **合计** | **55（含预留 57）/ 78**，余 21 |
 
 与 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §3.3 的 ~63 相比减少约 11 根：9009 控制、风扇、显示、AD9545 状态已按 PL 规划移出。
 
@@ -104,6 +107,8 @@
 | 23 | `PB_INT_N` | 10 kΩ 上拉 | STM6601 `INT`（开漏） | |
 | 24 | `TEMP_ALERT_N` | 10 kΩ 上拉 | TMP1075 ×3 `ALERT` 线与 | |
 | 25 | `RTC_INT_N` | 10 kΩ 上拉 | RV-3028 `INT` | RV-3028 在 3.0 V 域，`INT` 开漏，上拉只接 1.8 V |
+| 26 | `MCU_INT` | **4.7 kΩ 下拉** | 监管 MCU PA8 | 10-08 |
+| 27 / 28 | `SSD_PWR_EN` / `OCXO_EN` | **4.7 kΩ 下拉** ×2 | `TPS62913` #3 EN / `NCV59748` EN | 10-08 |
 | 30 | `M2_CLKREQ_N` | 10 kΩ 上拉 | M.2 `CLKREQ#` | |
 | 31 | `M2_PERST_N` | **4.7 kΩ 下拉** | M.2 `PERST#` | |
 | 38 | `USB_PHY_RESET_N` | **4.7 kΩ 下拉** | `USB3320C` `RESETB` | |

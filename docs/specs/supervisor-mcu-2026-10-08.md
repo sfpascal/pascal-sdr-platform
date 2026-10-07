@@ -1,6 +1,6 @@
 # 监管 MCU 选型与接法（2026-10-08）
 
-> **状态：用户 10-08 确认增加 MCU 作为监管者，并确认型号锁定为 `STM32G071EBY6TR`（不用库存 F411 打样）；LDO `TPS70918DBVR` 随之采用，库存/价格待查。** 要求是尽可能小，优先 WLCSP。定位与边界见 [`external-mcu-eval-2026-10-08.md`](external-mcu-eval-2026-10-08.md) §5a：硬件 EN / PG 链保留，MCU 不驱动各路电源 EN。
+> **状态：用户 10-08 确认增加 MCU 作为监管者，并确认型号锁定为 `STM32G071EBY6TR`（不用库存 F411 打样）；LDO `TPS70918DBVR` 随之采用（10-08 查：JLC C779346 357 片，10+ 约 1.04 美元）。10-08 完成引脚核验，§3 改了 3 处（`PWR_KEY` / `MCU_LED` 互换、`PS_POR_B` 改为驱动监控器 MR、`PS_PG` 改为 1.8V_DIG 检测），`PS_POR_B` 监控器锁 `TPS3808G01DBVR`（§5）。** 要求是尽可能小，优先 WLCSP。定位与边界见 [`external-mcu-eval-2026-10-08.md`](external-mcu-eval-2026-10-08.md) §5a：硬件 EN / PG 链保留，MCU 不驱动各路电源 EN。
 
 ## 1. 选型结论
 
@@ -8,6 +8,7 @@
 |---|---|---|
 | MCU | **ST `STM32G071EBY6TR`** | WLCSP-25，**2.30 × 2.48 mm**，0.4 mm 节距；1.7–3.6 V；22 GPIO + NRST；**2 路硬件 I²C**（FM+）、4 USART、12 位 ADC、RTC、IWDG；128 KB Flash / 36 KB RAM；−40–85 °C。LCSC **C529344**（10-08 查：LCSC 70 片，JLC 129 片，10+ 约 4.5 美元） |
 | 1.8 V 常电 LDO | **TI `TPS70918DBVR`** | 与已锁 `TPS70933` / `TPS70930` 同系列；I<sub>Q</sub> 1 µA，150 mA，SOT-23-5；LCSC **C779346** |
+| `PS_POR_B` 监控器 | **TI `TPS3808G01DBVR`** | SOT-23-6，可调门限 0.405 V（±2 %），MR 输入，开漏 RESET；LCSC **C19653**（10-08 查：JLC 14 990 片，1+ 约 0.28 美元）；接法见 §5 |
 | 编程口 | Tag-Connect **TC2030-NL**（6 脚）：SWDIO / SWCLK / NRST / 1V8_AON / GND | 库存 C1-0014 已有 TC2030 夹具；正面无元件、无丝印 |
 
 ### 1.1 落选候选
@@ -36,37 +37,40 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 
 ## 3. 引脚分配（WLCSP-25）
 
+10-08 核验：KiCad 10 自带符号 `MCU_ST_STM32G0:STM32G071EBYx` 与封装 `Package_CSP:ST_WLCSP-25_2.3x2.48mm_Layout5x5_P0.4mm` 的 25 个球与本表逐一一致；I/O 类型按 DS12232 Rev 4 Table 12。
+
 | 球 | 引脚 | 网络 | 类型 / 说明 |
 |---|---|---|---|
 | A1 | PA15 | `FAN_TACH` | FT；TIM2_CH1 输入捕获；10 kΩ 上拉 1V8_AON |
 | A2 | PA14-BOOT0 | `MCU_SWCLK` | 到 TC2030 |
 | A3 | PB5 | `PD2_SDA` | FT；C2 口 PD，软件 I²C；2.2 kΩ 上拉 1V8_AON |
 | A4 | PB7 | `PS_I2C0_SDA` | I2C1_SDA；MCU 作为从机挂在 PS 的 I2C0 上 |
-| A5 | PC14 | `EN_SYS_N` | FT，开漏；与 `STM6601` EN 线与，拉低即禁止 `TPS259474L` |
-| B1 | PA12 | `PD1_SDA` | I2C2_SDA；C1 口 PD |
+| A5 | PC14 | `EN_SYS_N` | FT，开漏；与 `STM6601` EN 线与，拉低即禁止 `TPS259474L`。PC14 经内部电源开关供电，只能灌 3 mA、不能作电流源；此处最大灌 16.4 V / 1 MΩ ≈ 16 µA，满足 |
+| B1 | PA12 | `PD1_SDA` | I2C2_SDA（AF6）；C1 口 PD。该球默认即 PA12（SYSCFG 重映射后才是 PA10），固件不要置 `PA12_RMP` |
 | B2 | PA13 | `MCU_SWDIO` | 到 TC2030 |
 | B3 | PB6 | `PS_I2C0_SCL` | I2C1_SCL |
 | B4 | PB8 | `PD2_SCL` | 软件 I²C |
-| B5 | PC15 | `MCU_LED` | 状态灯（适配器不足 / 故障闪码） |
-| C1 | PA11 | `PD1_SCL` | I2C2_SCL |
-| C2 | PA6 | `FAN_PWM` | TIM3_CH1，驱动 `Si2302CDS` 栅极（见 §6） |
+| B5 | PC15 | `PWR_KEY` | **10-08 由 PA0 移来**：纯输入，EXTI 唤醒 Stop；与 `STM6601` `PB` 共用按键（PB 内部上拉到 3.3V_ALWAYS，PC15 为 FT） |
+| C1 | PA11 | `PD1_SCL` | I2C2_SCL（AF6）；默认即 PA11，不置 `PA11_RMP` |
+| C2 | PA6 | `FAN_PWM` | TIM3_CH1，驱动 `Si2302CDS` 栅极，100 kΩ 下拉（MCU 高阻 = MOSFET 关 = 风扇全速） |
 | C3 | PA3 | `VIN_SENSE` | ADC_IN3；VIN 分压，15 V 输入时 ≤ 1.5 V |
-| C4 | PA0 | `PWR_KEY` | WKUP1；与 `STM6601` 共用按键 |
+| C4 | PA0 | `MCU_LED` | **10-08 由 PC15 移来**（PC14/PC15 不能作电流源）：开漏灌电流，LED 阳极经限流电阻接 3.3V_ALWAYS（1.8 V 不够红灯压降）；PA0 为 FT，熄灭时承受 3.3 V 无碍 |
 | C5 | VDD/VDDA | 1V8_AON | |
-| D1 | PA8 | `MCU_INT` | 到 PS GPIO（MIO / PL 待分配）；复位时带 UCPD 弱下拉，无影响 |
+| D1 | PA8 | `MCU_INT` | 到 PS **MIO26**（PMU GPI0，可唤醒）；**高有效**推挽，外加 4.7 kΩ 下拉。复位时 PA8 可能带 UCPD 死电池 R<sub>d</sub>（5.1 kΩ 下拉），与高有效一致；固件启动先置 `UCPD1_STROBE` |
 | D2 | PA7 | `PS_MODE3` | 见 §4 |
 | D3 | PA4 | `PS_MODE2` | TT 脚（≤ 3.6 V），1.8 V 域可用 |
-| D4 | PA1 | `PS_POR_B` | 开漏，与电压监控器线与 |
+| D4 | PA1 | `POR_MR_N` | **10-08 改**：开漏，接 `TPS3808G01` 的 `MR`（内部 90 kΩ 上拉到 3.3V_ALWAYS，PA1 为 FT）。拉低即强制 `PS_POR_B`，释放后由监控器再保持 20 ms |
 | D5 | VSS | GND | |
 | E1 | PB1 | `PS_MODE1` | |
 | E2 | PB0 | `PS_MODE0` | |
-| E3 | PA5 | `PS_PG` | TT；监控器输出（PS 侧全部轨好）作输入 |
-| E4 | PA2 | `FAN_EN` | 接 `TPS22918` ON |
+| E3 | PA5 | `PS_PG` | TT（≤ 3.6 V）；**10-08 改**：1.8V_DIG（= `VCCO_PSIO3`、bank 503 供电）经 10 kΩ 串阻接入。为高才允许 MODE 驱动高电平 |
+| E4 | PA2 | `FAN_EN` | 接 `TPS22918` ON（V<sub>IH</sub> ≥ 1.0 V），100 kΩ 下拉 = 默认关；另留 DNP 10 kΩ 上拉，MCU 空片 bring-up 时可贴上让风扇常开 |
 | E5 | PF2-NRST | `MCU_NRST` | 到 TC2030 |
 
 - 两颗 PD 地址都是 0x21：C1 走硬件 I2C2，C2 走软件 I²C，互不冲突。
-- MCU 在 PS I2C0 上的从机地址待定，要避开 SHT40 0x44、TMP1075 / AD9545 所在的 0x48–0x4F 段、RV-3028 0x52（画图时按实际地址表复核）。
+- PS I2C0 上的地址：**应用固件 0x30**；系统 bootloader 固定 **0x51**（AN2606 Rev 66 Table 98：G07x 的 I2C1 = PB6/PB7，7 位地址 0b1010001）。两者都不与 SHT40 0x44、AD9545 / TMP1075 0x48–0x4F、RV-3028 0x52 冲突。注：有用户反馈 G03x 实测 bootloader 地址为 0x56，首板上用 `i2cdetect` 确认。
 - 20 个 GPIO 全部用完。若以后要加功能，可把 `MCU_LED` 或 `FAN_EN` 让出来。
+- 风扇 TACH 上拉改到 1V8_AON（原接 3.3 V、进 HD bank 44）。
 
 ## 4. `PS_MODE`（10-08 用户确认：MCU 取代拨码）
 
@@ -80,22 +84,43 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 
 ## 5. `PS_POR_B` 与上电流程
 
+### 5.1 监控器接法（10-08 锁定）
+
+```
+3.3V_ALWAYS ─ VDD   TPS3808G01DBVR   RESET ─┬─ 10 kΩ ─ 1.8V_DIG
+1.1V ─ 140 kΩ ─┬─ SENSE                     └─ PS_POR_B（bank 503）
+               100 kΩ ─ GND
+MCU PA1 (POR_MR_N, 开漏) ─ MR（内部 90 kΩ 上拉到 VDD）
+CT 悬空 = 20 ms（典型）
+```
+
+- **监测 1.1 V**：它是 PS 链最后一级（`power-sequence` ⑥，晚于 PSINTLP / PSINTFP / PS_MGTRAVCC / 1.8V_DIG），它好即代表全部 PS 轨已好；20 ms 延时同时覆盖 `PS_REF_CLK`（1.8V_DIG 供电）的起振。
+- **门限**：V<sub>IT</sub> = 0.405 × (1 + 140/100) = **0.972 V**（1.1 V 的 88 %）。计入 ±2 % 门限、1 % 电阻与最大 3 % 迟滞，最坏释放点约 1.03 V，低于 1.1 V 轨 −1 % 的 1.089 V；最坏触发点约 0.94 V。
+- **VDD 接 3.3V_ALWAYS**：常电，1.8V_DIG / 1.1V 未起时 RESET 已确定为低（V<sub>DD</sub> ≥ 0.8 V 即有效）。
+- **上拉 10 kΩ 到 1.8V_DIG**（手册要求 10 kΩ–1 MΩ；原文档写的 4.7 kΩ 改为 10 kΩ）。RESET 开漏可高于 VDD 无关，此处 1.8 V 低于 VDD。
+- **MCU 只接 `MR`，不直接接 `PS_POR_B`**：MCU 拉低 MR 即复位 PS，释放后监控器再保持 20 ms，复位脉宽由监控器保证；MCU 空片时 MR 由内部上拉保持高，行为等同无 MCU。
+
+### 5.2 流程
+
 1. VIN 到来，MCU 上电后立即拉低 `EN_SYS_N`。
 2. MCU 读 PD1 / PD2 的 0x34 / 0x35（合约电压、电流、Mismatch 位），并读 `VIN_SENSE`。
    - 功率足够：释放 `EN_SYS_N`，交给 `STM6601` 按键开机。
    - 功率不足：保持关断，`MCU_LED` 闪码提示。
 3. 硬件 EN / PG 链按 `power-sequence` 顺序上电。
-4. 电压监控器检测 1.1 V 并延时后释放；MCU 与之线与，可额外推迟 `PS_POR_B` 或在看门狗超时时拉低。
-5. PS 启动后通过 I²C 读取 MCU 记录的合约与档位，作为 FSBL 判档依据；不再需要 PS 自己读 PD。
-6. **MCU 空片或固件失效时**，所有输出高阻：`EN_SYS_N` 不拉、MODE 取电阻默认、`PS_POR_B` 由监控器决定，行为等同无 MCU 方案。首板 bring-up 不依赖 MCU 固件。
+4. 监控器检测 1.1 V 并延时 20 ms 后释放 `PS_POR_B`。需要非默认启动模式时，MCU 先在 `PS_PG`（1.8V_DIG）为高后驱动 MODE，再拉低并释放 `POR_MR_N`，让 PS 按新模式重新采样。PS 看门狗超时同样走 `POR_MR_N`。
+5. PS 启动后通过 I²C（地址 0x30）读取 MCU 记录的合约与档位，作为 FSBL 判档依据；不再需要 PS 自己读 PD。FSBL 按档位再拉 `SSD_PWR_EN`（MIO27）、`OCXO_EN`（MIO28），见 `power-sequence` §3。
+6. MCU 固件升级：PS 经 I2C0 发命令让应用跳转到系统 bootloader（或空片时 Pattern 11 自动进入），再按 AN3155 协议在 0x51 写 Flash；砖了用 TC2030。
+7. **MCU 空片或固件失效时**，所有输出高阻：`EN_SYS_N` 不拉、MODE 取电阻默认、`PS_POR_B` 由监控器决定，行为等同无 MCU 方案。首板 bring-up 不依赖 MCU 固件。
 
 ## 6. 待核 / 待定
 
-- [ ] `Si2302CDS` 栅极由 1.8 V 驱动的导通电阻（手册按 2.5 V 标称）；不够就改为 1.8 V 下有标称值的 MOSFET。
+- [x] `Si2302CDS` 1.8 V 栅驱（10-08）：手册 R<sub>DS(on)</sub> 只标到 2.5 V（75 mΩ max），但 V<sub>GS(th)</sub> 最大 0.85 V，1.8 V 有 ≥ 0.95 V 过驱；全板 4 处用途（F9P `RESET_N` / `SAFEBOOT_N`、风扇 PWM 线、`SGM3833` Q2）负载均为 µA–mA 级，传输特性曲线在 V<sub>GS</sub> 1.5 V 时已到安培级。**够用，不换型**。不要拿它在 1.8 V 栅驱下做功率开关。
+- [x] WLCSP-25 封装 / 引脚（10-08）：KiCad 库与本表一致；发现并修正 PC15 不能驱动 LED、`PS_POR_B` / `PS_PG` 接法（§3、§5）。
 - [x] `TPS259474L` EN 节点：分压 1.00 MΩ / 174 kΩ，15 V 输入时为 2.22 V，16.4 V（OVLO）时为 2.43 V。PC14 为 FT 脚，且 MCU 与 VIN 同时有电，可承受。
-- [ ] ST AN2606：G07x 系统 bootloader 是否支持 I2C1（PB6/PB7）。若支持，PS 可经 I2C0 在线升级 MCU 固件。
-- [ ] PD `VIN_3V3` 接 3.3V_ALWAYS（`external-mcu-eval` §4）。
-- [ ] 电压监控器型号（`TPS3808G01` 一类）。
+- [x] AN2606（10-08）：G07x bootloader 支持 I2C1 = PB6/PB7（地址 0x51）与 I2C2 = PB10/PB11（WLCSP-25 无此脚）。PS 可经 I2C0 在线升级（§5.2 第 6 条）。
+- [x] PD `VIN_3V3` 接 3.3V_ALWAYS（10-08）：TPS25730 手册允许 3.0–3.6 V 可选供电；未插线那一口的 PD 也有电，I²C 不拖总线，MCU 可读到"无合约"。`TPD2S300` 的 `VPWR` 仍接本口 `LDO_3V3`（随 VIN_3V3 同步有电，不违反 `port-tvs` 的同步上电要求）。
+- [x] `PS_POR_B` 监控器（10-08）：`TPS3808G01DBVR`（§1、§5.1）。
+- [ ] 固件：PD 读取、档位判断、MODE / POR 控制、风扇闭环、I²C 从机寄存器表、bootloader 跳转。
 - [x] 用户 10-08 确认：MCU 取代拨码（§4）。
 
 ## 7. 替代型号评估（用户 10-08 提出）
@@ -113,4 +138,4 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 
 - F411 若用于打样：`PDR_ON` 接 GND，NRST 接一颗 1.7 V 门限的电压监控器（与 `PS_POR_B` 监控器同系列可共料）。其余引脚可按 §3 的信号清单重新分配，固件不通用（F4 与 G0 外设寄存器不同，HAL 层可移植）。
 - 两颗都是 ST，所以 SWD / TC2030 编程口、1V8_AON 供电、对外信号定义不变。
-- [ ] 风扇由 HD bank 44 改到 MCU 后，`connectors-fpc-b2b-fan` §3 与 `pl-bank-plan` 要释放 3 根 HD 脚。
+- [x] 风扇由 HD bank 44 改到 MCU（10-08）：`connectors-fpc-b2b-fan` §3 与 `pl-bank-plan` 已同步，释放 3 根 HD 脚。

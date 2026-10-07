@@ -100,9 +100,7 @@
 
 | 信号 | 根数 | 接口 |
 |---|---|---|
-| 风扇 `FAN_PWM` | 1 | HD → N-MOSFET 开漏驱动（栅极下拉）；不推挽直驱（风扇内部上拉可能到 5 V） |
-| 风扇 `FAN_TACH` | 1 | 10 kΩ 上拉 3.3 V + 1 kΩ 串阻；若风扇内上拉到 5 V，加肖特基钳位到 3.3 V（风扇锁定后定） |
-| 风扇电源开关 `FAN_EN` | 1 | 栅极下拉 = 默认关断 / 按 §4.14 策略 |
+| ~~风扇 `FAN_PWM` / `FAN_TACH` / `FAN_EN`~~ | ~~3~~ → **0** | **10-08 移到监管 MCU**（PA6 / PA15 / PA2，见 [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §3），释放 3 根 HD 脚作余量 |
 | `LED_DIN`（SK6805 链） | 1 | 经 1.8/3.3 → 5 V 单路转换（候选 `SN74LVC1T45DBVR`，VCCA = 3.3 V、VCCB = 5 V，带 Ioff），**未锁** |
 | GNSS `TIMEPULSE`（缓冲后） | 1 | 放 **HDGC 脚**（如 `L5P_HDGC_44` AD15）以便必要时进时钟网络 |
 | GNSS `TIMEPULSE2`（若订货码支持） | 1 | 同上，HDGC |
@@ -110,7 +108,7 @@
 | GNSS 天线监测 `ANT_SHORT`、`ANT_OPEN` / `ANT_OFF` | 2–3 | 外部监测电路输出 → HD 输入；`ANT_OFF` 若由 FPGA 控制则同样经开漏 |
 | ADS7953：`CS`、`SCLK`、`SDI`、`SDO` | 4 | **VBD = 3.3 V** |
 | 电源故障 / PG：`TPS259474L` `FLT`/`PG`、OVP / UVLO / OCP 比较器、各轨 PG | ~8 | 开漏，上拉 3.3 V |
-| **合计** | **~22 / 24** | 超出时溢到 bank 43 |
+| **合计** | **~19 / 24**（10-08 风扇移出前 ~22） | 超出时溢到 bank 43 |
 
 ### 4.5 Bank 45（HD 3.3 V）— DF40 扩展组 B（整 bank 引出）
 
@@ -143,7 +141,7 @@
 
 1. **`VCCO_HD_3V3` 用负载开关**：`3.3V_DIG` → `TPS22918DBVR`（BOM 已有，用于 TF）→ 4 个 HD bank VCCO；`ON` 接 VCCAUX / `VCCO_PSIO` 之后的上电时序信号，`QOD` 接 VOUT 做下电放电。按 DS925 上电顺序（VCCINT → VCCINT_IO/VCCBRAM → VCCAUX → VCCO），下电反序。写入待建的上电时序文档。
 2. HP bank VCCO 用 `1.8V_DIG`（与 VCCAUX 同电压等级，按同一时序要求）。
-3. **配置期间 I/O 状态**：`PUDC_B` = 高（1 kΩ → 1.8 V），PL 配置前 I/O 无上拉、高阻 → 所有由 HD/HP 控制的 MOSFET 栅极、使能脚**必须板上下拉 / 上拉到安全态**：风扇 PWM 高阻 = 风扇全速（安全）、`FAN_EN` 下拉、GNSS `RESET_N`/`SAFEBOOT_N` MOSFET 栅极下拉、9009 `~RESET` 下拉、9009 `TX*_ENABLE` 下拉、AD9528 `RESET_B` 下拉、`LED_DIN` 下拉。
+3. **配置期间 I/O 状态**：`PUDC_B` = 高（1 kΩ → 1.8 V），PL 配置前 I/O 无上拉、高阻 → 所有由 HD/HP 控制的 MOSFET 栅极、使能脚**必须板上下拉 / 上拉到安全态**：~~风扇 PWM 高阻 = 风扇全速（安全）、`FAN_EN` 下拉~~（10-08 风扇移到 MCU，同样的下拉照旧）、GNSS `RESET_N`/`SAFEBOOT_N` MOSFET 栅极下拉、9009 `~RESET` 下拉、9009 `TX*_ENABLE` 下拉、AD9528 `RESET_B` 下拉、`LED_DIN` 下拉。
 4. **GNSS 备份隔离**：F9P 的所有输出经缓冲或外部电路再进 FPGA，F9P 的输入只由开漏 MOSFET 或 MIO 侧转换器驱动 → `SYS` 掉电 V_BCKP 模式下没有任何 FPGA 推挽脚挂在 F9P 上，满足 §4.16"I/O 必须高阻"。TIMEPULSE 缓冲器选带 Ioff 的型号。
 5. DF40 的 `VCCO_66` / `VCCO_45` 只作扩展板参考；扩展板 I/O 必须在主板 VCCO 有电后才可驱动（扩展板用 VIO 做其驱动器电源即可天然满足）。
 

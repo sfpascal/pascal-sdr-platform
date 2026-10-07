@@ -19,7 +19,6 @@ module pascal_top (
   input  wire imu_sdo,
   input  wire imu_int1,
   input  wire imu_int2,
-  input  wire fan_tach,
   input  wire gnss_ant_short,
   input  wire gnss_ant_open,
   input  wire gnss_timepulse,
@@ -53,8 +52,6 @@ module pascal_top (
   output wire imu_csn,
   output wire imu_sck,
   output wire imu_sdi,
-  output wire fan_pwm,
-  output wire fan_en,
   output wire led_din,
   output wire gnss_reset_drv,
   output wire gnss_safeboot_drv,
@@ -117,16 +114,6 @@ module pascal_top (
   inout  wire df40_b66_L16N,
   inout  wire df40_b66_L17P,
   inout  wire df40_b66_L17N,
-  inout  wire df40_b66_L18P,
-  inout  wire df40_b66_L18N,
-  inout  wire df40_b66_L23P,
-  inout  wire df40_b66_L23N,
-  inout  wire df40_b66_L24P,
-  inout  wire df40_b66_L24N,
-  inout  wire df40_b66_T0U,
-  inout  wire df40_b66_T1U,
-  inout  wire df40_b66_T2U,
-  inout  wire df40_b66_T3U,
   inout  wire df40_b45_L1P,
   inout  wire df40_b45_L1N,
   inout  wire df40_b45_L2P,
@@ -151,6 +138,18 @@ module pascal_top (
   inout  wire df40_b45_L11N,
   inout  wire df40_b45_L12P,
   inout  wire df40_b45_L12N,
+  inout  wire df40_b46_L1P,
+  inout  wire df40_b46_L1N,
+  inout  wire df40_b46_L2P,
+  inout  wire df40_b46_L2N,
+  inout  wire df40_b46_L3P,
+  inout  wire df40_b46_L3N,
+  inout  wire df40_b46_L4P,
+  inout  wire df40_b46_L4N,
+  inout  wire df40_b46_L5P,
+  inout  wire df40_b46_L5N,
+  inout  wire df40_b46_L6P,
+  inout  wire df40_b46_L6N,
   input  wire rgmii_rxc,
   input  wire rgmii_rx_ctl,
   input  wire rgmii_rxd0,
@@ -235,107 +234,107 @@ module pascal_top (
   assign imu_csn = gpio_o[19];
   assign imu_sck = gpio_o[20];
   assign imu_sdi = gpio_o[21];
-  assign fan_pwm = gpio_o[22];
-  assign fan_en = gpio_o[23];
-  assign led_din = gpio_o[24];
-  assign gnss_reset_drv = gpio_o[25];
-  assign gnss_safeboot_drv = gpio_o[26];
-  assign gnss_ant_off_drv = gpio_o[27];
-  assign adc_csn = gpio_o[28];
-  assign adc_sclk = gpio_o[29];
-  assign adc_sdi = gpio_o[30];
-  wire adrv9009_gpio_00_i; IOBUF u_io_adrv9009_gpio_00 (.I(gpio_o[31]), .T(gpio_t[31]), .O(adrv9009_gpio_00_i), .IO(adrv9009_gpio_00));
-  wire adrv9009_gpio_01_i; IOBUF u_io_adrv9009_gpio_01 (.I(gpio_o[32]), .T(gpio_t[32]), .O(adrv9009_gpio_01_i), .IO(adrv9009_gpio_01));
-  wire adrv9009_gpio_02_i; IOBUF u_io_adrv9009_gpio_02 (.I(gpio_o[33]), .T(gpio_t[33]), .O(adrv9009_gpio_02_i), .IO(adrv9009_gpio_02));
-  wire adrv9009_gpio_03_i; IOBUF u_io_adrv9009_gpio_03 (.I(gpio_o[34]), .T(gpio_t[34]), .O(adrv9009_gpio_03_i), .IO(adrv9009_gpio_03));
-  wire adrv9009_gpio_04_i; IOBUF u_io_adrv9009_gpio_04 (.I(gpio_o[35]), .T(gpio_t[35]), .O(adrv9009_gpio_04_i), .IO(adrv9009_gpio_04));
-  wire adrv9009_gpio_05_i; IOBUF u_io_adrv9009_gpio_05 (.I(gpio_o[36]), .T(gpio_t[36]), .O(adrv9009_gpio_05_i), .IO(adrv9009_gpio_05));
-  wire adrv9009_gpio_06_i; IOBUF u_io_adrv9009_gpio_06 (.I(gpio_o[37]), .T(gpio_t[37]), .O(adrv9009_gpio_06_i), .IO(adrv9009_gpio_06));
-  wire adrv9009_gpio_07_i; IOBUF u_io_adrv9009_gpio_07 (.I(gpio_o[38]), .T(gpio_t[38]), .O(adrv9009_gpio_07_i), .IO(adrv9009_gpio_07));
-  wire adrv9009_gpio_08_i; IOBUF u_io_adrv9009_gpio_08 (.I(gpio_o[39]), .T(gpio_t[39]), .O(adrv9009_gpio_08_i), .IO(adrv9009_gpio_08));
-  wire adrv9009_gpio_09_i; IOBUF u_io_adrv9009_gpio_09 (.I(gpio_o[40]), .T(gpio_t[40]), .O(adrv9009_gpio_09_i), .IO(adrv9009_gpio_09));
-  wire adrv9009_gpio_10_i; IOBUF u_io_adrv9009_gpio_10 (.I(gpio_o[41]), .T(gpio_t[41]), .O(adrv9009_gpio_10_i), .IO(adrv9009_gpio_10));
-  wire adrv9009_gpio_11_i; IOBUF u_io_adrv9009_gpio_11 (.I(gpio_o[42]), .T(gpio_t[42]), .O(adrv9009_gpio_11_i), .IO(adrv9009_gpio_11));
-  wire adrv9009_gpio_12_i; IOBUF u_io_adrv9009_gpio_12 (.I(gpio_o[43]), .T(gpio_t[43]), .O(adrv9009_gpio_12_i), .IO(adrv9009_gpio_12));
-  wire adrv9009_gpio_13_i; IOBUF u_io_adrv9009_gpio_13 (.I(gpio_o[44]), .T(gpio_t[44]), .O(adrv9009_gpio_13_i), .IO(adrv9009_gpio_13));
-  wire adrv9009_gpio_14_i; IOBUF u_io_adrv9009_gpio_14 (.I(gpio_o[45]), .T(gpio_t[45]), .O(adrv9009_gpio_14_i), .IO(adrv9009_gpio_14));
-  wire adrv9009_gpio_15_i; IOBUF u_io_adrv9009_gpio_15 (.I(gpio_o[46]), .T(gpio_t[46]), .O(adrv9009_gpio_15_i), .IO(adrv9009_gpio_15));
-  wire adrv9009_gpio_16_i; IOBUF u_io_adrv9009_gpio_16 (.I(gpio_o[47]), .T(gpio_t[47]), .O(adrv9009_gpio_16_i), .IO(adrv9009_gpio_16));
-  wire adrv9009_gpio_17_i; IOBUF u_io_adrv9009_gpio_17 (.I(gpio_o[48]), .T(gpio_t[48]), .O(adrv9009_gpio_17_i), .IO(adrv9009_gpio_17));
-  wire adrv9009_gpio_18_i; IOBUF u_io_adrv9009_gpio_18 (.I(gpio_o[49]), .T(gpio_t[49]), .O(adrv9009_gpio_18_i), .IO(adrv9009_gpio_18));
-  wire lcd_d0_i; IOBUF u_io_lcd_d0 (.I(gpio_o[50]), .T(gpio_t[50]), .O(lcd_d0_i), .IO(lcd_d0));
-  wire lcd_d1_i; IOBUF u_io_lcd_d1 (.I(gpio_o[51]), .T(gpio_t[51]), .O(lcd_d1_i), .IO(lcd_d1));
-  wire lcd_d2_i; IOBUF u_io_lcd_d2 (.I(gpio_o[52]), .T(gpio_t[52]), .O(lcd_d2_i), .IO(lcd_d2));
-  wire lcd_d3_i; IOBUF u_io_lcd_d3 (.I(gpio_o[53]), .T(gpio_t[53]), .O(lcd_d3_i), .IO(lcd_d3));
-  wire ad9545_m0_i; IOBUF u_io_ad9545_m0 (.I(gpio_o[54]), .T(gpio_t[54]), .O(ad9545_m0_i), .IO(ad9545_m0));
-  wire ad9545_m1_i; IOBUF u_io_ad9545_m1 (.I(gpio_o[55]), .T(gpio_t[55]), .O(ad9545_m1_i), .IO(ad9545_m1));
-  wire ad9545_m2_i; IOBUF u_io_ad9545_m2 (.I(gpio_o[56]), .T(gpio_t[56]), .O(ad9545_m2_i), .IO(ad9545_m2));
-  wire ad9545_m3_i; IOBUF u_io_ad9545_m3 (.I(gpio_o[57]), .T(gpio_t[57]), .O(ad9545_m3_i), .IO(ad9545_m3));
-  wire df40_b66_L1P_i; IOBUF u_io_df40_b66_L1P (.I(gpio_o[58]), .T(gpio_t[58]), .O(df40_b66_L1P_i), .IO(df40_b66_L1P));
-  wire df40_b66_L1N_i; IOBUF u_io_df40_b66_L1N (.I(gpio_o[59]), .T(gpio_t[59]), .O(df40_b66_L1N_i), .IO(df40_b66_L1N));
-  wire df40_b66_L2P_i; IOBUF u_io_df40_b66_L2P (.I(gpio_o[60]), .T(gpio_t[60]), .O(df40_b66_L2P_i), .IO(df40_b66_L2P));
-  wire df40_b66_L2N_i; IOBUF u_io_df40_b66_L2N (.I(gpio_o[61]), .T(gpio_t[61]), .O(df40_b66_L2N_i), .IO(df40_b66_L2N));
-  wire df40_b66_L3P_i; IOBUF u_io_df40_b66_L3P (.I(gpio_o[62]), .T(gpio_t[62]), .O(df40_b66_L3P_i), .IO(df40_b66_L3P));
-  wire df40_b66_L3N_i; IOBUF u_io_df40_b66_L3N (.I(gpio_o[63]), .T(gpio_t[63]), .O(df40_b66_L3N_i), .IO(df40_b66_L3N));
-  wire df40_b66_L4P_i; IOBUF u_io_df40_b66_L4P (.I(gpio_o[64]), .T(gpio_t[64]), .O(df40_b66_L4P_i), .IO(df40_b66_L4P));
-  wire df40_b66_L4N_i; IOBUF u_io_df40_b66_L4N (.I(gpio_o[65]), .T(gpio_t[65]), .O(df40_b66_L4N_i), .IO(df40_b66_L4N));
-  wire df40_b66_L5P_i; IOBUF u_io_df40_b66_L5P (.I(gpio_o[66]), .T(gpio_t[66]), .O(df40_b66_L5P_i), .IO(df40_b66_L5P));
-  wire df40_b66_L5N_i; IOBUF u_io_df40_b66_L5N (.I(gpio_o[67]), .T(gpio_t[67]), .O(df40_b66_L5N_i), .IO(df40_b66_L5N));
-  wire df40_b66_L6P_i; IOBUF u_io_df40_b66_L6P (.I(gpio_o[68]), .T(gpio_t[68]), .O(df40_b66_L6P_i), .IO(df40_b66_L6P));
-  wire df40_b66_L6N_i; IOBUF u_io_df40_b66_L6N (.I(gpio_o[69]), .T(gpio_t[69]), .O(df40_b66_L6N_i), .IO(df40_b66_L6N));
-  wire df40_b66_L7P_i; IOBUF u_io_df40_b66_L7P (.I(gpio_o[70]), .T(gpio_t[70]), .O(df40_b66_L7P_i), .IO(df40_b66_L7P));
-  wire df40_b66_L7N_i; IOBUF u_io_df40_b66_L7N (.I(gpio_o[71]), .T(gpio_t[71]), .O(df40_b66_L7N_i), .IO(df40_b66_L7N));
-  wire df40_b66_L8P_i; IOBUF u_io_df40_b66_L8P (.I(gpio_o[72]), .T(gpio_t[72]), .O(df40_b66_L8P_i), .IO(df40_b66_L8P));
-  wire df40_b66_L8N_i; IOBUF u_io_df40_b66_L8N (.I(gpio_o[73]), .T(gpio_t[73]), .O(df40_b66_L8N_i), .IO(df40_b66_L8N));
-  wire df40_b66_L9P_i; IOBUF u_io_df40_b66_L9P (.I(gpio_o[74]), .T(gpio_t[74]), .O(df40_b66_L9P_i), .IO(df40_b66_L9P));
-  wire df40_b66_L9N_i; IOBUF u_io_df40_b66_L9N (.I(gpio_o[75]), .T(gpio_t[75]), .O(df40_b66_L9N_i), .IO(df40_b66_L9N));
-  wire df40_b66_L10P_i; IOBUF u_io_df40_b66_L10P (.I(gpio_o[76]), .T(gpio_t[76]), .O(df40_b66_L10P_i), .IO(df40_b66_L10P));
-  wire df40_b66_L10N_i; IOBUF u_io_df40_b66_L10N (.I(gpio_o[77]), .T(gpio_t[77]), .O(df40_b66_L10N_i), .IO(df40_b66_L10N));
-  wire df40_b66_L11P_i; IOBUF u_io_df40_b66_L11P (.I(gpio_o[78]), .T(gpio_t[78]), .O(df40_b66_L11P_i), .IO(df40_b66_L11P));
-  wire df40_b66_L11N_i; IOBUF u_io_df40_b66_L11N (.I(gpio_o[79]), .T(gpio_t[79]), .O(df40_b66_L11N_i), .IO(df40_b66_L11N));
-  wire df40_b66_L12P_i; IOBUF u_io_df40_b66_L12P (.I(gpio_o[80]), .T(gpio_t[80]), .O(df40_b66_L12P_i), .IO(df40_b66_L12P));
-  wire df40_b66_L12N_i; IOBUF u_io_df40_b66_L12N (.I(gpio_o[81]), .T(gpio_t[81]), .O(df40_b66_L12N_i), .IO(df40_b66_L12N));
-  wire df40_b66_L16P_i; IOBUF u_io_df40_b66_L16P (.I(gpio_o[82]), .T(gpio_t[82]), .O(df40_b66_L16P_i), .IO(df40_b66_L16P));
-  wire df40_b66_L16N_i; IOBUF u_io_df40_b66_L16N (.I(gpio_o[83]), .T(gpio_t[83]), .O(df40_b66_L16N_i), .IO(df40_b66_L16N));
-  wire df40_b66_L17P_i; IOBUF u_io_df40_b66_L17P (.I(gpio_o[84]), .T(gpio_t[84]), .O(df40_b66_L17P_i), .IO(df40_b66_L17P));
-  wire df40_b66_L17N_i; IOBUF u_io_df40_b66_L17N (.I(gpio_o[85]), .T(gpio_t[85]), .O(df40_b66_L17N_i), .IO(df40_b66_L17N));
-  wire df40_b66_L18P_i; IOBUF u_io_df40_b66_L18P (.I(gpio_o[86]), .T(gpio_t[86]), .O(df40_b66_L18P_i), .IO(df40_b66_L18P));
-  wire df40_b66_L18N_i; IOBUF u_io_df40_b66_L18N (.I(gpio_o[87]), .T(gpio_t[87]), .O(df40_b66_L18N_i), .IO(df40_b66_L18N));
-  wire df40_b66_L23P_i; IOBUF u_io_df40_b66_L23P (.I(gpio_o[88]), .T(gpio_t[88]), .O(df40_b66_L23P_i), .IO(df40_b66_L23P));
-  wire df40_b66_L23N_i; IOBUF u_io_df40_b66_L23N (.I(gpio_o[89]), .T(gpio_t[89]), .O(df40_b66_L23N_i), .IO(df40_b66_L23N));
-  wire df40_b66_L24P_i; IOBUF u_io_df40_b66_L24P (.I(gpio_o[90]), .T(gpio_t[90]), .O(df40_b66_L24P_i), .IO(df40_b66_L24P));
-  wire df40_b66_L24N_i; IOBUF u_io_df40_b66_L24N (.I(gpio_o[91]), .T(gpio_t[91]), .O(df40_b66_L24N_i), .IO(df40_b66_L24N));
-  wire df40_b66_T0U_i; IOBUF u_io_df40_b66_T0U (.I(gpio_o[92]), .T(gpio_t[92]), .O(df40_b66_T0U_i), .IO(df40_b66_T0U));
-  wire df40_b66_T1U_i; IOBUF u_io_df40_b66_T1U (.I(gpio_o[93]), .T(gpio_t[93]), .O(df40_b66_T1U_i), .IO(df40_b66_T1U));
-  wire df40_b66_T2U_i; IOBUF u_io_df40_b66_T2U (.I(gpio_o[94]), .T(gpio_t[94]), .O(df40_b66_T2U_i), .IO(df40_b66_T2U));
-  wire df40_b66_T3U_i; IOBUF u_io_df40_b66_T3U (.I(gpio_o[0]), .T(gpio_t[0]), .O(df40_b66_T3U_i), .IO(df40_b66_T3U));
-  wire df40_b45_L1P_i; IOBUF u_io_df40_b45_L1P (.I(gpio_o[1]), .T(gpio_t[1]), .O(df40_b45_L1P_i), .IO(df40_b45_L1P));
-  wire df40_b45_L1N_i; IOBUF u_io_df40_b45_L1N (.I(gpio_o[2]), .T(gpio_t[2]), .O(df40_b45_L1N_i), .IO(df40_b45_L1N));
-  wire df40_b45_L2P_i; IOBUF u_io_df40_b45_L2P (.I(gpio_o[3]), .T(gpio_t[3]), .O(df40_b45_L2P_i), .IO(df40_b45_L2P));
-  wire df40_b45_L2N_i; IOBUF u_io_df40_b45_L2N (.I(gpio_o[4]), .T(gpio_t[4]), .O(df40_b45_L2N_i), .IO(df40_b45_L2N));
-  wire df40_b45_L3P_i; IOBUF u_io_df40_b45_L3P (.I(gpio_o[5]), .T(gpio_t[5]), .O(df40_b45_L3P_i), .IO(df40_b45_L3P));
-  wire df40_b45_L3N_i; IOBUF u_io_df40_b45_L3N (.I(gpio_o[6]), .T(gpio_t[6]), .O(df40_b45_L3N_i), .IO(df40_b45_L3N));
-  wire df40_b45_L4P_i; IOBUF u_io_df40_b45_L4P (.I(gpio_o[7]), .T(gpio_t[7]), .O(df40_b45_L4P_i), .IO(df40_b45_L4P));
-  wire df40_b45_L4N_i; IOBUF u_io_df40_b45_L4N (.I(gpio_o[8]), .T(gpio_t[8]), .O(df40_b45_L4N_i), .IO(df40_b45_L4N));
-  wire df40_b45_L5P_i; IOBUF u_io_df40_b45_L5P (.I(gpio_o[9]), .T(gpio_t[9]), .O(df40_b45_L5P_i), .IO(df40_b45_L5P));
-  wire df40_b45_L5N_i; IOBUF u_io_df40_b45_L5N (.I(gpio_o[10]), .T(gpio_t[10]), .O(df40_b45_L5N_i), .IO(df40_b45_L5N));
-  wire df40_b45_L6P_i; IOBUF u_io_df40_b45_L6P (.I(gpio_o[11]), .T(gpio_t[11]), .O(df40_b45_L6P_i), .IO(df40_b45_L6P));
-  wire df40_b45_L6N_i; IOBUF u_io_df40_b45_L6N (.I(gpio_o[12]), .T(gpio_t[12]), .O(df40_b45_L6N_i), .IO(df40_b45_L6N));
-  wire df40_b45_L7P_i; IOBUF u_io_df40_b45_L7P (.I(gpio_o[13]), .T(gpio_t[13]), .O(df40_b45_L7P_i), .IO(df40_b45_L7P));
-  wire df40_b45_L7N_i; IOBUF u_io_df40_b45_L7N (.I(gpio_o[14]), .T(gpio_t[14]), .O(df40_b45_L7N_i), .IO(df40_b45_L7N));
-  wire df40_b45_L8P_i; IOBUF u_io_df40_b45_L8P (.I(gpio_o[15]), .T(gpio_t[15]), .O(df40_b45_L8P_i), .IO(df40_b45_L8P));
-  wire df40_b45_L8N_i; IOBUF u_io_df40_b45_L8N (.I(gpio_o[16]), .T(gpio_t[16]), .O(df40_b45_L8N_i), .IO(df40_b45_L8N));
-  wire df40_b45_L9P_i; IOBUF u_io_df40_b45_L9P (.I(gpio_o[17]), .T(gpio_t[17]), .O(df40_b45_L9P_i), .IO(df40_b45_L9P));
-  wire df40_b45_L9N_i; IOBUF u_io_df40_b45_L9N (.I(gpio_o[18]), .T(gpio_t[18]), .O(df40_b45_L9N_i), .IO(df40_b45_L9N));
-  wire df40_b45_L10P_i; IOBUF u_io_df40_b45_L10P (.I(gpio_o[19]), .T(gpio_t[19]), .O(df40_b45_L10P_i), .IO(df40_b45_L10P));
-  wire df40_b45_L10N_i; IOBUF u_io_df40_b45_L10N (.I(gpio_o[20]), .T(gpio_t[20]), .O(df40_b45_L10N_i), .IO(df40_b45_L10N));
-  wire df40_b45_L11P_i; IOBUF u_io_df40_b45_L11P (.I(gpio_o[21]), .T(gpio_t[21]), .O(df40_b45_L11P_i), .IO(df40_b45_L11P));
-  wire df40_b45_L11N_i; IOBUF u_io_df40_b45_L11N (.I(gpio_o[22]), .T(gpio_t[22]), .O(df40_b45_L11N_i), .IO(df40_b45_L11N));
-  wire df40_b45_L12P_i; IOBUF u_io_df40_b45_L12P (.I(gpio_o[23]), .T(gpio_t[23]), .O(df40_b45_L12P_i), .IO(df40_b45_L12P));
-  wire df40_b45_L12N_i; IOBUF u_io_df40_b45_L12N (.I(gpio_o[24]), .T(gpio_t[24]), .O(df40_b45_L12N_i), .IO(df40_b45_L12N));
+  assign led_din = gpio_o[22];
+  assign gnss_reset_drv = gpio_o[23];
+  assign gnss_safeboot_drv = gpio_o[24];
+  assign gnss_ant_off_drv = gpio_o[25];
+  assign adc_csn = gpio_o[26];
+  assign adc_sclk = gpio_o[27];
+  assign adc_sdi = gpio_o[28];
+  wire adrv9009_gpio_00_i; IOBUF u_io_adrv9009_gpio_00 (.I(gpio_o[29]), .T(gpio_t[29]), .O(adrv9009_gpio_00_i), .IO(adrv9009_gpio_00));
+  wire adrv9009_gpio_01_i; IOBUF u_io_adrv9009_gpio_01 (.I(gpio_o[30]), .T(gpio_t[30]), .O(adrv9009_gpio_01_i), .IO(adrv9009_gpio_01));
+  wire adrv9009_gpio_02_i; IOBUF u_io_adrv9009_gpio_02 (.I(gpio_o[31]), .T(gpio_t[31]), .O(adrv9009_gpio_02_i), .IO(adrv9009_gpio_02));
+  wire adrv9009_gpio_03_i; IOBUF u_io_adrv9009_gpio_03 (.I(gpio_o[32]), .T(gpio_t[32]), .O(adrv9009_gpio_03_i), .IO(adrv9009_gpio_03));
+  wire adrv9009_gpio_04_i; IOBUF u_io_adrv9009_gpio_04 (.I(gpio_o[33]), .T(gpio_t[33]), .O(adrv9009_gpio_04_i), .IO(adrv9009_gpio_04));
+  wire adrv9009_gpio_05_i; IOBUF u_io_adrv9009_gpio_05 (.I(gpio_o[34]), .T(gpio_t[34]), .O(adrv9009_gpio_05_i), .IO(adrv9009_gpio_05));
+  wire adrv9009_gpio_06_i; IOBUF u_io_adrv9009_gpio_06 (.I(gpio_o[35]), .T(gpio_t[35]), .O(adrv9009_gpio_06_i), .IO(adrv9009_gpio_06));
+  wire adrv9009_gpio_07_i; IOBUF u_io_adrv9009_gpio_07 (.I(gpio_o[36]), .T(gpio_t[36]), .O(adrv9009_gpio_07_i), .IO(adrv9009_gpio_07));
+  wire adrv9009_gpio_08_i; IOBUF u_io_adrv9009_gpio_08 (.I(gpio_o[37]), .T(gpio_t[37]), .O(adrv9009_gpio_08_i), .IO(adrv9009_gpio_08));
+  wire adrv9009_gpio_09_i; IOBUF u_io_adrv9009_gpio_09 (.I(gpio_o[38]), .T(gpio_t[38]), .O(adrv9009_gpio_09_i), .IO(adrv9009_gpio_09));
+  wire adrv9009_gpio_10_i; IOBUF u_io_adrv9009_gpio_10 (.I(gpio_o[39]), .T(gpio_t[39]), .O(adrv9009_gpio_10_i), .IO(adrv9009_gpio_10));
+  wire adrv9009_gpio_11_i; IOBUF u_io_adrv9009_gpio_11 (.I(gpio_o[40]), .T(gpio_t[40]), .O(adrv9009_gpio_11_i), .IO(adrv9009_gpio_11));
+  wire adrv9009_gpio_12_i; IOBUF u_io_adrv9009_gpio_12 (.I(gpio_o[41]), .T(gpio_t[41]), .O(adrv9009_gpio_12_i), .IO(adrv9009_gpio_12));
+  wire adrv9009_gpio_13_i; IOBUF u_io_adrv9009_gpio_13 (.I(gpio_o[42]), .T(gpio_t[42]), .O(adrv9009_gpio_13_i), .IO(adrv9009_gpio_13));
+  wire adrv9009_gpio_14_i; IOBUF u_io_adrv9009_gpio_14 (.I(gpio_o[43]), .T(gpio_t[43]), .O(adrv9009_gpio_14_i), .IO(adrv9009_gpio_14));
+  wire adrv9009_gpio_15_i; IOBUF u_io_adrv9009_gpio_15 (.I(gpio_o[44]), .T(gpio_t[44]), .O(adrv9009_gpio_15_i), .IO(adrv9009_gpio_15));
+  wire adrv9009_gpio_16_i; IOBUF u_io_adrv9009_gpio_16 (.I(gpio_o[45]), .T(gpio_t[45]), .O(adrv9009_gpio_16_i), .IO(adrv9009_gpio_16));
+  wire adrv9009_gpio_17_i; IOBUF u_io_adrv9009_gpio_17 (.I(gpio_o[46]), .T(gpio_t[46]), .O(adrv9009_gpio_17_i), .IO(adrv9009_gpio_17));
+  wire adrv9009_gpio_18_i; IOBUF u_io_adrv9009_gpio_18 (.I(gpio_o[47]), .T(gpio_t[47]), .O(adrv9009_gpio_18_i), .IO(adrv9009_gpio_18));
+  wire lcd_d0_i; IOBUF u_io_lcd_d0 (.I(gpio_o[48]), .T(gpio_t[48]), .O(lcd_d0_i), .IO(lcd_d0));
+  wire lcd_d1_i; IOBUF u_io_lcd_d1 (.I(gpio_o[49]), .T(gpio_t[49]), .O(lcd_d1_i), .IO(lcd_d1));
+  wire lcd_d2_i; IOBUF u_io_lcd_d2 (.I(gpio_o[50]), .T(gpio_t[50]), .O(lcd_d2_i), .IO(lcd_d2));
+  wire lcd_d3_i; IOBUF u_io_lcd_d3 (.I(gpio_o[51]), .T(gpio_t[51]), .O(lcd_d3_i), .IO(lcd_d3));
+  wire ad9545_m0_i; IOBUF u_io_ad9545_m0 (.I(gpio_o[52]), .T(gpio_t[52]), .O(ad9545_m0_i), .IO(ad9545_m0));
+  wire ad9545_m1_i; IOBUF u_io_ad9545_m1 (.I(gpio_o[53]), .T(gpio_t[53]), .O(ad9545_m1_i), .IO(ad9545_m1));
+  wire ad9545_m2_i; IOBUF u_io_ad9545_m2 (.I(gpio_o[54]), .T(gpio_t[54]), .O(ad9545_m2_i), .IO(ad9545_m2));
+  wire ad9545_m3_i; IOBUF u_io_ad9545_m3 (.I(gpio_o[55]), .T(gpio_t[55]), .O(ad9545_m3_i), .IO(ad9545_m3));
+  wire df40_b66_L1P_i; IOBUF u_io_df40_b66_L1P (.I(gpio_o[56]), .T(gpio_t[56]), .O(df40_b66_L1P_i), .IO(df40_b66_L1P));
+  wire df40_b66_L1N_i; IOBUF u_io_df40_b66_L1N (.I(gpio_o[57]), .T(gpio_t[57]), .O(df40_b66_L1N_i), .IO(df40_b66_L1N));
+  wire df40_b66_L2P_i; IOBUF u_io_df40_b66_L2P (.I(gpio_o[58]), .T(gpio_t[58]), .O(df40_b66_L2P_i), .IO(df40_b66_L2P));
+  wire df40_b66_L2N_i; IOBUF u_io_df40_b66_L2N (.I(gpio_o[59]), .T(gpio_t[59]), .O(df40_b66_L2N_i), .IO(df40_b66_L2N));
+  wire df40_b66_L3P_i; IOBUF u_io_df40_b66_L3P (.I(gpio_o[60]), .T(gpio_t[60]), .O(df40_b66_L3P_i), .IO(df40_b66_L3P));
+  wire df40_b66_L3N_i; IOBUF u_io_df40_b66_L3N (.I(gpio_o[61]), .T(gpio_t[61]), .O(df40_b66_L3N_i), .IO(df40_b66_L3N));
+  wire df40_b66_L4P_i; IOBUF u_io_df40_b66_L4P (.I(gpio_o[62]), .T(gpio_t[62]), .O(df40_b66_L4P_i), .IO(df40_b66_L4P));
+  wire df40_b66_L4N_i; IOBUF u_io_df40_b66_L4N (.I(gpio_o[63]), .T(gpio_t[63]), .O(df40_b66_L4N_i), .IO(df40_b66_L4N));
+  wire df40_b66_L5P_i; IOBUF u_io_df40_b66_L5P (.I(gpio_o[64]), .T(gpio_t[64]), .O(df40_b66_L5P_i), .IO(df40_b66_L5P));
+  wire df40_b66_L5N_i; IOBUF u_io_df40_b66_L5N (.I(gpio_o[65]), .T(gpio_t[65]), .O(df40_b66_L5N_i), .IO(df40_b66_L5N));
+  wire df40_b66_L6P_i; IOBUF u_io_df40_b66_L6P (.I(gpio_o[66]), .T(gpio_t[66]), .O(df40_b66_L6P_i), .IO(df40_b66_L6P));
+  wire df40_b66_L6N_i; IOBUF u_io_df40_b66_L6N (.I(gpio_o[67]), .T(gpio_t[67]), .O(df40_b66_L6N_i), .IO(df40_b66_L6N));
+  wire df40_b66_L7P_i; IOBUF u_io_df40_b66_L7P (.I(gpio_o[68]), .T(gpio_t[68]), .O(df40_b66_L7P_i), .IO(df40_b66_L7P));
+  wire df40_b66_L7N_i; IOBUF u_io_df40_b66_L7N (.I(gpio_o[69]), .T(gpio_t[69]), .O(df40_b66_L7N_i), .IO(df40_b66_L7N));
+  wire df40_b66_L8P_i; IOBUF u_io_df40_b66_L8P (.I(gpio_o[70]), .T(gpio_t[70]), .O(df40_b66_L8P_i), .IO(df40_b66_L8P));
+  wire df40_b66_L8N_i; IOBUF u_io_df40_b66_L8N (.I(gpio_o[71]), .T(gpio_t[71]), .O(df40_b66_L8N_i), .IO(df40_b66_L8N));
+  wire df40_b66_L9P_i; IOBUF u_io_df40_b66_L9P (.I(gpio_o[72]), .T(gpio_t[72]), .O(df40_b66_L9P_i), .IO(df40_b66_L9P));
+  wire df40_b66_L9N_i; IOBUF u_io_df40_b66_L9N (.I(gpio_o[73]), .T(gpio_t[73]), .O(df40_b66_L9N_i), .IO(df40_b66_L9N));
+  wire df40_b66_L10P_i; IOBUF u_io_df40_b66_L10P (.I(gpio_o[74]), .T(gpio_t[74]), .O(df40_b66_L10P_i), .IO(df40_b66_L10P));
+  wire df40_b66_L10N_i; IOBUF u_io_df40_b66_L10N (.I(gpio_o[75]), .T(gpio_t[75]), .O(df40_b66_L10N_i), .IO(df40_b66_L10N));
+  wire df40_b66_L11P_i; IOBUF u_io_df40_b66_L11P (.I(gpio_o[76]), .T(gpio_t[76]), .O(df40_b66_L11P_i), .IO(df40_b66_L11P));
+  wire df40_b66_L11N_i; IOBUF u_io_df40_b66_L11N (.I(gpio_o[77]), .T(gpio_t[77]), .O(df40_b66_L11N_i), .IO(df40_b66_L11N));
+  wire df40_b66_L12P_i; IOBUF u_io_df40_b66_L12P (.I(gpio_o[78]), .T(gpio_t[78]), .O(df40_b66_L12P_i), .IO(df40_b66_L12P));
+  wire df40_b66_L12N_i; IOBUF u_io_df40_b66_L12N (.I(gpio_o[79]), .T(gpio_t[79]), .O(df40_b66_L12N_i), .IO(df40_b66_L12N));
+  wire df40_b66_L16P_i; IOBUF u_io_df40_b66_L16P (.I(gpio_o[80]), .T(gpio_t[80]), .O(df40_b66_L16P_i), .IO(df40_b66_L16P));
+  wire df40_b66_L16N_i; IOBUF u_io_df40_b66_L16N (.I(gpio_o[81]), .T(gpio_t[81]), .O(df40_b66_L16N_i), .IO(df40_b66_L16N));
+  wire df40_b66_L17P_i; IOBUF u_io_df40_b66_L17P (.I(gpio_o[82]), .T(gpio_t[82]), .O(df40_b66_L17P_i), .IO(df40_b66_L17P));
+  wire df40_b66_L17N_i; IOBUF u_io_df40_b66_L17N (.I(gpio_o[83]), .T(gpio_t[83]), .O(df40_b66_L17N_i), .IO(df40_b66_L17N));
+  wire df40_b45_L1P_i; IOBUF u_io_df40_b45_L1P (.I(gpio_o[84]), .T(gpio_t[84]), .O(df40_b45_L1P_i), .IO(df40_b45_L1P));
+  wire df40_b45_L1N_i; IOBUF u_io_df40_b45_L1N (.I(gpio_o[85]), .T(gpio_t[85]), .O(df40_b45_L1N_i), .IO(df40_b45_L1N));
+  wire df40_b45_L2P_i; IOBUF u_io_df40_b45_L2P (.I(gpio_o[86]), .T(gpio_t[86]), .O(df40_b45_L2P_i), .IO(df40_b45_L2P));
+  wire df40_b45_L2N_i; IOBUF u_io_df40_b45_L2N (.I(gpio_o[87]), .T(gpio_t[87]), .O(df40_b45_L2N_i), .IO(df40_b45_L2N));
+  wire df40_b45_L3P_i; IOBUF u_io_df40_b45_L3P (.I(gpio_o[88]), .T(gpio_t[88]), .O(df40_b45_L3P_i), .IO(df40_b45_L3P));
+  wire df40_b45_L3N_i; IOBUF u_io_df40_b45_L3N (.I(gpio_o[89]), .T(gpio_t[89]), .O(df40_b45_L3N_i), .IO(df40_b45_L3N));
+  wire df40_b45_L4P_i; IOBUF u_io_df40_b45_L4P (.I(gpio_o[90]), .T(gpio_t[90]), .O(df40_b45_L4P_i), .IO(df40_b45_L4P));
+  wire df40_b45_L4N_i; IOBUF u_io_df40_b45_L4N (.I(gpio_o[91]), .T(gpio_t[91]), .O(df40_b45_L4N_i), .IO(df40_b45_L4N));
+  wire df40_b45_L5P_i; IOBUF u_io_df40_b45_L5P (.I(gpio_o[92]), .T(gpio_t[92]), .O(df40_b45_L5P_i), .IO(df40_b45_L5P));
+  wire df40_b45_L5N_i; IOBUF u_io_df40_b45_L5N (.I(gpio_o[93]), .T(gpio_t[93]), .O(df40_b45_L5N_i), .IO(df40_b45_L5N));
+  wire df40_b45_L6P_i; IOBUF u_io_df40_b45_L6P (.I(gpio_o[94]), .T(gpio_t[94]), .O(df40_b45_L6P_i), .IO(df40_b45_L6P));
+  wire df40_b45_L6N_i; IOBUF u_io_df40_b45_L6N (.I(gpio_o[0]), .T(gpio_t[0]), .O(df40_b45_L6N_i), .IO(df40_b45_L6N));
+  wire df40_b45_L7P_i; IOBUF u_io_df40_b45_L7P (.I(gpio_o[1]), .T(gpio_t[1]), .O(df40_b45_L7P_i), .IO(df40_b45_L7P));
+  wire df40_b45_L7N_i; IOBUF u_io_df40_b45_L7N (.I(gpio_o[2]), .T(gpio_t[2]), .O(df40_b45_L7N_i), .IO(df40_b45_L7N));
+  wire df40_b45_L8P_i; IOBUF u_io_df40_b45_L8P (.I(gpio_o[3]), .T(gpio_t[3]), .O(df40_b45_L8P_i), .IO(df40_b45_L8P));
+  wire df40_b45_L8N_i; IOBUF u_io_df40_b45_L8N (.I(gpio_o[4]), .T(gpio_t[4]), .O(df40_b45_L8N_i), .IO(df40_b45_L8N));
+  wire df40_b45_L9P_i; IOBUF u_io_df40_b45_L9P (.I(gpio_o[5]), .T(gpio_t[5]), .O(df40_b45_L9P_i), .IO(df40_b45_L9P));
+  wire df40_b45_L9N_i; IOBUF u_io_df40_b45_L9N (.I(gpio_o[6]), .T(gpio_t[6]), .O(df40_b45_L9N_i), .IO(df40_b45_L9N));
+  wire df40_b45_L10P_i; IOBUF u_io_df40_b45_L10P (.I(gpio_o[7]), .T(gpio_t[7]), .O(df40_b45_L10P_i), .IO(df40_b45_L10P));
+  wire df40_b45_L10N_i; IOBUF u_io_df40_b45_L10N (.I(gpio_o[8]), .T(gpio_t[8]), .O(df40_b45_L10N_i), .IO(df40_b45_L10N));
+  wire df40_b45_L11P_i; IOBUF u_io_df40_b45_L11P (.I(gpio_o[9]), .T(gpio_t[9]), .O(df40_b45_L11P_i), .IO(df40_b45_L11P));
+  wire df40_b45_L11N_i; IOBUF u_io_df40_b45_L11N (.I(gpio_o[10]), .T(gpio_t[10]), .O(df40_b45_L11N_i), .IO(df40_b45_L11N));
+  wire df40_b45_L12P_i; IOBUF u_io_df40_b45_L12P (.I(gpio_o[11]), .T(gpio_t[11]), .O(df40_b45_L12P_i), .IO(df40_b45_L12P));
+  wire df40_b45_L12N_i; IOBUF u_io_df40_b45_L12N (.I(gpio_o[12]), .T(gpio_t[12]), .O(df40_b45_L12N_i), .IO(df40_b45_L12N));
+  wire df40_b46_L1P_i; IOBUF u_io_df40_b46_L1P (.I(gpio_o[13]), .T(gpio_t[13]), .O(df40_b46_L1P_i), .IO(df40_b46_L1P));
+  wire df40_b46_L1N_i; IOBUF u_io_df40_b46_L1N (.I(gpio_o[14]), .T(gpio_t[14]), .O(df40_b46_L1N_i), .IO(df40_b46_L1N));
+  wire df40_b46_L2P_i; IOBUF u_io_df40_b46_L2P (.I(gpio_o[15]), .T(gpio_t[15]), .O(df40_b46_L2P_i), .IO(df40_b46_L2P));
+  wire df40_b46_L2N_i; IOBUF u_io_df40_b46_L2N (.I(gpio_o[16]), .T(gpio_t[16]), .O(df40_b46_L2N_i), .IO(df40_b46_L2N));
+  wire df40_b46_L3P_i; IOBUF u_io_df40_b46_L3P (.I(gpio_o[17]), .T(gpio_t[17]), .O(df40_b46_L3P_i), .IO(df40_b46_L3P));
+  wire df40_b46_L3N_i; IOBUF u_io_df40_b46_L3N (.I(gpio_o[18]), .T(gpio_t[18]), .O(df40_b46_L3N_i), .IO(df40_b46_L3N));
+  wire df40_b46_L4P_i; IOBUF u_io_df40_b46_L4P (.I(gpio_o[19]), .T(gpio_t[19]), .O(df40_b46_L4P_i), .IO(df40_b46_L4P));
+  wire df40_b46_L4N_i; IOBUF u_io_df40_b46_L4N (.I(gpio_o[20]), .T(gpio_t[20]), .O(df40_b46_L4N_i), .IO(df40_b46_L4N));
+  wire df40_b46_L5P_i; IOBUF u_io_df40_b46_L5P (.I(gpio_o[21]), .T(gpio_t[21]), .O(df40_b46_L5P_i), .IO(df40_b46_L5P));
+  wire df40_b46_L5N_i; IOBUF u_io_df40_b46_L5N (.I(gpio_o[22]), .T(gpio_t[22]), .O(df40_b46_L5N_i), .IO(df40_b46_L5N));
+  wire df40_b46_L6P_i; IOBUF u_io_df40_b46_L6P (.I(gpio_o[23]), .T(gpio_t[23]), .O(df40_b46_L6P_i), .IO(df40_b46_L6P));
+  wire df40_b46_L6N_i; IOBUF u_io_df40_b46_L6N (.I(gpio_o[24]), .T(gpio_t[24]), .O(df40_b46_L6N_i), .IO(df40_b46_L6N));
 
   (* ASYNC_REG = "TRUE" *) reg [1:0] in_sync_meta = 2'b00;
-  always @(posedge pl_clk0) in_sync_meta <= {in_sync_meta[0], ^{adrv9009_sysref_i, tx_sync_i, tx_sync_1_i, spi_miso, ad9528_status0, ad9528_status1, adrv9009_gpint, lcd_te, imu_sdo, imu_int1, imu_int2, fan_tach, gnss_ant_short, gnss_ant_open, gnss_timepulse, gnss_timepulse2, adc_sdo, pwr_status0, pwr_status1, pwr_status2, pwr_status3, pwr_status4, pwr_status5, pwr_status6, pwr_status7, adrv9009_gpio_00_i, adrv9009_gpio_01_i, adrv9009_gpio_02_i, adrv9009_gpio_03_i, adrv9009_gpio_04_i, adrv9009_gpio_05_i, adrv9009_gpio_06_i, adrv9009_gpio_07_i, adrv9009_gpio_08_i, adrv9009_gpio_09_i, adrv9009_gpio_10_i, adrv9009_gpio_11_i, adrv9009_gpio_12_i, adrv9009_gpio_13_i, adrv9009_gpio_14_i, adrv9009_gpio_15_i, adrv9009_gpio_16_i, adrv9009_gpio_17_i, adrv9009_gpio_18_i, lcd_d0_i, lcd_d1_i, lcd_d2_i, lcd_d3_i, ad9545_m0_i, ad9545_m1_i, ad9545_m2_i, ad9545_m3_i, df40_b66_L1P_i, df40_b66_L1N_i, df40_b66_L2P_i, df40_b66_L2N_i, df40_b66_L3P_i, df40_b66_L3N_i, df40_b66_L4P_i, df40_b66_L4N_i, df40_b66_L5P_i, df40_b66_L5N_i, df40_b66_L6P_i, df40_b66_L6N_i, df40_b66_L7P_i, df40_b66_L7N_i, df40_b66_L8P_i, df40_b66_L8N_i, df40_b66_L9P_i, df40_b66_L9N_i, df40_b66_L10P_i, df40_b66_L10N_i, df40_b66_L11P_i, df40_b66_L11N_i, df40_b66_L12P_i, df40_b66_L12N_i, df40_b66_L16P_i, df40_b66_L16N_i, df40_b66_L17P_i, df40_b66_L17N_i, df40_b66_L18P_i, df40_b66_L18N_i, df40_b66_L23P_i, df40_b66_L23N_i, df40_b66_L24P_i, df40_b66_L24N_i, df40_b66_T0U_i, df40_b66_T1U_i, df40_b66_T2U_i, df40_b66_T3U_i, df40_b45_L1P_i, df40_b45_L1N_i, df40_b45_L2P_i, df40_b45_L2N_i, df40_b45_L3P_i, df40_b45_L3N_i, df40_b45_L4P_i, df40_b45_L4N_i, df40_b45_L5P_i, df40_b45_L5N_i, df40_b45_L6P_i, df40_b45_L6N_i, df40_b45_L7P_i, df40_b45_L7N_i, df40_b45_L8P_i, df40_b45_L8N_i, df40_b45_L9P_i, df40_b45_L9N_i, df40_b45_L10P_i, df40_b45_L10N_i, df40_b45_L11P_i, df40_b45_L11N_i, df40_b45_L12P_i, df40_b45_L12N_i}};
+  always @(posedge pl_clk0) in_sync_meta <= {in_sync_meta[0], ^{adrv9009_sysref_i, tx_sync_i, tx_sync_1_i, spi_miso, ad9528_status0, ad9528_status1, adrv9009_gpint, lcd_te, imu_sdo, imu_int1, imu_int2, gnss_ant_short, gnss_ant_open, gnss_timepulse, gnss_timepulse2, adc_sdo, pwr_status0, pwr_status1, pwr_status2, pwr_status3, pwr_status4, pwr_status5, pwr_status6, pwr_status7, adrv9009_gpio_00_i, adrv9009_gpio_01_i, adrv9009_gpio_02_i, adrv9009_gpio_03_i, adrv9009_gpio_04_i, adrv9009_gpio_05_i, adrv9009_gpio_06_i, adrv9009_gpio_07_i, adrv9009_gpio_08_i, adrv9009_gpio_09_i, adrv9009_gpio_10_i, adrv9009_gpio_11_i, adrv9009_gpio_12_i, adrv9009_gpio_13_i, adrv9009_gpio_14_i, adrv9009_gpio_15_i, adrv9009_gpio_16_i, adrv9009_gpio_17_i, adrv9009_gpio_18_i, lcd_d0_i, lcd_d1_i, lcd_d2_i, lcd_d3_i, ad9545_m0_i, ad9545_m1_i, ad9545_m2_i, ad9545_m3_i, df40_b66_L1P_i, df40_b66_L1N_i, df40_b66_L2P_i, df40_b66_L2N_i, df40_b66_L3P_i, df40_b66_L3N_i, df40_b66_L4P_i, df40_b66_L4N_i, df40_b66_L5P_i, df40_b66_L5N_i, df40_b66_L6P_i, df40_b66_L6N_i, df40_b66_L7P_i, df40_b66_L7N_i, df40_b66_L8P_i, df40_b66_L8N_i, df40_b66_L9P_i, df40_b66_L9N_i, df40_b66_L10P_i, df40_b66_L10N_i, df40_b66_L11P_i, df40_b66_L11N_i, df40_b66_L12P_i, df40_b66_L12N_i, df40_b66_L16P_i, df40_b66_L16N_i, df40_b66_L17P_i, df40_b66_L17N_i, df40_b45_L1P_i, df40_b45_L1N_i, df40_b45_L2P_i, df40_b45_L2N_i, df40_b45_L3P_i, df40_b45_L3N_i, df40_b45_L4P_i, df40_b45_L4N_i, df40_b45_L5P_i, df40_b45_L5N_i, df40_b45_L6P_i, df40_b45_L6N_i, df40_b45_L7P_i, df40_b45_L7N_i, df40_b45_L8P_i, df40_b45_L8N_i, df40_b45_L9P_i, df40_b45_L9N_i, df40_b45_L10P_i, df40_b45_L10N_i, df40_b45_L11P_i, df40_b45_L11N_i, df40_b45_L12P_i, df40_b45_L12N_i, df40_b46_L1P_i, df40_b46_L1N_i, df40_b46_L2P_i, df40_b46_L2N_i, df40_b46_L3P_i, df40_b46_L3N_i, df40_b46_L4P_i, df40_b46_L4N_i, df40_b46_L5P_i, df40_b46_L5N_i, df40_b46_L6P_i, df40_b46_L6N_i}};
   assign gpio_i[0] = in_sync_meta[1];
 
   wire refclk0, refclk0_div2, core_clk;

@@ -110,9 +110,6 @@ set_property -dict {PACKAGE_PIN G8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df4
 set_property -dict {PACKAGE_PIN F7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L16N] ; # IO_L16N_T2U_N7_QBC_AD3N_66 B2B J1301 expansion
 set_property -dict {PACKAGE_PIN F8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17P] ; # IO_L17P_T2U_N8_AD10P_66 B2B J1301 expansion
 set_property -dict {PACKAGE_PIN E8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports df40_b66_L17N] ; # IO_L17N_T2U_N9_AD10N_66 B2B J1301 expansion
-set_property -dict {PACKAGE_PIN AE15 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports fan_pwm] ; # IO_L1P_AD15P_44 -> N-MOSFET gate, pull-down
-set_property -dict {PACKAGE_PIN AE14 IOSTANDARD LVCMOS33} [get_ports fan_tach] ; # IO_L1N_AD15N_44 10k pull-up 3V3 + 1k series
-set_property -dict {PACKAGE_PIN AG14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports fan_en] ; # IO_L2P_AD14P_44 pull-down
 set_property -dict {PACKAGE_PIN AH14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports led_din] ; # IO_L2N_AD14N_44 -> SN74LVC1T45 3V3->5V, pull-down
 set_property -dict {PACKAGE_PIN AG13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports gnss_reset_drv] ; # IO_L3P_AD13P_44 -> N-MOSFET to F9P RESET_N, pull-down
 set_property -dict {PACKAGE_PIN AH13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports gnss_safeboot_drv] ; # IO_L3N_AD13N_44 -> N-MOSFET to F9P SAFEBOOT_N, pull-down
