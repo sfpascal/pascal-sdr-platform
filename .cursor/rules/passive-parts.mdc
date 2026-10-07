@@ -1,0 +1,14 @@
+---
+description: Pascal SDR 阻容封装与电容选型规则（2026-10-07 用户定）
+globs: docs/specs/**,hardware/**
+alwaysApply: false
+---
+
+# 阻容与电容规则
+
+- 阻容最小 **0402**；在额定值、降额、直流偏压后容量都够用时选最小封装。本板不用 0201。
+- 主电源滤波用**多颗 1210 MLCC 并联**；**不用电解电容**（铝电解、铝聚合物都不用）。
+- 核心电源可适当用钽电容，**只用库存**（`docs/specs/current_bom.xlsx` C1-0053 的 Panasonic POSCAP）；无料号的库存电容不用。
+- `TPS82085` 输出总电容 ≤ 150 µF（含球下去耦），其轨上不放 220 µF 钽。
+
+细则与分配见 `docs/specs/passive-cap-policy-2026-10-07.md`。
