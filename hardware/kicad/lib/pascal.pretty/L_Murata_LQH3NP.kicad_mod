@@ -33,4 +33,5 @@
 	(pad "1" smd rect (at -1.1 0) (size 0.8 2.7) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "116d04eb-2571-59bd-b712-a352b4a70270"))
 	(pad "2" smd rect (at 1.1 0) (size 0.8 2.7) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "4ca07682-b1f5-5f1f-969c-3d05e462901a"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/L_Murata_LQH3NP.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

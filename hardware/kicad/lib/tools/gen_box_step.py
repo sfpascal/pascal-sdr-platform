@@ -29,8 +29,28 @@ def xqfn16_sot1161():
     return boxes
 
 
+def dfe322520f():
+    # Murata DFE3225RFD spec J(E)TE243A-9104C p1: L 3.2 x W 2.5, T 2.0 max, electrodes 0.6 at both L ends.
+    L, W, T, e, t = 3.2, 2.5, 2.0, 0.6, 0.03
+    return [((-L / 2 + t, -W / 2, t), (L / 2 - t, W / 2, T), BODY),
+            ((-L / 2, -W / 2, 0), (-L / 2 + e, W / 2, t), METAL),
+            ((L / 2 - e, -W / 2, 0), (L / 2, W / 2, t), METAL),
+            ((-L / 2, -W / 2, 0), (-L / 2 + t, W / 2, T), METAL),
+            ((L / 2 - t, -W / 2, 0), (L / 2, W / 2, T), METAL)]
+
+
+def lqh3np():
+    # Murata O05E catalogue p74 LQH3NPN_ME: 3.0 x 3.0, T 1.4, bottom electrodes 0.8 at both ends.
+    L, W, T, e, t = 3.0, 3.0, 1.4, 0.8, 0.03
+    return [((-L / 2, -W / 2, t), (L / 2, W / 2, T), BODY),
+            ((-L / 2, -1.35, 0), (-L / 2 + e, 1.35, t), METAL),
+            ((L / 2 - e, -1.35, 0), (L / 2, 1.35, t), METAL)]
+
+
 MODELS = {
     "Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm": xqfn16_sot1161,
+    "L_Murata_DFE322520F": dfe322520f,
+    "L_Murata_LQH3NP": lqh3np,
 }
 
 

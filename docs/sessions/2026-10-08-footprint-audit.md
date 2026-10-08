@@ -40,6 +40,12 @@
 
 - ~~Molex `105314-1204` 图纸仍未下载到~~（已闭合，见上）。
 - Molex `53261-0471` pin 1 方向待 3D 模型或实物核对。
-- XGL4020 / DFE322520F / LQH3NP 缺 3D 模型。
+- ~~XGL4020 / DFE322520F / LQH3NP 缺 3D 模型~~（已补，见下）。
+
+## 补充（3 颗电感 3D 模型）
+
+- XGL4020：coilcraft.com 机械模型页取得官方 `XGL4020.STEP`（Y 轴朝上），放本地 `pascal.3dshapes/Coilcraft_XGL4020.step` 并加入 `.gitignore`（原厂模型不再分发，README 写明下载步骤）。封装 rotate −90 / z +0.1；临时板 `kicad-cli pcb render` 核对：本体在板上、端子贴板、顶面起始端竖条与 pad 1 / 丝印极性线同侧。第一次用 +90 渲染发现模型倒扣，已改。
+- DFE322520F / LQH3NP：Murata 产品详情站 pim.murata.com 对本机一律 404，官方 STEP 拿不到；`easyeda2kicad` 拉到的 LCSC 模型是他家通用件（CMI3225 1.3 mm 高、LVS303015），外形不符，弃用。改在 `gen_box_step.py` 增加两个长方体模型（按手册外形，含端电极），入库。
+- 锁料 `model_3d_status` 三行 → `verified`，notes 记来源。
 - ZED-F9P -15B 手册未入库。
 - 仓库根目录未跟踪的 `.agents/` 是 `.cursor/skills` 的镜像副本，来源不明，未提交。

@@ -1146,21 +1146,27 @@ def footprints():
         if polarity:
             x = -body[0] / 2 - 0.3
             f.line("F.SilkS", x, -h / 2, x, h / 2, 0.12)
-        if model:
+        if isinstance(model, tuple):
+            f.model = model
+        elif model:
             f.model = (STOCK3D + model, (0, 0, 0), (0, 0, 0))
         f.emit()
 
+    # XGL4020.STEP is Y-up with terminal bottoms at y = -0.1; coilcraft.com licence: not redistributed
     two_pad("L_Coilcraft_XGL4020",
             "Coilcraft XGL4020 molded power inductor 4.0x4.0x2.1 mm (Doc 1529 p3 recommended land 0.98x3.4, "
             "2.37 centre-to-centre). Pad 1 = start (short) lead under the body stripe: connect the high dv/dt node",
-            "inductor Coilcraft XGL4020", (4.0, 4.0), 0.98, 3.4, 1.185, polarity=True)
+            "inductor Coilcraft XGL4020", (4.0, 4.0), 0.98, 3.4, 1.185, polarity=True,
+            model=("Coilcraft_XGL4020.step", (0, 0, 0.1), (-90, 0, 0)))
     two_pad("L_Murata_DFE322520F",
             "Murata DFE322520F metal power inductor 3.2x2.5x2.0 mm (DFE3225RFD spec p4 land 0.95x2.8, gap 1.8, "
             "outer 3.7; p8 no copper or vias under the coil between the electrodes)",
-            "inductor Murata DFE322520F 1210 3225", (3.2, 2.5), 0.95, 2.8, 1.375, keepout=(0.9, 1.25))
+            "inductor Murata DFE322520F 1210 3225", (3.2, 2.5), 0.95, 2.8, 1.375, keepout=(0.9, 1.25),
+            model=("L_Murata_DFE322520F.step", (0, 0, 0), (0, 0, 0)))
     two_pad("L_Murata_LQH3NP",
             "Murata LQH3NP_JR/GR/ME wire-wound inductor 3.0x3.0x1.5 mm (O05E catalogue p139 land a 1.4 / b 3.0 / c 2.7)",
-            "inductor Murata LQH3NP 1212", (3.0, 3.0), 0.8, 2.7, 1.1)
+            "inductor Murata LQH3NP 1212", (3.0, 3.0), 0.8, 2.7, 1.1,
+            model=("L_Murata_LQH3NP.step", (0, 0, 0), (0, 0, 0)))
     two_pad("L_Murata_BLM31KN_1206",
             "Murata BLM31KN 1206 ferrite bead (BLM31KN121SN1L spec p6 12.1: a 2.0 / b 4.3 / c 1.8). "
             "6 A needs land and trace width d >= 3.3 mm at 35 um copper (same table)",
