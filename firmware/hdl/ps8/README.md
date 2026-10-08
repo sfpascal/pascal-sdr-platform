@@ -23,7 +23,7 @@ D:\AMDDesignTools\2025.2\Vivado\bin\vivado.bat -mode batch -nojournal -source ps
 - PS_REF_CLK 33.333 MHz；bank 500–503 全部 LVCMOS18。
 - QSPI 双并行 x4（MIO0–12，FBCLK MIO6）；I2C0 14/15；UART0 18/19；UART1 20/21（GNSS）。
 - SD1 MIO39–51，槽型 **SD 3.0**，8Bit 模式（只接 4 根 DAT；MIO39 = `sdio1_sel`，MIO40–42 方向脚悬空）。**不用 "SD 3.0 AutoDir"**：Vivado 2025.2 下该槽型会把 MIO39 变成 GPIO，ROM 在 SD1-LS 启动时就没有硬件 sel 可用。
-- USB0 ULPI MIO52–63，复位 MIO38；USB3.0 = GTR Lane2，Ref Clk2 100 MHz。
+- USB0 ULPI MIO52–63，复位 MIO38；USB3.0 = GTR Lane2，Ref Clk0 100 MHz（10-08 与 PCIe 共用 DIF0，DIF1 让给 M.2 卡侧 REFCLK）。
 - PCIe Gen2 x2 Root Port（GTR Lane0/1，Ref Clk0 100 MHz），PERST# MIO31。
 - GEM3 走 EMIO（RGMII 在 PL bank 66）。
 - LPDDR4 32 bit，`MT53D512M32D2DS-053`（2 × 8 Gb x16 die，单 rank，row 16 / bank 3 / col 10），速度档 LPDDR4_2133，2 GB。

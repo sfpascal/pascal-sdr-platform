@@ -444,6 +444,9 @@ SIMPLE = [
     ("REF3425.csv", "REF3425IDBVR", "Package_TO_SOT_SMD:SOT-23-6",
      "REF3425/ref34xx.pdf", "TI 2.5V series voltage reference, 0.05%, 6ppm/C, force/sense outputs, CL 0.1-10uF, SOT-23-6 DBV. "
      "Table 5-1 p4", None),
+    ("SN74AXC4T774.csv", "SN74AXC4T774RSVR", "Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm",
+     "SN74AXC4T774/sn74axc4t774.pdf", "TI 4-bit dual-supply translator, per-bit DIR (H = A to B), OE active low, "
+     "Ioff, 0.65-3.6 V, UQFN-16 RSV. Table 4-1 p3", None),
     ("NXS0506GU.csv", "NXS0506GU", "pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm",
      "NXS0506/NXS0506-2933463.pdf", "Nexperia SD 3.0 auto-direction level translator with EMI filter and ESD, XQFN16 SOT1161-1. "
      "VCCA 1.1-1.95V host, VCCB 1.7-3.6V card. Rev 4.1 Table 3 p5; CLKFB may float", None),

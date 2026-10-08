@@ -9,10 +9,12 @@
 **资料总体支持开画，但有 3 处电气缺陷必须先改文档再画对应页**（都在时钟 / 9009 控制链上，改法明确、不需要换主料），另有 5 处定义缺口可以边画边补。
 
 > **10-08 第二轮更新**：D2、D3 已闭合（D3 用户选差分 + 巴伦，`ADT1-1+`），§3.1 `ADS7953` 基准锁 `REF3425IDBVR`、通道表重排。现在只剩 **D1** 挡 09 页；04 页可开画。下表已按此更新。
+>
+> **10-08 第三轮（全芯片接口审计）**：D1 闭合（`SN74AXC4T774RSVR` ×2 + `74LVC1G125GW,125`，`small-parts-lock` §4.1）。逐信号复查全部芯片 I/O 后另发现 3 项整机上不了电的缺陷和 14 项接法缺陷，改法与默认处理见 [`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md)，已回写源文档。其中 **`STM6601` 订货码待用户定型号**（P1），01 页该位号先空料号。
 
 | 页 | 判定 | 卡点 |
 |---|---|---|
-| 01 电源入口 / PD / MCU | **可画** | — |
+| 01 电源入口 / PD / MCU | **可画，`STM6601` 料号待定** | `io-interface-audit` P1；PGTH、PG 线与、`MCU_INT` 已改（P2 / P3 / §3） |
 | 02 数字电源 | **可画** | ~~`ADS7953` 外部基准未选；通道表过时~~ 10-08 闭合（§3.1） |
 | 03 射频 / 时钟电源 | **可画** | 反馈电阻现算（§3.5） |
 | 04 时钟 | **可画**（10-08 第二轮） | ~~D2、D3~~ 已闭合；`AD9528` 输出分配表边画边定（§3.2） |
@@ -20,7 +22,7 @@
 | 06 PS MIO | **可画** | I2C0 挂载表漏 MCU（§3.4，文字修正） |
 | 07 LPDDR4 | **可画** | — |
 | 08 GTH / GTR | **可画** | 按逐球表收发各 4 lane（§3.3） |
-| 09 ADRV9009 数字 | **先改再画** | 缺陷 D1（`AD9528` SPI / 控制电平） |
+| 09 ADRV9009 数字 | **可画**（10-08 第三轮） | ~~D1~~ 已闭合；`RF_EN` 前三态 / CS 上拉轨按 `io-interface-audit` §3 #12 |
 | 10 ADRV9009 射频 | **可画** | π 匹配按 DNP 占位；天线频段仍待用户（不影响原理图） |
 | 11 GNSS | **可画** | PPS 进 `AD9545` 一路按 D2 分压（已写入锁料） |
 | 12 HMI | **可画，QSPI 待厂家** | 屏 QSPI 数据线脚位无资料（§3.6），先按 4 线 SPI 接 + 0 Ω 预留 |
@@ -35,7 +37,8 @@
 - 逐球表：`spi_clk` / `spi_mosi` / `spi_miso` 为 9009 与 `AD9528` **共享**，`spi_csn_ad9528`、`ad9528_reset_b`、`ad9528_sysref_req`、`ad9528_status0/1` 全部 LVCMOS18 直连 bank 65。
 - 后果：3 V 输出进 HP bank（输入上限 VCCO + 0.55 V ≈ 2.35 V）**超额定**，并经共享 MISO 顶到 9009 的 1.8 V SDO；1.8 V 驱动 SCLK 对 1.76 V 门限几乎没有余量。
 - ADI 样板做法（`adrv9009-w-pcbz-sample-circuit-analysis` §8）：`ADG3304` 1.8 ↔ 3.3 V 电平转换 + `NC7WV125` 三态缓冲合并 `SPI_DOUT_DUT` / `SPI_DOUT_9528`。
-- **改法**：在 `AD9528` 侧加 8 位电平转换。FPGA → 9528：SCLK、MOSI、CS、RESET_B、SYSREF_REQ（5 根）；9528 → FPGA：SDO、STATUS0、STATUS1（3 根）。SDO 两种处理任选：(a) 给 `AD9528` 单独一根 MISO（bank 65 尚空 7 根），(b) 转换器 OE 跟 CS，保证不选中时高阻。候选（待 `$qualify-pcba-sourcing` 锁）：TI `SN74AXC4T774` ×2（逐位方向 + OE，0.65–3.6 V）。STATUS0/SP0、STATUS1/SP1 的上电 strap 电阻放 3.3 V 侧。
+- **✅ 10-08 第三轮闭合**：`SN74AXC4T774RSVR` ×2（VCCA 1.8V_DIG / VCCB 3P3V_CLK1，逐位 DIR，OE̅ 接地）+ `74LVC1G125GW,125`（OE̅ = `spi_csn_ad9528`，SDO 不选中时高阻）合并到共享 `spi_miso`；SP0 / SP1 在 3.3 V 侧 10 kΩ 下拉（SPI 模式）。详见 `small-parts-lock` §4.1。
+- **改法（原文）**：在 `AD9528` 侧加 8 位电平转换。FPGA → 9528：SCLK、MOSI、CS、RESET_B、SYSREF_REQ（5 根）；9528 → FPGA：SDO、STATUS0、STATUS1（3 根）。SDO 两种处理任选：(a) 给 `AD9528` 单独一根 MISO（bank 65 尚空 7 根），(b) 转换器 OE 跟 CS，保证不选中时高阻。候选（待 `$qualify-pcba-sourcing` 锁）：TI `SN74AXC4T774` ×2（逐位方向 + OE，0.65–3.6 V）。STATUS0/SP0、STATUS1/SP1 的上电 strap 电阻放 3.3 V 侧。
 
 ### D2 GNSS PPS 3.3 V 直进 `AD9545` 参考输入
 
@@ -109,7 +112,7 @@
 - **监管 MCU**：DS12232 本次入库（Rev 5，`docs/datasheet/STM32G071/`），WLCSP-25 的 25 个球与 KiCad `STM32G071EBYx` 逐一一致。替代引脚排列只涉及 28 / 32 脚封装。
 - **备选 MCU 的 1.7 V 问题**只针对 F411，不影响 G071。
 - **OCXO → XOA 衰减**：0.34–1.16 V，满足 Table 5 瞬时 ≤ 1.2 V。
-- **电源时序**：`power-sequence` 的 EN / PG 链完整；`VCC_PSBATT` 规格书 §4.13 已定。
+- **电源时序**：`power-sequence` 的 EN / PG 链完整（**10-08 第三轮推翻**：ENSW3 线与死锁、eFuse PGTH 未接，已改，见 `io-interface-audit` P2 / P3）；`VCC_PSBATT` 规格书 §4.13 已定。
 - **ADS7953 ch15**：`ILM` 直接进 ch15，取消分流放大器；`ADS7953` 在 HD 44（VBD 3.3 V），电平匹配。
 - **其他接口**：屏 `SWIRE` 门限（CTRL VH 1.2 V）、F9P 接口、TF 电平转换、Type-C / PD strap、风扇 4 线均已闭合；B2B 分组表与 GTR3 引出已闭合。
 
@@ -128,7 +131,7 @@
 | Gate | 状态 |
 |---|---|
 | BOM × 符号 × 手册覆盖 | PASS（手册缺口见 §5，均非阻塞） |
-| 跨电压域接口逐项核对 | ~~FAIL → 3 项待改~~ **FAIL → 1 项待改**（D1；D2、D3 于 10-08 第二轮闭合） |
+| 跨电压域接口逐项核对 | ~~FAIL → 3 项待改~~ ~~FAIL → 1 项待改~~ **PASS（改法已定）**：D1–D3 闭合；全芯片复查的 17 项缺陷已回写，余 `STM6601` 选型（`io-interface-audit` P1） |
 | 引脚级定义（MIO / PL 逐球 / B2B / MCU / FPC / TC2050） | PASS，例外 §3.2、§3.6 |
 | 无源参数（分压、去耦、端接） | PARTIAL（§3.5，画图时补；§3.1 已闭合） |
-| 原理图开画 | **01–08、10–14 页可开画；09 页待 D1（`AD9528` 侧电平转换锁料）** |
+| 原理图开画 | **01–14 页可开画**；01 页 `STM6601` 位号先空料号，待用户定 `CM2D` / `CA2B` |

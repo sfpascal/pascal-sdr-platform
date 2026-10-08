@@ -1,5 +1,7 @@
 # TF 卡电平转换器评估 + 扩展板千兆网口的 MIO 路径（2026-10-06）
 
+> **10-08 接口审计更正（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) §3 #8）**：TF 卡 VDD（`TPS22918` VIN）与 `TPS2116` VIN2 **改接 3.3V_DIG**。原接 `3V3_SSD`，它要等 FSBL 经 MIO27 打开，BootROM 阶段卡无电，SD 启动与 SD1-LS 救砖全部失效。MIO43（`sdio1_bus_pow`）下拉改 **10 kΩ 上拉到 1.8V_DIG**（默认卡有电）。SW4 负载约 1.06 A / 2 A。
+
 状态：**已锁（2026-10-06 用户确认）**：转换器 **`NXS0506GU`**；扩展板网口走 **G2（EMIO + PL GMII-to-RGMII → HP bank 1.8 V → B2B）**，GEM 不再占 MIO。
 
 前提：开发板**必装 TF 卡**；扩展板（DF40 B2B）后续**可能加千兆网口**。MIO 三个 bank 统一 1.8 V，bank 503 = 1.8 V（[`boot-mode-bank503-2026-10-06.md`](boot-mode-bank503-2026-10-06.md)）。

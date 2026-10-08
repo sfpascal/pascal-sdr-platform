@@ -1,5 +1,11 @@
 # 监管 MCU 选型与接法（2026-10-08）
 
+> **10-08 接口审计更正（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) §3 #2、§4）**：
+> - `MCU_INT`（PA8 → MIO26）**改开漏、低有效**：10 kΩ 上拉到 **1.8V_DIG**，取消 4.7 kΩ 下拉。原推挽方案在 PS 断电时由常电 1V8_AON 推高 MIO26，违反 DS925 V<sub>IN</sub> ≤ VCCO + 0.55 V。PMU 唤醒极性改低有效。
+> - `VIN_SENSE`：**2.00 MΩ / 200 kΩ + 100 nF**（16.4 V → 1.49 V，常耗 7 µA）。
+> - PS I2C0 上拉在 1.8V_DIG；`PS_PG` 低时 MCU 固件关闭 I2C1 从机，不把总线低电平当故障。
+> - 风扇 TACH 若风扇内部有 5 V 上拉，经 PA15（FT）不损坏 MCU 但会向 1V8_AON 灌电流——首板测量，必要时串 10 kΩ。
+
 > **状态：用户 10-08 确认增加 MCU 作为监管者，并确认型号锁定为 `STM32G071EBY6TR`（不用库存 F411 打样）；LDO `TPS70918DBVR` 随之采用（10-08 查：JLC C779346 357 片，10+ 约 1.04 美元）。10-08 完成引脚核验，§3 改了 3 处（`PWR_KEY` / `MCU_LED` 互换、`PS_POR_B` 改为驱动监控器 MR、`PS_PG` 改为 1.8V_DIG 检测），`PS_POR_B` 监控器锁 `TPS3808G01DBVR`（§5）。** 要求是尽可能小，优先 WLCSP。定位与边界见 [`external-mcu-eval-2026-10-08.md`](external-mcu-eval-2026-10-08.md) §5a：硬件 EN / PG 链保留，MCU 不驱动各路电源 EN。
 
 ## 1. 选型结论

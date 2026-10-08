@@ -27,7 +27,7 @@
 | `MPM3860` | PG | 开漏，**绝对最大 4 V**（"All other pins −0.3 to +4 V"）；漏电 ≤ 10 µA | 手册 p3 / p5 |
 | `MPM3860` | EN | 阈值 1.23 V，绝对最大 = VIN | 手册 |
 
-**统一做法**：从 5V_DIG 分压出 **`PG_PU` ≈ 3.0 V**（10.0 kΩ / 15.0 kΩ），所有 PG 网络经 47 kΩ 上拉到 `PG_PU`。这样：
+**统一做法**：从 5V_DIG 分压出 **`PG_PU` ≈ 3.0 V**（~~10.0 kΩ / 15.0 kΩ~~ **10-08 改 2.00 kΩ / 3.01 kΩ**，源阻 1.2 kΩ，多路 PG 漏电不再压低高电平），所有 PG 网络经 47 kΩ 上拉到 `PG_PU`。这样：
 - 5V_DIG 未起时 `PG_PU` = 0，PG 线与节点不会因"下游芯片没电、PG 高阻"而误判为好；
 - 高电平 3.0 V，低于 `MPM3860` PG 的 4 V 与 `TPS65400` ENSW 的 VDDD（3.3 V）上限；
 - PG 网络直接接 `TPS65400` ENSWx 时，内部 2 µA 上拉与外部 47 kΩ 并存，无冲突。
@@ -39,7 +39,7 @@ VIN(PD 9–15 V)
  └─ TPS70933 → 3.3V_ALWAYS ─ STM6601（按键 / PSHOLD）
     │                       ─ TPS70918 → 1V8_AON → 监管 MCU（读 PD 合约，功率不足时拉 EN_SYS_N）
       └─ STM6601 EN ─(线与 UVLO 分压 + EN_SYS_N)→ TPS259474L EN → SYS
-           └─ TPS259474L PG → SYS_PG（上拉 3.3V_ALWAYS）
+           └─ TPS259474L PG（PGTH ← SYS 523 k / 100 k，7.48 V）→ SYS_PG（100 kΩ 上拉 3.3V_ALWAYS）
                 ├─ TPS65400 CE ; ENSW1 悬空(内部上拉) ──→ ① 5V_DIG
                 └─ RC 10 ms → TPS62913 #2 EN ──→ ⑨ 3V6_PRE
 ① 5V_DIG ─ 分压 PG_PU 3.0 V
@@ -49,18 +49,23 @@ VIN(PD 9–15 V)
    PG_MPM ─→ #7 ③ VCCINT_IO+BRAM ; #1 ③ VCCINT_VCU ; #2 ③ MGTAVCC
 ③ PG#5 ──→ #4 ④ VCC_PS_MGTRAVCC
    PG#2 ──→ #3 ④ MGTAVTT
-④ PG#6 ∧ PG#7 ∧ PG#4（线与）→ TPS65400 ENSW3 ──→ ⑤ 1.8V_DIG
+④ PG#7 ∧ PG#4（线与）→ TPS65400 ENSW3 ──→ ⑤ 1.8V_DIG   （PG#6 单独一根网络，只接 #5 EN）
 ⑤ 1.8V_DIG 分压 → ENSW2 ──→ ⑥ 1.1V（LPDDR4 VDD2 + VCCO_PSDDR）
                  → ENSW4 ──→ ⑥ 3.3V_DIG
 ⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（bank 44/45）
-SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（M.2 + microSD）
+SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（仅 M.2；microSD 10-08 改由 3.3V_DIG 供）
 ⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
-             ─→ NCV59748 3P3V_VCXO EN
 OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59748 3P3V_OCXO EN（FSBL 判档后才预热）
    2V1_PRE PG ─→ NCV59748 1.8V_AD9545 EN
 RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
-⑩ 1P3_RF PG ─→ NCV59748 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 1.8V_TX / 1.8V_BB+IF EN
+⑩ 1P3_RF PG ─→ NCV59748 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF EN
 ```
+
+> **10-08 接口审计更正**（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) P2 / P3 / §3 #8 / §4）：
+> - 原 ENSW3 = PG#6 ∧ PG#7 ∧ PG#4 与“PG#6 → #5 EN”共节点，#5 要等 PG#4、#4 又要等 PG#5 → **死锁**。改为 ENSW3 = PG#7 ∧ PG#4；PG#4 有效已蕴含 #6、#5 均好。
+> - `TPS259474L` 第 4 脚是 PGTH（不是 FLT），不接分压 PG 永不释放；加 SYS → 523 kΩ / 100 kΩ。
+> - microSD 卡电与 `TPS2116` VIN2 原挂 `3V3_SSD`，BootROM 阶段无电，SD 启动失效 → 改 3.3V_DIG。
+> - 3P3V_VCXO 原跟 3V6 PG 先上电，`RF_EN` 前一直经 VCXO_IN 倒灌未上电的 `AD9528` → 改跟 1P3_RF PG。
 
 ### 3.1 各级说明
 
@@ -72,11 +77,11 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ③ | INT_IO+BRAM（#7）、VCU（#1）、MGTAVCC（#2） | PG_MPM（`PG_PU` 上拉，≤ 4 V） | VCCINT 先 |
 | ④ | PS_MGTRAVCC（#4） | PG#5 | PSINTFP 先 |
 | ④ | MGTAVTT（#3） | PG#2 | MGTAVCC 先 |
-| ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | PG#6 ∧ PG#7 ∧ PG#4 线与直接接 ENSW3 | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
+| ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | **PG#7 ∧ PG#4** 线与直接接 ENSW3（10-08 去掉 PG#6，消除死锁） | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
 | ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；之后 M.2 `PERST#` 保持 ≥ 100 ms 再释放 |
-| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN、3P3V_VCXO EN | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN |
+| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN（3P3V_VCXO 10-08 移到 ⑩） | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN |
 | ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59748` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V）；4.7 kΩ 下拉 | 3V6_PRE 在 SYS_PG 后约 10 ms 即有，远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
 | ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
 
@@ -107,7 +112,8 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 
 | 项 | 状态 |
 |---|---|
-| EN / PG 链与 DS925 / LPDDR4 / ADRV9009 顺序一致 | **PASS** |
+| EN / PG 链与 DS925 / LPDDR4 / ADRV9009 顺序一致 | **PASS**（10-08 修正 ENSW3 死锁、eFuse PGTH 后） |
+| `STM6601` 订货码 | **BLOCKED**：`AQ2B` 开机门限 3.30 V ≥ 3.3V_ALWAYS，待定 `CM2D` / `CA2B`（`io-interface-audit` P1） |
 | 引脚电压上限（ENSW、CE、MPM3860 PG） | **PASS**（统一 `PG_PU` 3.0 V） |
 | 分压阻值 | 已给出；画原理图时按 E96 复核 |
 | `PS_POR_B` 监控器 | **LOCKED（10-08）**：`TPS3808G01DBVR`，C19653 |

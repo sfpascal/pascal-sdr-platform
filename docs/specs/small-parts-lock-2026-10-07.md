@@ -11,7 +11,7 @@
 | 11 | ZED-F9P 3.0 V LDO | TI **`LP5907MFX-3.0/NOPB`** | C475492 / 28 856 | 1 |
 | 12 | RTC 3.0 V LDO | TI **`TPS70930QDBVRQ1`**（与已锁 `TPS70933` 同族同封装） | C2864240 / 2 501 | 1 |
 | 12 | RTC I²C 1.8 ↔ 3.0 V | TI **`PCA9306DCUR`** | C33196 / 11 915 | 1 |
-| 11 / 12 | F9P UART ×2 向、`SK6805` 数据 3.3 → 5 V | TI **`SN74LVC1T45DBVR`** | C7843 / 377 744 | **3** |
+| 11 / 12 / 13 | F9P UART ×2 向、`SK6805` 数据 3.3 → 5 V、M.2 `PERST#` 1.8 → 3.3 V（10-08 加） | TI **`SN74LVC1T45DBVR`** | C7843 / 377 744 | **4** |
 | 11 | TIMEPULSE / TIMEPULSE2 缓冲（Ioff） | TI **`SN74LVC2G17DCKR`** | C50714 / 38 073 | 1 |
 | 11 / 12 | 1.8 V 驱动的开漏 N-MOS（F9P `RESET_N` / `SAFEBOOT_N`、风扇 PWM、`SGM3833` Q2） | Vishay **`Si2302CDS-T1-GE3`**，VGS(th) **0.40–0.85 V** | C10488 / 84 963 | **4** |
 | 12 | `SGM3833` Q1（P-MOS 开关） | Vishay **`SI2301CDS-T1-GE3`** | C10487 / 185 302（基础库） | 1 |
@@ -26,6 +26,8 @@
 | 11 | GNSS 射频口 ESD | Nexperia **`PESD5V0F1BL,315`**（0.4 pF，VRWM 5.5 V） | C45961 / 51 094 | 1 |
 | 04 | 铷钟输入钳位（差分两腿各 1） | Nexperia **`BAT54S,215`** | C47546 / 278 191 | **2**（10-08 由 1 改 2） |
 | 04 | 铷钟输入 1:1 巴伦（10-08） | Mini-Circuits **`ADT1-1+`**（50 Ω，0.15–400 MHz，CD542）；同封装备选 `ADT1-1WT+`（C6835853 / 1 114，75 Ω） | C2683432 / 129 | 1 |
+| 04 | `AD9528` SPI / 控制 1.8 ↔ 3.3 V 转换（10-08，D1） | TI **`SN74AXC4T774RSVR`** | C1849454 / 3 526 | 2 |
+| 04 | `AD9528` SDO 合并共享 MISO 的三态缓冲（10-08，D1） | Nexperia **`74LVC1G125GW,125`** | C12519 / 43 930 | 1 |
 | 02 | `ADS7953` 外部 2.5 V 基准（10-08） | TI **`REF3425IDBVR`**（±0.05 %，6 ppm/°C，SOT-23-6） | C187836 / 25 608 | 1 |
 | 01 / 11 | UVLO 线与、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 2 |
 
@@ -61,7 +63,7 @@
 ### 2.2 ZED-F9P 3.0 V — `LP5907MFX-3.0/NOPB`
 
 - 手册 p5（SOT-23）：250 mA 时压差 ≤ 250 mV，100 mA 时 50 mV typ；6.5 µVrms 级低噪。
-- 输入 **3.3V_DIG**（`TPS65400` SW4，±1 %）。负载：F9P 本体 + 天线偏置（经 F9P `VCC_RF` 输出，见 §6.2）≈ 0.18 A，压差 ≤ 180 mV，余量约 80 mV；即便进压差，F9P VCC 下限 2.7 V 仍满足。
+- 输入 **3.3V_DIG**（`TPS65400` SW4，±1 %）。负载：原估 ≈ 0.18 A 含天线偏置；10-08 偏置改由 3.3V_DIG 直供（§6.2）后只剩 F9P 本体，压差 ≤ 180 mV，余量约 80 mV；即便进压差，F9P VCC 下限 2.7 V 仍满足。
 - 不加磁珠（u-blox 要求低阻供电，已定）。EN 接 IN。
 
 ### 2.3 RTC 3.0 V — `TPS70930QDBVRQ1`
@@ -117,11 +119,34 @@
 |---|---|---|
 | MIO UART TX → F9P `RXD` | `SN74LVC1T45DBVR` #1 | VCCA = 1.8V_DIG，VCCB = F9P 3.0 V，DIR = 高（A→B） |
 | F9P `TXD` → MIO UART RX | `SN74LVC1T45DBVR` #2 | VCCA = F9P 3.0 V，VCCB = 1.8V_DIG，DIR = 高 |
-| `SK6805` DIN | `SN74LVC1T45DBVR` #3 | VCCA = 3.3 V（HD 44），VCCB = 5V_DIG，DIR = 高；B 侧 33 Ω 串阻 |
+| `SK6805` DIN | `SN74LVC1T45DBVR` #3 | VCCA = 3.3 V（HD 44），VCCB = 5V_DIG，DIR = 高；B 侧 33 Ω 串阻；**10-08 加** DIN 100 kΩ 下拉（3.3 V 未起时 B 侧高阻，不悬空） |
+| M.2 `PERST#` | `SN74LVC1T45DBVR` #4（10-08 加） | VCCA = 1.8V_DIG（MIO31），VCCB = `3V3_SSD`，DIR = 高；B 侧 10 kΩ 下拉 = 复位态（[`io-interface-audit`](io-interface-audit-2026-10-08.md) §3 #10） |
 | TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P。**10-08 改**：进 `AD9545` 的支路加 1.00 kΩ 串联 + 820 Ω 到地（≈ 1.49 V），接 **REFB（脚 38）**，寄存器设单端 1.8 V CMOS；REFBB（脚 39）悬空（手册 Table 脚功能：单端时不用的互补脚无需连接）。REF 脚绝对最大 2.3 V（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D2） |
 | F9P `RESET_N` / `SAFEBOOT_N` | `Si2302CDS` ×2 | 栅极 MIO（1.8 V）+ 100 kΩ 下拉；漏极直接接模组脚（内部上拉） |
 | 风扇 PWM | `Si2302CDS` ×1 | 见连接器文档 §3 |
 | `SGM3833` Q2 / Q1 | `Si2302CDS` / `SI2301CDS` | 按 QT18 p10：OL_EN（1.8 V）→ 10 kΩ → Q2 栅；Q1 G–S 100 kΩ |
+
+### 4.1 `AD9528` SPI / 控制电平转换（2026-10-08 锁，闭合缺陷 D1）
+
+`AD9528` 由 `3P3V_CLK1` 供电，SPI / 控制脚 V<sub>IH</sub> 1.76 V（SCLK / SDIO）、输出高 3.11 V，不能直连 HP bank 65（`1.8V_DIG`）。两颗 TI **`SN74AXC4T774RSVR`**（C1849454，UQFN-16 1.8 × 2.6 mm，逐位 DIR，OE 低有效，Ioff，SCES898C）+ 一颗 Nexperia **`74LVC1G125GW,125`**（C12519，SOT-353，三态缓冲，Ioff）。两颗转换器 **VCCA = `1.8V_DIG`、VCCB = `3P3V_CLK1`**；DIR / OE 以 VCCA 为参考（DIR 高 = A → B）。
+
+| 位号 | 通道 | A 侧（1.8 V，bank 65） | B 侧（3.3 V，`AD9528`） | DIR |
+|---|---|---|---|---|
+| U0410 | 1 | `spi_clk`（与 9009 共享） | SCLK | 高（接 VCCA） |
+| U0410 | 2 | `spi_mosi`（共享） | SDIO（4 线模式只作输入） | 高 |
+| U0410 | 3 | `spi_csn_ad9528` | CS | 高 |
+| U0410 | 4 | `ad9528_reset_b` | RESET | 高 |
+| U0411 | 1 | → U0412 A | SDO | 低（接 GND） |
+| U0411 | 2 | `ad9528_status0` | STATUS0/SP0 | 低 |
+| U0411 | 3 | `ad9528_status1` | STATUS1/SP1 | 低 |
+| U0411 | 4 | `ad9528_sysref_req` | SYSREF_REQ | 高 |
+
+- **SDO 合并**：U0411 的 A1 一直在驱动，不能直接挂共享 `spi_miso`。U0412 `74LVC1G125`（VCC = `1.8V_DIG`）A ← U0411 A1，Y → `spi_miso`，**OE̅ 接 `spi_csn_ad9528`**：只有选中 `AD9528` 时才驱动。9009 SPI_DO 在 CS 高时高阻（UG-1295 p30），`AD9528` SDO 同样（手册 p36），与 ADI 样板 `NC7WV125` 合并读回同构。`spi_miso` 加 10 kΩ 下拉（UG-1295 建议，两片都未选时电平确定）；U0411 B1 加 100 kΩ 下拉（转换器输入不得悬空，手册 Function Table 注 2）。
+- **OE̅**：两颗转换器 OE̅ 直接接 GND。上电期间：`1.8V_DIG` 先于 `3P3V_CLK1`，任一侧 V<sub>CC</sub> = 0 时 I/O 高阻（Ioff），不倒灌；FPGA 未配置时 bank 65 脚由下列 A 侧电阻定态。
+- **上下拉**（沿用逐球表注释，落到 A 侧，对 1.8V_DIG / GND）：`spi_csn_ad9528` 10 kΩ 上拉；`ad9528_reset_b` 10 kΩ 下拉（PL 起来前保持复位）；`ad9528_sysref_req` 10 kΩ 下拉。B 侧 CS 另加 100 kΩ 上拉到 `3P3V_CLK1`、RESET 100 kΩ 下拉，覆盖 `1.8V_DIG` 掉电而 `3P3V_CLK1` 仍在的窗口。
+- **SP0 / SP1 strap**：两脚都为低 = SPI 模式（手册 Table 24），芯片内部各 30 kΩ 下拉。U0411 这两路 DIR = 低，B 口是输入（漏电 ≤ 8 µA），不干扰 strap；B 侧另加 **10 kΩ 下拉**确保 SPI 模式。A 侧不加电阻。
+- **时序**：AXC 1.8 ↔ 3.3 V 传播延时为个位 ns，SDO 读回路径（SCLK A→B + `AD9528` 输出 + SDO B→A + 缓冲）约 15–20 ns，`AD9528` 读操作 SPI 时钟限 **≤ 20 MHz**（写可到手册 50 MHz 上限）。
+- 符号：转换器自建 `pascal:SN74AXC4T774RSVR`（Table 4-1 RSV 列），封装官方 `Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm`（Texas_RSV0016A）；缓冲用官方 `74xGxx:74LVC1G125`（脚 1 OE̅ / 2 A / 3 GND / 4 Y / 5 VCC 与 Nexperia Table 3 一致），封装 `Package_TO_SOT_SMD:SOT-353_SC-70-5`。手册：`docs/datasheet/SN74AXC4T774/`、`docs/datasheet/74LVC1G125/`。
 
 `SN74LVC1T45` 任一侧 V<sub>CC</sub> = 0 时输出全高阻，F9P 备份模式下 UART 脚满足"浮空或高阻"。`BSS138` 不再使用：1.8 V 栅驱时 VGS(th) max 1.5 V 不够，全板统一 `Si2302CDS`。
 
@@ -160,19 +185,19 @@
 
 ### 6.2 GNSS 天线馈电
 
-u-blox 标准做法：F9P **`VCC_RF`**（pin 7，= VCC 3.0 V，手册 abs max 300 mA）→ **`TPS2552DBVR-1`** → 偏置电感 → RF_IN。
+**10-08 改**（[`io-interface-audit`](io-interface-audit-2026-10-08.md) §3 #11）：**3.3V_DIG → `TPS2552DBVR-1` → 偏置电感 → RF_IN**，F9P `VCC_RF` 悬空。原方案从 `VCC_RF` 取电，但它**运行最大 50 mA**（ZED-F9P Table 15；300 mA 是 Table 14 绝对最大），而限流点 110–150 mA，短路时先超 `VCC_RF` 规格。
 
 - R<sub>ILIM</sub> = **210 kΩ** → 限流 110–150 mA（手册 p7 表）。
-- `EN`（低有效）← F9P `ANT_OFF`（默认高有效 = 关天线）：默认低电平 = 开。
-- `FAULT`（开漏）→ F9P `ANT_SHORT_N`，10 kΩ 上拉到 F9P VCC。`-1` 版锁存，由 F9P 天线监控自动翻转 `ANT_OFF` 重试。
-- `ANT_DETECT`（开路检测）首版不做，10 kΩ 上拉到 VCC（视为在位）。
-- 若最终天线要求 > 3.0 V 偏置：`TPS2552` 输入改接 3.3V_DIG（0 Ω 二选一预留），ESD 件 VRWM 5.5 V 不用换。
+- `EN`（低有效）← F9P `ANT_OFF`（高 = 关天线），**100 kΩ 上拉到 F9P 3.0 V**：F9P 未配置 / 备份模式时天线默认关。
+- `FAULT`（开漏）→ F9P `ANT_SHORT_N`，10 kΩ 上拉到 F9P 3.0 V。`-1` 版锁存，由 F9P 天线监控自动翻转 `ANT_OFF` 重试。PL 侧 `gnss_ant_*` 三脚释放。
+- `ANT_DETECT`（开路检测）首版不做，10 kΩ 上拉到 F9P 3.0 V（视为在位）。
+- 天线偏置 3.3 V（常见 3.0–5 V 有源天线可用）。画 11 页时对照 `TPS2552` 手册确认 EN V<sub>IH</sub> 在 F9P 3.0 V 高电平以下。
 - ESD：**`PESD5V0F1BL,315`**（0.4 pF，1.6 GHz 下约 −j250 Ω）贴射频座。
 - 审计里的"GNSS 前端 SAW 预留位"改为 **0402 π 型预留（串 0 Ω + 两并 DNP）**：`ZED-F9P-15B` 模组内已有 SAW + LNA，L1/L5 双频段 SAW 无现成单颗件，需要时用 π 位做带外陷波。
 
 ### 6.3 F9P 备份电芯
 
-再用一颗 **Seiko `ML414H IV01E`**（与 RTC 电芯同料，已有封装 / 手册）。F9P 硬件备份电流约 45 µA（`handheld` §4.16）→ 1 mAh 约 22 h 热启动保持，满足"当天热启动"；要更久就换 `MS920SE`（11 mAh，Φ9.5 mm），焊盘不兼容，布局前定。充电：F9P 3.0 V → `BAT54J,115` → 1 kΩ → `V_BCKP`，`ML414H` 充到约 2.7 V（手册 2.8–3.3 V 充电区下沿，容量略降，换来不过充）。嘉立创不备电芯，**客供**。
+再用一颗 **Seiko `ML414H IV01E`**（与 RTC 电芯同料，已有封装 / 手册）。F9P 硬件备份电流约 45 µA（`handheld` §4.16）→ 1 mAh 约 22 h 热启动保持，满足"当天热启动"；要更久就换 `MS920SE`（11 mAh，Φ9.5 mm），焊盘不兼容，布局前定。充电：F9P 3.0 V → `BAT54J,115` → 1 kΩ → `V_BCKP`，`ML414H` 充到约 2.7 V（**10-08 更正**：手册 p4 充电区为 2.7–3.1 V，原写 2.8–3.3 V 有误；2.7 V 在区间下沿，容量略降，换来不过充）。V_BCKP 脚就近 **4.7 µF**（`handheld` §4.16 要求 ≥ 2 µF）。嘉立创不备电芯，**客供**。
 
 ### 6.4 ESD
 

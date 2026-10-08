@@ -11,13 +11,13 @@ rx_os_sync_p,OUT,LVDS,J1,IO_L8P_T1L_N2_AD5P_65,65,FPGA -> 9009 SYNCIN1
 rx_os_sync_n,OUT,LVDS,H1,IO_L8N_T1L_N3_AD5N_65,65,
 spi_clk,OUT,LVCMOS18,W8,IO_L1P_T0L_N0_DBC_65,65,shared SPI
 spi_mosi,OUT,LVCMOS18,Y8,IO_L1N_T0L_N1_DBC_65,65,shared SPI
-spi_miso,IN,LVCMOS18,U9,IO_L2P_T0L_N2_65,65,shared SPI
+spi_miso,IN,LVCMOS18,U9,IO_L2P_T0L_N2_65,65,shared SPI; 10k pull-down; AD9528 SDO via SN74AXC4T774 U0411 + 74LVC1G125 U0412 (OE_n = spi_csn_ad9528)
 spi_csn_adrv9009,OUT,LVCMOS18,V9,IO_L2N_T0L_N3_65,65,pull-up 10k
-spi_csn_ad9528,OUT,LVCMOS18,U8,IO_L3P_T0L_N4_AD15P_65,65,pull-up 10k
-ad9528_reset_b,OUT,LVCMOS18,V8,IO_L3N_T0L_N5_AD15N_65,65,pull-down: held in reset until PL up
-ad9528_sysref_req,OUT,LVCMOS18,R8,IO_L4P_T0U_N6_DBC_AD7P_SMBALERT_65,65,pull-down
-ad9528_status0,IN,LVCMOS18,T8,IO_L4N_T0U_N7_DBC_AD7N_65,65,STATUS0/SP0 strap - check AD9528 strap before adding pulls
-ad9528_status1,IN,LVCMOS18,R7,IO_L5P_T0U_N8_AD14P_65,65,STATUS1/SP1 strap - check AD9528 strap before adding pulls
+spi_csn_ad9528,OUT,LVCMOS18,U8,IO_L3P_T0L_N4_AD15P_65,65,pull-up 10k; via SN74AXC4T774 U0410 to 3.3 V
+ad9528_reset_b,OUT,LVCMOS18,V8,IO_L3N_T0L_N5_AD15N_65,65,pull-down: held in reset until PL up; via U0410
+ad9528_sysref_req,OUT,LVCMOS18,R8,IO_L4P_T0U_N6_DBC_AD7P_SMBALERT_65,65,pull-down; via U0411
+ad9528_status0,IN,LVCMOS18,T8,IO_L4N_T0U_N7_DBC_AD7N_65,65,via U0411 (B to A); SP0 strap 10k pull-down on 3.3 V side = SPI mode; no pull on this side
+ad9528_status1,IN,LVCMOS18,R7,IO_L5P_T0U_N8_AD14P_65,65,via U0411 (B to A); SP1 strap 10k pull-down on 3.3 V side = SPI mode; no pull on this side
 adrv9009_reset_b,OUT,LVCMOS18,T7,IO_L5N_T0U_N9_AD14N_65,65,pull-down
 adrv9009_gpint,IN,LVCMOS18,R6,IO_L6P_T0U_N10_AD6P_65,65,
 adrv9009_test,OUT,LVCMOS18,T6,IO_L6N_T0U_N11_AD6N_65,65,"pull-down, drive 0"
@@ -109,23 +109,23 @@ df40_b66_L17N,INOUT,LVCMOS18,E8,IO_L17N_T2U_N9_AD10N_66,66,B2B J1301 expansion
 led_din,OUT,LVCMOS33,AH14,IO_L2N_AD14N_44,44,"-> SN74LVC1T45 3V3->5V, pull-down"
 gnss_reset_drv,OUT,LVCMOS33,AG13,IO_L3P_AD13P_44,44,"-> N-MOSFET to F9P RESET_N, pull-down"
 gnss_safeboot_drv,OUT,LVCMOS33,AH13,IO_L3N_AD13N_44,44,"-> N-MOSFET to F9P SAFEBOOT_N, pull-down"
-gnss_ant_short,IN,LVCMOS33,AE13,IO_L4P_AD12P_44,44,antenna supervisor
-gnss_ant_open,IN,LVCMOS33,AF13,IO_L4N_AD12N_44,44,antenna supervisor
+gnss_ant_short,IN,LVCMOS33,AE13,IO_L4P_AD12P_44,44,RESERVED 10-08: antenna short now F9P ANT_SHORT_N <- TPS2552 FAULT (io-interface-audit 3#11); NC
+gnss_ant_open,IN,LVCMOS33,AF13,IO_L4N_AD12N_44,44,RESERVED 10-08: open detect not fitted (io-interface-audit 3#11); NC
 gnss_timepulse,IN,LVCMOS33,AD15,IO_L5P_HDGC_44,44,"HDGC, buffered TIMEPULSE"
 gnss_timepulse2,IN,LVCMOS33,AC14,IO_L6P_HDGC_44,44,"HDGC, if ordering code provides it"
-gnss_ant_off_drv,OUT,LVCMOS33,AC13,IO_L6N_HDGC_44,44,"-> open-drain, pull-down"
+gnss_ant_off_drv,OUT,LVCMOS33,AC13,IO_L6N_HDGC_44,44,RESERVED 10-08: TPS2552 EN driven by F9P ANT_OFF (io-interface-audit 3#11); NC
 adc_csn,OUT,LVCMOS33,W14,IO_L9P_AD11P_44,44,"ADS7953, VBD 3V3, pull-up"
 adc_sclk,OUT,LVCMOS33,W13,IO_L9N_AD11N_44,44,ADS7953
 adc_sdi,OUT,LVCMOS33,Y14,IO_L10P_AD10P_44,44,ADS7953
 adc_sdo,IN,LVCMOS33,Y13,IO_L10N_AD10N_44,44,ADS7953
-pwr_status0,IN,LVCMOS33,W12,IO_L11P_AD9P_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status1,IN,LVCMOS33,W11,IO_L11N_AD9N_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status2,IN,LVCMOS33,Y12,IO_L12P_AD8P_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status3,IN,LVCMOS33,AA12,IO_L12N_AD8N_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status4,IN,LVCMOS33,AA13,IO_L7P_HDGC_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status5,IN,LVCMOS33,AB13,IO_L7N_HDGC_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status6,IN,LVCMOS33,AB15,IO_L8P_HDGC_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
-pwr_status7,IN,LVCMOS33,AB14,IO_L8N_HDGC_44,44,"open-drain PG/fault, pull-up 3V3; mapping TBD"
+pwr_status0,IN,LVCMOS33,W12,IO_L11P_AD9P_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status1,IN,LVCMOS33,W11,IO_L11N_AD9N_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status2,IN,LVCMOS33,Y12,IO_L12P_AD8P_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status3,IN,LVCMOS33,AA12,IO_L12N_AD8N_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status4,IN,LVCMOS33,AA13,IO_L7P_HDGC_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status5,IN,LVCMOS33,AB13,IO_L7N_HDGC_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status6,IN,LVCMOS33,AB15,IO_L8P_HDGC_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+pwr_status7,IN,LVCMOS33,AB14,IO_L8N_HDGC_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
 df40_b45_L1P,INOUT,LVCMOS33,J11,IO_L1P_AD15P_45,45,B2B J1302 expansion
 df40_b45_L1N,INOUT,LVCMOS33,J10,IO_L1N_AD15N_45,45,B2B J1302 expansion
 df40_b45_L2P,INOUT,LVCMOS33,K13,IO_L2P_AD14P_45,45,B2B J1302 expansion
