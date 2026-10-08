@@ -1,0 +1,7 @@
+number,name,type,side
+6,ANODE,power_in,L
+3,EN,input,L
+2,GND,power_in,L
+5,GATE,output,R
+1,VCAP,passive,R
+4,CATHODE,input,R

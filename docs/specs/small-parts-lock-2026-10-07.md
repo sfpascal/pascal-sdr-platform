@@ -26,6 +26,9 @@
 | 多页 | 按键 + 风扇线 ESD | TI **`TPD1E10B06DPYR`** | C48260 / 299 655 | **5**（电源 / 用户 / 复位键 + `FAN_TACH` / `FAN_PWM`；10-08 由 3 改 5） |
 | 01 | Type-C VBUS 对地肖特基（10-08） | MDD **`SS34`**（40 V / 3 A，SMA） | C8678 / 4 280 546（基础库） | 2 |
 | 01 | VIN 节点 TVS（10-08） | TI **`TVS2200DRVR`**（与口级同料） | C523793 / 2 992 | 1（口级另 2） |
+| 01 | Nano-Fit 入口 TVS（10-08，替 `V15P8HM3` 方案 A） | Littelfuse **`SMAJ24CA`**（双向，V<sub>RWM</sub> 24 V，V<sub>C</sub> 38.9 V，SMA） | C148223 / 10 216 | 1 |
+| 01 | Nano-Fit 保护 Q1 G–S 钳位（10-08） | Diodes **`BZT52C15-7-F`**（V<sub>Z</sub> 13.8–15.6 V，SOD-123） | C177014 / 33 098 | 1 |
+| 01 | Nano-Fit 保护控制 / 功率（10-08，库存客供） | `LTC4368-2`（LTGTJ）、`LM74700QDBVRQ1`（M747）、`SQJQ900E`、`WSL2726` 3 mΩ | 客供 | 各 1 |
 | 11 | GNSS 射频口 ESD | Nexperia **`PESD5V0F1BL,315`**（0.4 pF，VRWM 5.5 V） | C45961 / 51 094 | 1 |
 | 04 | 铷钟输入钳位（差分两腿各 1） | Nexperia **`BAT54S,215`** | C47546 / 278 191 | **2**（10-08 由 1 改 2） |
 | 04 | 铷钟输入 1:1 巴伦（10-08） | Mini-Circuits **`ADT1-1+`**（50 Ω，0.15–400 MHz，CD542）；同封装备选 `ADT1-1WT+`（C6835853 / 1 114，75 Ω） | C2683432 / 129 | 1 |
@@ -34,7 +37,7 @@
 | 02 | `ADS7953` 外部 2.5 V 基准（10-08） | TI **`REF3425IDBVR`**（±0.05 %，6 ppm/°C，SOT-23-6） | C187836 / 25 608 | 1 |
 | 01 / 11 | UVLO 线与、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 2 |
 
-电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
+电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34,SMAJ24CA,BZT52C15,LTC4368,LM74700-Q1,SQJQ900E,WSL2726}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
 
 ---
 
@@ -55,7 +58,8 @@
 
 **10-08 浪涌补充**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：
 
-- VIN 节点（`V15P8HM3` 阴极侧，紧贴 Nano-Fit）加 `TVS2200DRVR`；VIN MLCC 按 `passive-cap-policy` §2 定为 8 × `GRM32ER71H106KA12L`（每口 PPHV 旁 4，约 56 µF 有效）。~~`EEE-FK1V470P` 铝电解~~ 当日撤（违反不用电解 / 2.7 mm 限高；仿真显示它只多压 0.5–4 V，见 review §6）。`TVS2200` 把 VIN 压在 28 V 以内（`TPS259474L` IN、`TPS25730` PPHV 绝对最大 28 V）。**测试口限 ≤ 20 V**：`TVS2200` V<sub>BR</sub> 最低 24.6 V，接 24 V 直流会击穿烧管。
+- **10-08 再改**：Nano-Fit 支路 `V15P8HM3` 换为 `SMAJ24CA` + `LTC4368-2`（Q1：UV 7.99 V / OV 18.1 V / 13–20 A 断路）+ `LM74700`（Q2 理想二极管）+ `SQJQ900E` 背靠背 + `WSL2726` 3 mΩ，Q1 G–S 并 `BZT52C15-7-F`。**测试口放宽到 ≤ 24 V 直流，可反接到 −20 V（Type-C 20 V 在线）/ −24 V（不在线）**；下一条的"≤ 20 V"作废。见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md)。
+- VIN 节点（~~`V15P8HM3` 阴极侧~~ 保护电路输出侧，紧贴 Nano-Fit）加 `TVS2200DRVR`；VIN MLCC 按 `passive-cap-policy` §2 定为 8 × `GRM32ER71H106KA12L`（每口 PPHV 旁 4，约 56 µF 有效）。~~`EEE-FK1V470P` 铝电解~~ 当日撤（违反不用电解 / 2.7 mm 限高；仿真显示它只多压 0.5–4 V，见 review §6）。`TVS2200` 把 VIN 压在 28 V 以内（`TPS259474L` IN、`TPS25730` PPHV 绝对最大 28 V）。~~**测试口限 ≤ 20 V**：`TVS2200` V<sub>BR</sub> 最低 24.6 V，接 24 V 直流会击穿烧管。~~（10-08 由上一条的 Q1 断路解除）
 - C1 / C2 VBUS 各加 `SS34`（阴极 VBUS），手册 `docs/datasheet/SS34/`：V<sub>RRM</sub> 40 V、I<sub>FSM</sub> 80 A、V<sub>F</sub> 0.55 V @ 3 A、I<sub>R</sub> ≤ 0.5 mA @ 40 V / 25 °C。
 - 撤每口 `SQJ479EP` + `BZB84-B16`（各 −2）。
 - `TPS259474L` OUT 侧按手册 p63 留一颗保护肖特基位（DNP），型号画 01 页时与 `SS34` 同料。

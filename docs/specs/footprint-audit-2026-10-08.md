@@ -18,6 +18,7 @@
 | MINOR / 缺封装 → 已改 | 22 个新封装（含 3 颗原无官方件的电感） | 按手册焊盘重建；TC2050、SKRTLAE010 补禁布区 |
 | MINOR → 保留 | 6 | 见 §4（符号映射提醒或手册无可用焊盘） |
 | UNVERIFIED | 0（Molex `105314-1204` 已于当日取得 SD 图纸并修正，见 §5） | — |
+| 10-08 后加 | 3 个新封装：`ADI_MS10_MSOP-10_3x3mm_P0.5mm`（`LTC4368-2`）、`Vishay_PowerPAK_8x8L_Dual`（`SQJQ900E`）、`R_Vishay_WSL2726_Kelvin`；`LM74700` 复用 DBV0006A | Nano-Fit 保护替换 `V15P8HM3`，见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md) §5；`V15P8HM3` 不再在 BOM |
 | PASS | 其余 | — |
 
 小 IC 组另由两个独立子审计复核（结论一致，补出 `74LVC1G125` 一项；`TPD2E2U06` 宽 +0.05、`ADS7953` 跨距 −0.075 判为可忽略）。

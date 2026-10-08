@@ -40,6 +40,8 @@
 | [SQJQ900E/](SQJQ900E/) | 库存 40 V 双 N 沟道 MOSFET（PowerPAK 8 × 8L），同上评估 |
 | [SH8K26/](SH8K26/) | 库存双 N 沟道 MOSFET，V<sub>GSS</sub> ±12 V，不能配上述控制器（NRND） |
 | [WSL2726/](WSL2726/) | 库存 3 mΩ 四端子采样电阻，同上评估 |
+| [BZT52C15/](BZT52C15/) | Diodes BZT52C 系列 SOD-123 稳压管手册；`BZT52C15-7-F` 作 Nano-Fit 保护 Q1 栅源钳位，同上评估 |
+| [SMAJ24CA/](SMAJ24CA/) | Littelfuse SMAJ 系列 400 W TVS 手册；`SMAJ24CA` 双向，作 Nano-Fit 入口 TVS，同上评估 |
 | [NCV59744/](NCV59744/) | 双轨 3 A VLDO（车规仅 QFN20 5×5；附 NCP59744 工业级手册对照）。库存件，替换评估见 `specs/ncv59744-eval-2026-10-08.md` |
 | [TPS25730/](TPS25730/) | USB-C PD sink 控制器 |
 | [ADS7953-Q1/](ADS7953-Q1/) | 16 路监测 ADC |

@@ -496,6 +496,18 @@ SIMPLE = [
      "TCM1-83X/TCM1-83X+.pdf", "Mini-Circuits 1:1 RF balun transformer 10-8000 MHz, case DB1627 (PL-395)", None),
     ("V15P8HM3.csv", "V15P8HM3", "Package_TO_SOT_SMD:TO-277A",
      "V15P8HM3/v15p8.pdf", "Vishay 15A 80V TMBS Schottky rectifier, TO-277A (SMPC). Pins 1,2 = anode, tab = cathode", None),
+    ("LTC4368.csv", "LTC4368xMS-2", "pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm",
+     "LTC4368/LTC4368.pdf", "ADI LTC4368-2 (marking LTGTJ) 2.5-60V surge stopper / circuit breaker with UV/OV, "
+     "+-100V / -40V protection, forward 50mV / reverse -3mV trip, MSOP-10 MS. Pins p7, order table p3, package p19", None),
+    ("LM74700-Q1.csv", "LM74700QDBVRQ1", "pascal:TI_DBV0006A_SOT-23-6",
+     "LM74700-Q1/lm74700-q1.pdf", "TI 3.2-65V ideal diode controller (marking M747), 20mV regulation, AEC-Q100, "
+     "SOT-23-6 DBV. FET VGS rating >= 15V. Pins p3, land p34", None),
+    ("SQJQ900E.csv", "SQJQ900E", "pascal:Vishay_PowerPAK_8x8L_Dual",
+     "SQJQ900E/sqjq900e.pdf", "Vishay dual N-channel 40V 3.9mOhm @10V, VGS +-20V, AEC-Q101, PowerPAK 8x8L dual. "
+     "Pins p1 (1 G1, 2 S1, 3 S2, 4 G2, D1 / D2 tabs = 5 / 6), pad pattern p9", ["Channel 1", "Channel 2"]),
+    ("WSL2726.csv", "WSL2726", "pascal:R_Vishay_WSL2726_Kelvin",
+     "WSL2726/wsl2726.pdf", "Vishay Power Metal Strip 3W current sense resistor 6.9x6.6 mm, Kelvin land "
+     "(I1/I2 current, S1/S2 sense). 3 mOhm H = 2.79 +-0.2 mm. Dimensions p2", None),
 ]
 
 
@@ -524,6 +536,10 @@ def all_symbols():
             s["ref"] = "T"
         elif name.startswith("SK68"):
             s["ref"] = "D"
+        elif name.startswith("SQJ"):
+            s["ref"] = "Q"
+        elif name.startswith("WSL"):
+            s["ref"] = "R"
         elif name.startswith(("ROM1490", "CVHD", "VCC1")):
             s["ref"] = "Y"
         syms.append(s)
@@ -1236,6 +1252,10 @@ def footprints():
              "TI DBV0006A SOT-23-6 (tps2552 p42 / tps22918 p28 / tps3808 p37 / ref34xx p27 land: 6x 1.1x0.6, (2.6) span, "
              "0.95 pitch)", "SOT-23-6 DBV0006A", (-0.8, -1.45, 0.8, 1.45), 6, 0.95, 1.1, 0.6, 1.3,
              "Package_TO_SOT_SMD.3dshapes/SOT-23-6.step")
+    gullwing("ADI_MS10_MSOP-10_3x3mm_P0.5mm",
+             "ADI / LTC MS10 MSOP-10 3x3 mm (LTC4368 p19, DWG 05-08-1661 Rev F recommended pad: 10x 0.889x0.305, "
+             "inner gap 3.20-3.45 (3.325 used), 0.5 pitch)", "MSOP-10 MS10 LTC4368", (-1.5, -1.5, 1.5, 1.5),
+             10, 0.5, 0.889, 0.305, 2.107, "Package_SO.3dshapes/MSOP-10_3x3mm_P0.5mm.step")
     gullwing("TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm",
              "TI DCU0008A VSSOP-8 2.3x2.0 mm (pca9306 p32 land: 8x 0.85x0.3, (3.1) span, 0.5 pitch)",
              "VSSOP-8 DCU0008A PCA9306", (-1.0, -1.15, 1.0, 1.15), 8, 0.5, 0.85, 0.3, 1.55,
@@ -1350,6 +1370,34 @@ def footprints():
         for y in (-1.0, 1.0):
             f.rect("", x, y, 1.5, 1.65, layers=("F.Paste",), r=0.05)
     f.model = (STOCK3D + "Package_SO.3dshapes/PowerPAK_SO-8L_Single.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    # Vishay PowerPAK 8x8L dual (sqjq900e p9, doc 67489), top view: leads 1 G1, 2 S1, 3 S2, 4 G2 left to right at +y,
+    # D1 tab left / D2 tab right at -y. No stock 3D model
+    f = FP("Vishay_PowerPAK_8x8L_Dual",
+           "Vishay PowerPAK 8x8L dual (SQJQ900E datasheet p9 pad pattern: leads 1.15x0.82 at 2.03, drain 3.05x4.09 "
+           "+ 0.50 top bar to 8.00 + 1.07x0.85 side tabs to 8.25, 0.80 drain gap). Drain paste 4x 1.25x1.65 per tab (66%)",
+           "PowerPAK 8x8L dual SQJQ900E", (-4.0, -4.05, 4.0, 4.05), pin1="bl")
+    for i, x in enumerate((-3.045, -1.015, 1.015, 3.045)):
+        f.rect(str(1 + i), x, 3.64, 1.15, 0.82, r=0.05)
+    for num, s in (("5", -1), ("6", 1)):
+        f.poly(num, [(s * 0.40, -4.05), (s * 4.00, -4.05), (s * 4.00, -3.55), (s * 3.45, -3.55), (s * 3.45, 0.44),
+                     (s * 4.125, 0.44), (s * 4.125, 1.29), (s * 3.055, 1.29), (s * 3.055, 0.54), (s * 0.40, 0.54)],
+               layers=("F.Cu", "F.Mask"))
+        for dx in (-0.75, 0.75):
+            for y in (-2.455, -0.555):
+                f.rect("", s * 1.925 + dx, y, 1.25, 1.65, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    # Vishay WSL2726 (wsl2726 p2 solder pad a 5.71, b 2.69, c 0.89, d 0.89, w 7.62): current pads I1 / I2 with a
+    # Kelvin sense pad S1 / S2 beyond the +y end of each. No stock 3D model
+    f = FP("R_Vishay_WSL2726_Kelvin",
+           "Vishay WSL2726 Power Metal Strip 6.9x6.6 mm, 4-pad Kelvin land (datasheet p2: current 2.69x5.71, w 7.62 "
+           "outer; sense 0.89x0.89 after 0.89 gap). Body H 2.68-3.81 mm by value (3 mOhm 2.79 +-0.2)",
+           "WSL2726 shunt Kelvin", (-3.45, -3.3, 3.45, 3.3))
+    for num, sn, s in (("1", "3", -1), ("2", "4", 1)):
+        f.rect(num, s * 2.465, -0.89, 2.69, 5.71)
+        f.rect(sn, s * 2.465, 3.30, 0.89, 0.89)
     f.emit()
 
     f = FP("MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm_MfrLand",

@@ -25,7 +25,74 @@
 - 新增 `docs/specs/vin-protection-stock-eval-2026-10-08.md`（门禁 USER_REVIEW）。
 - 新增手册目录 `docs/datasheet/{LTC4368,LM74700-Q1,SQJQ900E,SH8K26,WSL2726}/`（PDF + README），并更新 `docs/datasheet/README.md`。
 
-## 待决
+## 待决（已结）
 
-- 用户在 A（全套）/ B（只做理想二极管）/ C（维持现状）中选择。
-- 选 A 时：锁定稳压管和输入 TVS 型号，更新 01 页、锁料表、电源树 HTML 和 power-architecture。
+- ~~用户在 A / B / C 中选择~~ → **用户选 A（全套）**。
+
+## 用户决定与落实
+
+**决定**
+
+- 方案 A：`SMAJ24CA` + `LTC4368-2`（Q1）+ `LM74700`（Q2）+ `SQJQ900E` 背靠背 + `WSL2726` 3 mΩ，替换 `V15P8HM3`。
+- `WSL2726` 3 mΩ 高 2.79 ±0.2 mm，超出 2.7 mm 限高。用户选择保留，紧贴 Nano-Fit 座放在其局部高区；需结构确认净空 ≥ 3.0 mm。
+
+**选型（嘉立创 10-08）**
+
+- 稳压管 `BZT52C15-7-F`（C177014，库存 33 098，SOD-123）：V<sub>Z</sub> 13.8–15.6 V，最低值也高于栅驱上限 13.1 V。
+- 输入 TVS `SMAJ24CA`（C148223，库存 10 216，SMA）：选双向，反接时不导通；V<sub>C</sub> 38.9 V 低于 40 V。
+
+**更正**
+
+- 评估稿原写"Type-C 在线时反接到 −24 V、不在线时到 −40 V"，有误。
+- Q2 承受的是 V<sub>VIN</sub> − V<sub>Lab</sub>：20 V PD 在线时只到 −20 V；不在线时受 TVS 限制，到 −24 V。
+
+**库**（`gen_pascal_lib.py`）
+
+- 符号：`LTC4368xMS-2`、`LM74700QDBVRQ1`、`SQJQ900E`（2 单元）、`WSL2726`。
+- 封装：
+  - `ADI_MS10_MSOP-10_3x3mm_P0.5mm`：p19 推荐焊盘。
+  - `Vishay_PowerPAK_8x8L_Dual`：
+    - 按 p9 焊盘图；引脚距 2.00 取自 p8 的 e；
+    - D1 = 5，D2 = 6；
+    - 漏极钢网 4 窗，开口约 66 %。
+  - `R_Vishay_WSL2726_Kelvin`：p2 a / b / c / d / w。
+- `LM74700` 复用 DBV0006A，已与 p34 焊盘核对。
+- kicad-cli 导出 SVG，目视核对通过。
+- Vishay 的 STEP 有授权限制，不入库；这两颗暂无 3D 模型。
+
+**文档同步**
+
+- 评估稿：门禁改为已定 A，新增 §5 落实。
+- `power-architecture`：§1.4.2、§2 图和器件表。
+- `small-parts-lock`：§0 新增 3 行，§1 解除"≤ 20 V"。
+- 其他：
+  - `handheld-terminal-min-system`：第 29 项、汇流拓扑；
+  - `current-bom-min-system-map`；
+  - `surge-protection-review`：头注；
+  - `port-tvs`、`schematic-readiness`、`kicad-library-readiness`、`footprint-audit`、`specs/README`；
+  - 电源树 HTML：节点、详表 4 行、KPI、待实测。
+
+**锁料**
+
+- `.pcba-workflow/sourcing-lock.csv` 新增 6 行：
+  - 客供 U0115、U0116、Q0110、R0110；
+  - 外购 D0113、D0114。
+- D0112 的备注改为"24 V 误接已由上游 Q0110 阻断"。
+- `validate_sourcing_lock.py` 对新行只剩两类预期报错：
+  - 客供件 stock_quantity 待用户提供；
+  - Q0110 / R0110 没有 3D 模型。
+
+**手册**
+
+- 新增 `docs/datasheet/BZT52C15/`（ds18004.pdf）和 `docs/datasheet/SMAJ24CA/`（littelfuse-smaj.pdf），附 README，并加入索引。
+
+## 后续
+
+- 用户提供 4 种库存件的数量，以及 `LTC4368-2` 卷盘标签上的温度等级（C / I / H）。
+- 结构确认 Nano-Fit 附近局部净空 ≥ 3.0 mm（`WSL2726`）。
+- 画 01 页时：
+  - Q1 栅极 3.3 nF 到地；
+  - RETRY 脚选锁存或电容重试；
+  - `LTC4368` SHDN 默认拉高；
+  - `LM74700` EN 直接接 ANODE（常开）。
+- 首板实测：Nano-Fit 口 24 V 误接、反接、VIN 节点短路时的动作波形。

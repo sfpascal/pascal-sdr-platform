@@ -1,0 +1,11 @@
+number,name,type,side
+1,VIN,power_in,L
+2,UV,input,L
+3,OV,input,L
+4,RETRY,passive,L
+6,~{SHDN},input,L
+5,GND,power_in,L
+10,GATE,output,R
+9,SENSE,input,R
+8,VOUT,input,R
+7,~{FAULT},open_collector,R

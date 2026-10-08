@@ -1,0 +1,7 @@
+unit,number,name,type,side
+1,1,G1,input,L
+1,5,D1,passive,R
+1,2,S1,passive,R
+2,4,G2,input,L
+2,6,D2,passive,R
+2,3,S2,passive,R

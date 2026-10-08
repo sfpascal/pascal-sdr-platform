@@ -81,7 +81,7 @@
 | `TCM1-83X+` ×6 | `RF_Mini-Circuits:Mini-Circuits_DB1627` | 外壳 DB1627 对；核 PL-395 推荐焊盘；符号用通用变压器须按手册 1–6 脚映射 |
 | `SQJ479EP` ×2 | `Transistor_FET:SQJ409EP`（PowerPAK SO-8L） | 同封装 P 沟道，**仓库无手册**，下载后核脚序再改值 |
 | `BZB84-B16` ×2 | `Device:D_Zener_Dual_CommonAnode_KKA` 等 + `SOT-23` | 自带有 AKK / KAK / KKA 三种脚序，下载手册后选对；仓库无手册 |
-| `V15P8HM3` | `Device:D_Schottky` + `TO-277A` | 核 SMPC = TO-277A 脚序；仓库无手册 |
+| ~~`V15P8HM3`~~（10-08 撤） | `Device:D_Schottky` + `TO-277A` | 核 SMPC = TO-277A 脚序；仓库无手册 |
 | Samtec `FTSH-105-01-x-DV-K` | `Conn_ARM_JTAG_SWD_10` + 1.27 mm 2 × 5 SMD 排针 | 自带无 FTSH 专用封装，按 Samtec 图纸加定位柱 |
 | `VCC1-A3B` 33.333 MHz | 7 × 5 四焊盘振荡器系列 | 仓库无手册，下载后挑焊盘一致者 |
 | `GDH04S04` 4 位 1.27 mm 拨码 | `SW_DIP_SPSTx04_..._P1.27mm`（Copal / KingTek） | 仓库无手册，大概率要自建 |
@@ -179,7 +179,12 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | PS_REF_CLK `VCC1-H3D-33M3333000` | `pascal:`：1 E/D / 2 GND / 3 OUT / 4 VDD | `pascal:Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm` | DS20007124A p10 脚表、p13 推荐焊盘 1.8 × 2.0、5.08 × 4.0。料号见 §8.3 |
 | 拨码 **Nidec `CVS-04TB`**（**10-08 起本板不用**，封装保留在库；2026-10-06 改锁，~~TE `GDH04S04`~~ 封装已删） | 自带 `Switch:SW_DIP_x04` | `pascal:SW_DIP_SPSTx04_Nidec_CVS-04TB_5.0x6.1mm_P1.0mm` | Nidec CVS 目录 p3：信号焊盘 0.5 × 1.2、节距 1.0、两排内缘 4.7（中心 ±2.95）；接地脚 0.7 × 0.7 ×4（中心 ±2.45, ±2.15，编号 `MP`，接 GND）；已用矢量坐标核对。开关 n 接脚 n 与 9−n，ON 朝 5–8 脚一侧。本体 5.0 × 4.7（含脚 6.1）× 1.45 |
 | `TCM1-83X+` | `pascal:` | 自带 `RF_Mini-Circuits:Mini-Circuits_DB1627`（与 PL-395 一致） | 3 一次侧同名端、2 一次侧（地）、5/4 二次侧、1/6 不用 |
-| `V15P8HM3` | `pascal:`（A, A, K） | 自带 `TO-277A`（与 Vishay 推荐焊盘一致） | 1/2 = 阳极，片 = 阴极 |
+| ~~`V15P8HM3`~~（10-08 撤，符号留库） | `pascal:`（A, A, K） | 自带 `TO-277A`（与 Vishay 推荐焊盘一致） | 1/2 = 阳极，片 = 阴极 |
+| `LTC4368-2`（LTGTJ，10-08 加） | `pascal:LTC4368xMS-2` | `pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm`（新建：p19 推荐焊盘 10 × 0.889 × 0.305，内距 3.20–3.45 取 3.325） | p7 脚表：1 VIN / 2 UV / 3 OV / 4 RETRY / 5 GND / 6 SHDN / 7 FAULT / 8 VOUT / 9 SENSE / 10 GATE |
+| `LM74700QDBVRQ1`（M747，10-08 加） | `pascal:LM74700QDBVRQ1` | `pascal:TI_DBV0006A_SOT-23-6`（与 p34 焊盘一致） | 1 VCAP / 2 GND / 3 EN / 4 CATHODE / 5 GATE / 6 ANODE |
+| `SQJQ900E`（10-08 加） | `pascal:SQJQ900E`（2 单元） | `pascal:Vishay_PowerPAK_8x8L_Dual`（新建：p9 焊盘图；漏极 D1 = 5 左、D2 = 6 右；每块漏极 4 窗钢网约 66 %） | p1：1 G1 / 2 S1 / 3 S2 / 4 G2（引脚距 2.00，p8 e）；Vishay STEP 有授权限制，未挂 3D |
+| `WSL2726` 3 mΩ（10-08 加） | `pascal:WSL2726`（I1 / I2 / S1 / S2） | `pascal:R_Vishay_WSL2726_Kelvin`（新建：p2 a 5.71 / b 2.69 / c 0.89 / d 0.89 / w 7.62） | 1/2 电流、3/4 检测；高 2.79 ±0.2 mm，超 2.7 mm 限高，须放 Nano-Fit 局部高区；未挂 3D |
+| `SMAJ24CA` / `BZT52C15-7-F`（10-08 加） | 自带 `Device:D_TVS` / `Device:D_Zener` | 自带 `Diode_SMD:D_SMA` / `Diode_SMD:D_SOD-123` | 手册 `docs/datasheet/{SMAJ24CA,BZT52C15}/` |
 | `ML414H IV01E` | 自带 `Device:Battery_Cell` | `pascal:Battery_ML414H_IV01E` | p13 焊片布局（相对电芯中心） |
 | Samtec `FTSH-105-01-x-DV-K` | 自带 `Conn_ARM_JTAG_SWD_10` | `pascal:Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm` | Rev H Fig 1：焊盘 0.74 × 2.79，外缘 6.86；-K 无定位柱。**10-07 起本板不用**（改 TC2050，封装保留在库） |
 | Tag-Connect TC2050（JTAG + UART0 合一，10-07） | 自建 10 脚符号或 `Conn_02x05_Odd_Even` | `pascal:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks`（官方副本，两排间 keepout 改为禁走线，按 FP 图 Note 1；10-08） | 无料焊盘；脚位见 `handheld-terminal-min-system` §4.7 |

@@ -3,7 +3,8 @@
 > **范围**：电源入口（Type-C C1/C2、Nano-Fit 12 V 测试口）到 SYS 的过压、热插拔振铃、断线反冲、反接；顺带核对其余出壳体接口的 ESD。  
 > **依据**：[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md) §1.4 / §2、[`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md)、[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §1、[`pwr-stm6601-tps25947-2026-09-24.md`](pwr-stm6601-tps25947-2026-09-24.md)；手册均在 `docs/datasheet/<器件>/`。  
 > **证据级别**：原理图尚未绘制，本页是**方案级**审查（文档 + 手册数值），不是网表级。  
-> **门禁**：~~USER_REVIEW~~ → **PASS（方案级，10-08 用户确认 §5 全部按推荐）**。原理图画完后按网表复查。
+> **门禁**：~~USER_REVIEW~~ → **PASS（方案级，10-08 用户确认 §5 全部按推荐）**。原理图画完后按网表复查。  
+> **10-08 后续**：Nano-Fit 支路 `V15P8HM3` 已换为 `SMAJ24CA` + `LTC4368-2`（Q1）+ `LM74700`（Q2）+ `SQJQ900E` 背靠背 + `WSL2726`，见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md)。本页凡提 `V15P8HM3` 处按此理解：S1 的"测试口 ≤ 20 V"解除为 ≤ 24 V；Nano-Fit 热插时 Q1 在 `LTC4368` 32 ms 去抖结束前保持关断，线缆振铃只落在入口 1 µF + `SMAJ24CA` 上，VIN 节点不再受 Nano-Fit 热插冲击，§6 仿真只对 Type-C 侧仍有参考意义。
 
 ---
 

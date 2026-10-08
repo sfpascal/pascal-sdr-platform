@@ -105,7 +105,7 @@
 <!-- ============================================================ -->
 <h2 id="overview">0. 总览</h2>
 <div class="kpis">
-  <div class="kpi"><b>9–15 V</b><span>PD 协商范围（双 Type-C 对称）；实验室 Nano-Fit 口 12 V，≤ 20 V</span></div>
+  <div class="kpi"><b>9–15 V</b><span>PD 协商范围（双 Type-C 对称）；实验室 Nano-Fit 口 12 V，可承受 ≤ 24 V 误接与反接</span></div>
   <div class="kpi"><b>3 级</b><span>前级保护（PD + eFuse）→ 中间轨（TPS65400 / TPS62913 / TPS62916）→ 负载点（模块 / LDO）</span></div>
   <div class="kpi"><b>≈ 33.9 / 40.5 W</b><span>15 V 档全功能稳态 / NVMe 峰值（VIN 侧），合约 45 W</span></div>
   <div class="kpi"><b>25 颗稳压器</b><span>DC/DC 14（TPS65400、MPM3860、TPS82085 ×7、TPS62913 ×3、TPS62916、SGM3833）+ LDO 11（NCV59744 ×6 等）；另有负载开关 / 保护 / 监控</span></div>
@@ -132,7 +132,13 @@
   <li><span class="node in"><span class="chip">TPS25730D ×2</span> PD Sink 控制器 + 内置 PPHV 通路（OVP + 反向电流保护 RCP，7 A） <span class="d">两口「电压高者胜」理想二极管 OR；strap Min 9 V / Max 15 V / 3 A</span></span></li>
   </ul>
 </li>
-<li><span class="node in"><span class="chip">Nano-Fit 105314</span> 实验室 12 V 直灌（≤ 20 V） → <span class="chip">V15P8HM3</span> 防反二极管</span></li>
+<li><span class="node in"><span class="chip">Nano-Fit 105314</span> 实验室 12 V 直灌（≤ 24 V，可反接） <span class="d">入口 SMAJ24CA 双向 TVS + 1 µF/50 V</span></span>
+  <ul>
+  <li><span class="node in"><span class="chip">LTC4368-2</span> 过压 / 欠压 / 短路断路，驱动 Q1 <span class="d">UV 7.99 V / OV 18.1 V（0.5 V ±1.5 %）；WSL2726 3 mΩ 上 13–20 A 断路；上电去抖 32 ms</span></span></li>
+  <li><span class="node in"><span class="chip">LM74700</span> 理想二极管，驱动 Q2 <span class="d">20 mV 正向调节；反向 &lt; 0.75 µs 关断；与 Type-C 无缝 OR</span></span></li>
+  <li><span class="node in"><span class="chip">SQJQ900E</span> Q1 / Q2 共源背靠背（40 V，3.9 mΩ） <span class="d">Q1 G–S 并 BZT52C15；3 A 时三件合计 ≈ 0.16 W</span></span></li>
+  </ul>
+</li>
 <li><span class="node in"><span class="rail">VIN</span> <span class="v">9–15 V</span> <span class="d">TVS2200（钳 &lt; 28 V）+ 8 × 10 µF/50 V 1210 MLCC（≈ 56 µF 有效）</span></span>
   <ul>
   <li><span class="node aon"><span class="chip">TPS70933</span> <span class="rail">3.3V_ALWAYS</span> <span class="v">3.3 V ±1 %</span> <span class="d">150 mA · STM6601 按键/PSHOLD、TPS25730 VIN_3V3、TPS3808 VDD、MCU LED</span></span>
@@ -225,9 +231,12 @@
 <tbody>
 <tr class="grp g-in"><td colspan="9">输入与保护</td></tr>
 <tr><td>01</td><td class="mono">TPS25730DREFR ×2</td><td>USB PD Sink 协商 + 内置高压通路</td><td class="c">VBUS ≤ 28 V（绝对最大）</td><td class="c">VBUS 5–15 V</td><td class="c">VIN 9–15 V</td><td class="c">3 A / 7 A</td><td>— （strap 定档）</td><td>两个 Type-C 口；OVP + RCP 实现两口理想二极管 OR</td></tr>
-<tr><td>01</td><td class="mono">TVS2200DRVR ×3</td><td>浪涌钳位</td><td class="c">V<sub>BR</sub> ≥ 24.6 V</td><td class="c">VBUS / VIN</td><td class="c">钳 &lt; 28 V</td><td class="c">—</td><td>—</td><td>两口 VBUS + VIN 节点；测试口限 ≤ 20 V</td></tr>
+<tr><td>01</td><td class="mono">TVS2200DRVR ×3</td><td>浪涌钳位</td><td class="c">V<sub>BR</sub> ≥ 24.6 V</td><td class="c">VBUS / VIN</td><td class="c">钳 &lt; 28 V</td><td class="c">—</td><td>—</td><td>两口 VBUS + VIN 节点</td></tr>
 <tr><td>01</td><td class="mono">SS34 ×2</td><td>VBUS 负向钳位</td><td class="c">V<sub>RRM</sub> 40 V</td><td class="c">VBUS</td><td class="c">—</td><td class="c">I<sub>FSM</sub> 80 A</td><td>—</td><td>两口 VBUS 对地</td></tr>
-<tr><td>01</td><td class="mono">V15P8HM3</td><td>实验室口防反</td><td class="c">—</td><td class="c">12 V</td><td class="c">VIN</td><td class="c">—</td><td>—</td><td>Nano-Fit 105314 输入</td></tr>
+<tr><td>01</td><td class="mono">SMAJ24CA</td><td>Nano-Fit 入口钳位（双向）</td><td class="c">V<sub>RWM</sub> 24 V</td><td class="c">12 V</td><td class="c">钳 38.9 V @ 10.3 A</td><td class="c">400 W</td><td>V<sub>BR</sub> 26.7–29.5 V</td><td>Nano-Fit 105314 入口，Q1 之前</td></tr>
+<tr><td>01</td><td class="mono">LTC4368-2</td><td>过压 / 欠压 / 短路断路控制器（驱动 Q1）</td><td class="c">2.5–60 V；保护 −40…+100 V</td><td class="c">12 V</td><td class="c">GATE（VOUT + 10.8 V）</td><td class="c">断路 13–20 A</td><td>UV / OV 门限 0.5 V ±1.5 %；正向 50 mV（40–60）</td><td>UV 7.99 V / OV 18.1 V；上电去抖 32 ms</td></tr>
+<tr><td>01</td><td class="mono">LM74700QDBVRQ1</td><td>理想二极管控制器（驱动 Q2）</td><td class="c">3.2–65 V；ANODE −65 V</td><td class="c">12 V</td><td class="c">GATE（电荷泵 ≤ 13.9 V）</td><td class="c">—</td><td>正向调节 20 mV</td><td>防反接；与 Type-C 无缝 OR</td></tr>
+<tr><td>01</td><td class="mono">SQJQ900E + WSL2726</td><td>Q1 / Q2 背靠背 + 3 mΩ 采样</td><td class="c">V<sub>DS</sub> 40 V；V<sub>GS</sub> ±20 V</td><td class="c">12 V</td><td class="c">VIN</td><td class="c">3 A / 100 A</td><td>3.9 mΩ @ 10 V；采样 1 %</td><td>3 A 时合计 ≈ 0.16 W；Q1 G–S 并 BZT52C15</td></tr>
 <tr><td>01</td><td class="mono">TPS259474LRPWR</td><td>eFuse：UVLO / OVLO / 限流 / 电流监测 / 开关机</td><td class="c">2.7–23 V</td><td class="c">VIN 9–15 V</td><td class="c">SYS = VIN</td><td class="c">≤ 3 A / I<sub>LIM</sub> 5.0 A</td><td>I<sub>LIM</sub> ±10 %；ILM 监测 ±6 %；门限 1.20 V</td><td>全部开关机后才上电的负载；UVLO 8.1 V、OVLO 16.4 V</td></tr>
 
 <tr class="grp g-aon"><td colspan="9">常电域</td></tr>
@@ -418,12 +427,12 @@ MCU FAN_EN ──────→ TPS22918 ON ────→ FAN_5V
   <li>VCCINT 在 PL 满载时的纹波与跌落（余量约 ±12 mV，最紧）。</li>
   <li>1P3_RF 在 9009 引脚处的电压（含磁珠压降），必要时微调设定值。</li>
   <li>3.3 V 三路与 1.8 V 三路 NCV59744 满载输出（VIN 压差余量约 250–300 mV）。</li>
-  <li>热插拔 VIN 浪涌波形（TVS2200 + MLCC）。</li>
+  <li>热插拔 VIN 浪涌波形（TVS2200 + MLCC）；Nano-Fit 口 24 V 误接、反接、VIN 节点短路时 LTC4368 / LM74700 动作波形。</li>
   <li>ILM 总电流读数标定；风扇启动电流。</li>
 </ul>
 
 <footer>
-生成日期 2026-10-08。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、DS925 v1.17 Table 2。
+生成日期 2026-10-08。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.17 Table 2。
 </footer>
 </main>
 </body>
