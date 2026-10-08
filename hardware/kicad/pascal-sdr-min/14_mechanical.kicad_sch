@@ -2,25 +2,42 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "9.99")
-	(uuid "2666b300-87a0-4baa-967b-a7457915b377")
+	(uuid "74512632-c417-5062-86bd-b798ea82803f")
 	(paper "A3")
 	(title_block
-		(title "14 Mounting holes, shields, test points")
-		(date "2026-10-01")
+		(title "14 机械")
+		(date "2026-10-09")
 		(rev "A0")
 		(company "Pascal SDR")
+		(comment 1 "Page 14")
+		(comment 2 "Interface contract: docs/specs/schematic-hierarchy-2026-10-09.md")
 	)
-	(lib_symbols)
-	(text "14 Mounting holes, shields, test points - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+	(lib_symbols
+
+	)
+	(text "14 机械"
 		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left bottom)
-		)
-		(uuid "a770fe8a-c3d1-4a43-81ae-2f8c2cdbaab2")
+		(at 20.32 20.32 0)
+		(effects (font (size 3 3) (bold yes)) (justify left bottom))
+		(uuid "75162d63-ca60-5b9d-8b0c-ef1aec63bf52")
+	)
+	(text "本页待画："
+		(exclude_from_sim no)
+		(at 20.32 26.67 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "229232c2-0d8e-5c9c-929d-0cd8d6e05bdc")
+	)
+	(text "· 安装孔、屏蔽罩焊盘、测试点、基准点"
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "283c5c44-d005-5b2f-a7de-ba0eeeb78d0a")
+	)
+	(text "· 板框 95–105 mm 近正方形；壳体 RF 口坐标待用户（不影响原理图）"
+		(exclude_from_sim no)
+		(at 20.32 33.02 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "72e9b8e4-803c-5a47-a3cf-b3d15d35b443")
 	)
 	(embedded_fonts no)
 )

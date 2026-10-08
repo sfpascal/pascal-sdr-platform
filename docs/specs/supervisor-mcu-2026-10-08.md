@@ -48,7 +48,7 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 | 球 | 引脚 | 网络 | 类型 / 说明 |
 |---|---|---|---|
 | A1 | PA15 | `FAN_TACH` | FT；TIM2_CH1 输入捕获；10 kΩ 上拉 1V8_AON |
-| A2 | PA14-BOOT0 | `MCU_SWCLK` | 到 TC2030 |
+| A2 | PA14-BOOT0 | `MCU_SWCLK` | 到 TC2030。**10-09**：应用固件启动后复用为 `USART2_TX`（AF1，只发不收）输出状态日志，见 §3.1 |
 | A3 | PB5 | `PD2_SDA` | FT；C2 口 PD，软件 I²C；2.2 kΩ 上拉 1V8_AON |
 | A4 | PB7 | `PS_I2C0_SDA` | I2C1_SDA；MCU 作为从机挂在 PS 的 I2C0 上 |
 | A5 | PC14 | `EN_SYS_N` | FT，开漏；与 `STM6601` EN 线与，拉低即禁止 `TPS259474L`。PC14 经内部电源开关供电，只能灌 3 mA、不能作电流源；此处最大灌 16.4 V / 1 MΩ ≈ 16 µA，满足 |
@@ -60,7 +60,7 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 | C1 | PA11 | `PD1_SCL` | I2C2_SCL（AF6）；默认即 PA11，不置 `PA11_RMP` |
 | C2 | PA6 | `FAN_PWM` | TIM3_CH1，驱动 `Si2302CDS` 栅极，100 kΩ 下拉（MCU 高阻 = MOSFET 关 = 风扇全速） |
 | C3 | PA3 | `VIN_SENSE` | ADC_IN3；VIN 分压，15 V 输入时 ≤ 1.5 V |
-| C4 | PA0 | `MCU_LED` | **10-08 由 PC15 移来**（PC14/PC15 不能作电流源）：开漏灌电流，LED 阳极经限流电阻接 3.3V_ALWAYS（1.8 V 不够红灯压降）；PA0 为 FT，熄灭时承受 3.3 V 无碍 |
+| C4 | PA0 | `MCU_LED_R` | **10-08 由 PC15 移来**（PC14/PC15 不能作电流源）：开漏灌电流，LED 阳极接 3.3V_ALWAYS、阴极经限流电阻接本脚（1.8 V 不够红灯压降）；PA0 为 FT，熄灭时承受 3.3 V 无碍。**10-09** 单色灯改红 / 绿双色共阳灯的红色阴极，见 §3.1 |
 | C5 | VDD/VDDA | 1V8_AON | |
 | D1 | PA8 | `MCU_INT` | 到 PS **MIO26**（PMU GPI0，可唤醒）；**高有效**推挽，外加 4.7 kΩ 下拉。复位时 PA8 可能带 UCPD 死电池 R<sub>d</sub>（5.1 kΩ 下拉），与高有效一致；固件启动先置 `UCPD1_STROBE` |
 | D2 | PA7 | `PS_MODE3` | 见 §4 |
@@ -70,12 +70,29 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 | E1 | PB1 | `PS_MODE1` | |
 | E2 | PB0 | `PS_MODE0` | |
 | E3 | PA5 | `PS_PG` | TT（≤ 3.6 V）；**10-08 改**：1.8V_DIG（= `VCCO_PSIO3`、bank 503 供电）经 10 kΩ 串阻接入。为高才允许 MODE 驱动高电平 |
-| E4 | PA2 | `FAN_EN` | 接 `TPS22918` ON（V<sub>IH</sub> ≥ 1.0 V），100 kΩ 下拉 = 默认关；另留 DNP 10 kΩ 上拉，MCU 空片 bring-up 时可贴上让风扇常开 |
+| E4 | PA2 | `MCU_LED_G` | **10-09 由 `FAN_EN` 改**：双色灯绿色阴极，开漏灌电流（PA2 为 FT）。风扇开关 `TPS22918` ON 改接 `SYS_PG`，见 §3.1 |
 | E5 | PF2-NRST | `MCU_NRST` | 到 TC2030 |
 
 - 两颗 PD 地址都是 0x21：C1 走硬件 I2C2，C2 走软件 I²C，互不冲突。
 - PS I2C0 上的地址：**应用固件 0x30**；系统 bootloader 固定 **0x51**（AN2606 Rev 66 Table 98：G07x 的 I2C1 = PB6/PB7，7 位地址 0b1010001）。两者都不与 SHT40 0x44、AD9545 / TMP1075 0x48–0x4F、RV-3028 0x52 冲突。注：有用户反馈 G03x 实测 bootloader 地址为 0x56，首板上用 `i2cdetect` 确认。
-- 20 个 GPIO 全部用完。若以后要加功能，可把 `MCU_LED` 或 `FAN_EN` 让出来。
+- 20 个 GPIO 全部用完。~~若以后要加功能，可把 `MCU_LED` 或 `FAN_EN` 让出来。~~ 10-09 已让出 `FAN_EN` 给双色灯（§3.1），再加功能只能换 UFQFPN-28 / 32 封装。
+
+### 3.1 状态灯与状态串口（10-09，用户选定）
+
+保持 WLCSP-25，不加料，不换封装：
+
+- **红 / 绿双色 LED**：两个阳极接 3.3V_ALWAYS，红色阴极经限流电阻接 PA0（`MCU_LED_R`），绿色阴极经限流电阻接 PA2（`MCU_LED_G`），低电平点亮，两路同时亮显示黄色，可以显示红、绿、黄三种状态并配合闪码。**每个阴极各串一个电阻**，不能共用阳极电阻（同时亮时红色 V<sub>F</sub> 低，会把电流抢走）。
+  - 两脚都是 FT，熄灭时承受 3.3 V 没问题。G0 每脚灌电流额定 ±8 mA，指示灯取 1–2 mA。
+  - **10-09 选型（用户要求尽可能小）：`Kingbright APHB1608CGKSURKC`**，1.6 × 0.8 × 0.5 mm，JLC C6506245（10-09 库存 966）。红（Hyper Red）和绿（570 nm 黄绿）都是 AlGaInP，20 mA 时 V<sub>F</sub> 典型 1.95 / 2.1 V、最大 2.5 V，TC<sub>V</sub> −1.9 mV/°C，工作温度 −40～+85 °C。两颗管芯独立四脚：绿 K/A = 1/2，红 K/A = 3/4，正好对应 KiCad `Device:LED_Dual_KAKA`；封装为项目库 `pascal:LED_Kingbright_APHB1608_1.6x0.8mm`（按手册推荐焊盘 0.5 × 0.4 mm，外廓 1.7 × 1.1 mm，KiCad 自带库没有）。
+  - 限流电阻初值：绿 680 Ω（约 1.9 mA，约 5 mcd），红 1.5 kΩ（约 0.9 mA）。红色光效约为绿色的 5 倍，阻值取大一些让两色亮度接近，首板目视再调。
+  - 没选更小的 1.0 × 1.0 mm RGB（ROHM `SMLP34RGBN1W3` 厚 0.2 mm、NationStar `FC-B1010RGBT-HG` C158099）的原因：它们的绿色是 InGaN，ROHM 手册写 5 mA 时 V<sub>F</sub> 最大 3.3 V，曲线上 1 mA 时典型约 2.7 V，−40 °C 再升约 0.13 V；3.3V_ALWAYS（±2 %，最低约 3.23 V）减去 MCU 输出低电平后，最差批次绿灯可能不亮。NationStar 工作温度只到 −30 °C。面积上 1608 只比 1010 大 0.28 mm²。
+  - 备选：`Lite-On LTST-C195KGJRKT`（C125104，库存约 6.4 万，1.6 × 1.5 mm，红 / 黄绿 AlGaInP，−55～+85 °C）。焊盘和引脚定义不同，换料要改封装。丝印 / 导光柱位置随结构定。
+  - 建议闪码：绿常亮 = 运行；绿闪 = 等待 PS 启动；黄 = 功率受限档（12 V / 9 V）；红闪 = 功率不足，保持关断；红常亮 = 故障（eFuse / 过温）。最终定义写进 MCU 固件文档。
+- **风扇开关**：`TPS22918` ON 由 `FAN_EN` 改接 `SYS_PG`（3.3 V，ON 的 V<sub>IH</sub> ≥ 1.0 V）。系统一上电风扇就供电，转速仍由 `FAN_PWM`（PA6）控制。代价是 MCU 不能单独断开风扇电源：需要停转时把 PWM 设为 0 %，四线风扇在 0 % 下是停转还是低速转取决于型号，选风扇时确认。原 100 kΩ 下拉和 DNP 10 kΩ 上拉取消。
+- **状态串口**：应用固件初始化后把 PA14 切到 AF1 = `USART2_TX`，只发不收，电平 1.8 V，经 TC2030 的 SWCLK 焊盘引出（用 1.8 V 电平的 USB 转串口查看，开壳使用）。
+  - 烧录 / 调试用 "connect under reset"：复位期间 PA14 回到 SWCLK。需要在线调试时用固件编译开关关闭串口。
+  - PA14 兼 BOOT0，选项字节须保持 `nBOOT_SEL` = 1（出厂默认），否则 TX 空闲高电平会在复位时选到 bootloader。首板确认。
+  - 开机后的状态 PS 仍通过 I2C0（0x30）读取，串口只用于 PS 启动之前和调试。
 - 风扇 TACH 上拉改到 1V8_AON（原接 3.3 V、进 HD bank 44）。
 
 ## 4. `PS_MODE`（10-08 用户确认：MCU 取代拨码）
@@ -111,7 +128,7 @@ CT 悬空 = 20 ms（典型）
 1. VIN 到来，MCU 上电后立即拉低 `EN_SYS_N`。
 2. MCU 读 PD1 / PD2 的 0x34 / 0x35（合约电压、电流、Mismatch 位），并读 `VIN_SENSE`。
    - 功率足够：释放 `EN_SYS_N`，交给 `STM6601` 按键开机。
-   - 功率不足：保持关断，`MCU_LED` 闪码提示。
+   - 功率不足：保持关断，双色灯红闪提示（10-09 由单色 `MCU_LED` 改，§3.1）。
 3. 硬件 EN / PG 链按 `power-sequence` 顺序上电。
 4. 监控器检测 1.1 V 并延时 20 ms 后释放 `PS_POR_B`。需要非默认启动模式时，MCU 先在 `PS_PG`（1.8V_DIG）为高后驱动 MODE，再拉低并释放 `POR_MR_N`，让 PS 按新模式重新采样。PS 看门狗超时同样走 `POR_MR_N`。
 5. PS 启动后通过 I²C（地址 0x30）读取 MCU 记录的合约与档位，作为 FSBL 判档依据；不再需要 PS 自己读 PD。FSBL 按档位再拉 `SSD_PWR_EN`（MIO27）、`OCXO_EN`（MIO28），见 `power-sequence` §3。

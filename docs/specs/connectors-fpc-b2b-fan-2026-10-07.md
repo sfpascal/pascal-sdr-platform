@@ -123,7 +123,7 @@ FX18 也是 0.5 mm 浮动，但无独立电源触点、电流要靠信号脚并�
 | 脚 | 网络 | 电路 |
 |---|---|---|
 | 1 | `GND` | — |
-| 2 | `FAN_5V` | 5V_DIG → `TPS22918DBVR` → FAN_5V；`ON` = `FAN_EN`（监管 MCU PA2，100 kΩ 下拉 = 默认关，DNP 10 kΩ 上拉备 MCU 空片时常开）；输出 10 µF |
+| 2 | `FAN_5V` | 5V_DIG → `TPS22918DBVR` → FAN_5V；~~`ON` = `FAN_EN`（监管 MCU PA2，100 kΩ 下拉 = 默认关，DNP 10 kΩ 上拉备 MCU 空片时常开）~~ **10-09：`ON` = `SYS_PG`**（PA2 让给双色状态灯，见 `supervisor-mcu` §3.1；停转靠 `FAN_PWM` 0 %）；输出 10 µF |
 | 3 | `FAN_TACH` | 10 kΩ 上拉 1V8_AON + 1 kΩ 串阻 → 监管 MCU PA15（TIM2_CH1）；座子侧 `TPD1E10B06DPYR` 到 GND（10-08）；若所选风扇 TACH 内部上拉到电源，加肖特基钳到 1V8_AON |
 | 4 | `FAN_PWM` | `Si2302CDS` 开漏，栅极 MCU PA6（TIM3_CH1，约 25 kHz）+ 100 kΩ 下拉；MCU 高阻时 MOSFET 关 → 风扇内部上拉 → 全速；座子侧 `TPD1E10B06DPYR` 到 GND（10-08） |
 

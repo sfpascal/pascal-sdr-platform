@@ -3,814 +3,610 @@
 	(generator "eeschema")
 	(generator_version "9.99")
 	(uuid "69c972df-5c66-45a5-9c95-f5e6be31673d")
-	(paper "A3")
+	(paper "A2")
 	(title_block
-		(title "Pascal SDR handheld main board - cover / index")
-		(date "2026-10-01")
+		(title "Pascal SDR 主板 — 00 总图")
+		(date "2026-10-09")
 		(rev "A0")
 		(company "Pascal SDR")
-		(comment 1 "XAZU4EV-1SFVC784Q + ADRV9009; page plan: docs/specs/schematic-readiness-2026-10-01.md")
+		(comment 1 "XAZU4EV-1SFVC784Q + ADRV9009BBCZ + AD9528 / AD9545")
+		(comment 2 "Hierarchy & interface contract: docs/specs/schematic-hierarchy-2026-10-09.md")
 	)
-	(lib_symbols)
-	(text "00 Cover: block diagram, power tree index, BOOT table (to be drawn)"
+	(lib_symbols
+
+	)
+	(text "Pascal SDR 手持主板 — 00 总图（模块框图）"
 		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 3.0 3.0)
-			)
-			(justify left bottom)
-		)
-		(uuid "20ae2527-78c1-4d76-9e58-8dbfae0d40a5")
+		(at 20.32 20.32 0)
+		(effects (font (size 4 4) (bold yes)) (justify left bottom))
+		(uuid "be356a6e-00bd-575f-9603-afbce04e619e")
+	)
+	(text "总图 → 模块（M1–M6）→ 子页（01–14、05b）。模块之间只走总线接口；电源轨用全局电源符号，不经总图引脚。"
+		(exclude_from_sim no)
+		(at 20.32 26.67 0)
+		(effects (font (size 1.8 1.8)) (justify left bottom))
+		(uuid "cb3ed9d8-6291-5d1d-aca3-70cb136ea5e0")
+	)
+	(text "网络命名：总线.成员（如 JESD.TX0_P、I2C0.SCL）；同名总线标签在本页按名称相连。"
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects (font (size 1.8 1.8)) (justify left bottom))
+		(uuid "99791c12-64ef-5699-bedc-65bc749faf50")
 	)
 	(sheet
-		(at 20.32 45.72)
-		(size 60.96 20.32)
+		(at 50.8 63.5)
+		(size 55.88 40.64)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "7ad85eea-b51e-4ae5-a741-7218019dd8ac")
-		(property "Sheetname" "01_power_entry"
-			(at 20.32 45.0084 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "01_power_entry.kicad_sch"
-			(at 20.32 66.6246 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "2")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "2ee4f89e-5258-5e3e-94fb-b55a9a1e2104")
+		(property "Sheetname" "M1_POWER" (at 50.8 62.7884 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M1_power.kicad_sch" (at 50.8 104.7246 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(pin "I2C0{I2C0}" bidirectional (at 106.68 68.58 0) (uuid "61f784d7-ad82-5de0-b686-89b9f20f6ebf") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "PWRCTL{PWRCTL}" bidirectional (at 106.68 73.66 0) (uuid "8fd2a606-22ac-506a-b195-5609342e6928") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "ADC_SPI{ADC_SPI}" bidirectional (at 106.68 78.74 0) (uuid "76de4612-c68b-5b9d-ab25-ce63fb5f6ce4") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "USB_C1{USB_C1}" bidirectional (at 106.68 83.82 0) (uuid "b7086fb0-ba6b-576d-83ac-bf9fa735a010") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "USB_C2{USB_C2}" bidirectional (at 106.68 88.9 0) (uuid "bb18a913-fc1a-5d87-99b2-2938f60c28ae") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "SUPV{SUPV}" bidirectional (at 106.68 93.98 0) (uuid "689e2936-1277-500e-b9ee-3e5d0c6a9da3") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "SYS_PG" output (at 106.68 99.06 0) (uuid "08fda1da-ec5a-5b8a-8efa-f32736805418") (effects (font (size 1.27 1.27)) (justify right)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M1"))))
 	)
-	(text "Power entry / USB-PD / protection"
+	(text "M1 电源 Power"
 		(exclude_from_sim no)
-		(at 20.32 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "dedeb488-7397-4a71-b5fb-35a496d979ae")
+		(at 50.8 107.315 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "99956bac-46ca-51f0-86e7-ad327efa24c3")
 	)
+	(text "VIN 9–15 V（Type-C PD ×2 / Nano-Fit）→ eFuse → 数字 / 射频 / 时钟电源；监管 MCU"
+		(exclude_from_sim no)
+		(at 50.8 109.855 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "fc5e0315-aa88-5299-ad1f-b2ecae046eab")
+	)
+	(bus (pts (xy 106.68 68.58) (xy 114.3 68.58)) (stroke (width 0) (type default)) (uuid "bc878a2d-7f27-59ed-923c-245198e3da60"))
+	(label "I2C0{I2C0}" (at 114.3 68.58 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a22101a7-1b61-5b93-8951-676c72859e7f"))
+	(bus (pts (xy 106.68 73.66) (xy 114.3 73.66)) (stroke (width 0) (type default)) (uuid "d9452eb1-c3b1-5b3a-9633-b2b9154d5a09"))
+	(label "PWRCTL{PWRCTL}" (at 114.3 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f6169947-43e7-503f-afbb-fdef8ee83b1c"))
+	(bus (pts (xy 106.68 78.74) (xy 114.3 78.74)) (stroke (width 0) (type default)) (uuid "b469c67b-8f90-5420-ad86-3c94a6039a8e"))
+	(label "ADC_SPI{ADC_SPI}" (at 114.3 78.74 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "aff256e2-424b-5a09-9207-7fe0ff2666e8"))
+	(bus (pts (xy 106.68 83.82) (xy 114.3 83.82)) (stroke (width 0) (type default)) (uuid "b16dcc42-1d56-50ae-8a66-6b98d7890f4a"))
+	(label "USB_C1{USB_C1}" (at 114.3 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4e8ba50-14a0-53d5-b9f3-a74b764cd923"))
+	(bus (pts (xy 106.68 88.9) (xy 114.3 88.9)) (stroke (width 0) (type default)) (uuid "9f5af056-fadb-5a4e-8ed9-3fd7877e77c4"))
+	(label "USB_C2{USB_C2}" (at 114.3 88.9 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7c005c6c-b0be-545d-a7f0-8436059a4db3"))
+	(bus (pts (xy 106.68 93.98) (xy 114.3 93.98)) (stroke (width 0) (type default)) (uuid "45bf2f6a-9513-5202-9484-363e7b30f932"))
+	(label "SUPV{SUPV}" (at 114.3 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "2df3553e-9550-54f3-9ca1-d2c18edbe3b9"))
+	(wire (pts (xy 106.68 99.06) (xy 114.3 99.06)) (stroke (width 0) (type default)) (uuid "5def6ee7-52d8-5209-b81d-d6218c2ddda5"))
+	(label "SYS_PG" (at 114.3 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c03f688d-4dd7-51b5-830e-d91ca0cb6891"))
 	(sheet
-		(at 116.84 45.72)
-		(size 60.96 20.32)
+		(at 50.8 152.4)
+		(size 55.88 45.72)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "0efd29e6-375d-4c8d-87d4-b5a247711ec7")
-		(property "Sheetname" "02_power_digital"
-			(at 116.84 45.0084 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "02_power_digital.kicad_sch"
-			(at 116.84 66.6246 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "3")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "4e450f67-2476-5f73-8cce-46d8259d40aa")
+		(property "Sheetname" "M2_CLOCK" (at 50.8 151.6884 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M2_clock.kicad_sch" (at 50.8 198.7046 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(pin "I2C0{I2C0}" bidirectional (at 106.68 157.48 0) (uuid "84c66703-abb8-586e-a302-ce3b8a6726bb") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "ADRV_SPI{ADRV_SPI}" bidirectional (at 106.68 162.56 0) (uuid "67b39049-3422-520b-aff3-58bd71bf0aae") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "CLK_CTL{CLK_CTL}" bidirectional (at 106.68 167.64 0) (uuid "bf5dd5da-ebd1-52ea-a5b2-64975e3f7555") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "REFCLK{REFCLK}" output (at 106.68 172.72 0) (uuid "a2ee2a26-f20c-533a-a91b-2a8c49cb96ed") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "DEVCLK{DEVCLK}" output (at 106.68 177.8 0) (uuid "be126b43-0fb3-5a2f-b771-42a19e134fd6") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "GNSS_PPS" input (at 106.68 182.88 0) (uuid "49a31f9e-adf2-55fa-8069-b6cf6a047a39") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "RB_10M" input (at 106.68 187.96 0) (uuid "1a185651-55bc-545a-a6c4-fdde4843a970") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "M2{M2}" bidirectional (at 106.68 193.04 0) (uuid "73196e4c-4128-57d9-a874-398d3f986cc0") (effects (font (size 1.27 1.27)) (justify right)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M2"))))
 	)
-	(text "Digital power: TPS65400, MPM3860, TPS82085 x7"
+	(text "M2 时钟 Clock"
 		(exclude_from_sim no)
-		(at 116.84 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6c200121-c7d2-47b4-9fed-d7d3a75f8e60")
+		(at 50.8 201.295 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "65c11435-f87e-5005-9735-82dc32374273")
 	)
+	(text "OCXO + AD9545 外参考，AD9528 + VCXO 主时钟，9FGV0241 GTR 参考，PS_REF_CLK"
+		(exclude_from_sim no)
+		(at 50.8 203.835 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "fd2db789-443f-5989-a629-f80cd327a19c")
+	)
+	(bus (pts (xy 106.68 157.48) (xy 114.3 157.48)) (stroke (width 0) (type default)) (uuid "211cc196-2e45-503e-a2ed-0b750257dcbf"))
+	(label "I2C0{I2C0}" (at 114.3 157.48 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "e45cfd9e-79f4-5c1f-95cf-3fadd416a791"))
+	(bus (pts (xy 106.68 162.56) (xy 114.3 162.56)) (stroke (width 0) (type default)) (uuid "6c9416ee-41a3-5f4b-b63a-3db04a9e61c5"))
+	(label "ADRV_SPI{ADRV_SPI}" (at 114.3 162.56 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ebb2c2cb-fb93-56d2-9a33-ab9d8da8a95a"))
+	(bus (pts (xy 106.68 167.64) (xy 114.3 167.64)) (stroke (width 0) (type default)) (uuid "e807ae48-da3e-57f8-ac1c-3725b8f033ba"))
+	(label "CLK_CTL{CLK_CTL}" (at 114.3 167.64 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "27a03362-f94d-56f7-875d-54597c656ee9"))
+	(bus (pts (xy 106.68 172.72) (xy 114.3 172.72)) (stroke (width 0) (type default)) (uuid "88b7ab70-b6a6-5ab1-b87f-9906bbb4f100"))
+	(label "REFCLK{REFCLK}" (at 114.3 172.72 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "8ed16fa7-7966-5ddb-a057-0e63079fc820"))
+	(bus (pts (xy 106.68 177.8) (xy 114.3 177.8)) (stroke (width 0) (type default)) (uuid "0642e311-0f69-5541-a5a0-4437185de37d"))
+	(label "DEVCLK{DEVCLK}" (at 114.3 177.8 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d241ddb-4361-54e7-adf2-53c8338e2536"))
+	(wire (pts (xy 106.68 182.88) (xy 114.3 182.88)) (stroke (width 0) (type default)) (uuid "3f0323a5-01a1-57ae-a765-0f21204eb835"))
+	(label "GNSS_PPS" (at 114.3 182.88 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "48ca249e-8092-57e0-ae4e-80ef7b589aed"))
+	(wire (pts (xy 106.68 187.96) (xy 114.3 187.96)) (stroke (width 0) (type default)) (uuid "1fde9a89-fc8b-5832-9c9f-fcbcef39923b"))
+	(label "RB_10M" (at 114.3 187.96 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6ad916af-3415-5e81-b456-58c44d1c43b9"))
+	(bus (pts (xy 106.68 193.04) (xy 114.3 193.04)) (stroke (width 0) (type default)) (uuid "6cced232-5d7c-52b6-9577-9aa704b9725d"))
+	(label "M2{M2}" (at 114.3 193.04 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d260cc47-decc-52d5-ac9e-6528dc853ee9"))
 	(sheet
-		(at 213.36 45.72)
-		(size 60.96 20.32)
+		(at 241.3 63.5)
+		(size 55.88 81.28)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "e5f456de-6c10-428f-8ab5-1eeb35ad6670")
-		(property "Sheetname" "03_power_rf_clk"
-			(at 213.36 45.0084 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "03_power_rf_clk.kicad_sch"
-			(at 213.36 66.6246 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "4")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "27d2a9bc-0dbf-59f2-9bab-1d7f835240f7")
+		(property "Sheetname" "M3_MPSOC" (at 241.3 62.7884 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M3_mpsoc.kicad_sch" (at 241.3 145.3646 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(pin "PWRCTL{PWRCTL}" bidirectional (at 241.3 68.58 180) (uuid "0a1d5238-94ea-598f-ae1c-d103b470a774") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "ADC_SPI{ADC_SPI}" bidirectional (at 241.3 73.66 180) (uuid "e486dda0-af8d-5c42-836e-f42080d3322b") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "USB_C1{USB_C1}" bidirectional (at 241.3 78.74 180) (uuid "56c88e4e-236c-5b5a-884a-4a6a3ad5c4a5") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "USB_C2{USB_C2}" bidirectional (at 241.3 83.82 180) (uuid "44b469c7-7f14-5dcb-9a62-46132f437cea") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "ADRV_SPI{ADRV_SPI}" bidirectional (at 241.3 88.9 180) (uuid "2d52ed05-192e-5ab5-aa21-7ba6d1c9cee1") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "CLK_CTL{CLK_CTL}" bidirectional (at 241.3 93.98 180) (uuid "a490a9c6-f5ad-5c6e-9474-39d260adbc43") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "REFCLK{REFCLK}" input (at 241.3 99.06 180) (uuid "bd36a8d0-2a1d-5e26-99ab-993872c385ff") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "GNSS_PPS" input (at 241.3 104.14 180) (uuid "02877006-9d9e-5842-8c64-f1762c6d6f10") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "M2{M2}" bidirectional (at 241.3 109.22 180) (uuid "d030d557-0b01-5e08-a1c1-fb8b1df97761") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "I2C0{I2C0}" bidirectional (at 297.18 68.58 0) (uuid "79195ddf-d0fa-57ad-aed8-8c18293aa303") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "JESD{JESD}" bidirectional (at 297.18 73.66 0) (uuid "6899dc4b-b999-53e2-8cf9-32536efffb62") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "JSYNC{JSYNC}" bidirectional (at 297.18 78.74 0) (uuid "456ab258-248b-5ce6-9255-2a021b1584ff") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "ADRV_CTL{ADRV_CTL}" bidirectional (at 297.18 83.82 0) (uuid "f6baf4e8-f24c-5251-97c8-38b5aa63fd3e") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "ADRV_GPIO{ADRV_GPIO}" bidirectional (at 297.18 88.9 0) (uuid "43218d26-98f5-565e-8f7a-e2cc6bdd9df1") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "GNSS{GNSS}" bidirectional (at 297.18 93.98 0) (uuid "1cfc203f-9767-5c93-ad4c-4fc885829f2f") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "LCD{LCD}" bidirectional (at 297.18 99.06 0) (uuid "fca20928-633e-52a7-a694-17fd519cdf83") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "IMU{IMU}" bidirectional (at 297.18 104.14 0) (uuid "7f1c3ee0-ab2a-556e-a0d1-d528148698f3") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "HMI_IO{HMI_IO}" bidirectional (at 297.18 109.22 0) (uuid "f47bfb7e-a8ad-5892-8fcf-4bae8eb8ecfd") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "PCIE{PCIE}" bidirectional (at 297.18 114.3 0) (uuid "aae467f6-fd80-591c-a2af-f9800fd93ea3") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "B2B_HP66{B2B_HP66}" bidirectional (at 297.18 119.38 0) (uuid "02082537-d4f1-5f15-8f75-82bf60ffa23d") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "B2B_HD45{B2B_HD45}" bidirectional (at 297.18 124.46 0) (uuid "5fb72430-a338-5df7-a4e8-e1c700789776") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "B2B_HD46{B2B_HD46}" bidirectional (at 297.18 129.54 0) (uuid "015c41a6-1edd-5fb7-a139-8db28f78b414") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "RGMII{RGMII}" bidirectional (at 297.18 134.62 0) (uuid "93876936-107b-5c55-9fe7-9f75abb11b65") (effects (font (size 1.27 1.27)) (justify right)))
+		(pin "GTR3{GTR3}" bidirectional (at 297.18 139.7 0) (uuid "697280e2-e674-5ca2-aea2-f98ff3d22e1f") (effects (font (size 1.27 1.27)) (justify right)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M3"))))
 	)
-	(text "RF / clock power: TPS62916, TPS62913 x3, NCV59744 x6"
+	(text "M3 MPSoC XAZU4EV"
 		(exclude_from_sim no)
-		(at 213.36 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "41a96d37-767d-49e8-8c84-ec63489ef0f2")
+		(at 241.3 147.955 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "14a0e29f-60d0-5ec0-8330-1c62bf9b432d")
 	)
+	(text "XAZU4EV-1SFVC784Q：电源 / 配置、PL IO、PS MIO、LPDDR4、GTH / GTR"
+		(exclude_from_sim no)
+		(at 241.3 150.495 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "080b2d8b-5c6c-5c1e-8dd1-ede2c3034cd4")
+	)
+	(bus (pts (xy 241.3 68.58) (xy 233.68 68.58)) (stroke (width 0) (type default)) (uuid "bac3ffe6-7ba8-5e74-b71a-b427130f24bf"))
+	(label "PWRCTL{PWRCTL}" (at 233.68 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8995031d-7e3f-5303-8a19-6fa6625fa87e"))
+	(bus (pts (xy 241.3 73.66) (xy 233.68 73.66)) (stroke (width 0) (type default)) (uuid "aaef094a-0681-5940-8913-2a5730399224"))
+	(label "ADC_SPI{ADC_SPI}" (at 233.68 73.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6ae38e5d-82a6-5944-af1e-f8f187e04bb4"))
+	(bus (pts (xy 241.3 78.74) (xy 233.68 78.74)) (stroke (width 0) (type default)) (uuid "eebc38fa-fd53-5319-88cb-d6a17ab577ff"))
+	(label "USB_C1{USB_C1}" (at 233.68 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "56aac26f-3330-5532-b2ef-1d7d20d09f52"))
+	(bus (pts (xy 241.3 83.82) (xy 233.68 83.82)) (stroke (width 0) (type default)) (uuid "c9c5b05a-1a1c-568e-989e-747ab8a1721d"))
+	(label "USB_C2{USB_C2}" (at 233.68 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f87b8073-9d7e-5ee9-865b-2f5f65af4666"))
+	(bus (pts (xy 241.3 88.9) (xy 233.68 88.9)) (stroke (width 0) (type default)) (uuid "c4467aec-be3e-5c75-9eb9-a3a33df063a7"))
+	(label "ADRV_SPI{ADRV_SPI}" (at 233.68 88.9 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3d75d576-463a-5d1d-a7b8-cb991960fdda"))
+	(bus (pts (xy 241.3 93.98) (xy 233.68 93.98)) (stroke (width 0) (type default)) (uuid "4fcaf4c0-37b4-53c0-b2ae-4949df323e15"))
+	(label "CLK_CTL{CLK_CTL}" (at 233.68 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7b3729f1-13b2-51e4-bb72-51fef1af12fc"))
+	(bus (pts (xy 241.3 99.06) (xy 233.68 99.06)) (stroke (width 0) (type default)) (uuid "ab470aa1-444c-5c24-b4fc-d0543156a5ad"))
+	(label "REFCLK{REFCLK}" (at 233.68 99.06 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8f85c42f-9642-5ac3-8b56-1901423e38f0"))
+	(wire (pts (xy 241.3 104.14) (xy 233.68 104.14)) (stroke (width 0) (type default)) (uuid "7cf35538-d500-58cc-b944-4c667f91656b"))
+	(label "GNSS_PPS" (at 233.68 104.14 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "cdf7ae76-05ab-5ba7-8682-3fd1682ae46f"))
+	(bus (pts (xy 241.3 109.22) (xy 233.68 109.22)) (stroke (width 0) (type default)) (uuid "cbcf986d-c7b4-5de7-bc23-9208dd7f4efb"))
+	(label "M2{M2}" (at 233.68 109.22 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f6f28338-a961-5211-84d0-ca88cacee8e6"))
+	(bus (pts (xy 297.18 68.58) (xy 304.8 68.58)) (stroke (width 0) (type default)) (uuid "045f661e-a9c6-52f6-9156-f99a2ed2cd74"))
+	(label "I2C0{I2C0}" (at 304.8 68.58 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "f08a9b9b-02c6-5a01-b4d4-b6f292e01828"))
+	(bus (pts (xy 297.18 73.66) (xy 304.8 73.66)) (stroke (width 0) (type default)) (uuid "81063170-e25d-58a6-8a17-b23cf5d83277"))
+	(label "JESD{JESD}" (at 304.8 73.66 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d4a01c62-1c06-5ab8-9432-d961575a36cd"))
+	(bus (pts (xy 297.18 78.74) (xy 304.8 78.74)) (stroke (width 0) (type default)) (uuid "27e7c344-13e2-5458-a136-f97f4b7d2d06"))
+	(label "JSYNC{JSYNC}" (at 304.8 78.74 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b3c91c0e-d300-54db-98ed-be94511e54d8"))
+	(bus (pts (xy 297.18 83.82) (xy 304.8 83.82)) (stroke (width 0) (type default)) (uuid "5b367153-cf14-570e-b03a-5a289c134a3f"))
+	(label "ADRV_CTL{ADRV_CTL}" (at 304.8 83.82 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "25d64b3d-ba12-506c-92d3-c512ef881fd0"))
+	(bus (pts (xy 297.18 88.9) (xy 304.8 88.9)) (stroke (width 0) (type default)) (uuid "60667d33-645c-5416-ba8f-cc0ba2057feb"))
+	(label "ADRV_GPIO{ADRV_GPIO}" (at 304.8 88.9 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bb2bffb2-3595-5805-9cae-f2638a3b430e"))
+	(bus (pts (xy 297.18 93.98) (xy 304.8 93.98)) (stroke (width 0) (type default)) (uuid "2ebeafe5-d53d-5f6f-b422-4d2a136961b1"))
+	(label "GNSS{GNSS}" (at 304.8 93.98 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ac1dd327-1c47-5772-a093-85eaaf810186"))
+	(bus (pts (xy 297.18 99.06) (xy 304.8 99.06)) (stroke (width 0) (type default)) (uuid "c640ef46-7ff4-5083-a3b9-7a8411d71088"))
+	(label "LCD{LCD}" (at 304.8 99.06 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0273a71c-52fa-5404-b2fe-ea1884b165ff"))
+	(bus (pts (xy 297.18 104.14) (xy 304.8 104.14)) (stroke (width 0) (type default)) (uuid "4406206d-066a-524f-943b-09ebc568eac1"))
+	(label "IMU{IMU}" (at 304.8 104.14 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "0383e09f-67e7-5152-809e-c871f5d86ccb"))
+	(bus (pts (xy 297.18 109.22) (xy 304.8 109.22)) (stroke (width 0) (type default)) (uuid "ec43a777-211b-567d-aeaf-b5999e90624e"))
+	(label "HMI_IO{HMI_IO}" (at 304.8 109.22 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "9b1b5cf4-e23d-5aa2-bd03-7d5cf8bc949e"))
+	(bus (pts (xy 297.18 114.3) (xy 304.8 114.3)) (stroke (width 0) (type default)) (uuid "544b8ec8-6a2f-521f-bf79-9d1ed58be692"))
+	(label "PCIE{PCIE}" (at 304.8 114.3 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "99b095ba-79c7-53c7-990c-a2c25f026f90"))
+	(bus (pts (xy 297.18 119.38) (xy 304.8 119.38)) (stroke (width 0) (type default)) (uuid "7ad12027-65e0-5f11-ab0f-951a39ca7d11"))
+	(label "B2B_HP66{B2B_HP66}" (at 304.8 119.38 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "68133a48-55dd-5a6e-9dad-23fecebe1eb9"))
+	(bus (pts (xy 297.18 124.46) (xy 304.8 124.46)) (stroke (width 0) (type default)) (uuid "1c424aac-5807-5b2f-bc6a-257ef189bd2e"))
+	(label "B2B_HD45{B2B_HD45}" (at 304.8 124.46 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "7aa863a1-296e-5a43-850d-196c5a369371"))
+	(bus (pts (xy 297.18 129.54) (xy 304.8 129.54)) (stroke (width 0) (type default)) (uuid "84e7d789-c9f2-54cc-bab0-1a45f54c6a73"))
+	(label "B2B_HD46{B2B_HD46}" (at 304.8 129.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d2713c61-54c5-5c21-91d8-0b1239dd4695"))
+	(bus (pts (xy 297.18 134.62) (xy 304.8 134.62)) (stroke (width 0) (type default)) (uuid "abeb609f-18fc-54df-b728-c611bebf9a2f"))
+	(label "RGMII{RGMII}" (at 304.8 134.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "d3538b9a-b26f-5725-8a62-c2d4d2a30634"))
+	(bus (pts (xy 297.18 139.7) (xy 304.8 139.7)) (stroke (width 0) (type default)) (uuid "f9395e54-6d1d-52e2-9f44-e689ca353ae7"))
+	(label "GTR3{GTR3}" (at 304.8 139.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "a4b6226d-19df-5372-9d34-8e9a20c45e03"))
 	(sheet
-		(at 309.88 45.72)
-		(size 60.96 20.32)
+		(at 444.5 63.5)
+		(size 55.88 35.56)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "6e7242b6-934d-4e5e-8a31-528574f38da2")
-		(property "Sheetname" "04_clocks"
-			(at 309.88 45.0084 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "04_clocks.kicad_sch"
-			(at 309.88 66.6246 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "5")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "8fd18ff9-9bff-50c3-bc65-a102ca04225e")
+		(property "Sheetname" "M4_RF" (at 444.5 62.7884 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M4_rf.kicad_sch" (at 444.5 99.6446 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(pin "ADRV_SPI{ADRV_SPI}" bidirectional (at 444.5 68.58 180) (uuid "6d038da3-4c13-5fc7-bd90-c4d4c0afd0a2") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "DEVCLK{DEVCLK}" input (at 444.5 73.66 180) (uuid "155cf795-83a3-501a-8d83-4005d1076444") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "JESD{JESD}" bidirectional (at 444.5 78.74 180) (uuid "d372d680-1c01-53af-bd5e-02bbf3bc8186") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "JSYNC{JSYNC}" bidirectional (at 444.5 83.82 180) (uuid "e8dc292f-4735-5ec6-b3f2-a4826f0829d3") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "ADRV_CTL{ADRV_CTL}" bidirectional (at 444.5 88.9 180) (uuid "06f320dd-5ae0-5f7d-ae02-e010a06a1e07") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "ADRV_GPIO{ADRV_GPIO}" bidirectional (at 444.5 93.98 180) (uuid "fd07e286-1312-5aeb-9f04-b7ed65a8293d") (effects (font (size 1.27 1.27)) (justify left)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M4"))))
 	)
-	(text "Clocks: OCXO, AD9545, AD9528, VCXO, 9FGV0241"
+	(text "M4 射频 ADRV9009"
 		(exclude_from_sim no)
-		(at 309.88 73.66 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "539fb507-8167-4bb2-87fe-2e7b5fe4d582")
+		(at 444.5 102.235 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "865a8fb2-c809-56ec-bea5-f41847724e80")
 	)
+	(text "ADRV9009BBCZ 数字接口与射频前端"
+		(exclude_from_sim no)
+		(at 444.5 104.775 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "3e911805-4e2f-5d54-97be-1886af055b2b")
+	)
+	(bus (pts (xy 444.5 68.58) (xy 436.88 68.58)) (stroke (width 0) (type default)) (uuid "543e2704-13c6-5a2c-ac66-13c61f50dcef"))
+	(label "ADRV_SPI{ADRV_SPI}" (at 436.88 68.58 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7cd554f5-40c3-5725-8169-293dd1662835"))
+	(bus (pts (xy 444.5 73.66) (xy 436.88 73.66)) (stroke (width 0) (type default)) (uuid "366998eb-9c92-59f4-9b93-20f36a7f76b9"))
+	(label "DEVCLK{DEVCLK}" (at 436.88 73.66 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "02e1b4f4-82ce-59d1-b348-d8d6242cba0a"))
+	(bus (pts (xy 444.5 78.74) (xy 436.88 78.74)) (stroke (width 0) (type default)) (uuid "d1ad278b-cecd-5f48-8b3c-c52173b92473"))
+	(label "JESD{JESD}" (at 436.88 78.74 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "104a548f-cb94-5fe4-933b-2feb28b965de"))
+	(bus (pts (xy 444.5 83.82) (xy 436.88 83.82)) (stroke (width 0) (type default)) (uuid "4432edf1-916a-51ff-8926-f547d7ad7f4f"))
+	(label "JSYNC{JSYNC}" (at 436.88 83.82 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8bd8e4a1-546d-505a-9da1-b0ad0cfcd293"))
+	(bus (pts (xy 444.5 88.9) (xy 436.88 88.9)) (stroke (width 0) (type default)) (uuid "141fc6ac-1509-53b6-9b22-ef7b20b73227"))
+	(label "ADRV_CTL{ADRV_CTL}" (at 436.88 88.9 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "f33df387-1cdc-5e1d-b78c-823209eb2c9e"))
+	(bus (pts (xy 444.5 93.98) (xy 436.88 93.98)) (stroke (width 0) (type default)) (uuid "9d59912a-b058-5064-baab-72434e4f0b2c"))
+	(label "ADRV_GPIO{ADRV_GPIO}" (at 436.88 93.98 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4d66cb49-64d1-5267-88ee-30d61c6f1bce"))
 	(sheet
-		(at 20.32 101.6)
-		(size 60.96 20.32)
+		(at 444.5 133.35)
+		(size 55.88 86.36)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "cab12dbf-715b-43bd-9692-cdb38f4902b8")
-		(property "Sheetname" "05_mpsoc_power_cfg"
-			(at 20.32 100.8884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "05_mpsoc_power_cfg.kicad_sch"
-			(at 20.32 122.5046 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "6")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "7fbe91ec-9973-5027-a607-be811c2222ca")
+		(property "Sheetname" "M5_PERIPH" (at 444.5 132.6384 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M5_periph.kicad_sch" (at 444.5 220.2946 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(pin "I2C0{I2C0}" bidirectional (at 444.5 138.43 180) (uuid "61a8f3f5-ee4b-5fd9-a2d1-ac7a850bfe17") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "SUPV{SUPV}" bidirectional (at 444.5 143.51 180) (uuid "3d5f233d-3b61-5e54-9f06-820937ce91d1") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "GNSS{GNSS}" bidirectional (at 444.5 148.59 180) (uuid "33defae7-3b7e-59fc-9b6b-8fbdd5b45c73") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "GNSS_PPS" output (at 444.5 153.67 180) (uuid "eb5ba8aa-18b0-5511-91f0-03e1ef85eb9c") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "RB_10M" output (at 444.5 158.75 180) (uuid "9a9034ca-9053-5b6a-9d8f-661e8803a658") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "LCD{LCD}" bidirectional (at 444.5 163.83 180) (uuid "c0dec837-1219-5b2e-b222-f9ab66cb10f8") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "IMU{IMU}" bidirectional (at 444.5 168.91 180) (uuid "5eb133b6-caed-50f5-bb6f-6124ddc0c18f") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "HMI_IO{HMI_IO}" bidirectional (at 444.5 173.99 180) (uuid "6c01237d-eded-5365-adef-d9a244a54570") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "PCIE{PCIE}" bidirectional (at 444.5 179.07 180) (uuid "707a1051-c4ca-5656-b710-df51e40f2c83") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "M2{M2}" bidirectional (at 444.5 184.15 180) (uuid "77818507-26d0-5bca-9f76-fedd945c24fa") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "B2B_HP66{B2B_HP66}" bidirectional (at 444.5 189.23 180) (uuid "54cf7342-3830-57b5-b0b4-408fde7d2a7f") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "B2B_HD45{B2B_HD45}" bidirectional (at 444.5 194.31 180) (uuid "53fb743b-d22d-5438-9439-5bb99a4f06b4") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "B2B_HD46{B2B_HD46}" bidirectional (at 444.5 199.39 180) (uuid "0266bc6d-0463-5c9a-b789-972893131be7") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "RGMII{RGMII}" bidirectional (at 444.5 204.47 180) (uuid "8577aa62-b5e6-51b2-b953-80e0a34a8482") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "GTR3{GTR3}" bidirectional (at 444.5 209.55 180) (uuid "6ffc2b3c-ca51-577f-8c4f-62c67892d361") (effects (font (size 1.27 1.27)) (justify left)))
+		(pin "SYS_PG" input (at 444.5 214.63 180) (uuid "f91ad66f-5624-53b4-8900-d4b2f8c77f23") (effects (font (size 1.27 1.27)) (justify left)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M5"))))
 	)
-	(text "MPSoC power balls, decoupling, config, POR, JTAG"
+	(text "M5 外设 Peripherals"
 		(exclude_from_sim no)
-		(at 20.32 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3a2424af-f81a-4b8e-a396-68b84da00ced")
+		(at 444.5 222.885 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "7954a975-1e54-564c-a38c-63bdac8efb85")
 	)
+	(text "GNSS / 铷钟口、人机与传感、M.2 与扩展 B2B"
+		(exclude_from_sim no)
+		(at 444.5 225.425 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "79776ce2-cdcb-5a46-9020-bc494db54711")
+	)
+	(bus (pts (xy 444.5 138.43) (xy 436.88 138.43)) (stroke (width 0) (type default)) (uuid "647a3694-b279-5eb7-98cd-a3aaa4f71ba2"))
+	(label "I2C0{I2C0}" (at 436.88 138.43 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a2ea4958-f280-5984-86b8-f15f1c38dcd6"))
+	(bus (pts (xy 444.5 143.51) (xy 436.88 143.51)) (stroke (width 0) (type default)) (uuid "0122a5f5-6dc1-5528-a4c4-2dbdc1223281"))
+	(label "SUPV{SUPV}" (at 436.88 143.51 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "4930071b-4a8a-5279-9892-7c3c24cf106d"))
+	(bus (pts (xy 444.5 148.59) (xy 436.88 148.59)) (stroke (width 0) (type default)) (uuid "ca5cd821-78f9-5ac3-90d2-38238fd10e42"))
+	(label "GNSS{GNSS}" (at 436.88 148.59 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c7add633-f394-558a-adb3-62388fc1fb88"))
+	(wire (pts (xy 444.5 153.67) (xy 436.88 153.67)) (stroke (width 0) (type default)) (uuid "a3e1e960-b680-5cda-9576-f4a71b9cc15a"))
+	(label "GNSS_PPS" (at 436.88 153.67 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "956b7110-9707-5209-9cc5-fba9bfb09ba0"))
+	(wire (pts (xy 444.5 158.75) (xy 436.88 158.75)) (stroke (width 0) (type default)) (uuid "4abbbc4b-d8a5-5602-94c7-93ceaf41dd39"))
+	(label "RB_10M" (at 436.88 158.75 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "e537e0d4-2678-59e2-a779-825ef78c21bb"))
+	(bus (pts (xy 444.5 163.83) (xy 436.88 163.83)) (stroke (width 0) (type default)) (uuid "8f544cea-f187-5595-a92e-3d2fb4934f0f"))
+	(label "LCD{LCD}" (at 436.88 163.83 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7c13bc05-eb9b-5b7c-8939-d7d73b854339"))
+	(bus (pts (xy 444.5 168.91) (xy 436.88 168.91)) (stroke (width 0) (type default)) (uuid "866db1dd-2c7e-5ff3-b576-e95382b556a9"))
+	(label "IMU{IMU}" (at 436.88 168.91 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "ffca7bef-8da7-52f9-93e7-c27af64b91fd"))
+	(bus (pts (xy 444.5 173.99) (xy 436.88 173.99)) (stroke (width 0) (type default)) (uuid "c5f947d3-6414-502a-9065-987c7abf41b2"))
+	(label "HMI_IO{HMI_IO}" (at 436.88 173.99 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8e111197-68a8-548f-acf7-340701d909de"))
+	(bus (pts (xy 444.5 179.07) (xy 436.88 179.07)) (stroke (width 0) (type default)) (uuid "ab9683e2-6c61-5c64-82e5-33572f3ae554"))
+	(label "PCIE{PCIE}" (at 436.88 179.07 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "9d767cbb-1f44-55c1-9086-ed0ced87ee60"))
+	(bus (pts (xy 444.5 184.15) (xy 436.88 184.15)) (stroke (width 0) (type default)) (uuid "4d0c1ead-3df1-54bc-b427-8a592675df1a"))
+	(label "M2{M2}" (at 436.88 184.15 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "c462f0a5-868f-501a-a9e3-abe3f875d5dc"))
+	(bus (pts (xy 444.5 189.23) (xy 436.88 189.23)) (stroke (width 0) (type default)) (uuid "8cc19769-e062-5689-8829-f1889485e54d"))
+	(label "B2B_HP66{B2B_HP66}" (at 436.88 189.23 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "235b1655-b6dc-530c-8569-1d899c109eab"))
+	(bus (pts (xy 444.5 194.31) (xy 436.88 194.31)) (stroke (width 0) (type default)) (uuid "98a13e85-451b-589e-b286-4a90c525fcc8"))
+	(label "B2B_HD45{B2B_HD45}" (at 436.88 194.31 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "366fc1bb-44ca-56bb-8191-0ede89de18e9"))
+	(bus (pts (xy 444.5 199.39) (xy 436.88 199.39)) (stroke (width 0) (type default)) (uuid "2e008303-2c8e-5ae9-8a88-3a3e3e8fab1a"))
+	(label "B2B_HD46{B2B_HD46}" (at 436.88 199.39 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "3a0608c6-cdfd-522d-8b16-f212232513c0"))
+	(bus (pts (xy 444.5 204.47) (xy 436.88 204.47)) (stroke (width 0) (type default)) (uuid "3bdcb1ab-9c41-5ce5-b040-5fa7ebaa95c7"))
+	(label "RGMII{RGMII}" (at 436.88 204.47 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "25e6b71c-2e8f-5298-a32b-7be24fc6631e"))
+	(bus (pts (xy 444.5 209.55) (xy 436.88 209.55)) (stroke (width 0) (type default)) (uuid "365aa391-5c0f-5382-bc5a-42ac869ba25a"))
+	(label "GTR3{GTR3}" (at 436.88 209.55 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "5eade808-94d0-5b13-ab59-cd19ed0784c6"))
+	(wire (pts (xy 444.5 214.63) (xy 436.88 214.63)) (stroke (width 0) (type default)) (uuid "b98d2f41-e0ab-5302-93bf-35b0c90beb23"))
+	(label "SYS_PG" (at 436.88 214.63 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "7ce3ebdb-3317-5ae8-90d3-d762c46378b3"))
 	(sheet
-		(at 116.84 101.6)
-		(size 60.96 20.32)
+		(at 50.8 241.3)
+		(size 55.88 20.32)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
 		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "12b95773-87cd-4d8f-a35a-268a4e398b4f")
-		(property "Sheetname" "06_ps_mio"
-			(at 116.84 100.8884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "06_ps_mio.kicad_sch"
-			(at 116.84 122.5046 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "7")
-				)
-			)
-		)
+		(stroke (width 0.1524) (type solid))
+		(fill (color 0 0 0 0.0000))
+		(uuid "b169473c-6253-5051-8143-0e754bb95ef3")
+		(property "Sheetname" "M6_MECH" (at 50.8 240.5884 0) (effects (font (size 1.8 1.8) (bold yes)) (justify left bottom)))
+		(property "Sheetfile" "M6_mech.kicad_sch" (at 50.8 262.2046 0) (effects (font (size 1.27 1.27)) (justify left top) (hide yes)))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d" (page "M6"))))
 	)
-	(text "PS MIO: QSPI x2, TF, UART, I2C, ULPI"
+	(text "M6 机械 Mechanical"
 		(exclude_from_sim no)
-		(at 116.84 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "1b62d059-56a1-4cf0-ac0b-c7e81a8e56b6")
+		(at 50.8 264.795 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "9d02bac5-ee02-5673-9e34-6118fbe3a6f8")
 	)
-	(sheet
-		(at 213.36 101.6)
-		(size 60.96 20.32)
+	(text "安装孔、屏蔽罩、测试点"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "d4f14ccf-fa60-4e2c-a89b-72c39dcf226f")
-		(property "Sheetname" "07_lpddr4"
-			(at 213.36 100.8884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "07_lpddr4.kicad_sch"
-			(at 213.36 122.5046 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "8")
-				)
-			)
-		)
+		(at 50.8 267.335 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "7bc033bd-7afc-579f-8757-aa0f4ae8b979")
 	)
-	(text "LPDDR4 (bank 504)"
+	(text "模块间接口总表"
 		(exclude_from_sim no)
-		(at 213.36 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6684f7ee-4dda-4dc9-bb88-9260fcfd9c44")
+		(at 20.32 292.1 0)
+		(effects (font (size 2.5 2.5) (bold yes)) (justify left bottom))
+		(uuid "0a969db8-6b38-5c95-b29b-92e99a6ca724")
 	)
-	(sheet
-		(at 309.88 101.6)
-		(size 60.96 20.32)
+	(text "I2C0（2 线）：CLK / PER / PWR / SOC；页 01、04、06、12"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "9e01113f-7b84-4c0a-9d29-4b1a495ae6ce")
-		(property "Sheetname" "08_gth_gtr"
-			(at 309.88 100.8884 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "08_gth_gtr.kicad_sch"
-			(at 309.88 122.5046 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "9")
-				)
-			)
-		)
+		(at 20.32 297.18 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "1147ccdb-31d5-5a15-90a0-55dfc109f263")
 	)
-	(text "GTH 224 <-> JESD204B, PS-GTR -> USB3 / M.2"
+	(text "PWRCTL（11 线）：PWR / SOC；页 01、03、05、05b、06"
 		(exclude_from_sim no)
-		(at 309.88 129.54 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "5c3b0ac8-5b2a-4272-b2eb-9d1cfa2cb1fd")
+		(at 190.5 297.18 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "41294fff-4e1d-5d5f-bd1e-64328250ee7f")
 	)
-	(sheet
-		(at 20.32 157.48)
-		(size 60.96 20.32)
+	(text "ADC_SPI（4 线）：PWR / SOC；页 02、05b"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "3c479ba6-2c31-4b41-8c2e-0e06a75e8cb4")
-		(property "Sheetname" "09_adrv9009_digital"
-			(at 20.32 156.7684 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "09_adrv9009_digital.kicad_sch"
-			(at 20.32 178.3846 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "10")
-				)
-			)
-		)
+		(at 368.3 297.18 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "cf2276df-8f60-5949-b5ba-bcd1f1269d5a")
 	)
-	(text "ADRV9009 digital: SPI, GPIO, SYSREF, SERDES"
+	(text "USB_C1（12 线）：PWR / SOC；页 01、06、08"
 		(exclude_from_sim no)
-		(at 20.32 185.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "95f9a7be-cbb8-4250-b64b-7c47a0d04ccd")
+		(at 20.32 299.974 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "c53daed1-d154-5b5b-a126-0de1c350e866")
 	)
-	(sheet
-		(at 116.84 157.48)
-		(size 60.96 20.32)
+	(text "USB_C2（8 线）：PWR / SOC；页 01、08"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "f1bfcf24-9190-4216-ae8d-4bf94a8d5367")
-		(property "Sheetname" "10_adrv9009_rf"
-			(at 116.84 156.7684 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "10_adrv9009_rf.kicad_sch"
-			(at 116.84 178.3846 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "11")
-				)
-			)
-		)
+		(at 190.5 299.974 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "8969d4b5-b4b4-5832-b0a0-e6f1f6599cba")
 	)
-	(text "ADRV9009 RF: baluns, matching, SSMP"
+	(text "SUPV（3 线）：PER / PWR；页 01、12"
 		(exclude_from_sim no)
-		(at 116.84 185.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "fee1d023-7f0c-4b91-a286-23c7f32df435")
+		(at 368.3 299.974 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "cf66c23c-cf0f-574b-9ef2-a39ae3c3612d")
 	)
-	(sheet
-		(at 213.36 157.48)
-		(size 60.96 20.32)
+	(text "ADRV_SPI（5 线）：CLK / RF / SOC；页 04、05b、09"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "3cc17f43-2178-46f6-95fe-74b3487ebabd")
-		(property "Sheetname" "11_gnss"
-			(at 213.36 156.7684 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "11_gnss.kicad_sch"
-			(at 213.36 178.3846 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "12")
-				)
-			)
-		)
+		(at 20.32 302.768 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "71482f26-72db-51e6-8e97-d0d9239c9876")
 	)
-	(text "GNSS ZED-F9P + Rb clock port"
+	(text "CLK_CTL（8 线）：CLK / SOC；页 04、05b"
 		(exclude_from_sim no)
-		(at 213.36 185.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "6d2d8b88-d06d-4a34-951b-6b844819773c")
+		(at 190.5 302.768 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "7a1db60a-9cbb-5592-8555-1f393efafe9c")
 	)
-	(sheet
-		(at 309.88 157.48)
-		(size 60.96 20.32)
+	(text "REFCLK（9 线）：CLK / SOC；页 04、05、05b、08"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "e881a031-a9c8-42f0-a3b3-b3683833be4e")
-		(property "Sheetname" "12_hmi"
-			(at 309.88 156.7684 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "12_hmi.kicad_sch"
-			(at 309.88 178.3846 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "13")
-				)
-			)
-		)
+		(at 368.3 302.768 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "0c64333b-0619-562a-97d4-1815fcf5d478")
 	)
-	(text "HMI: AMOLED 33P + SGM3833B, keys, LEDs, fan, sensors"
+	(text "DEVCLK（4 线）：CLK / RF；页 04、09"
 		(exclude_from_sim no)
-		(at 309.88 185.42 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "3856faca-c98b-4bed-8a61-67bfd7c41ce5")
+		(at 20.32 305.562 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "7dd51374-bb2f-541e-bb4e-0b508158e524")
 	)
-	(sheet
-		(at 20.32 213.36)
-		(size 60.96 20.32)
+	(text "JESD（16 线）：RF / SOC；页 08、09"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "611ce0f8-b28a-48db-af13-d08c4e249556")
-		(property "Sheetname" "13_storage_m2"
-			(at 20.32 212.6484 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "13_storage_m2.kicad_sch"
-			(at 20.32 234.2646 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "14")
-				)
-			)
-		)
+		(at 190.5 305.562 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "7cb97d96-46af-5d7c-ad05-8539cf10101f")
 	)
-	(text "Storage: M.2 2230 + 3V3_SSD"
+	(text "JSYNC（8 线）：RF / SOC；页 05b、09"
 		(exclude_from_sim no)
-		(at 20.32 241.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "4471a5dd-5a9c-47eb-9013-44b444c9e88c")
+		(at 368.3 305.562 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "d80c231b-454a-5d44-bb91-d9c80cb90216")
 	)
-	(sheet
-		(at 116.84 213.36)
-		(size 60.96 20.32)
+	(text "ADRV_CTL（7 线）：RF / SOC；页 05b、09"
 		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(stroke
-			(width 0.1524)
-			(type solid)
-		)
-		(fill
-			(color 0 0 0 0.0000)
-		)
-		(uuid "a17c89fd-f669-43fa-aa9e-6be0fe87bfb2")
-		(property "Sheetname" "14_mechanical"
-			(at 116.84 212.6484 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-					(thickness 0.254)
-					(bold yes)
-				)
-				(justify left bottom)
-			)
-		)
-		(property "Sheetfile" "14_mechanical.kicad_sch"
-			(at 116.84 234.2646 0)
-			(hide yes)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left top)
-			)
-		)
-		(instances
-			(project "pascal-sdr-min"
-				(path "/69c972df-5c66-45a5-9c95-f5e6be31673d"
-					(page "15")
-				)
-			)
-		)
+		(at 20.32 308.356 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "5c28ab31-e07a-5eb3-b4cd-fe83368d1f92")
 	)
-	(text "Mounting holes, shields, test points"
+	(text "ADRV_GPIO（19 线）：RF / SOC；页 05b、09"
 		(exclude_from_sim no)
-		(at 116.84 241.3 0)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left bottom)
-		)
-		(uuid "bd8e5c65-88a1-4839-bbfb-b57502f2f6f5")
+		(at 190.5 308.356 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "2f349b8c-7467-5f0d-a5cb-66e040f8b6b0")
 	)
-	(sheet_instances
-		(path "/"
-			(page "1")
-		)
+	(text "GNSS（8 线）：PER / SOC；页 05b、06、11"
+		(exclude_from_sim no)
+		(at 368.3 308.356 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "67ae03ab-d44d-50a1-a063-6715cb5f8a70")
 	)
+	(text "GNSS_PPS（单线）：CLK / PER / SOC；页 04、05b、11"
+		(exclude_from_sim no)
+		(at 20.32 311.15 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "5f9cc4e9-7021-5154-ad37-9a81fbc12213")
+	)
+	(text "RB_10M（单线）：CLK / PER；页 04、11"
+		(exclude_from_sim no)
+		(at 190.5 311.15 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "fa29cdc7-70d4-5ec6-b0b0-33fd03d5bfa8")
+	)
+	(text "LCD（10 线）：PER / SOC；页 05b、12"
+		(exclude_from_sim no)
+		(at 368.3 311.15 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "5ef56a03-aca2-5e77-9c1e-4a0c1109c2d6")
+	)
+	(text "IMU（6 线）：PER / SOC；页 05b、12"
+		(exclude_from_sim no)
+		(at 20.32 313.944 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "6b9c89a2-df1b-5a70-8a2a-d770b90e20c7")
+	)
+	(text "HMI_IO（5 线）：PER / SOC；页 05、05b、06、12"
+		(exclude_from_sim no)
+		(at 190.5 313.944 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "1ad43df6-32e6-52a9-8b8f-9610ed3769bb")
+	)
+	(text "PCIE（8 线）：PER / SOC；页 08、13"
+		(exclude_from_sim no)
+		(at 368.3 313.944 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "def26e87-4af9-5812-9934-425a16daefec")
+	)
+	(text "M2（4 线）：CLK / PER / SOC；页 04、06、13"
+		(exclude_from_sim no)
+		(at 20.32 316.738 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "ee8ee0f2-6f90-547d-88aa-5a917bbf34e2")
+	)
+	(text "B2B_HP66（28 线）：PER / SOC；页 05b、13"
+		(exclude_from_sim no)
+		(at 190.5 316.738 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "886997b8-9f16-5a4e-bbbb-72867ed6a5d2")
+	)
+	(text "B2B_HD45（24 线）：PER / SOC；页 05b、13"
+		(exclude_from_sim no)
+		(at 368.3 316.738 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "ee901e65-34c6-59e6-81f4-a17eb5c200c5")
+	)
+	(text "B2B_HD46（12 线）：PER / SOC；页 05b、13"
+		(exclude_from_sim no)
+		(at 20.32 319.532 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "71a5ccf3-1098-5262-8b1c-228decd2d7dd")
+	)
+	(text "RGMII（14 线）：PER / SOC；页 05b、13"
+		(exclude_from_sim no)
+		(at 190.5 319.532 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "04ec71ad-b945-5315-ad85-64c368f0945e")
+	)
+	(text "GTR3（6 线）：PER / SOC；页 08、13"
+		(exclude_from_sim no)
+		(at 368.3 319.532 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "a465bef9-432f-5df4-95df-581e7bb206fd")
+	)
+	(text "SYS_PG（单线）：PER / PWR；页 01、02、03、12"
+		(exclude_from_sim no)
+		(at 20.32 322.326 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b3149338-8881-5538-8a24-66f34c36d15e")
+	)
+	(text "电源轨（全局电源符号）"
+		(exclude_from_sim no)
+		(at 20.32 330.2 0)
+		(effects (font (size 2.5 2.5) (bold yes)) (justify left bottom))
+		(uuid "b0f79250-ac8a-5dab-98b3-74b56d934d96")
+	)
+	(text "M1 入口：VIN、SYS、3.3V_ALWAYS、1V8_AON"
+		(exclude_from_sim no)
+		(at 20.32 334.645 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "226ab4b4-e161-5ca9-bab2-dc1d4f7b9cab")
+	)
+	(text "M1 数字：5V_DIG、5V_BIAS、1.1V、1.8V_DIG、3.3V_DIG、VCCO_HD_3V3、PG_PU、VCCINT、VCCINT_VCU、MGTAVCC、MGTAVTT、PS_MGTRAVCC、VCC_PSINTFP、VCC_PSINTLP、VCCINT_IO、VCC_PSPLL"
+		(exclude_from_sim no)
+		(at 20.32 337.439 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "b7e893cf-d553-51c5-b77c-1487cec7097f")
+	)
+	(text "M1 射频 / 时钟：1P3_RF（+ 7 个 9009 1.3 V 子域）、2V1_PRE、3V6_PRE、3V3_SSD、1.8V_TX、1.8V_BB、1.8V_AD9545、3P3V_CLK1、3P3V_VCXO、3P3V_OCXO"
+		(exclude_from_sim no)
+		(at 20.32 340.233 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "49dee2d9-107e-56e5-adcf-fb26be5ea0b2")
+	)
+	(text "单模块内部：SYS_PG、ILM（M1 内 01 → 02 / 03）"
+		(exclude_from_sim no)
+		(at 20.32 343.027 0)
+		(effects (font (size 1.27 1.27)) (justify left bottom))
+		(uuid "829056e9-ed7d-52c6-960c-190346c0be38")
+	)
+	(bus_alias "I2C0" (members "SCL" "SDA"))
+	(bus_alias "PWRCTL" (members "PSHOLD" "PB_INT_N" "MCU_INT" "POR_MR_N" "SSD_PWR_EN" "OCXO_EN" "RF_EN" "PS_MODE0" "PS_MODE1" "PS_MODE2" "PS_MODE3"))
+	(bus_alias "ADC_SPI" (members "CSN" "SCLK" "SDI" "SDO"))
+	(bus_alias "USB_C1" (members "DP" "DN" "VBUS" "SSTX1_P" "SSTX1_N" "SSRX1_P" "SSRX1_N" "SSTX2_P" "SSTX2_N" "SSRX2_P" "SSRX2_N" "PLUG_FLIP"))
+	(bus_alias "USB_C2" (members "SSTX1_P" "SSTX1_N" "SSRX1_P" "SSRX1_N" "SSTX2_P" "SSTX2_N" "SSRX2_P" "SSRX2_N"))
+	(bus_alias "SUPV" (members "FAN_PWM" "FAN_TACH" "PWR_KEY"))
+	(bus_alias "ADRV_SPI" (members "SCLK" "MOSI" "MISO" "CS_ADRV" "CS_9528"))
+	(bus_alias "CLK_CTL" (members "AD9528_RESET_B" "AD9528_SYSREF_REQ" "AD9528_STATUS0" "AD9528_STATUS1" "AD9545_M0" "AD9545_M1" "AD9545_M2" "AD9545_M3"))
+	(bus_alias "REFCLK" (members "GTH0_P" "GTH0_N" "GTH1_P" "GTH1_N" "FSYSREF_P" "FSYSREF_N" "PS_REF_CLK" "GTR0_P" "GTR0_N"))
+	(bus_alias "DEVCLK" (members "DEV_CLK_P" "DEV_CLK_N" "SYSREF_P" "SYSREF_N"))
+	(bus_alias "JESD" (members "TX0_P" "TX0_N" "TX1_P" "TX1_N" "TX2_P" "TX2_N" "TX3_P" "TX3_N" "RX0_P" "RX0_N" "RX1_P" "RX1_N" "RX2_P" "RX2_N" "RX3_P" "RX3_N"))
+	(bus_alias "JSYNC" (members "TX_SYNC_P" "TX_SYNC_N" "TX_SYNC1_P" "TX_SYNC1_N" "RX_SYNC_P" "RX_SYNC_N" "ORX_SYNC_P" "ORX_SYNC_N"))
+	(bus_alias "ADRV_CTL" (members "RESET_B" "GPINT" "TEST" "TX1_EN" "TX2_EN" "RX1_EN" "RX2_EN"))
+	(bus_alias "ADRV_GPIO" (members "GPIO00" "GPIO01" "GPIO02" "GPIO03" "GPIO04" "GPIO05" "GPIO06" "GPIO07" "GPIO08" "GPIO09" "GPIO10" "GPIO11" "GPIO12" "GPIO13" "GPIO14" "GPIO15" "GPIO16" "GPIO17" "GPIO18"))
+	(bus_alias "GNSS" (members "UART_TX" "UART_RX" "RESET_N" "SAFEBOOT_N" "TIMEPULSE2" "ANT_OFF" "ANT_SHORT" "ANT_OPEN"))
+	(bus_alias "LCD" (members "SCLK" "CSN" "D0" "D1" "D2" "D3" "RESET_N" "TE" "SWIRE" "OL_EN"))
+	(bus_alias "IMU" (members "CSN" "SCK" "SDI" "SDO" "INT1" "INT2"))
+	(bus_alias "HMI_IO" (members "LED_DIN" "USER_KEY_N" "RST_KEY_N" "TEMP_ALERT_N" "RTC_INT_N"))
+	(bus_alias "PCIE" (members "TX0_P" "TX0_N" "TX1_P" "TX1_N" "RX0_P" "RX0_N" "RX1_P" "RX1_N"))
+	(bus_alias "M2" (members "PERST_N" "CLKREQ_N" "REFCLK_P" "REFCLK_N"))
+	(bus_alias "B2B_HP66" (members "L1P" "L1N" "L2P" "L2N" "L3P" "L3N" "L4P" "L4N" "L5P" "L5N" "L6P" "L6N" "L7P" "L7N" "L8P" "L8N" "L9P" "L9N" "L10P" "L10N" "L11P" "L11N" "L12P" "L12N" "L16P" "L16N" "L17P" "L17N"))
+	(bus_alias "B2B_HD45" (members "L1P" "L1N" "L2P" "L2N" "L3P" "L3N" "L4P" "L4N" "L5P" "L5N" "L6P" "L6N" "L7P" "L7N" "L8P" "L8N" "L9P" "L9N" "L10P" "L10N" "L11P" "L11N" "L12P" "L12N"))
+	(bus_alias "B2B_HD46" (members "L1P" "L1N" "L2P" "L2N" "L3P" "L3N" "L4P" "L4N" "L5P" "L5N" "L6P" "L6N"))
+	(bus_alias "RGMII" (members "RXC" "RX_CTL" "RXD0" "RXD1" "RXD2" "RXD3" "TXC" "TX_CTL" "TXD0" "TXD1" "TXD2" "TXD3" "MDC" "MDIO"))
+	(bus_alias "GTR3" (members "TX_P" "TX_N" "RX_P" "RX_N" "REFCLK_P" "REFCLK_N"))
+	(sheet_instances (path "/" (page "00")))
 	(embedded_fonts no)
 )

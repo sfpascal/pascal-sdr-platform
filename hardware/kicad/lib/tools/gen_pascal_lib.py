@@ -1077,6 +1077,15 @@ def footprints():
         f.rect(n, x, y, 0.5, 0.5)
     f.emit()
 
+    f = FP("LED_Kingbright_APHB1608_1.6x0.8mm",
+           "Kingbright APHB1608 1.6x0.8x0.5 mm bi-color LED, two independent dies (DSAK6423 V.14A recommended "
+           "soldering pattern: pads 0.5x0.4, outline 1.7x1.1). Pads 1/2 = die 1 K/A (green on CGKSURKC), "
+           "3/4 = die 2 K/A (red), matching Device:LED_Dual_KAKA. Top view as p1: 4 TL, 3 TR, 2 BL, 1 BR",
+           "LED dual bicolor Kingbright APHB1608 0603", (-0.8, -0.4, 0.8, 0.4), pin1="br")
+    for n, x, y in (("4", -0.6, -0.35), ("3", 0.6, -0.35), ("2", -0.6, 0.35), ("1", 0.6, 0.35)):
+        f.rect(n, x, y, 0.5, 0.4)
+    f.emit()
+
     f = FP("OCXO_ROM1490X_14.2x9.2mm",
            "ROM1490X SMD OCXO 14.2x9.2 mm, 6-pad (OCXO-ROM1490X datasheet p7 pad layout: 1.6 wide, 2.54 pitch, rows +-3.75; "
            "pad 1 2.25 tall)", "OCXO ROM1490X", (-7.1, -4.6, 7.1, 4.6), pin1="bl")

@@ -162,7 +162,7 @@
         <li><span class="stage">④</span> <span class="node core"><span class="chip">TPS82085 #3</span> <span class="rail">MGTAVTT</span> <span class="v">1.20 V</span> <span class="d">0.45 A / 3 A · GTH 端接</span></span></li>
         <li><span class="stage">④</span> <span class="node core"><span class="chip">TPS82085 #4</span> <span class="rail">VCC_PS_MGTRAVCC</span> <span class="v">0.85 V</span> <span class="d">0.20 A / 3 A · PS-GTR（USB3 / PCIe）</span></span></li>
         <li><span class="node clk"><span class="chip">BLM18KG471SN1D</span> <span class="rail">5V_BIAS</span> <span class="v">5.0 V</span> <span class="d">3 颗 3.3 V NCV59744 的 VBIAS（每脚 1 µF）</span></span></li>
-        <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">FAN_5V</span> <span class="v">5.0 V</span> <span class="d">0.5 A（启动 ≤ 1 A）/ 2 A · 涡轮风扇，ON = MCU FAN_EN</span></span></li>
+        <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">FAN_5V</span> <span class="v">5.0 V</span> <span class="d">0.5 A（启动 ≤ 1 A）/ 2 A · 涡轮风扇，ON = SYS_PG（10-09，转速 MCU FAN_PWM）</span></span></li>
         <li><span class="node per"><span class="rail">SK6805 ×2</span> <span class="v">5.0 V</span> <span class="d">0.12 A · 状态灯</span></span></li>
         <li><span class="node core"><span class="rail">TPS72012 BIAS</span> <span class="d">VCC_PSPLL LDO 的偏置（保证 VIN ≤ VBIAS）</span></span></li>
         </ul>
@@ -391,7 +391,7 @@ PG#7 ∧ PG#4（线与）─→ TPS65400 ENSW3 ─→ ⑤ 1.8V_DIG ─┬→ TPS
 MIO27 SSD_PWR_EN ─→ TPS62913 #3 EN ─→ ⑦ 3V3_SSD
 MIO28 OCXO_EN ───→ NCV59744 EN ────→ ⑨' 3P3V_OCXO
 PL RF_EN ────────→ TPS62916 EN ────→ ⑩ 1P3_RF ── PG ─→ NCV59744 ×4 EN → 3P3V_CLK1 / 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF
-MCU FAN_EN ──────→ TPS22918 ON ────→ FAN_5V
+SYS_PG ──────────→ TPS22918 ON ────→ FAN_5V
 </pre>
 <div class="note"><b>为什么所有 PG 上拉到 PG_PU 3.0 V：</b>
 ① PG_PU 由 5V_DIG 分压得到，5V_DIG 未起时为 0，PG 不会因下游芯片无电、PG 高阻而误判为好；

@@ -107,7 +107,7 @@
 
 | 信号 | 根数 | 接口 |
 |---|---|---|
-| ~~风扇 `FAN_PWM` / `FAN_TACH` / `FAN_EN`~~ | ~~3~~ → **0** | **10-08 移到监管 MCU**（PA6 / PA15 / PA2，见 [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §3），释放 3 根 HD 脚作余量 |
+| ~~风扇 `FAN_PWM` / `FAN_TACH` / `FAN_EN`~~ | ~~3~~ → **0** | **10-08 移到监管 MCU**（PA6 / PA15 / PA2，见 [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §3；10-09 `FAN_EN` 取消，`TPS22918` ON 改接 `SYS_PG`），释放 3 根 HD 脚作余量 |
 | `LED_DIN`（SK6805 链） | 1 | 经 1.8/3.3 → 5 V 单路转换（候选 `SN74LVC1T45DBVR`，VCCA = 3.3 V、VCCB = 5 V，带 Ioff），**未锁** |
 | GNSS `TIMEPULSE`（缓冲后） | 1 | 放 **HDGC 脚**（如 `L5P_HDGC_44` AD15）以便必要时进时钟网络 |
 | GNSS `TIMEPULSE2`（若订货码支持） | 1 | 同上，HDGC |

@@ -1,11 +1,19 @@
 # kicad
 
-工程：[`pascal-sdr-min/`](pascal-sdr-min/)（KiCad 10.0，2026-10-01 建骨架）。根图 = 00 封面，下挂 01–14 共 14 张层次子图，分页按 [`docs/specs/schematic-readiness-2026-10-01.md`](../../docs/specs/schematic-readiness-2026-10-01.md) §5（框架 §12 旧分页已作废）。子图目前只有占位文字，未放任何符号；`kicad-cli sch erc` 0 违规。
+工程：[`pascal-sdr-min/`](pascal-sdr-min/)（KiCad 10.0）。**2026-10-09 改为三层**：总图 → 6 个模块图 → 15 张页图，接口约定见 [`docs/specs/schematic-hierarchy-2026-10-09.md`](../../docs/specs/schematic-hierarchy-2026-10-09.md)。页图目前只有标题、待画清单和层次标签，还没放符号。
 
-| 文件 | 页 |
+| 文件 | 内容 |
 |---|---|
-| `pascal-sdr-min.kicad_sch` | 00 封面 / 框图 / 电源树索引 / BOOT 表 |
-| `01_power_entry` … `14_mechanical` `.kicad_sch` | 01–14，文件名即页号 + 内容 |
+| `pascal-sdr-min.kicad_sch` | 00 总图（A2）：模块框、模块间总线、接口表、电源轨清单 |
+| `M1_power` … `M6_mech` `.kicad_sch` | M1 电源 / M2 时钟 / M3 MPSoC / M4 射频 / M5 外设 / M6 机械（A3），各自挂本模块的页图 |
+| `01_power_entry` … `14_mechanical`、`05b_mpsoc_pl_io` `.kicad_sch` | 页图（A3），文件名即页号 + 内容 |
+
+`tools/` 是框架生成器（Python 3，无第三方依赖）：
+
+- `frame_data.py`：页、模块、跨页总线和各页用到的成员。**加跨页信号先改这里**，不要在图上手加层次端口。
+- `gen_frame.py --out pascal-sdr-min`：重新生成总图、模块图和页框，并更新 `.kicad_pro`。页图里已放符号时拒绝覆盖（`--force` 强制）。
+- `selftest.py <临时目录>`：每个总线成员挂测试电阻，导出网表，检查跨页连通。临时目录放 `D:`。
+- `kisch.py`：KiCad 10 原理图 S 表达式的最小写入库（导线按两点线段拆分，内嵌库符号）。
 
 XAZU4EV 数字岛可对照 Trenz TE0820，但 LPDDR4 页必须新画，见 [`docs/specs/te0820-xazu4ev-lpddr4-reference.md`](../../docs/specs/te0820-xazu4ev-lpddr4-reference.md)。第 08/09 页（GTH、9009 数字）对照 [`docs/specs/adrv9009-zu11eg-jesd-reference.md`](../../docs/specs/adrv9009-zu11eg-jesd-reference.md)。
 

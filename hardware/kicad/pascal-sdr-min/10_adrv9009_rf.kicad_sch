@@ -2,25 +2,48 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "9.99")
-	(uuid "bbea0128-7dd9-4d74-8807-a552a3152a06")
+	(uuid "3405e5f8-0193-5e4d-85fe-e791615f0241")
 	(paper "A3")
 	(title_block
-		(title "10 ADRV9009 RF: baluns, matching, SSMP")
-		(date "2026-10-01")
+		(title "10 ADRV9009 射频")
+		(date "2026-10-09")
 		(rev "A0")
 		(company "Pascal SDR")
+		(comment 1 "Page 10")
+		(comment 2 "Interface contract: docs/specs/schematic-hierarchy-2026-10-09.md")
 	)
-	(lib_symbols)
-	(text "10 ADRV9009 RF: baluns, matching, SSMP - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+	(lib_symbols
+
+	)
+	(text "10 ADRV9009 射频"
 		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left bottom)
-		)
-		(uuid "c959a84a-ddc2-45e5-b0c9-a07bfe1c96a4")
+		(at 20.32 20.32 0)
+		(effects (font (size 3 3) (bold yes)) (justify left bottom))
+		(uuid "c52f7041-4355-542b-b530-c526d4670234")
+	)
+	(text "本页待画："
+		(exclude_from_sim no)
+		(at 20.32 26.67 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "9ffccb42-cf6a-5ec6-9d4f-47a62f04c5e5")
+	)
+	(text "· TCM1-83X+ 巴伦 ×6（TX1/2、RX1/2、ORX1/2），π 匹配位按 DNP 占位"
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "03d97ad5-3574-5432-af58-d9b44a4e7739")
+	)
+	(text "· JL-SSMP-JHD02B 射频座 ×7（短边）；ORx 器件 DNP"
+		(exclude_from_sim no)
+		(at 20.32 33.02 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "c152425a-fb82-582e-9fc4-451650154da4")
+	)
+	(text "· 天线频段待用户（不影响原理图）"
+		(exclude_from_sim no)
+		(at 20.32 35.56 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "5c186bbd-9111-5bb1-aa7a-f9ef15a154b5")
 	)
 	(embedded_fonts no)
 )

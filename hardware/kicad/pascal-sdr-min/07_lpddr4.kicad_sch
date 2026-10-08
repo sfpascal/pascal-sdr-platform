@@ -2,25 +2,42 @@
 	(version 20250610)
 	(generator "eeschema")
 	(generator_version "9.99")
-	(uuid "071738f3-27be-4983-9cb4-af78af5fe3db")
+	(uuid "13c34abd-b04f-50fc-9aee-e323499761e4")
 	(paper "A3")
 	(title_block
-		(title "07 LPDDR4 (bank 504)")
-		(date "2026-10-01")
+		(title "07 LPDDR4")
+		(date "2026-10-09")
 		(rev "A0")
 		(company "Pascal SDR")
+		(comment 1 "Page 07")
+		(comment 2 "Interface contract: docs/specs/schematic-hierarchy-2026-10-09.md")
 	)
-	(lib_symbols)
-	(text "07 LPDDR4 (bank 504) - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+	(lib_symbols
+
+	)
+	(text "07 LPDDR4"
 		(exclude_from_sim no)
-		(at 20.32 25.4 0)
-		(effects
-			(font
-				(size 2.54 2.54)
-			)
-			(justify left bottom)
-		)
-		(uuid "af30442d-9f94-43cc-a59b-218bed79dbac")
+		(at 20.32 20.32 0)
+		(effects (font (size 3 3) (bold yes)) (justify left bottom))
+		(uuid "270b7d36-b7cd-5936-88fd-8e1e8748f945")
+	)
+	(text "本页待画："
+		(exclude_from_sim no)
+		(at 20.32 26.67 0)
+		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
+		(uuid "5547bce5-fee5-54a2-8023-32bfbc2db24d")
+	)
+	(text "· D9WRW MT53D512M32D2DS-053 AUT:D ×32 单 rank"
+		(exclude_from_sim no)
+		(at 20.32 30.48 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "b79b4e98-42e2-5fdb-89b5-fa9a60aa3f6e")
+	)
+	(text "· XAZU4EV 单元 10–12（bank 504）；参考 te0820-xazu4ev-lpddr4-reference"
+		(exclude_from_sim no)
+		(at 20.32 33.02 0)
+		(effects (font (size 1.5 1.5)) (justify left bottom))
+		(uuid "334792ca-9a90-50bd-8204-923405fd7838")
 	)
 	(embedded_fonts no)
 )
