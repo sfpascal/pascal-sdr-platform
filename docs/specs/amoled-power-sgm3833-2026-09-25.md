@@ -74,6 +74,27 @@
 | SWIRE / OL_EN 到 MPSoC | 转接板 P1-3/P1-4 引出 | 各留 **0 Ω（DNP）到 MPSoC GPIO** | 驱动 IC 异常时可由主机接管上电 |
 | IM0 / IM1 | 00（3 线 SPI） | **IM1 = 1、IM0 = 0（QSPI）**：IM1 10 kΩ 上拉到 **IOVCC 1.8 V**，IM0 10 kΩ 到 GND；**四颗电阻位全留**，可回退 SPI | IM 是面板输入，上拉到 IOVCC 而不是 3.3 V |
 
+### 3.1 QSPI 接线（10-08 闭合）
+
+厂家资料（`docs/datasheet/amoled/RM67162_EDO1.91(E1918AM3A)_240X536_mipi/`）里的模组规格书只列 4 线 SPI 脚表和 R6–R9 接口选择表（QSPI = R7 + R8 贴，即 IM1 = 1、IM0 = 0）；面板规格书 `HD191001C33` 和 RM67162 手册（库内 2015 版、LilyGO 公开的 V0.0 版）都没给 QSPI 数据线落脚。按 **LilyGO T-Display-S3 AMOLED**（同一块 1.91" 240×536 RM67162 面板、33P FPC 直连、QSPI 量产板）原理图 `LilyGo-AMOLED-Series/schematic/T-Display-S3-AMOLED-Touch.pdf` 第 2 页定：
+
+| FPC 脚 | 面板脚名 | QSPI | 4 线 SPI 回退（IM = 01） | PL 网络 |
+|---|---|---|---|---|
+| 13 | SDO | 不用 | SDO | 0 Ω（DNP）并到 `lcd_d0` |
+| 14 | RD_SDI | **D0** | SDI | `lcd_d0` |
+| 15 | DCX_RS | **D1** | DCX | `lcd_d1` |
+| 16 | WRX_SCL | SCK | SCL | `lcd_sclk` |
+| 17 | CS | CS | CS | `lcd_csn` |
+| 18 | DB0 | **D2** | — | `lcd_d2` |
+| 19 | DB1 | **D3** | — | `lcd_d3` |
+| 20–25 | DB2–DB7 | 悬空 | 悬空 | —（RM67162 手册：SPI 下 D[7:0] 不用须悬空） |
+| 11 / 12 | TE / RESET | — | — | `lcd_te` / `lcd_reset_n` |
+
+- 回退 4 线 SPI 只改 IM 电阻，不改走线：D0 / D1 正好是 SDI / DCX。SDO 经 0 Ω DNP 并到 SDI（手册 SDO 脚说明：主机读期间把 SDI 置高阻时两脚可并接）。
+- 时钟：RM67162 V0.0 §7.6.1 写周期 T<sub>SCYC</sub> ≥ 20 ns → **SCL ≤ 50 MHz**（读周期 ≥ 300 ns）。16 bpp 全屏一帧 240 × 536 × 16 / 4 ≈ 51.5 万个时钟，60 Hz 需 30.9 MHz，余量 1.6 倍；PL 端取 40 MHz。
+- 电平：IOVCC = 1.8V_DIG，与 bank 64 同轨。模组规格书 §6 的 V<sub>IH</sub> 0.8 × VDD 指的是 3.3 V 转接板，本板不经转接板，不适用。
+- 上电顺序：厂家例程 IOVCC → VCI → 升压 → RESET 高 / 低 / 高（各 20 ms，末段 120 ms）；本板 1.8V_DIG 先于 3.3V_DIG，`lcd_reset_n` 下拉保持复位到 PL 配置完成，符合。例程里的 MIPI 1-lane 参数只针对厂家裸屏测试治具，与本板无关。
+
 布局：`SGM3833` 与三颗电感放在屏 FPC 座旁，远离 9009 / AD9528 与射频腔；SW1 / SW2 / SW3 节点铜皮最小；**ELVSS 负压走线不与 1.8 V 信号平行长走**；PGND1 / PGND2 就近多孔到主地。
 
 ---
@@ -97,6 +118,6 @@
 剩余：
 
 1. ~~33P FPC 座间距与型号~~ ✅ 10-07：Hirose **`FH26W-33S-0.3SHW(60)`**（C424654），见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §1；接触面 / 翻盖方向画 PCB 时对照 `QT17` Gerber。
-2. QSPI 模式下 4 根数据线对应哪几个 FPC 脚，以及 RM67162 QSPI 最高 SCL（60 Hz 全屏需 ≥ 31 MHz）：查 `RM67162.pdf`。
+2. ~~QSPI 模式下 4 根数据线对应哪几个 FPC 脚，以及 RM67162 QSPI 最高 SCL~~ ✅ 10-08：D0 = RD_SDI（14）、D1 = DCX_RS（15）、D2 = DB0（18）、D3 = DB1（19）；SCL ≤ 50 MHz（§3.1）。
 3. ~~Q1 / Q2 具体 MPN~~ ✅ 10-07：Q1 **`SI2301CDS-T1-GE3`**，Q2 **`Si2302CDS-T1-GE3`**（VGS(th) 0.40–0.85 V）。
 4. ~~三颗电感~~ ✅ 10-07：L1 / L2 **`DFE322520FD-4R7M=P2`**，L3 **`LQH3NPN100MMEL`**，见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。

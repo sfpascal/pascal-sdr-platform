@@ -106,7 +106,7 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 
 | 项 | 依赖 | 处置 |
 |---|---|---|
-| 屏接口 QSPI（IM = 10）还是 4 线 SPI（IM = 01，需 DCX / SDO） | 模组厂接线表（`schematic-readiness` §3.6） | 两种都留：DCX、SDO 引到 bank 64 + 0 Ω；QSPI 时 DCX 接 VSSI |
+| ~~屏接口 QSPI 还是 4 线 SPI~~ | ✅ 10-08 闭合 | QSPI：D0 = RD_SDI、D1 = DCX_RS、D2 = DB0、D3 = DB1（`amoled-power-sgm3833` §3.1）；4 线 SPI 回退只改 IM 电阻。原“QSPI 时 DCX 接 VSSI”作废——QSPI 下 DCX_RS 就是 D1 |
 | HP 64 → RM67162：V<sub>IH</sub> 0.8 × VDDI = 1.44 V vs LVCMOS18 V<sub>OH</sub> 保证值 1.35 V（8 mA 负载） | 实际 CMOS 负载 µA 级，V<sub>OH</sub> ≈ VCCO | 驱动强度设 4 mA；首板量 |
 | `VCC1-H3D` 边沿：手册 ≤ 4 ns（15 pF），DS925 PS_REF_CLK ≤ 2.22 ns（20–80 %） | 实际负载 < 5 pF | 首板量 20–80 % 边沿；不达标换更快的 1.8 V 33.333 MHz 晶振 |
 | FPGA LVDS → 9009 SYNCIN：最坏共模下低端 0.773 V < 0.825 V | ADI 参考设计同样直连 | 首板量；必要时 SYNC 改 AC 耦合 |
