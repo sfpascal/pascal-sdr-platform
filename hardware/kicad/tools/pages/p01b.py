@@ -3,7 +3,7 @@
 Sources: vin-protection-stock-eval-2026-10-08 §2/§5, small-parts-lock-2026-10-07 (UVLO / BAT54J),
 io-interface-audit-2026-10-08 §2 P3 / §4, pwr-stm6601-tps25947-2026-09-24, LTC4368 / LM74700-Q1 / TPS25947 datasheets.
 """
-from pagekit import C0402, C0805, R0402, Page, g
+from pagekit import C0402, C0603, C0805, R0402, Page, g
 
 RC_START = 160
 
@@ -66,7 +66,7 @@ def nanofit(pg, Y):
 def efuse(pg, Y):
     pg.box(g(14), Y - g(14), g(176), Y + g(50), "eFuse TPS259474L：VIN → SYS（UVLO 8.1 V / OVLO 16.4 V / 5 A）")
     chain(pg, g(26), Y, [("R", "1.00M 1%", R0402), ("R", "174k 1%", R0402)], ["VIN", "EN_SYS_N", "GND"])
-    chain(pg, g(46), Y, [("R", "1.49M 1%", R0402), ("R", "196k 1%", R0402)], ["VIN", "EFUSE_OVLO", "GND"])
+    chain(pg, g(46), Y, [("R", "2.49M 1%", R0402), ("R", "196k 1%", R0402)], ["VIN", "EFUSE_OVLO", "GND"])
     pg.diode("Device:D_Schottky", g(60), Y + g(24), "D0105", "BAT54J,115", "Diode_SMD:D_SOD-323F",
              "SYS_EN", "EN_SYS_N")
     pg.text("线与：STM6601 EN = 0 → 节点经 BAT54J 钳到 < 0.74 V；MCU PC14（EN_SYS_N）开漏也可拉低", g(18), Y + g(38), size=1.27)
@@ -81,8 +81,11 @@ def efuse(pg, Y):
     pg.passive("C", xs[0], Y + g(22), "3.3nF/16V", C0402, "EFUSE_DVDT", "GND")
     pg.passive("R", xs[1], Y + g(22), "665R 1%", R0402, "ILM", "GND")
     pg.passive("C", xs[2], Y + g(22), "2.2nF/16V", C0402, "EFUSE_ITIMER", "GND")
-    pg.text("PG 阈值 7.48 V（523k/100k）；ILM 665 Ω → 5.0 A", g(110), Y + g(36), size=1.27)
-    pg.text("dVdt 3.3 nF ≈ 0.6 V/ms；ITIMER 2.2 nF ≈ 2 ms", g(110), Y + g(38), size=1.27)
+    pg.passive("C", xs[4], Y - g(2), "100nF/50V", C0603, "VIN", "GND")
+    pg.diode("Device:D_Schottky", xs[3], Y + g(22), "D0116", "SS34", "Diode_SMD:D_SMA", "SYS", "GND", dnp=True)
+    pg.passive("C", xs[4], Y + g(22), "1uF/50V", C0805, "SYS", "GND")
+    pg.text("OVLO 2.49M/196k → 16.4 V；PG 阈值 7.48 V（523k/100k）；ILM 665 Ω → 5.0 A", g(110), Y + g(36), size=1.27)
+    pg.text("dVdt 3.3 nF ≈ 0.6 V/ms；ITIMER 2.2 nF ≈ 1.9 ms；OUT 肖特基 DNP + 1 µF（p63）", g(110), Y + g(38), size=1.27)
 
 
 def always_on(pg, Y):

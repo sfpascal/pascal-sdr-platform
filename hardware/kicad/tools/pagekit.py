@@ -107,10 +107,11 @@ class Page:
                 self.conn(sym, pin, net, stub, ldir=ldir)
         return sym
 
-    def diode(self, lib, x, y, ref, value, fp, k_net, a_net, k_up=True, stub=1, kpin="1", apin="2", ldir=(1, 0)):
+    def diode(self, lib, x, y, ref, value, fp, k_net, a_net, k_up=True, stub=1, kpin="1", apin="2", ldir=(1, 0),
+              dnp=False):
         """Vertical two-pin diode / TVS; k_up puts pin `kpin` on top."""
         angle = 270 if k_up else 90
-        sym = self.part(lib, x, y, ref, value, fp, angle=angle, label_side="r")
+        sym = self.part(lib, x, y, ref, value, fp, angle=angle, label_side="r", dnp=dnp)
         self.conn(sym, kpin, k_net, stub, ldir=ldir)
         self.conn(sym, apin, a_net, stub, ldir=ldir)
         return sym

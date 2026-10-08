@@ -13,7 +13,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 > | 本文内容 | 手持终端定案 |
 > |---|---|
 > | 12 V 桶座入口 | **双 Type-C PD 9–15 V** + Nano-Fit `105314-1204` 测试口（09-21/09-22） |
-> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `MPM3860` + `TPS82085` ×7 + `NCV59748`**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)；`LP87524-Q1` 于 2026-10-01 撤，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)） |
+> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `MPM3860` + `TPS82085` ×7 + ~~`NCV59748`~~ `NCV59744`（10-08 换库存件）**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)；`LP87524-Q1` 于 2026-10-01 撤，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)） |
 > | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
 > | SMA 板端座 | **Gwave `GPPO-JHD12` ×8**（10-05 改锁；09-25 的极连 `JL-SSMP-JHD02B` 同外形，作第二货源），壳体端 SMA；板框近正方形 95–105 mm |
 > | 风扇、板框描述 | 见草案 §4.14 / §14 |
@@ -224,7 +224,7 @@ flowchart TB
 | UART0 | 必须 | 第一版库存 FT232RQ Type-C 模块；板上预留焊盘 |
 | GEM + RGMII PHY | 必须，外购 | 库存无 PHY；BCM5396 不用 |
 | SD | 可选 | 库存矿机 micro SD 座 |
-| BOOT 拨码 | 必须 | ~~库存 4 位 1.27 mm 拨码~~ → Nidec `CVS-04TB`（2026-10-06），默认 QSPI32 |
+| BOOT 拨码 | 必须 | ~~库存 4 位 1.27 mm 拨码~~ → ~~Nidec `CVS-04TB`（2026-10-06）~~ **10-08 取消拨码**：`PS_MODE[3:0]` 由 4.7 kΩ 默认 QSPI32，监管 MCU 可覆盖（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §4） |
 
 ## 9. 射频最小模拟
 

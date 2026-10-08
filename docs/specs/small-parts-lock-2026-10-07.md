@@ -62,7 +62,7 @@
 - VIN 节点（~~`V15P8HM3` 阴极侧~~ 保护电路输出侧，紧贴 Nano-Fit）加 `TVS2200DRVR`；VIN MLCC 按 `passive-cap-policy` §2 定为 8 × `GRM32ER71H106KA12L`（每口 PPHV 旁 4，约 56 µF 有效）。~~`EEE-FK1V470P` 铝电解~~ 当日撤（违反不用电解 / 2.7 mm 限高；仿真显示它只多压 0.5–4 V，见 review §6）。`TVS2200` 把 VIN 压在 28 V 以内（`TPS259474L` IN、`TPS25730` PPHV 绝对最大 28 V）。~~**测试口限 ≤ 20 V**：`TVS2200` V<sub>BR</sub> 最低 24.6 V，接 24 V 直流会击穿烧管。~~（10-08 由上一条的 Q1 断路解除）
 - C1 / C2 VBUS 各加 `SS34`（阴极 VBUS），手册 `docs/datasheet/SS34/`：V<sub>RRM</sub> 40 V、I<sub>FSM</sub> 80 A、V<sub>F</sub> 0.55 V @ 3 A、I<sub>R</sub> ≤ 0.5 mA @ 40 V / 25 °C。
 - 撤每口 `SQJ479EP` + `BZB84-B16`（各 −2）。
-- `TPS259474L` OUT 侧按手册 p63 留一颗保护肖特基位（DNP），型号画 01 页时与 `SS34` 同料。
+- `TPS259474L` OUT 侧按手册 p63 留一颗保护肖特基位（DNP），型号画 01 页时与 `SS34` 同料。**10-09 已画**：01b 页 D0116 `SS34`（DNP）+ OUT 1 µF / 50 V 0805 + IN 100 nF / 50 V 0603。
 
 ---
 

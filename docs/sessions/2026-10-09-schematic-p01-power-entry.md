@@ -14,7 +14,7 @@
 - **主要接法**（详细值见各页注释）：
   - TPS25730：RESERVED 接地，DRAIN 不连，FAULT_IN 10k 上拉到 LDO_3V3；ADCIN 分压 100k/5.1k、100k/115k、100k/23.7k、100k/5.1k；PPHV 每口 4 × 10 µF/50 V 1210。
   - Option A 控制脚：RETRY 22 nF 自动重试，FAULT 悬空，SHDN 经 100k 接输入，LM74700 VCAP 100 nF、EN 接 ANODE。已回填 `vin-protection-stock-eval` §6。
-  - eFuse：EN 分压 1.00M/174k，OVLO 1.49M/196k，PG 阈值 523k/100k（7.48 V），ILM 665 Ω（5.0 A），dVdt 3.3 nF，ITIMER 2.2 nF；BAT54J 把 STM6601 EN 线与到 EN_SYS_N。
+  - eFuse：EN 分压 1.00M/174k，OVLO ~~1.49M~~ 2.49M/196k（初版画错成 1.49M，会在 10.3 V 误切；同日下一会话已改），PG 阈值 523k/100k（7.48 V），ILM 665 Ω（5.0 A），dVdt 3.3 nF，ITIMER 2.2 nF；BAT54J 把 STM6601 EN 线与到 EN_SYS_N。
   - STM6601：C_SRD 820 nF（约 8.2 s），PS_HOLD 经 0R 到 `PWRCTL.PSHOLD` 并 4.7k 下拉，INT 10k 上拉到 1.8V_DIG。
   - MCU：PD I²C 2.2k 上拉到 1V8_AON；VIN_SENSE 2.00M/200k + 100 nF；状态灯绿 680R / 红 1.5k，阳极接 3.3V_ALWAYS。
 

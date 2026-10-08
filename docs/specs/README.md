@@ -16,14 +16,14 @@
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
 | [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 15 张页图；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
-| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn、01 页 Option A 控制脚；BOM 冻结 BLOCKED（`AD9545` 货源、41 项主料未锁）；PCB BLOCKED（RF 口坐标 / 板框 / 天线频段） |
+| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn（01 页 Option A 控制脚 10-09 已定，01 / 01b / 01c 已画）；BOM 冻结 BLOCKED（`AD9545` 货源、41 项主料未锁）；PCB BLOCKED（RF 口坐标 / 板框 / 天线频段） |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | ~~现行~~ **10-09 结论被取代**（缺陷闭合记录仍有效）：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
 | [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
 | [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
 | [kicad-library-readiness-2026-10-01.md](kicad-library-readiness-2026-10-01.md) | **符号 / 封装就绪度**：全部上板器件对照 KiCad 10 自带库与手册机械图，A–E 五档；三处自带默认封装与手册冲突；D9WRW / MT25QU 焊盘须改；建库顺序。**§8 建库结果**：`hardware/kicad/lib/` 项目库 25 符号 / 16 封装（脚本从手册数据生成；ADRV9009 / A0145 焊盘取自 ADI 评估板 Gerber）、校验结果、未决项（Type-C 座、SSMP） |
 | [mpsoc-core-power-2026-10-01.md](mpsoc-core-power-2026-10-01.md) | **MPSoC 核电改定**：`LP87524-Q1` 各 OTP 变体无 0.85 V 默认 → 撤；照 TE0820 改 `MPM3860GQW-Z`（VCCINT）+ `TPS82085` ×3（PSINTFP / PSINTLP / VCCINT_IO+BRAM），分压值、预算影响、时序接口 |
 | [amoled-power-sgm3833-2026-09-25.md](amoled-power-sgm3833-2026-09-25.md) | **AMOLED 电源**：`SGM3833` 参考电路（QT18 p.10）与本板改法；B 版（NRND 锁货）；屏 FPC 无 MIPI → 改 QSPI、33P 直连 |
-| [power-budget-2026-09-25.md](power-budget-2026-09-25.md) | **各轨最坏电流预算**：手册值逐轨汇总（9009 Table 2、AD9528/AD9545、DS925、LPDDR4 IDD、F9P、屏）→ `TPS65400` 四路占用、核电（10-01 改 `MPM3860` + `TPS82085`）、`NCV59748` ×6 与 2.1/3.6 V 预轨、M.2 独立 3.3 V、PD 三档功率 |
+| [power-budget-2026-09-25.md](power-budget-2026-09-25.md) | **各轨最坏电流预算**：手册值逐轨汇总（9009 Table 2、AD9528/AD9545、DS925、LPDDR4 IDD、F9P、屏）→ `TPS65400` 四路占用、核电（10-01 改 `MPM3860` + `TPS82085`）、`NCV59748` ×6（10-08 换 `NCV59744`）与 2.1/3.6 V 预轨、M.2 独立 3.3 V、PD 三档功率 |
 | [design-review-2026-09-25.md](design-review-2026-09-25.md) | **第二轮复盘**：冻结基线表漂移（技能/闸门/固件 README 已改）、主文档旧值速查表、电气边界 C1–C8、原理图前 10 步 |
 | [power-architecture-2026-09-22.md](power-architecture-2026-09-22.md) | **电源架构定案稿**：PD 9–15 V 智能协商、双 Type-C 对称供电、保护前端（10-08 起：TPS25730D 内置通路 + Nano-Fit LTC4368-2/LM74700）、两级三域分区供电、ADS7953-Q1 全轨监测、NOR×2 与传感器 |
 | [stackup-impedance-10l-2026-09-22.md](stackup-impedance-10l-2026-09-22.md) | **叠层与阻抗实算**：嘉立创计算器算出的 16 套 10 层结构、逐层介质、39/76/100/50 Ω 线宽与选型权衡 |
@@ -53,7 +53,7 @@
 | [connectors-fpc-b2b-fan-2026-10-07.md](connectors-fpc-b2b-fan-2026-10-07.md) | **连接器**：屏 33P Hirose `FH26W-33S-0.3SHW(60)`（官方封装）；扩展 B2B 由 DF40 改 Hirose FX23L 浮动 0.5 mm（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，板宽边左右各一：120 信号 + 8 × 3 A 电源触点，12 mm 堆叠，引脚分配，`pascal` 封装）；风扇 4 个 Ø1 mm 测试点 |
 | [power-sequence-2026-10-07.md](power-sequence-2026-10-07.md) | **上电 / 掉电时序**：硬件 EN / PG 链满足 DS925 LPD → FPD、PL、GTH 与 LPDDR4、ADRV9009 顺序；`TPS65400` 不用 PMBus；PG 上拉统一 `PG_PU` 3.0 V（`MPM3860` PG ≤ 4 V、ENSW ≤ VDDD）；`PS_POR_B` 监控器待议 |
 | [sd-levelshift-gbe-2026-10-06.md](sd-levelshift-gbe-2026-10-06.md) | **TF 卡电平转换 + 扩展板网口路径**：推荐 Nexperia `NXS0506GU`（自动方向、SDR104、内置 ESD/上拉/串阻），VCCB 选择器推荐 `TPS2116DRLR`（PR1 = MIO39 sel）、卡 VDD 开关推荐 `TPS22918DBVR`（ON = MIO43 bus_pow）；SD1-LS 后 MIO ~77/78，网口改 EMIO + PL GMII-to-RGMII（回收 14 根）；**10-06 用户确认锁 `NXS0506GU` + G2** |
-| [mpsoc-te0820-tps82085-2026-09-24.md](mpsoc-te0820-tps82085-2026-09-24.md) | **MPSoC 点负载**：对 TE0820，`TPS82085SILR` ×5（VCU / MGTAVCC / MGTAVTT / PS GTR）；核电仍 `LP87524` |
+| [mpsoc-te0820-tps82085-2026-09-24.md](mpsoc-te0820-tps82085-2026-09-24.md) | **MPSoC 点负载**：对 TE0820，`TPS82085SILR` ×5（VCU / MGTAVCC / MGTAVTT / PS GTR）；~~核电仍 `LP87524`~~ 10-01 起核电 `MPM3860` + `TPS82085` 共 ×7 |
 | [usb-ulpi-ss-protect-2026-09-24.md](usb-ulpi-ss-protect-2026-09-24.md) | **USB**：`USB3320C` 评估 ULPI；C1 SS = `HD3SS3212` + `TPD4E02B04`（不与 PD 抢 CC） |
 | [rtc-rv3028-2026-09-24.md](rtc-rv3028-2026-09-24.md) | **RTC**：`RV-3028-C7` + `ML414H IV01E`；VDD 须 3.0–3.1 V，禁止 3.3 V 直灌涓流 |
 | [pwr-stm6601-tps25947-2026-09-24.md](pwr-stm6601-tps25947-2026-09-24.md) | **开关机**：`STM6601CM2D` + `TPS259474L` + 常电 `TPS70933DBVR` |

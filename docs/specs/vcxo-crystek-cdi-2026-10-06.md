@@ -175,7 +175,7 @@ AD9528 要求出处：Table 4（p6，VCXO_IN 输入）、Table 6（p7，`VCXO_VT
 | 1 | VC | AD9528 脚 8 `VCXO_VT`（网络 `VCXO_CTRL` → `VCXO_CON`） | 串阻预留 0402（首版 0 Ω，ADI 板 R407）+ 对地电容预留（首版不贴，ADI 板 C406 0.33 µF DNI）；调优时 ≤ 1 kΩ + C0G |
 | 2 | GND | 时钟区完整地 | 就近过孔 |
 | 3 | OUT | AD9528 脚 11 `VCXO_IN` | 源端串 22–33 Ω；脚 12 `~VCXO_IN` 经 0.1 µF 接安静地；寄存器设单端 CMOS 输入 |
-| 4 | VDD | `3P3V_VCXO`（`NCV59748` 独立 LDO） | 铁氧体 + 0.1 µF + 10 µF 靠脚放 |
+| 4 | VDD | `3P3V_VCXO`（~~`NCV59748`~~ `NCV59744` 独立 LDO，10-08 换料） | 铁氧体 + 0.1 µF + 10 µF 靠脚放 |
 
 AD9528 侧还需：脚 7 `LF1` 接 PLL1 外部环路滤波（§5.2）。CVHD-950 无 E/D 脚，`VCXO_EN` 网络不存在。
 
