@@ -1,5 +1,7 @@
 # 原理图就绪度复评（2026-10-08）
 
+> **10-09 复查**：结论与门禁由 [`schematic-readiness-2026-10-09.md`](schematic-readiness-2026-10-09.md) 取代（覆盖 `NCV59744`、VIN MLCC、Option A 三处变更；锁料表引脚核验回填 49 / 49）。
+
 > 取代 [`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md) 的结论部分；未闭合项总表仍以 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md) 为准，本页新增的 3 个电气缺陷和 5 个定义缺口已回填过去。
 >
 > 方法：不以汇总文档的“✅”为准，逐项回到器件手册、逐球表 `hardware/pinout/pascal_pl_pins.csv` 和 KiCad 库核对。脚本：`D:\pascal-build\bom_cover.py`（BOM × 符号 × 手册 × 锁料）、`D:\pascal-build\g071_pins.py`（G071 球位）。
