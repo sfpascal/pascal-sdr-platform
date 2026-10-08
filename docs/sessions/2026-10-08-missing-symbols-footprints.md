@@ -40,3 +40,12 @@
 - `NXS0506GU`、`TUSB1044RNQR` 尚未写入 `sourcing-lock.csv`（需查 LCSC 料号、库存）。
 - 新增器件 3D 模型未核（锁料状态仍为 `USER_REVIEW`）。
 - PCB 仍 BLOCKED：原理图 01–14 页、壳体射频口坐标 / 板框、天线频段。
+
+## 续：NXS0506GU / TUSB1044RNQR 收尾（同日）
+
+- 锁料：新增 `U0601` `NXS0506GUX`（GU 卷带后缀，JLCPCB/LCSC C27795240，库存 2876，1.07 USD @10，MOQ 1），封装 / 引脚 / CAD / 3D 全部核过，用户 10-06 已锁 → **PASS**；二供 `NXS0506GU-Q100X`（C22709454，同封装同引脚，当前缺货）。
+- 锁料：新增 `U0113` `TUSB1044RNQR`（C2675140，6.05 USD，JLC 库存仅 4），首版 DNP（装配数量 0），保持 `USER_REVIEW`；升级 C2 数据口前要从 TI / 代理备料。`RNQT`（C2876352）缺货且小批量单价翻倍。
+- 3D：新增 `hardware/kicad/lib/tools/gen_box_step.py`，按 SOT1161-1 外形图（1.8×2.6×0.5，端子 0.2×0.4×0.127）用长方体生成 STEP（Nexperia 官网 3D 下载被人机验证拦截；本机无 CAD 内核）。`TUSB1044` 直接引用 KiCad 官方 `Texas_RNQ0040A` STEP（`${KICAD10_3DMODEL_DIR}`），生成器 `FP.model` 支持 `${...}` 路径。
+- 验证：临时板放两个封装，`kicad-cli pcb export step` 两个模型均载入，`pcb render` 目检正常；库重生成后只有这两个封装变化。
+- 文档：`pcb-readiness-audit` 锁料统计、`sd-levelshift` 门禁、`hardware/kicad/README.md`、新建 `docs/datasheet/TUSB1044/README.md`。
+- 注意：本轮有另一个编辑进程同时改 `pcb-readiness-audit` / `sd-levelshift`，重复行已由对方清理，提交前已核对无冲突。

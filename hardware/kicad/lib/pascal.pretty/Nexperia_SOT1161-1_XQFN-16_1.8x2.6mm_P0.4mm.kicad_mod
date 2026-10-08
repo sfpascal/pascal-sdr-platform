@@ -47,4 +47,5 @@
 	(pad "8" smd rect (at 0.6 1.175) (size 0.22 0.55) (layers "F.Cu" "F.Mask" "F.Paste") (solder_paste_margin -0.02) (uuid "60aa433f-846e-546b-adbf-4d5e6802094b"))
 	(pad "13" smd rect (at 0.6 -1.175) (size 0.22 0.55) (layers "F.Cu" "F.Mask" "F.Paste") (solder_paste_margin -0.02) (uuid "3f874ff8-2d9f-54b6-adda-a7f238d86733"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

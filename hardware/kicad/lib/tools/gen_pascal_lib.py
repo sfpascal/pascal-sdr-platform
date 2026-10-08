@@ -639,7 +639,7 @@ class FP:
         s.append('\t(embedded_fonts no)')
         if self.model:
             path, off, rot = self.model
-            s.append(f'\t(model {q(MODEL_DIR + path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
+            s.append(f'\t(model {q(path if path.startswith("${") else MODEL_DIR + path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
                      f' (scale (xyz 1 1 1)) (rotate (xyz {" ".join(fmt(v) for v in rot)})))')
         s.append(')')
         os.makedirs(FP_OUT, exist_ok=True)
@@ -969,6 +969,8 @@ def footprints():
     for x in (-1.5, 0.0, 1.5):
         for y in (-0.695, 0.695):
             f.rect("", x, y, 1.3, 1.19, layers=("F.Paste",), r=0.05)
+    f.model = ("${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm.step",
+               (0, 0, 0), (0, 0, 0))
     f.emit()
 
     # NXS0506GU SOT1161-1: Nexperia SOT1161-1 package information (15 June 2022) Fig 2 reflow footprint;
@@ -987,6 +989,7 @@ def footprints():
         x = -0.6 + 0.4 * i
         f.rect(str(5 + i), x, 1.175, 0.22, 0.55, paste=-0.02)
         f.rect(str(16 - i), x, -1.175, 0.22, 0.55, paste=-0.02)
+    f.model = ("Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
     # TPD2S300 YFF0009: 9x 0.23 NSMD, 0.4 pitch (p35 land), stencil 0.25 square R0.05

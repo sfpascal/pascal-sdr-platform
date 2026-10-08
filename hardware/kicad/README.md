@@ -18,6 +18,8 @@ XAZU4EV 数字岛可对照 Trenz TE0820，但 LPDDR4 页必须新画，见 [`doc
 - SFVC784 封装按 AMD UG1075 Fig 5-9 / Table 9-1 生成，不借用其它 784 球封装。
 - ADRV9009 BC-196-13 的焊盘取自 ADRV9009-W/PCBZ Rev B 评估板 Gerber（U101），见库就绪度文档 §8.2。VCXO 已改为 Crystek `CVHD-950X-122.880`，焊盘按规格书 CVHD-950 Rev Z p3。
 - `lib/tools/lib_smoke_test.py --out D:\...`：全部符号同图 ERC 冒烟。
+- `lib/tools/gen_box_step.py`：没有厂家 / KiCad 模型的封装，按外形图用长方体生成 STEP 到 `lib/pascal.3dshapes/`（目前只有 SOT1161-1）。有 KiCad 官方模型的直接引用 `${KICAD10_3DMODEL_DIR}`，不复制进仓库。
+- `lib/tools/gen_box_step.py`：没有厂家 / KiCad 3D 模型的封装，按外形图用长方体拼 STEP，输出到 `lib/pascal.3dshapes/`（目前只有 `Nexperia_SOT1161-1_XQFN-16`）。有官方模型的封装直接引用 `${KICAD10_3DMODEL_DIR}`。
 - 器件清单、依据页码、未解决项见 [`docs/specs/kicad-library-readiness-2026-10-01.md`](../../docs/specs/kicad-library-readiness-2026-10-01.md) §8。
 
 审图与布局调用 Cursor skill `pascal-sdr-pcb`（额外门禁在 `sdr-gates.md`），打样 DFM 对照 [`docs/specs/jlcpcb-hdi-prototype-process.md`](../../docs/specs/jlcpcb-hdi-prototype-process.md)。不要对 JESD / LPDDR4 / RF 把自动布线当完成。
