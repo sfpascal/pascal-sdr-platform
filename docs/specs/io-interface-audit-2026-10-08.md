@@ -60,7 +60,7 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 | 8 | TF 卡供电 | 卡 VDD（`TPS22918` VIN）与 `TPS2116` VIN2 取自 `3V3_SSD`，而它要等 FSBL 经 MIO27 才开 → **BootROM 阶段 TF 无电，SD 启动与 SD1-LS 救砖全部失效** | **TF 两处改取 3.3V_DIG**（SW4 负载 0.66 → 约 1.06 A / 2 A，53 %）；`3V3_SSD` 只供 M.2。MIO43（`sdio1_bus_pow`）下拉改 **10 kΩ 上拉到 1.8V_DIG**：BootROM 未驱动时卡默认有电，控制器仍可拉低做 UHS 断电重启 |
 | 9 | M.2 卡 REFCLK | `9FGV0241` 两路都给了 PS（PCIe Ref Clk0、USB Ref Clk2），卡侧无 100 MHz（M.2 r1.0 Table 16：PERST# 释放前 REFCLK 须稳定） | **PCIe 与 USB0 共用 Ref Clk0**（DIF0 → `PS_MGTREFCLK0`），**DIF1 → M.2 REFCLKp/n**（LP-HCSL 直连卡，不加 AC 电容）。PS8 已按此在 Vivado 2025.2 复验（§6）。OE1# 接 GND（常开） |
 | 10 | M.2 `PERST#` / `CLKREQ#` | MIO31 1.8 V 驱动 3.3 V 边带；`CLKREQ#` 10 kΩ 上拉到 1.8V_DIG，`3V3_SSD` 关断时倒灌 SSD | `PERST#`：第 4 颗 **`SN74LVC1T45DBVR`**（VCCA = 1.8V_DIG，VCCB = `3V3_SSD`，DIR 高；B 侧 10 kΩ 下拉 = 复位态；任一侧断电输出高阻）。`CLKREQ#`：**不接 MIO**，10 kΩ 上拉到 `3V3_SSD`（参考钟常开，不做时钟门控）；MIO CLKREQ# 一脚释放 |
-| 11 | F9P 天线馈电 | `TPS2552-1` 限流 110–150 mA 由 F9P `VCC_RF` 供电，而 `VCC_RF` **运行最大 50 mA**（ZED-F9P Table 15；300 mA 是 Table 14 绝对最大） | **`TPS2552` IN 改接 3.3V_DIG**，`VCC_RF` 悬空；天线偏置 3.3 V。EN̅ ← F9P `ANT_OFF`（高 = 关，100 kΩ 上拉到 F9P 3.0 V，默认关），FAULT̅ → F9P `ANT_SHORT_N`（10 kΩ 上拉到 F9P 3.0 V）。PL 侧 `gnss_ant_off_drv` / `gnss_ant_short` / `gnss_ant_open` **释放**，不再与 F9P 抢驱动 |
+| 11 | F9P 天线馈电 | `TPS2552-1` 限流 110–150 mA 由 F9P `VCC_RF` 供电，而 `VCC_RF` **运行最大 50 mA**（ZED-F9P Table 15；300 mA 是 Table 14 绝对最大） | **`TPS2552` IN 改接 3.3V_DIG**，`VCC_RF` 悬空；天线偏置 3.3 V。EN̅ ← F9P `ANT_OFF`（高 = 关，100 kΩ 上拉到 F9P 3.0 V，默认关），FAULT̅ → F9P `ANT_SHORT_N`（10 kΩ 上拉到 F9P 3.0 V）。PL 侧 `gnss_ant_off_drv` / `gnss_ant_short` / `gnss_ant_open` **释放**，不再与 F9P 抢驱动。10-08 核：`TPS2552` EN V<sub>IH</sub> 1.1 V / V<sub>IL</sub> 0.66 V 固定门限 |
 | 12 | 9009 在 `RF_EN` 前被 PL 倒灌 | 9009 逻辑脚绝对最大 VDD_INTERFACE + 0.3 V（ADRV9009 Table 3 p16），`RF_EN` 前接口电源为 0 | HDL：`RF_EN` 前 SYNC LVDS 输出用 **OBUFTDS 三态**，SPI / GPIO / ENABLE 全部驱动低或三态；`spi_csn_adrv9009` 上拉改接 **9009 VDD_INTERFACE 所在轨**（不接 1.8V_DIG）。共享的 SCLK / MOSI 同样在 `RF_EN` 前保持低 |
 | 13 | GTH `MGTREFCLK0` / 9009 DEV_CLK 输出标准 | `pl-bank-plan` §4.1 写 “AD9528 HSTL”，HSTL 摆幅超 DS925 Table 97 V<sub>IDIFF</sub> ≤ 2000 mV 与 9009 DEV_CLK 2 V p-p 上限 | **全部统一 LVDS**；GTH refclk 两腿各 **10 nF** AC 耦合；DEV_CLK 按 UG-1295 100 Ω + 100 nF |
 | 14 | `AD9528` VCXO 输入模式（固件） | no-OS 默认差分输入，硬件为脚 11 单端 3.3 V CMOS；差分模式下单脚限 1.8 V（手册 Table 4 p6） | 固件：寄存器 **0x0108 bit0 = bit1 = 0**（单端 CMOS，手册 p55）；写进固件契约 |
@@ -85,8 +85,18 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 
 **04 页（时钟，画时定，`schematic-readiness` §3.2）**
 - `AD9545` → `AD9528` REFA：HCSL 直连时共模约 0.375 V，低于 AD9528 REFA 输入共模下限 0.4 V → **两腿 0.1 µF AC 耦合**，由 AD9528 内部偏置（0.6–0.8 V）重建共模；AD9545 侧按所选输出模式加源端负载（HCSL 每腿 50 Ω 到地）。
-- `AD9545` M0–M6：手册 p150 要求 M0、M1、M2、M5、M6 各加 **100 kΩ** 上 / 下拉确定上电态；M4（I²C 选择）内部 100 kΩ 下拉，要选 I²C 须 **≤ 4.7 kΩ 上拉或直连 VDDIOB**（100 kΩ 只能分到约 0.9 V）；地址由 M5 / M6 定。RESETB 10 kΩ 上拉。
-- `AD9545` I/O 电源：SCL / SDA 绝对最大 VDDIOA + 0.5 V、M0–M4 为 VDDIOB + 0.5 V，而 I²C 上拉与 M0–M3 的 FPGA 端都在 1.8V_DIG，`1.8V_AD9545` 与它先后不定 → **VDDIOA / VDDIOB 改接 1.8V_DIG**（1.71–3.465 V 范围内），VDD 仍用 `1.8V_AD9545`。画 04 页前对照手册电源段确认 VDDIO 与 VDD 无先后要求；若有，改为让 `1.8V_AD9545` 使能跟 1.8V_DIG。
+- `AD9545` M0–M6 上电配置（**10-08 核定**，手册 p150 / Table 67 / Table 68、p37 脚表）：
+
+  | 脚 | 内部 | 外接 | 上电值 / 作用 |
+  |---|---|---|---|
+  | M0、M1、M2 | 无 | 100 kΩ 到地 | 0（上电无功能，手册要求外接电阻定态；同时接 PL bank 64） |
+  | M3 | 100 kΩ 下拉 | 100 kΩ 到地 | 0 = 不从 EEPROM 加载（接 PL，加外部电阻保证确定） |
+  | M4 | 100 kΩ 下拉 | **4.7 kΩ 到 VDDIOB（1.8V_DIG）** | 1 = I²C；分压 1.72 V ≥ V<sub>IH</sub> 1.4 V（VDDIOB − 0.4） |
+  | M5（SDO/M5） | 无 | 100 kΩ 到地 | 0 |
+  | M6（CSB/M6） | **10 kΩ 上拉** | 不接 | 1（外接 100 kΩ 下拉压不住内部 10 kΩ，故顺其为 1） |
+
+  → I²C 地址 **0x4A**（Table 68：M6 = 1、M5 = 0、M4 = 1），与 `sensor-selection` §3 原定一致，不撞 TMP1075 0x4C–0x4F。RESETB 内部 100 kΩ 上拉，留测试点；配置电平在 RESETB 上升沿 / POR 结束时锁存（Table 22：电源 > 80 % 后 25 ms）。`PUDC_B` = 高，PL 配置前 bank 64 高阻无上拉，不干扰 M0–M3；配置完成前 POR 早已结束。
+- `AD9545` I/O 电源：SCL / SDA 绝对最大 VDDIOA + 0.5 V、M0–M4 为 VDDIOB + 0.5 V，而 I²C 上拉与 M0–M3 的 FPGA 端都在 1.8V_DIG，`1.8V_AD9545` 与它先后不定 → **VDDIOA / VDDIOB 改接 1.8V_DIG**，VDD 仍用 `1.8V_AD9545`。**10-08 核实**：手册无电源先后要求，脚表 p37 / p38 写明 1.8 V 时 VDDIOA / VDDIOB“可接 VDD 电源”；POR 在全部电源 > 80 % 后 25 ms 才释放，VDDIO 先上不影响启动。
 - `AD9528`：REFB 旁路不贴时两脚各 0.1 µF 到地（不悬空）；SYSREF_IN（70/71）不用，同样处理；REF_SEL 10 kΩ 到地（选 REFA）。
 - `AD9528` → 9009 `SYSREF_IN±` / `REF_CLK_IN±`：DC 耦合 LVDS（共模 0.955–1.545 V 在 9009 825–1675 mV 范围内），**不加外部 100 Ω**（9009 内部已有终端，外加成双终端）。
 - `9FGV0241`：OE0# / OE1# 接 GND；vSADR/REF1.8 与 SMBus 脚按手册默认（REF 输出 25 MHz 不用则悬空）；`PS_MGTREFCLK` AC 电容 **10 nF**（DS925 Table 57）。

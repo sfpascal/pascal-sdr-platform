@@ -76,7 +76,7 @@
 - `AD9528` 14 路输出：本板只有框架级“4 路 LVDS”，没有落到 OUTn。参考 ADI 样板（OUT1/3 → DEV_CLK，OUT5/7/8 → SYSREF 系列，OUT12/13 → FPGA_REF_CLK）与 ZU11EG 参考表，画 04 页时定：DEV_CLK、9009 SYSREF、FPGA SYSREF（`adrv9009_sysref` L3/L2）、GTH `MGTREFCLK0`（Y6/Y5，AC 耦合），`MGTREFCLK1`（V6/V5）是否接第二路由 `pl-bank-plan` §8 第 2 条定。注意 OUT0–3、OUT12/13 才支持 1.25 GHz。
 - `AD9545` 30.72 MHz 输出 → `AD9528` REFA：已知“差分”（`unlocked-items-audit` 第 48 行），哪一路 OUT、AC 耦合与偏置未写。
 - `AD9528` REFB 旁路的不用时端接仍 `[待定]`（规格书 §4.16.2）。
-- `AD9545` M4–M6 上电 strap（I²C 模式 + 地址）未给阻值。
+- ~~`AD9545` M4–M6 上电 strap（I²C 模式 + 地址）未给阻值~~ ✅ 10-08：M0–M3、M5 100 kΩ 到地，M4 4.7 kΩ 到 1.8V_DIG，M6 不接（内部 10 kΩ 上拉）→ I²C 0x4A；VDDIO 接 1.8V_DIG 无先后要求（`io-interface-audit` §4）。
 
 ### 3.3 JESD lane 数文档冲突
 
@@ -90,7 +90,7 @@
 |---|---|---|
 | 监管 MCU `STM32G071` 应用 / 系统 bootloader | 0x30 / 0x51 | `supervisor-mcu` §3（`ps-mio-plan` §1 挂载表漏列，已补） |
 | `SHT40-AD1F` | 0x44 | `sensor-selection` |
-| `AD9545` | 0x48–0x4B 之一（M5/M6 strap） | `sensor-selection` §3 |
+| `AD9545` | **0x4A**（M4 = 1 经 4.7 kΩ、M5 = 0 经 100 kΩ、M6 = 1 靠内部 10 kΩ；10-08 核定） | `sensor-selection` §3、`io-interface-audit` §4 |
 | `TMP1075` ×3 | 0x4C–0x4F 中取 3 个 | 规格书 §13 |
 | `RV-3028-C7`（经 `PCA9306` 到 3.0 V 域） | 0x52 | `rtc-rv3028` |
 
