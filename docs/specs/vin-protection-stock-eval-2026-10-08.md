@@ -61,7 +61,7 @@ Nano-Fit 105314 ─┬─ SMAJ24CA 双向 TVS + 1 µF/50 V
 3. **输入侧 TVS 需要另选**：`TVS2200` 的 V<sub>BR</sub> 最低 24.6 V，不能放在 Q1 前面 → 定 `SMAJ24CA`（双向，V<sub>RWM</sub> 24 V，V<sub>BR</sub> 26.7–29.5 V，V<sub>C</sub> 38.9 V @ 10.3 A）。双向是为了反接时不正向导通，直接把反接电压交给 Q2 阻断。
 4. **实验室口上电延时 32 ms**（`LTC4368` 去抖）。对实验室口没有影响。
 5. **新建封装**：PowerPAK 8 × 8L 双管（按 `SQJQ900E` 手册焊盘图）和 `WSL2726` 四端子封装都需要自建，KiCad 10 自带库里没有 → 已建，见 §5。
-6. **`WSL2726` 高度**：3 mΩ 档 H = 2.79 ±0.2 mm（最大 2.99 mm），超出 [`passive-cap-policy`](passive-cap-policy-2026-10-07.md) §2 的壳体 2.7 mm 限高。用户 10-08 决定：保留，紧贴 Nano-Fit 直角座放在其局部高区内；**需结构确认该处局部净空 ≥ 3.0 mm**，确认不了再改方案（备选：取消采样电阻、SENSE 接 VOUT；或外购低矮 2512 开尔文电阻）。
+6. **`WSL2726` 高度**：3 mΩ 档 H = 2.79 ±0.2 mm（最大 2.99 mm），超出 [`passive-cap-policy`](passive-cap-policy-2026-10-07.md) §2 的壳体 2.7 mm 限高。用户 10-08 决定、10-09 再次确认：保留 `WSL2726`，紧贴 Nano-Fit 直角座放在其局部高区内。**布局 / 结构评审时把该处局部净空 ≥ 3.0 mm 列为约束**。
 7. **反接 + 瞬态叠加**：Type-C 20 V 在线时，实验室口出现 −38.9 V 钳位级瞬态，Q2 会短时承受约 59 V 并进入雪崩。`SQJQ900E` 做过 100 % UIS 测试（E<sub>AS</sub> 125 mJ @ 0.1 mH），短脉冲可承受，但不作为规格承诺。
 
 ## 3. 备选
@@ -86,13 +86,13 @@ Nano-Fit 105314 ─┬─ SMAJ24CA 双向 TVS + 1 µF/50 V
 | Q1 G–S 钳位 | Diodes `BZT52C15-7-F` | C177014 | 33 098 | SOD-123 |
 | Nano-Fit 入口 TVS | Littelfuse `SMAJ24CA` | C148223 | 10 216 | SMA（DO-214AC） |
 
-**库存件**：`LTC4368-2`（LTGTJ）、`LM74700QDBVRQ1`（M747）、`SQJQ900E`、`WSL2726` 3 mΩ，在 `sourcing-lock` 中按客供登记。`V15P8HM3` 停用。
+**库存件**：`LTC4368IMS-2`（工业级 −40~85 °C，LTGTJ）、`LM74700QDBVRQ1`（M747）、`SQJQ900E`、`WSL2726` 3 mΩ，在 `sourcing-lock` 中按客供登记；10-09 用户确认数量足够、`LTC4368-2` 用工业级、仍用 `WSL2726`。`V15P8HM3` 停用。
 
 **KiCad 库**（`gen_pascal_lib.py` 生成）：
 
 | 符号 | 封装 | 依据 |
 |---|---|---|
-| `pascal:LTC4368xMS-2` | `pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm`（新，10 × 0.889 × 0.305，内距 3.325） | 手册 p7 引脚、p19 MS 封装推荐焊盘 |
+| `pascal:LTC4368IMS-2` | `pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm`（新，10 × 0.889 × 0.305，内距 3.325） | 手册 p7 引脚、p19 MS 封装推荐焊盘 |
 | `pascal:LM74700QDBVRQ1` | `pascal:TI_DBV0006A_SOT-23-6`（复用，与 p34 一致） | 手册 p3 引脚、p34 焊盘 |
 | `pascal:SQJQ900E`（2 单元） | `pascal:Vishay_PowerPAK_8x8L_Dual`（新；引脚 1 G1 / 2 S1 / 3 S2 / 4 G2，漏极 D1 = 5、D2 = 6） | 手册 p1 引脚、p7–8 外形、p9 焊盘图 |
 | `pascal:WSL2726` | `pascal:R_Vishay_WSL2726_Kelvin`（新；I1/I2 = 1/2 电流，S1/S2 = 3/4 检测） | 手册 p2 焊盘 a/b/c/d/w |

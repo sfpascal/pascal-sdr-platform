@@ -180,7 +180,7 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | 拨码 **Nidec `CVS-04TB`**（**10-08 起本板不用**，封装保留在库；2026-10-06 改锁，~~TE `GDH04S04`~~ 封装已删） | 自带 `Switch:SW_DIP_x04` | `pascal:SW_DIP_SPSTx04_Nidec_CVS-04TB_5.0x6.1mm_P1.0mm` | Nidec CVS 目录 p3：信号焊盘 0.5 × 1.2、节距 1.0、两排内缘 4.7（中心 ±2.95）；接地脚 0.7 × 0.7 ×4（中心 ±2.45, ±2.15，编号 `MP`，接 GND）；已用矢量坐标核对。开关 n 接脚 n 与 9−n，ON 朝 5–8 脚一侧。本体 5.0 × 4.7（含脚 6.1）× 1.45 |
 | `TCM1-83X+` | `pascal:` | 自带 `RF_Mini-Circuits:Mini-Circuits_DB1627`（与 PL-395 一致） | 3 一次侧同名端、2 一次侧（地）、5/4 二次侧、1/6 不用 |
 | ~~`V15P8HM3`~~（10-08 撤，符号留库） | `pascal:`（A, A, K） | 自带 `TO-277A`（与 Vishay 推荐焊盘一致） | 1/2 = 阳极，片 = 阴极 |
-| `LTC4368-2`（LTGTJ，10-08 加） | `pascal:LTC4368xMS-2` | `pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm`（新建：p19 推荐焊盘 10 × 0.889 × 0.305，内距 3.20–3.45 取 3.325） | p7 脚表：1 VIN / 2 UV / 3 OV / 4 RETRY / 5 GND / 6 SHDN / 7 FAULT / 8 VOUT / 9 SENSE / 10 GATE |
+| `LTC4368-2`（LTGTJ，10-08 加） | `pascal:LTC4368IMS-2` | `pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm`（新建：p19 推荐焊盘 10 × 0.889 × 0.305，内距 3.20–3.45 取 3.325） | p7 脚表：1 VIN / 2 UV / 3 OV / 4 RETRY / 5 GND / 6 SHDN / 7 FAULT / 8 VOUT / 9 SENSE / 10 GATE |
 | `LM74700QDBVRQ1`（M747，10-08 加） | `pascal:LM74700QDBVRQ1` | `pascal:TI_DBV0006A_SOT-23-6`（与 p34 焊盘一致） | 1 VCAP / 2 GND / 3 EN / 4 CATHODE / 5 GATE / 6 ANODE |
 | `SQJQ900E`（10-08 加） | `pascal:SQJQ900E`（2 单元） | `pascal:Vishay_PowerPAK_8x8L_Dual`（新建：p9 焊盘图；漏极 D1 = 5 左、D2 = 6 右；每块漏极 4 窗钢网约 66 %） | p1：1 G1 / 2 S1 / 3 S2 / 4 G2（引脚距 2.00，p8 e）；Vishay STEP 有授权限制，未挂 3D |
 | `WSL2726` 3 mΩ（10-08 加） | `pascal:WSL2726`（I1 / I2 / S1 / S2） | `pascal:R_Vishay_WSL2726_Kelvin`（新建：p2 a 5.71 / b 2.69 / c 0.89 / d 0.89 / w 7.62） | 1/2 电流、3/4 检测；高 2.79 ±0.2 mm，超 2.7 mm 限高，须放 Nano-Fit 局部高区；未挂 3D |

@@ -2333,15 +2333,15 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "LTC4368xMS-2"
+	(symbol "LTC4368IMS-2"
 		(pin_names (offset 1.016))
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 11.43 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Value" "LTC4368xMS-2" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Value" "LTC4368IMS-2" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(property "Footprint" "pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/LTC4368/LTC4368.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "ADI LTC4368-2 (marking LTGTJ) 2.5-60V surge stopper / circuit breaker with UV/OV, +-100V / -40V protection, forward 50mV / reverse -3mV trip, MSOP-10 MS. Pins p7, order table p3, package p19" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "LTC4368xMS-2_1_1"
+		(property "Description" "ADI LTC4368-2 industrial -40..85C (marking LTGTJ) 2.5-60V surge stopper / circuit breaker with UV/OV, +-100V / -40V protection, forward 50mV / reverse -3mV trip, MSOP-10 MS. Pins p7, order table p3, package p19" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "LTC4368IMS-2_1_1"
 			(rectangle (start -7.62 10.16) (end 7.62 -7.62) (stroke (width 0.254) (type default)) (fill (type background)))
 			(pin power_in line (at -10.16 7.62 0) (length 2.54) (name "VIN" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 			(pin input line (at -10.16 5.08 0) (length 2.54) (name "UV" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))

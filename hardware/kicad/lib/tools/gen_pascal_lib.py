@@ -496,8 +496,8 @@ SIMPLE = [
      "TCM1-83X/TCM1-83X+.pdf", "Mini-Circuits 1:1 RF balun transformer 10-8000 MHz, case DB1627 (PL-395)", None),
     ("V15P8HM3.csv", "V15P8HM3", "Package_TO_SOT_SMD:TO-277A",
      "V15P8HM3/v15p8.pdf", "Vishay 15A 80V TMBS Schottky rectifier, TO-277A (SMPC). Pins 1,2 = anode, tab = cathode", None),
-    ("LTC4368.csv", "LTC4368xMS-2", "pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm",
-     "LTC4368/LTC4368.pdf", "ADI LTC4368-2 (marking LTGTJ) 2.5-60V surge stopper / circuit breaker with UV/OV, "
+    ("LTC4368.csv", "LTC4368IMS-2", "pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm",
+     "LTC4368/LTC4368.pdf", "ADI LTC4368-2 industrial -40..85C (marking LTGTJ) 2.5-60V surge stopper / circuit breaker with UV/OV, "
      "+-100V / -40V protection, forward 50mV / reverse -3mV trip, MSOP-10 MS. Pins p7, order table p3, package p19", None),
     ("LM74700-Q1.csv", "LM74700QDBVRQ1", "pascal:TI_DBV0006A_SOT-23-6",
      "LM74700-Q1/lm74700-q1.pdf", "TI 3.2-65V ideal diode controller (marking M747), 20mV regulation, AEC-Q100, "

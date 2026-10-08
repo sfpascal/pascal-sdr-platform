@@ -86,10 +86,18 @@
 
 - 新增 `docs/datasheet/BZT52C15/`（ds18004.pdf）和 `docs/datasheet/SMAJ24CA/`（littelfuse-smaj.pdf），附 README，并加入索引。
 
+## 10-09 用户补充
+
+- 4 种库存件数量足够。锁料表里这 4 行的 stock_quantity 按订购量 10 填写。
+- `LTC4368-2` 用工业级：
+  - 符号改名为 `pascal:LTC4368IMS-2`（工作温度 −40~85 °C，整机目标是商业级，够用）；
+  - 锁料表、评估稿、`power-architecture`、`small-parts-lock`、`kicad-library-readiness` 同步修改。
+- 仍用 `WSL2726`。Nano-Fit 附近局部净空 ≥ 3.0 mm 改记为布局 / 结构约束。
+- 校验脚本对新行只剩 Q0110 / R0110 没有 3D 模型这一类预期报错。
+
 ## 后续
 
-- 用户提供 4 种库存件的数量，以及 `LTC4368-2` 卷盘标签上的温度等级（C / I / H）。
-- 结构确认 Nano-Fit 附近局部净空 ≥ 3.0 mm（`WSL2726`）。
+- 布局时把 `WSL2726` 放在 Nano-Fit 座的局部高区内，并在结构评审中核对 ≥ 3.0 mm 净空。
 - 画 01 页时：
   - Q1 栅极 3.3 nF 到地；
   - RETRY 脚选锁存或电容重试；
