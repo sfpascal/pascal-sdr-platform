@@ -3,7 +3,7 @@
 > **范围**：电源入口（Type-C C1/C2、Nano-Fit 12 V 测试口）到 SYS 的过压、热插拔振铃、断线反冲、反接；顺带核对其余出壳体接口的 ESD。  
 > **依据**：[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md) §1.4 / §2、[`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md)、[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §1、[`pwr-stm6601-tps25947-2026-09-24.md`](pwr-stm6601-tps25947-2026-09-24.md)；手册均在 `docs/datasheet/<器件>/`。  
 > **证据级别**：原理图尚未绘制，本页是**方案级**审查（文档 + 手册数值），不是网表级。  
-> **门禁**：**USER_REVIEW**——两条 Major 需要决定后再画 01 页。
+> **门禁**：~~USER_REVIEW~~ → **PASS（方案级，10-08 用户确认 §5 全部按推荐）**。原理图画完后按网表复查。
 
 ---
 
@@ -69,7 +69,7 @@ VIN ─┬─ TPS70933（常电 LDO）                                          
 ### S4 其余外引线（Minor）
 
 - 风扇座 `53261-0471`：`handheld` §728 要求"磁珠 + TVS"，`connectors-fpc-b2b-fan` §3.1 没有落实。建议 `FAN_TACH` / `FAN_PWM` 各加 `TPD1E10B06DPYR`（已锁料，同按键）。
-- TF 卡座：`port-tvs` §6 推荐 6 路 ~0.5 pF 阵列，未锁。
+- TF 卡座：~~未锁~~ **更正**：10-07 已定不另加，`NXS0506GU` 卡侧自带 IEC 61000-4-2 4 级 ESD（`small-parts-lock` §6.4）；`port-tvs` §6 的旧推荐已同步改掉。
 - 已落实，无问题：按键 `TPD1E10B06` ×3、GNSS 口 `PESD5V0F1BL` + `TPS2552-1` 限流、铷钟输入 `BAT54S` ×2、主射频 GPPO 按设计不加集总 TVS。
 
 ### S5 `TVS2200` 钳位与 `TPS25730` 绝对最大（Info，已接受）
@@ -86,9 +86,15 @@ OVLO 门限 1.20 V（分压 2.49 MΩ / 196 kΩ，1 %）→ 最坏约 16.9 V；`T
 - 反接：Nano-Fit `V15P8HM3` V<sub>RRM</sub> 80 V，足够。
 - 环境：实验室 / 场地，不做 IEC 61000-4-5 认证（`handheld` §12），本页按热插振铃、断线反冲、误接三类实际威胁评估。
 
-## 5. 待决
+## 5. 决定（10-08 用户确认）
 
-1. S1：测试口加 `TVS2200` + 阻尼电容（放弃 24 V 误接），还是只加阻尼电容（保留 24 V 稳态容错）。
-2. S2：同意每口加肖特基后，选型入锁料表。
-3. S3：`SQJ479EP` + `BZB84-B16` 删除或定义驱动。
-4. S4：风扇线 ESD 是否加 `TPD1E10B06` ×2；TF 阵列选型。
+| # | 决定 | 料号 / 数量 | 嘉立创 C 号 / 库存（10-08） |
+|---|---|---|---|
+| S1 | VIN 加 TVS + 阻尼电容；**测试口限 ≤ 20 V，放弃 24 V 误接** | `TVS2200DRVR` ×1 + Panasonic `EEE-FK1V470P` ×1（47 µF / 35 V，D6.3 × 5.8，Z 0.36 Ω @ 100 kHz） | C523793 / 2 992；C178565 / 25 146 |
+| S2 | C1 / C2 VBUS 各加对地肖特基 | MDD `SS34` ×2（40 V / 3 A，I<sub>FSM</sub> 80 A，SMA） | C8678 / 4 280 546（基础库） |
+| S3 | 删除 `SQJ479EP` + `BZB84-B16` | 各 −2 | — |
+| S4 | 风扇 `FAN_TACH` / `FAN_PWM` 加 ESD；TF 维持不加（见 S4 更正） | `TPD1E10B06DPYR` +2（共 5） | C48260 |
+
+另：`TPS259474L` OUT 侧按手册 p63 留一颗肖特基位（DNP，同 `SS34`）。
+
+同步文件：`power-architecture` §1.4.2 / §1.4.6 / §2、`port-tvs` §2 / §3.1 / §6 / §7、`small-parts-lock` §0 / §1 / §6.4、`connectors-fpc-b2b-fan` §3.1、`handheld` §4 / 表 29 / 汇流拓扑、`bom-audit`、`current-bom-min-system-map`、`kicad-library-readiness`、`power-budget`、`tps25730-strap-eval`、`footprint-audit`、`.pcba-workflow/sourcing-lock.csv`、`docs/datasheet/{SS34,EEE-FK1V470P}/`。

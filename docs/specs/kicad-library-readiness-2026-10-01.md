@@ -182,8 +182,10 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | `ML414H IV01E` | 自带 `Device:Battery_Cell` | `pascal:Battery_ML414H_IV01E` | p13 焊片布局（相对电芯中心） |
 | Samtec `FTSH-105-01-x-DV-K` | 自带 `Conn_ARM_JTAG_SWD_10` | `pascal:Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm` | Rev H Fig 1：焊盘 0.74 × 2.79，外缘 6.86；-K 无定位柱。**10-07 起本板不用**（改 TC2050，封装保留在库） |
 | Tag-Connect TC2050（JTAG + UART0 合一，10-07） | 自建 10 脚符号或 `Conn_02x05_Odd_Even` | `pascal:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks`（官方副本，两排间 keepout 改为禁走线，按 FP 图 Note 1；10-08） | 无料焊盘；脚位见 `handheld-terminal-min-system` §4.7 |
-| `SQJ479EP` | 自带 `Transistor_FET:SQJ409EP` 改值 | `pascal:Vishay_PowerPAK_SO-8L_Single_MinPad`（10-08 按 p9 推荐最小焊盘重建） | 手册已下载核对：1–3 S / 4 G / 5 D |
-| `BZB84-B16` | 自带 `Device:D_Zener_Dual_CommonAnode_KKA` | 自带 `SOT-23` | 1 K1 / 2 K2 / 3 公共阳极 |
+| ~~`SQJ479EP`~~（10-08 撤，封装留库） | 自带 `Transistor_FET:SQJ409EP` 改值 | `pascal:Vishay_PowerPAK_SO-8L_Single_MinPad`（10-08 按 p9 推荐最小焊盘重建） | 手册已下载核对：1–3 S / 4 G / 5 D |
+| ~~`BZB84-B16`~~（10-08 撤） | 自带 `Device:D_Zener_Dual_CommonAnode_KKA` | 自带 `SOT-23` | 1 K1 / 2 K2 / 3 公共阳极 |
+| `SS34`（10-08 加） | 自带 `Device:D_Schottky` | 自带 `Diode_SMD:D_SMA` | 色环 = 阴极 = 脚 1；手册 `docs/datasheet/SS34/` |
+| `EEE-FK1V470P`（10-08 加） | 自带 `Device:C_Polarized` | 自带 `Capacitor_SMD:CP_Elec_6.3x5.8` | Panasonic 尺寸代码 D（6.3 × 5.8）；手册 `docs/datasheet/EEE-FK1V470P/` |
 | Type-C 座 `UT12113-1240H-7H` ×2 | 自带 `Connector:USB_C_Receptacle`（外壳 `SH`） | `pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H` | DWG 327-0000-3928 第 2 页（矢量，坐标直接取自图形路径并与标注核对）：24 × 0.27 × 0.90 两排错位 0.25，定位孔 Ø0.70 圆 + 0.85 × 0.70 长圆，8 条金属化外壳槽（L 形用两条长圆叠成）。推荐板厚 1.2，本板 1.55（用户已接受）；0.50 金属化槽嘉立创可做。见 [`typec-foxconn-ut12113-2026-09-24.md`](typec-foxconn-ut12113-2026-09-24.md) §6 |
 | 板端射频座 `GPPO-JHD12` ×8（第二货源 `JL-SSMP-JHD02B`） | 自带 `Connector:Conn_Coaxial`（1 中心针 / 2 外壳） | `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm` | Gwave JHD12 图：板边槽 3.15 × 4.2、信号焊盘 0.4、净空 1.3；地焊接区 5 × 6.1 取自同外形的极连图。槽画在 Edge.Cuts，两侧 L 形地焊盘上下两面各一份并标 castellated（槽壁金属化），信号焊盘下 In1.Cu 禁布。摆位时板框要在槽口处断开接上 |
 

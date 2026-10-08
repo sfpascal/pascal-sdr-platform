@@ -109,7 +109,7 @@ D2 = 2 die，×32 两 die 同时工作，按 **2×** 取；本板 −1 档 SFVC7
 | **ADS7953-Q1** | 3.3 V | ≈ 15 mA `[估]` | |
 | SHT40 / TMP1075 ×3 / ISM330DHCX / RV-3028 / STM6601 | 1.8 或 3.3 V | 合计 < 5 mA | 各手册 µA–mA 级 |
 | **TPS25730D ×2** | VBUS 自供 | 控制器 ≈ 10 mA；VCONN 给 e-mark 线缆 ≤ 1 W（规范），不进板内轨 | `tps25730.pdf` |
-| `TPS259474L` eFuse / `SQJ479EP` ×2 | VIN | eFuse Iq 0.6 mA；SQJ 3 A × 33 mΩ ≈ 0.3 W 热 | `tps25947.pdf` Table；`power-architecture` §2 |
+| `TPS259474L` eFuse | VIN | eFuse Iq 0.6 mA；~~`SQJ479EP` 0.3 W~~（10-08 撤） | `tps25947.pdf` Table；`power-architecture` §2 |
 | 稳压器自耗 | — | `TPS62913`/`62916` Iq 5 mA/颗；`TPS82085` 17 µA；`NCV59748` 数 mA | 各手册 |
 
 ---
@@ -281,7 +281,7 @@ VIN 9–15 V
 | 1P3_RF | 5.5 | 2T2R + ORx，TX 0 dB |
 | 射频 1.8 V（改后） | 1.3 | |
 | 时钟 3.3 + 1.8 V（改后） | 3.1 | OCXO 稳态；预热期 +1.3 |
-| 入口损耗（`SQJ479` 0.3 + eFuse + PD 控制器 + 分压监测） | 0.5 | |
+| 入口损耗（eFuse + PD 控制器内置通路 + 分压监测；10-08 撤 `SQJ479` 0.3 W，预算不下调留余量） | 0.5 | |
 | **合计** | **32.8 W 稳态；39.4 W NVMe 峰值** | 旧「5 V → LDO」方案分别 36.9 / 43.5 W。**10-08 风扇 0.3 → 0.5 A 后各 +1.1 W（VIN 侧）：33.9 / 40.5 W** |
 
 | PD 档 | 合约 | 可开 | 说明 |

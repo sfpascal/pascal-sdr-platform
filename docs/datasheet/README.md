@@ -45,9 +45,11 @@
 | [amoled/](amoled/) | 1.91" AMOLED：`HD191001C33` 面板 / FPC、`QT18-1D91B-20P` 模组规格（p.10 应用电路）、RM67162、QT17 转接板 Gerber |
 | [SGM3833/](SGM3833/) | AMOLED ELVDD / ELVSS 电源（SWIRE）。A/B 两版均 **NRND**，本屏需 B 版（ELVSS −4.9 V） |
 | [SKRTLAE010/](SKRTLAE010/) | ALPS SKRT 侧按轻触开关，4.5 × 3.4 × 3.3 mm（本板 3 颗按键） |
-| [SQJ479EP/](SQJ479EP/) | Vishay P 沟道 MOSFET（PowerPAK SO-8L），电源入口反接 / 理想二极管 |
+| [SQJ479EP/](SQJ479EP/) | Vishay P 沟道 MOSFET（PowerPAK SO-8L）。~~电源入口反接~~，2026-10-08 撤（`specs/surge-protection-review-2026-10-08.md`），仅作历史 |
 | [V15P8HM3/](V15P8HM3/) | Vishay 15 A 80 V TMBS 肖特基，TO-277A（SMPC） |
-| [BZB84/](BZB84/) | BZB84 系列双稳压管（本板 `BZB84-B16`，SOT-23 KKA） |
+| [BZB84/](BZB84/) | BZB84 系列双稳压管（`BZB84-B16`，SOT-23 KKA）。2026-10-08 随 SQJ479EP 撤，仅作历史 |
+| [SS34/](SS34/) | MDD `SS32`–`SS3200` 系列 3 A SMA 肖特基（本板 `SS34`，LCSC C8678）：Type-C VBUS 对地浪涌旁路 |
+| [EEE-FK1V470P/](EEE-FK1V470P/) | Panasonic FK 系列 SMD 铝电解（本板 `EEE-FK1V470P` 47 µF / 35 V，D6.3 × 5.8）：VIN 阻尼电容 |
 | [TUSB1044/](TUSB1044/) | Type-C C2 预留 redriver（首版不贴） |
 | [VCC1/](VCC1/) | Microchip VCC1 系列振荡器规格书 + PCN GBNG-08SJPK200（受影响料号表，证明 `VCC1-H3D-33M3333000` / `VCC1-B3D-33M3330000` 是真实料号）。BOM 的 `VCC1-A3B` 是 5 V 料，PS_REF_CLK 改用 `VCC1-H3D-33M3333000`，见库就绪度文档 §8.3 |
 | [VTEM/](VTEM/) | Taitien VT-M 型 7×5 mm VCXO（内部倍频）：CMOS 规格书 XO-0052、LVPECL/LVDS 规格书 XO-0048、VCXO 编码规则 XO-0131。评估 `VTEMALJANF` / `VTEMDLJANF-122.880000` 用，见 `specs/vcxo-taitien-vtem-2026-10-06.md`；~~2026-10-06 上午锁 `VTEMALJANF-122.880000`~~，当日下午改 Crystek `CVHD-950X-122.880` |
