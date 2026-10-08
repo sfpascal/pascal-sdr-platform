@@ -14,6 +14,8 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from kisch import Sheet, uid  # noqa: E402
 from frame_data import BUSES, MODULES, PAGES, ROOT_UUID, USES  # noqa: E402
+from pagekit import MARK  # noqa: E402
+from pages import DRAWN  # noqa: E402
 
 G = 1.27
 
@@ -98,19 +100,25 @@ def wrap(words, width=90):
 # ---------------------------------------------------------------- pages
 def build_page(key, inst_path, selftest):
     name, file, title, notes = PAGES[key]
-    s = Sheet(f"page-{key}", title, paper="A3", comments=[f"Page {key}", "Interface contract: docs/specs/schematic-hierarchy-2026-10-09.md"])
+    drawn = key in DRAWN
+    comments = [f"Page {key}", "Interface contract: docs/specs/schematic-hierarchy-2026-10-09.md"] + ([MARK] if drawn else [])
+    s = Sheet(f"page-{key}", title, paper="A3", comments=comments)
     buses = page_buses(key)
     add_aliases(s, buses)
     s.text(title, g(16), g(16), size=3.0, bold=True)
-    s.text("本页待画：", g(16), g(21), size=1.8, bold=True)
-    y = g(24)
-    for n in notes:
-        s.text("· " + n, g(16), y, size=1.5)
-        y += g(2)
-    y = g(max(int(round(y / G)) + 4, 44))
+    if drawn:
+        DRAWN[key](s, inst_path)
+        y, lx = g(198), g(36)
+    else:
+        s.text("本页待画：", g(16), g(21), size=1.8, bold=True)
+        y = g(24)
+        for n in notes:
+            s.text("· " + n, g(16), y, size=1.5)
+            y += g(2)
+        y = g(max(int(round(y / G)) + 4, 44))
+        lx = g(80)
     if buses:
         s.text("层次接口（网络名 = 总线.成员；在本页导线上贴“总线.成员”标签即接入）：", g(16), y - g(3), size=1.5, bold=True)
-    lx = g(80)
     row = 0
     for b in buses:
         members, shapes = BUSES[b]
@@ -183,8 +191,8 @@ def build_module(mod, root_inst, sheet_uuid, out, selftest, force):
 def write_page(sheet, path, force):
     if os.path.exists(path) and not force:
         t = open(path, encoding="utf-8").read()
-        if re.search(r'^\t\(symbol\b', t, re.M):
-            raise SystemExit(f"refusing to overwrite drawn page {path} (use --force)")
+        if re.search(r'^\t\(symbol\b', t, re.M) and MARK not in t:
+            raise SystemExit(f"refusing to overwrite hand-drawn page {path} (use --force)")
     sheet.write(path)
 
 

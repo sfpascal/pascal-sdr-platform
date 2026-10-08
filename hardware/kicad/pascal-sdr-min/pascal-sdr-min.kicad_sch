@@ -384,13 +384,13 @@
 		(effects (font (size 2.5 2.5) (bold yes)) (justify left bottom))
 		(uuid "0a969db8-6b38-5c95-b29b-92e99a6ca724")
 	)
-	(text "I2C0（2 线）：CLK / PER / PWR / SOC；页 01、04、06、12"
+	(text "I2C0（2 线）：CLK / PER / PWR / SOC；页 01c、04、06、12"
 		(exclude_from_sim no)
 		(at 20.32 297.18 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "1147ccdb-31d5-5a15-90a0-55dfc109f263")
 	)
-	(text "PWRCTL（11 线）：PWR / SOC；页 01、03、05、05b、06"
+	(text "PWRCTL（11 线）：PWR / SOC；页 01b、01c、03、05、05b、06"
 		(exclude_from_sim no)
 		(at 190.5 297.18 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
@@ -414,7 +414,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "8969d4b5-b4b4-5832-b0a0-e6f1f6599cba")
 	)
-	(text "SUPV（3 线）：PER / PWR；页 01、12"
+	(text "SUPV（3 线）：PER / PWR；页 01b、01c、12"
 		(exclude_from_sim no)
 		(at 368.3 299.974 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
@@ -546,7 +546,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "a465bef9-432f-5df4-95df-581e7bb206fd")
 	)
-	(text "SYS_PG（单线）：PER / PWR；页 01、02、03、12"
+	(text "SYS_PG（单线）：PER / PWR；页 01b、02、03、12"
 		(exclude_from_sim no)
 		(at 20.32 322.326 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))

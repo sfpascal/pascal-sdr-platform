@@ -9,12 +9,16 @@ ROOT_UUID = "69c972df-5c66-45a5-9c95-f5e6be31673d"
 
 # key, sheet name, file, page no., title, parts / notes (Chinese text on the page)
 PAGES = {
-    "01": ("01_power_entry", "01_power_entry.kicad_sch", "01 电源入口 / PD / 监管 MCU", [
+    "01": ("01_power_entry", "01_power_entry.kicad_sch", "01 Type-C / PD / 口级 ESD", [
         "Type-C ×2 FIT UT12113-1240H-7H + TPS25730D ×2（PD 9–15 V）+ TPD2S300 / TPD2E2U06 口级 ESD",
         "C1 SS 口 ESD TPD4E02B04；SS34 ×2；VIN 节点 TVS2200 + 8 × GRM32ER71H106KA12L",
+    ]),
+    "01b": ("01b_vin_efuse", "01b_vin_efuse.kicad_sch", "01b Nano-Fit / eFuse / 常电 / 开关机", [
         "Nano-Fit 105314 测试口 Option A：LTC4368IMS-2 + LM74700QDBVRQ1 + SQJQ900E + WSL2726 + SMAJ24CA + BZT52C15",
         "eFuse TPS259474L（SYS，ILM，PGTH 523k/100k → SYS_PG）",
         "常电：TPS70933 → 3.3V_ALWAYS；TPS70918 → 1V8_AON；STM6601CM2DDM6F 按键开关机",
+    ]),
+    "01c": ("01c_supervisor_mcu", "01c_supervisor_mcu.kicad_sch", "01c 监管 MCU", [
         "监管 MCU STM32G071EBY6TR（WLCSP-25）+ TC2030 SWD；球位见 supervisor-mcu §3",
         "D0115 APHB1608CGKSURKC 红 / 绿双色灯（LED_Dual_KAKA，阳极 3.3V_ALWAYS，阴极各串电阻到 PA0 / PA2）；PA14 SWCLK 启动后复用 USART2_TX（supervisor-mcu §3.1）",
     ]),
@@ -109,7 +113,7 @@ PAGES = {
 
 # key, sheet name, file, page no., title, pages, description
 MODULES = [
-    ("PWR", "M1_POWER", "M1_power.kicad_sch", "M1", "M1 电源 Power", ["01", "02", "03"],
+    ("PWR", "M1_POWER", "M1_power.kicad_sch", "M1", "M1 电源 Power", ["01", "01b", "01c", "02", "03"],
      "VIN 9–15 V（Type-C PD ×2 / Nano-Fit）→ eFuse → 数字 / 射频 / 时钟电源；监管 MCU"),
     ("CLK", "M2_CLOCK", "M2_clock.kicad_sch", "M2", "M2 时钟 Clock", ["04"],
      "OCXO + AD9545 外参考，AD9528 + VCXO 主时钟，9FGV0241 GTR 参考，PS_REF_CLK"),
@@ -141,17 +145,20 @@ def lpairs(nums):
 # name -> (members or None for single net, {page: shape})
 # shape is the hierarchical label shape on that page: input / output / bidirectional / passive
 BUSES = {
-    "I2C0": (["SCL", "SDA"], {"06": "bidirectional", "01": "bidirectional", "04": "bidirectional", "12": "bidirectional"}),
+    "I2C0": (["SCL", "SDA"], {"06": "bidirectional", "01c": "bidirectional", "04": "bidirectional", "12": "bidirectional"}),
     "PWRCTL": (["PSHOLD", "PB_INT_N", "MCU_INT", "POR_MR_N", "SSD_PWR_EN", "OCXO_EN", "RF_EN",
                 "PS_MODE0", "PS_MODE1", "PS_MODE2", "PS_MODE3"],
-               {"01": "bidirectional", "03": "input", "05": "bidirectional", "05b": "output", "06": "bidirectional"}),
+               {"01b": "bidirectional", "01c": "bidirectional", "03": "input", "05": "bidirectional",
+                "05b": "output", "06": "bidirectional"}),
+    "PD_I2C": (["C1_SCL", "C1_SDA", "C2_SCL", "C2_SDA"], {"01": "bidirectional", "01c": "bidirectional"}),
+    "EN_SYS_N": (None, {"01b": "input", "01c": "output"}),
     "ADC_SPI": (["CSN", "SCLK", "SDI", "SDO"], {"02": "bidirectional", "05b": "bidirectional"}),
     "USB_C1": (["DP", "DN", "VBUS", "SSTX1_P", "SSTX1_N", "SSRX1_P", "SSRX1_N",
                 "SSTX2_P", "SSTX2_N", "SSRX2_P", "SSRX2_N", "PLUG_FLIP"],
                {"01": "bidirectional", "06": "bidirectional", "08": "bidirectional"}),
     "USB_C2": (["SSTX1_P", "SSTX1_N", "SSRX1_P", "SSRX1_N", "SSTX2_P", "SSTX2_N", "SSRX2_P", "SSRX2_N"],
                {"01": "bidirectional", "08": "bidirectional"}),
-    "SUPV": (["FAN_PWM", "FAN_TACH", "PWR_KEY"], {"01": "bidirectional", "12": "bidirectional"}),
+    "SUPV": (["FAN_PWM", "FAN_TACH", "PWR_KEY"], {"01b": "input", "01c": "bidirectional", "12": "bidirectional"}),
     "ADRV_SPI": (["SCLK", "MOSI", "MISO", "CS_ADRV", "CS_9528"],
                  {"05b": "bidirectional", "09": "bidirectional", "04": "bidirectional"}),
     "CLK_CTL": (["AD9528_RESET_B", "AD9528_SYSREF_REQ", "AD9528_STATUS0", "AD9528_STATUS1",
@@ -184,13 +191,15 @@ BUSES = {
     "RGMII": (["RXC", "RX_CTL", "RXD0", "RXD1", "RXD2", "RXD3", "TXC", "TX_CTL", "TXD0", "TXD1", "TXD2", "TXD3",
                "MDC", "MDIO"], {"05b": "bidirectional", "13": "bidirectional"}),
     "GTR3": (["TX_P", "TX_N", "RX_P", "RX_N", "REFCLK_P", "REFCLK_N"], {"08": "bidirectional", "13": "bidirectional"}),
-    "SYS_PG": (None, {"01": "output", "02": "input", "03": "input", "12": "input"}),
-    "ILM": (None, {"01": "output", "02": "input"}),
+    "SYS_PG": (None, {"01b": "output", "02": "input", "03": "input", "12": "input"}),
+    "ILM": (None, {"01b": "output", "02": "input"}),
 }
 
 # Which members each page actually uses (for the note next to the label); default = all members.
 USES = {
-    ("PWRCTL", "01"): ["PSHOLD", "PB_INT_N", "MCU_INT", "POR_MR_N", "PS_MODE0", "PS_MODE1", "PS_MODE2", "PS_MODE3"],
+    ("PWRCTL", "01b"): ["PSHOLD", "PB_INT_N"],
+    ("PWRCTL", "01c"): ["MCU_INT", "POR_MR_N", "PS_MODE0", "PS_MODE1", "PS_MODE2", "PS_MODE3"],
+    ("SUPV", "01b"): ["PWR_KEY"],
     ("PWRCTL", "03"): ["SSD_PWR_EN", "OCXO_EN", "RF_EN"],
     ("PWRCTL", "05"): ["POR_MR_N", "PS_MODE0", "PS_MODE1", "PS_MODE2", "PS_MODE3"],
     ("PWRCTL", "05b"): ["RF_EN"],

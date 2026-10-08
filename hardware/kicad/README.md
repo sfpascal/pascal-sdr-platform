@@ -1,6 +1,6 @@
 # kicad
 
-工程：[`pascal-sdr-min/`](pascal-sdr-min/)（KiCad 10.0）。**2026-10-09 改为三层**：总图 → 6 个模块图 → 15 张页图，接口约定见 [`docs/specs/schematic-hierarchy-2026-10-09.md`](../../docs/specs/schematic-hierarchy-2026-10-09.md)。页图目前只有标题、待画清单和层次标签，还没放符号。
+工程：[`pascal-sdr-min/`](pascal-sdr-min/)（KiCad 10.0）。**2026-10-09 改为三层**：总图 → 6 个模块图 → 15 张页图，接口约定见 [`docs/specs/schematic-hierarchy-2026-10-09.md`](../../docs/specs/schematic-hierarchy-2026-10-09.md)。01 / 01b / 01c 三页已画（由 `tools/pages/` 生成），其余页图只有标题、待画清单和层次标签。
 
 | 文件 | 内容 |
 |---|---|
@@ -14,6 +14,8 @@
 - `gen_frame.py --out pascal-sdr-min`：重新生成总图、模块图和页框，并更新 `.kicad_pro`。页图里已放符号时拒绝覆盖（`--force` 强制）。
 - `selftest.py <临时目录>`：每个总线成员挂测试电阻，导出网表，检查跨页连通。临时目录放 `D:`。
 - `kisch.py`：KiCad 10 原理图 S 表达式的最小写入库（导线按两点线段拆分，内嵌库符号）。
+- `symgeom.py` / `pagekit.py`：读库符号的引脚几何，按引脚放标签、电源符号、无连接标记和阻容；`pagekit.Page` 是画页的接口。
+- `pages/`：已画页的生成脚本（`p01.py`、`p01b.py`、`p01c.py`），在 `pages/__init__.py` 的 `DRAWN` 里登记。**这些页是生成物，改图改脚本**，不要在 KiCad 里手改；生成页的标题栏注释带 `MARK`，`gen_frame.py` 只覆盖带标记的页，手画页（无标记且有符号）仍受保护。
 
 XAZU4EV 数字岛可对照 Trenz TE0820，但 LPDDR4 页必须新画，见 [`docs/specs/te0820-xazu4ev-lpddr4-reference.md`](../../docs/specs/te0820-xazu4ev-lpddr4-reference.md)。第 08/09 页（GTH、9009 数字）对照 [`docs/specs/adrv9009-zu11eg-jesd-reference.md`](../../docs/specs/adrv9009-zu11eg-jesd-reference.md)。
 

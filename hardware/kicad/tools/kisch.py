@@ -67,6 +67,9 @@ class Sheet:
     def junction(self, x, y):
         self.items.append(f'\t(junction (at {f(x)} {f(y)}) (diameter 0) (color 0 0 0 0) (uuid {q(self._u("j"))}))')
 
+    def no_connect(self, x, y):
+        self.items.append(f'\t(no_connect (at {f(x)} {f(y)}) (uuid {q(self._u("nc"))}))')
+
     def bus_entry(self, x, y, dx=2.54, dy=2.54):
         self.items.append(
             f'\t(bus_entry (at {f(x)} {f(y)}) (size {f(dx)} {f(dy)}) (stroke (width 0) (type default)) (uuid {q(self._u("be"))}))')
@@ -123,18 +126,24 @@ class Sheet:
         self.lib_symbols[lib_id] = extract_symbol(path, name, lib)
 
     def symbol(self, lib_id, x, y, ref, value, inst_path, unit=1, angle=0, footprint="", fields=None,
-               mirror=None, pin_numbers=()):
+               mirror=None, pin_numbers=(), ref_at=None, val_at=None, hide_ref=False, hide_val=False,
+               dnp=False, power=False):
+        """ref_at / val_at: (x, y, justify) for the Reference / Value text."""
         self.add_lib_symbol(lib_id)
         su = self._u("sym", ref, unit)
         mir = f" (mirror {mirror})" if mirror else ""
-        props = [("Reference", ref, (x + 2.54, y - 2.54)), ("Value", value, (x + 2.54, y + 2.54)),
-                 ("Footprint", footprint, (x, y)), ("Datasheet", "", (x, y))]
+        ra = ref_at or (x + 2.54, y - 2.54, None)
+        va = val_at or (x + 2.54, y + 2.54, None)
+        props = [("Reference", ref, ra, hide_ref), ("Value", value, va, hide_val),
+                 ("Footprint", footprint, (x, y, None), True), ("Datasheet", "", (x, y, None), True)]
+        board = "no" if power else "yes"
         out = [f'\t(symbol\n\t\t(lib_id {q(lib_id)})\n\t\t(at {f(x)} {f(y)} {angle}){mir}\n\t\t(unit {unit})',
-               '\t\t(exclude_from_sim no)\n\t\t(in_bom yes)\n\t\t(on_board yes)\n\t\t(dnp no)',
+               f'\t\t(exclude_from_sim no)\n\t\t(in_bom {board})\n\t\t(on_board {board})\n\t\t(dnp {"yes" if dnp else "no"})',
                f'\t\t(uuid {q(su)})']
-        for i, (k, v, (px, py)) in enumerate(props):
-            hide = " (hide yes)" if k in ("Footprint", "Datasheet") else ""
-            out.append(f'\t\t(property {q(k)} {q(v)} (at {f(px)} {f(py)} 0) (effects {font()}{hide}))')
+        for k, v, (px, py, just), hide in props:
+            h = " (hide yes)" if hide else ""
+            j = f" (justify {just})" if just else ""
+            out.append(f'\t\t(property {q(k)} {q(v)} (at {f(px)} {f(py)} {angle % 180}) (effects {font()}{j}{h}))')
         for k, v in (fields or {}).items():
             out.append(f'\t\t(property {q(k)} {q(v)} (at {f(x)} {f(y)} 0) (effects {font()} (hide yes)))')
         for pn in pin_numbers:
@@ -201,7 +210,33 @@ def extract_symbol(path, name, lib):
     if not m:
         raise KeyError(f"{lib}:{name}")
     blk = _block(t, m.start() + 2)
-    if re.search(r'\(extends "', blk):
-        raise NotImplementedError(f"{lib}:{name} uses (extends); embed the parent symbol instead")
+    ext = re.search(r'\(extends "([^"]+)"\)', blk)
+    if ext:
+        blk = _flatten(t, blk, name, ext.group(1))
     blk = blk.replace(f'(symbol "{name}"', f'(symbol {q(lib + ":" + name)}', 1)
     return "\t\t" + blk.replace("\n", "\n\t")
+
+
+def _props(blk):
+    out, i = [], 0
+    while True:
+        j = blk.find("(property ", i)
+        if j < 0:
+            return out
+        p = _block(blk, j)
+        out.append(p)
+        i = j + len(p)
+
+
+def _flatten(text, child, name, parent):
+    """Inline an (extends) symbol: parent graphics/pins + child properties."""
+    m = re.search(r'\n\t\(symbol "' + re.escape(parent) + r'"', text)
+    pblk = _block(text, m.start() + 2)
+    if re.search(r'\(extends "', pblk):
+        pblk = _flatten(text, pblk, parent, re.search(r'\(extends "([^"]+)"\)', pblk).group(1))
+    for p in _props(pblk):
+        pblk = pblk.replace(p, "", 1)
+    pblk = re.sub(r'\(symbol "' + re.escape(parent) + r'_(\d+_\d+)"', lambda mm: f'(symbol "{name}_{mm.group(1)}"', pblk)
+    pblk = pblk.replace(f'(symbol "{parent}"', f'(symbol "{name}"', 1)
+    head = pblk.index("\n")
+    return pblk[:head] + "\n\t\t" + "\n\t\t".join(_props(child)) + pblk[head:]

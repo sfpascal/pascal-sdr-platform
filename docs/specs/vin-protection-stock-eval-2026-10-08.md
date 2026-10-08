@@ -102,3 +102,16 @@ Nano-Fit 105314 ─┬─ SMAJ24CA 双向 TVS + 1 µF/50 V
 Vishay 的 PowerPAK / WSL2726 STEP 有授权限制，未入库；这两个封装暂不挂 3D 模型。
 
 **规格变化**：Nano-Fit 测试口从「≤ 20 V」放宽到「≤ 24 V 直流、可反接到 −20 V（Type-C 在线）/ −24 V（不在线）」。
+
+## 6. 原理图接法（10-09）
+
+画在 `01b_vin_efuse.kicad_sch`（01b 页），位号 J0103 / U0115 / U0116 / Q0110 / R0110 / D0113 / D0114。
+
+- `LTC4368` **RETRY**：22 nF 对地，短路断路后约 120 ms 自动重试（手册 5.5 ms/nF）。
+- `LTC4368` **FAULT**：悬空。监管 MCU 20 个 GPIO 已全部占用。
+- `LTC4368` **SHDN**：经 100 kΩ 接 NF_IN，反接时电流 < 1 mA。
+- `LM74700` **VCAP**：100 nF / 25 V，不小于 10 × Ciss（`SQJQ900E` 最大 5.9 nF）。
+- `LM74700` **EN**：接 ANODE（NF_CS），常开。
+- Q0110 两单元共源（NF_CS）：单元 1 由 `LTC4368` GATE 驱动（正向阻断），单元 2 由 `LM74700` GATE 驱动（反向阻断）。`BZT52C15` 并在 G1–S 上。
+- `WSL2726` 开尔文接法：S1 → SENSE，S2 → VOUT（VIN 节点）。
+- Nano-Fit 引脚暂定 1/2 = +、3/4 = GND，定线束时再核对。

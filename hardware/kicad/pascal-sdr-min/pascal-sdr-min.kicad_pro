@@ -41,6 +41,14 @@
       "01_power_entry"
     ],
     [
+      "b617c427-352f-5a3a-bf0e-ba55ea4028ca",
+      "01b_vin_efuse"
+    ],
+    [
+      "b11c294b-2092-5e67-a056-14a86095f784",
+      "01c_supervisor_mcu"
+    ],
+    [
       "2baf0e47-4351-5e7a-95ef-724a7b4d0b91",
       "02_power_digital"
     ],
