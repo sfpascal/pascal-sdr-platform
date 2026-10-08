@@ -35,6 +35,7 @@
 | [TPS62913/](TPS62913/) | 低噪 buck（射频/时钟预轨、SSD 3.3 V） |
 | [TPS62916-Q1/](TPS62916-Q1/) | 6 A 低噪 buck（9009 1.3 V） |
 | [NCV59748/](NCV59748/) | 双轨 1.5 A LDO（VIN + VBIAS） |
+| [NCV59744/](NCV59744/) | 双轨 3 A VLDO（车规仅 QFN20 5×5；附 NCP59744 工业级手册对照）。库存件，替换评估见 `specs/ncv59744-eval-2026-10-08.md` |
 | [TPS25730/](TPS25730/) | USB-C PD sink 控制器 |
 | [ADS7953-Q1/](ADS7953-Q1/) | 16 路监测 ADC |
 | [USB3320/](USB3320/) | ULPI USB2 PHY |
