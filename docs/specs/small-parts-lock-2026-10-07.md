@@ -24,7 +24,9 @@
 | 03 | 9009 `VDDA_3P3` 磁珠 | Murata **`BLM18KG471SN1D`**（470 Ω，0603） | C413961 / 43 422 | 1 |
 | 多页 | 按键 ESD | TI **`TPD1E10B06DPYR`** | C48260 / 299 655 | 3（电源 / 用户 / 复位） |
 | 11 | GNSS 射频口 ESD | Nexperia **`PESD5V0F1BL,315`**（0.4 pF，VRWM 5.5 V） | C45961 / 51 094 | 1 |
-| 04 | 铷钟输入钳位 | Nexperia **`BAT54S,215`** | C47546 / 278 191 | 1 |
+| 04 | 铷钟输入钳位（差分两腿各 1） | Nexperia **`BAT54S,215`** | C47546 / 278 191 | **2**（10-08 由 1 改 2） |
+| 04 | 铷钟输入 1:1 巴伦（10-08） | Mini-Circuits **`ADT1-1+`**（50 Ω，0.15–400 MHz，CD542）；同封装备选 `ADT1-1WT+`（C6835853 / 1 114，75 Ω） | C2683432 / 129 | 1 |
+| 02 | `ADS7953` 外部 2.5 V 基准（10-08） | TI **`REF3425IDBVR`**（±0.05 %，6 ppm/°C，SOT-23-6） | C187836 / 25 608 | 1 |
 | 01 / 11 | UVLO 线与、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 2 |
 
 电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
@@ -116,7 +118,7 @@
 | MIO UART TX → F9P `RXD` | `SN74LVC1T45DBVR` #1 | VCCA = 1.8V_DIG，VCCB = F9P 3.0 V，DIR = 高（A→B） |
 | F9P `TXD` → MIO UART RX | `SN74LVC1T45DBVR` #2 | VCCA = F9P 3.0 V，VCCB = 1.8V_DIG，DIR = 高 |
 | `SK6805` DIN | `SN74LVC1T45DBVR` #3 | VCCA = 3.3 V（HD 44），VCCB = 5V_DIG，DIR = 高；B 侧 33 Ω 串阻 |
-| TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P。⚠ **10-08**：进 `AD9545` 的支路必须加 1.00 kΩ 串联 + 820 Ω 到地（≈ 1.49 V，1.8 V CMOS 模式），REF 脚绝对最大 2.3 V（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D2） |
+| TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P。**10-08 改**：进 `AD9545` 的支路加 1.00 kΩ 串联 + 820 Ω 到地（≈ 1.49 V），接 **REFB（脚 38）**，寄存器设单端 1.8 V CMOS；REFBB（脚 39）悬空（手册 Table 脚功能：单端时不用的互补脚无需连接）。REF 脚绝对最大 2.3 V（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D2） |
 | F9P `RESET_N` / `SAFEBOOT_N` | `Si2302CDS` ×2 | 栅极 MIO（1.8 V）+ 100 kΩ 下拉；漏极直接接模组脚（内部上拉） |
 | 风扇 PWM | `Si2302CDS` ×1 | 见连接器文档 §3 |
 | `SGM3833` Q2 / Q1 | `Si2302CDS` / `SI2301CDS` | 按 QT18 p10：OL_EN（1.8 V）→ 10 kΩ → Q2 栅；Q1 G–S 100 kΩ |
@@ -130,7 +132,12 @@
 - **`9FGV0241` 晶体 `S3225000081040`**：手册 p11 推荐 25 MHz、ESR ≤ 50 Ω、C<sub>L</sub> ≤ 8 pF、C<sub>0</sub> ≤ 7 pF、±20 ppm、驱动 ≤ 0.3 mW。本件 40 Ω / 8 pF / ±10 ppm / −40~85 °C。外部负载电容按 0402 DNP 预留，首板测频偏后定。
 - **`USB3320` 改有源晶振**：手册 Table 4-11 要求晶体 ESR ≤ 30 Ω、驱动 ≥ 0.5 mW，3225 档 24 MHz 晶体普遍达不到。§5.4.2 允许 REFCLK 直接吃 0–VDD18 方波 → `OT322524MJBA4SL` 由 1.8V_DIG 供电，输出 22 Ω 串阻进 `REFCLK`，`XO` 悬空，`REFSEL[2:0]` 按 24 MHz 档拉。
 - **OCXO → AD9545 `XOA` 衰减（实贴）**：`AD9545` Table 5：XOA 内部偏置 0.75 V、输入阻抗 5 kΩ，**任一脚瞬时 ≤ 1.2 V**，推荐 800 mV p-p。OCXO CMOS 输出 → **1.50 kΩ 串联 → 560 Ω 到地** → 0.1 µF → XOA；XOB 0.1 µF 到地。下臂 560 Ω ∥ 5 kΩ = 504 Ω → 3.3 × 504 / 2004 = **0.83 V p-p**，摆幅 0.34–1.16 V。OCXO 负载约 2 kΩ（手册只限容性 ≤ 50 pF）。戴维南源阻 377 Ω × ≈ 5 pF ≈ 1.9 ns，38.88 MHz 下边沿约 200 V/µs ≫ 31 V/µs。
-- **铷钟 10 MHz 输入**：SSMP → 49.9 Ω 到地端接 → 0.1 µF 隔直 → 100 Ω 串联 → `BAT54S` 钳到 1.8 V / GND → AD9545 REF 输入（单端交流耦合）。允许输入 ≤ +13 dBm，端接电阻 0402 足够（+13 dBm = 20 mW）。⚠ **10-08 复评不通过**：单端交流耦合工作范围 360–1200 mV p-p、瞬时 ≤ 1.3 V，+13 dBm = 2.83 V p-p 超出，钳位只保绝对最大；推荐改差分交流耦合（350–2100 mV p-p）+ 1:1 巴伦 + 约 3 dB π 衰减，`BAT54S` 保留作误插保护（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D3）。
+- **铷钟 10 MHz 输入（10-08 改为差分 + 巴伦，用户定）**：原单端交流耦合方案超 `AD9545` 工作范围（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D3），改为差分交流耦合进 **REFA / REFAA（脚 47 / 46）**。
+  - 链路：SSMP → 3 dB π 衰减（**294 Ω 并 / 17.4 Ω 串 / 294 Ω 并**，50 Ω 系统）→ **`ADT1-1+`** 初级（脚 3 带点 = 信号，脚 1 = GND）→ 次级（脚 4 带点 / 脚 6）→ 次级两端跨接 **49.9 Ω** 差分端接 → 每腿 **0.1 µF** 隔直 → **100 Ω** 串联 → 每腿一颗 **`BAT54S`** 钳到 1.8 V（`AD9545` VDD）/ GND → REFA / REFAA。脚 2、5 悬空。
+  - 电平（`AD9545` Rev. C Table 6 差分交流耦合 350–2100 mV p-p，16 kΩ 输入，压摆率 > 4.1 V/µs）：0 dBm → 0.63 V p-p → 衰减后 0.45 V p-p → 巴伦插损约 0.3 dB（手册 10 MHz 典型）→ 引脚约 **0.43 V p-p**；+13 dBm → 约 **1.94 V p-p**。窗口两端各留约 0.9 dB / 0.7 dB。0 dBm 时 10 MHz 正弦压摆率 π·f·V<sub>pp</sub> ≈ 13.5 V/µs > 4.1 V/µs。
+  - 单脚摆幅 = 差分 V<sub>pp</sub> / 4：+13 dBm 时每脚 ±0.49 V，叠在内部偏置上不触钳位；手册：交流耦合时可接受单端摆幅到 VDD 的差分信号。
+  - +20 dBm 误插：π 衰减三颗约 17 / 24 / 9 mW，49.9 Ω 端接约 **50 mW → 用 0603**，其余 0402；`ADT1-1+` 额定 0.25 W；每脚 ±1.1 V，`BAT54S` 把负半周钳在约 −0.3 V，正向留在 2.3 V 绝对最大之内。
+  - 巴伦选型：`ADT1-1+`（50 Ω，0.15–400 MHz，10 MHz 回损约 25 dB，DC 30 mA）。嘉立创现货只有 129，样机够用、量产需备货；同封装 CD542 备选 `ADT1-1WT+` 是 75 Ω 件、次级带点在脚 6 且脚 2 为中心抽头，换料时次级两脚对调、π 衰减改 75 Ω 值。KiCad 官方符号 `Transformer:ADT1-1` + 封装 `RF_Mini-Circuits:Mini-Circuits_CD542_H2.84mm` 已对手册焊盘图核过（2.54 mm 间距，7.62 mm 跨距）。手册：`docs/datasheet/ADT1-1/`、`docs/datasheet/ADT1-1WT/`。
 - **`AD9545BCPZ`**：嘉立创仅 2 片，样机走 Digi-Key / Mouser 或客供。
 
 ---

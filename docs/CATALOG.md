@@ -14,7 +14,7 @@
 | 1   | `[specs/handheld-terminal-min-system.md](specs/handheld-terminal-min-system.md)` **§13 已决表**                                                                              | 产品形态与已锁决策（VIN、双 Type-C、器件、接口）                          |
 | 2   | `[specs/power-architecture-2026-09-22.md](specs/power-architecture-2026-09-22.md)`                                                                                        | 电源树、PD、保护 ×2、ADS7953 通道                                |
 | 2   | `[specs/stackup-impedance-10l-2026-09-22.md](specs/stackup-impedance-10l-2026-09-22.md)` + `[specs/jlcpcb-fab-reply-2026-09-23.md](specs/jlcpcb-fab-reply-2026-09-23.md)` | 10 层叠层 / 阻抗 / 板厂已确认工艺                                  |
-| 3   | `[specs/schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md)`                                                                                      | 现在能不能画原理图（10-08：04 / 09 页待改 3 个电平缺陷，其余可开画）              |
+| 3   | `[specs/schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md)`                                                                                      | 现在能不能画原理图（10-08 第二轮：只剩 D1 挡 09 页，其余可开画）                  |
 | 3   | `[specs/bom-audit-2026-09-23.md](specs/bom-audit-2026-09-23.md)` + `[specs/current-bom-min-system-map.md](specs/current-bom-min-system-map.md)`                           | 已锁 MPN、库存抽料、缺口                                         |
 | 4   | `[specs/minimum-system-hardware-framework.md](specs/minimum-system-hardware-framework.md)`                                                                                | 早期最小系统框架；手持形态下**部分被取代**（桶座/SMA/网口/电源链），拓扑与 9009 七子轨仍引用 |
 | 5   | `docs/sessions/`                                                                                                                                                          | 决策过程；结论须已回写 specs 才算冻结                                 |
@@ -69,7 +69,7 @@ enclosure/README.md
 | [design-review-2026-09-22.md](specs/design-review-2026-09-22.md)                   | 评审记录      | A/B/C 级问题；后续电源/NOR 已在别页闭合                    |
 | [schematic-readiness-2026-09-24.md](specs/schematic-readiness-2026-09-24.md)       | **开工门**   | 器件分档；全面开画仍 BLOCKED                           |
 | [power-budget-2026-09-25.md](specs/power-budget-2026-09-25.md)                     | **电流预算** | 各轨最坏电流 + 效率 → SW1–4 占用、核电分配（10-01 改 MPM3860 + TPS82085 ×7）、NCV59748 ×6、预轨 2.1/3.6 V、M.2 独立 3.3 V、PS_MGTRAVTT 1.8 V 更正、三档功率 |
-| [schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md) | **就绪度（现行）** | 取代 10-01 版：逐项回手册；D1–D3 跨电压域缺陷 + 5 个定义缺口；每页判定 |
+| [schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md) | **就绪度（现行）** | 取代 10-01 版：逐项回手册；D1–D3 跨电压域缺陷 + 5 个定义缺口；每页判定。第二轮 D2 / D3 / §3.1 闭合 |
 | [schematic-readiness-2026-10-01.md](specs/schematic-readiness-2026-10-01.md) | 历史 | 取代 09-24 版：P0（引脚规划、上电时序；LP87524 OTP 已闭合）+ 小器件 / 连接器缺口 + 每页就绪度 |
 | [kicad-library-readiness-2026-10-01.md](specs/kicad-library-readiness-2026-10-01.md) | **库就绪度** | 符号 / 封装逐颗核对：现成 14、缺符号 13、须改 10、全自建 11；TPS65400 / AD9545 / TPD2S300 默认封装与手册冲突。**§8：项目库 `pascal` 已脚本生成**（25 符号 / 16 封装，kicad-cli + ERC 冒烟通过）；ADRV9009 焊盘按评估板 Ø0.3556；PS_REF_CLK 改 `VCC1-H3D-33M3333000`；只剩 Type-C 座 / SSMP 封装须向厂家要 |
 | [mpsoc-core-power-2026-10-01.md](specs/mpsoc-core-power-2026-10-01.md) | **核电改定** | 撤 `LP87524-Q1`（无 0.85 V OTP 变体）；`MPM3860GQW-Z` + `TPS82085` ×3，同 TE0820 |

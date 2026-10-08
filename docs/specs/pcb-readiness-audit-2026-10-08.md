@@ -14,7 +14,7 @@
 | 叠层与阻抗 | **完成（待板厂回签）** | `JLCH101611Y1-2116`，netclass 见 `stackup-impedance-10l` §6；激光孔 0.125 mm / 盘 0.275 mm；叠孔可做 |
 | 布线规则文档 | **有** | `lpddr4-routing-rules-ug583`、`jlcpcb-hdi-prototype-process`、`pl-bank-plan` §7（GTH lane） |
 | **原理图** | **0 %** | 14 个子页每页 0.6 KB：元件 0、连线 0。根页只有页框 |
-| 符号库 | **齐（10-08 补完）** | 自建 33 个符号 + KiCad 官方库；见 §2 |
+| 符号库 | **齐（10-08 补完）** | 自建 34 个符号（10-08 第二轮 +`REF3425IDBVR`）+ KiCad 官方库；见 §2 |
 | 封装库 | **齐（10-08 补完）** | 自建 22 个封装（MPSoC、LPDDR4、9009、M.2、FX23L、GPPO、Type-C、`NXS0506GU` SOT1161-1、`TUSB1044` RNQ0040A 等） |
 | 锁料核验 | **未过** | `sourcing-lock.csv` 35 行（10-08 晚）：1 `PASS`（`NXS0506GU`）+ 33 `USER_REVIEW` + 1 `BLOCKED`（`AD9545BCPZ` 缺货）；引脚核验 11 / 35；主芯片（MPSoC / 9009 / AD9528 / LPDDR4 等）尚未写入 |
 | **PCB 文件** | **不存在** | 无 `.kicad_pcb`；板框只有"近正方形 95–105 mm"的范围，安装孔 / 连接器绝对坐标未定 |
@@ -31,6 +31,8 @@ KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EB
 | `TPS2552DBVR-1` | `pascal:TPS2552DBVR-1` | `SOT-23-6` | tps2552 p5（EN 低有效） |
 | `TPS22918DBVR` | `pascal:TPS22918DBVR` | `SOT-23-6` | tps22918 p3 |
 | `TPS3808G01DBVR` | `pascal:TPS3808G01DBVR` | `SOT-23-6` | tps3808 Table 5-1（新入库） |
+| `REF3425IDBVR`（10-08 第二轮） | `pascal:REF3425IDBVR` | `SOT-23-6` | ref34xx SBAS804G Table 5-1 p4（OUT_F / OUT_S、GND_F / GND_S 分开出脚） |
+| `ADT1-1+`（10-08 第二轮） | 官方 `Transformer:ADT1-1`（已核脚 1 / 3 / 4 / 6） | 官方 `RF_Mini-Circuits:Mini-Circuits_CD542_H2.84mm`（已对 Rev F 焊盘图） | ADT1-1+ Rev F |
 | `TPS72012QDRVRQ1` | `pascal:TPS72012QDRVRQ1` | `WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`（EP = 7） | tps720-q1 p3 / DRV0006A p25–26 |
 | `TPS70918DBVR` / `TPS70930QDBVRQ1` / `TPS70933DBVR` | 各一个，共用 `TPS70933.csv` | `SOT-23-5` | tps709 Table 5-1、tps709-q1 Table 4-1（新入库）。**只适用无后缀 TPS709**：709A / 709B 的 DBV 引脚不同 |
 | `NXS0506GU` | `pascal:NXS0506GU` | **自建** `pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm` | NXS0506 Rev 4.1 Table 3；Nexperia SOT1161-1 回流焊盘图（矢量取坐标） |

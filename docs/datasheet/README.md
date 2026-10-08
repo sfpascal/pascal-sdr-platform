@@ -61,6 +61,8 @@
 | [NXS0506/](NXS0506/) | Nexperia SD 3.0 自动方向电平转换器规格书 Rev 4.1 + SOT1161-1 焊盘图 + AN90037（**10-06 锁 `NXS0506GU`**，TF 卡 SD1-LS），见 `specs/sd-levelshift-gbe-2026-10-06.md` |
 | [STM32G071/](STM32G071/) | 10-08 入库：监管 MCU `STM32G071EBY6TR`（DS12232 Rev 5） |
 | [TPS3808/](TPS3808/) · [TPS70930/](TPS70930/) | 10-08 入库：`PS_POR_B` 监控 `TPS3808G01DBVR`、RTC 3.0 V LDO `TPS70930QDBVRQ1`（`tps709-q1`） |
+| [REF3425/](REF3425/) · [REF5025/](REF5025/) | 10-08 入库：`ADS7953` 外部 2.5 V 基准 `REF3425IDBVR`（选用）；`REF5025AIDR` 仅缺货备选 |
+| [ADT1-1/](ADT1-1/) · [ADT1-1WT/](ADT1-1WT/) | 10-08 入库：铷钟输入 1:1 巴伦 `ADT1-1+`（50 Ω，选用）；`ADT1-1WT+`（75 Ω）同封装备选 |
 | [TPS2116/](TPS2116/) | TI 电源多路器（TF 卡 VCCB 3.3/1.8 V 切换，推荐 `TPS2116DRLR`） |
 | [TPS22918/](TPS22918/) | TI 负载开关（TF 卡 VDD 可断电，推荐 `TPS22918DBVR`） |
 | [DM3AT/](DM3AT/) | Hirose microSD 卡座 2D 图纸（推荐焊盘、禁布区、回流曲线）+ PCN 430-19009；**10-06 锁 `DM3AT-SF-PEJM5`**，KiCad 官方封装已核对 |

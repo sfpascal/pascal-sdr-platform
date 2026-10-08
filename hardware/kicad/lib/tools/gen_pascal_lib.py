@@ -441,6 +441,9 @@ SIMPLE = [
     ("TPS3808.csv", "TPS3808G01DBVR", "Package_TO_SOT_SMD:SOT-23-6",
      "TPS3808/tps3808.pdf", "TI adjustable-threshold supervisor (VIT 0.405V), manual reset, open-drain RESET, SOT-23-6 DBV. "
      "Table 5-1 p4", None),
+    ("REF3425.csv", "REF3425IDBVR", "Package_TO_SOT_SMD:SOT-23-6",
+     "REF3425/ref34xx.pdf", "TI 2.5V series voltage reference, 0.05%, 6ppm/C, force/sense outputs, CL 0.1-10uF, SOT-23-6 DBV. "
+     "Table 5-1 p4", None),
     ("NXS0506GU.csv", "NXS0506GU", "pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm",
      "NXS0506/NXS0506-2933463.pdf", "Nexperia SD 3.0 auto-direction level translator with EMI filter and ESD, XQFN16 SOT1161-1. "
      "VCCA 1.1-1.95V host, VCCB 1.7-3.6V card. Rev 4.1 Table 3 p5; CLKFB may float", None),
