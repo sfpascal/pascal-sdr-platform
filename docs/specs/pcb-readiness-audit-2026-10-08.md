@@ -33,11 +33,11 @@ KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EB
 | `TPS3808G01DBVR` | `pascal:TPS3808G01DBVR` | `SOT-23-6` | tps3808 Table 5-1（新入库） |
 | `REF3425IDBVR`（10-08 第二轮） | `pascal:REF3425IDBVR` | `SOT-23-6` | ref34xx SBAS804G Table 5-1 p4（OUT_F / OUT_S、GND_F / GND_S 分开出脚） |
 | `ADT1-1+`（10-08 第二轮） | 官方 `Transformer:ADT1-1`（已核脚 1 / 3 / 4 / 6） | 官方 `RF_Mini-Circuits:Mini-Circuits_CD542_H2.84mm`（已对 Rev F 焊盘图） | ADT1-1+ Rev F |
-| `TPS72012QDRVRQ1` | `pascal:TPS72012QDRVRQ1` | `WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`（EP = 7） | tps720-q1 p3 / DRV0006A p25–26 |
+| `TPS72012QDRVRQ1` | `pascal:TPS72012QDRVRQ1` | `pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`（EP = 7；10-08 封装审计替换官方件） | tps720-q1 p3 / DRV0006A p25–26 |
 | `TPS70918DBVR` / `TPS70930QDBVRQ1` / `TPS70933DBVR` | 各一个，共用 `TPS70933.csv` | `SOT-23-5` | tps709 Table 5-1、tps709-q1 Table 4-1（新入库）。**只适用无后缀 TPS709**：709A / 709B 的 DBV 引脚不同 |
 | `NXS0506GU` | `pascal:NXS0506GU` | **自建** `pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm` | NXS0506 Rev 4.1 Table 3；Nexperia SOT1161-1 回流焊盘图（矢量取坐标） |
 | `TUSB1044RNQR`（C2 预留） | `pascal:TUSB1044RNQR` | **自建** `pascal:TI_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm` | tusb1044 p3–5、p65–67 |
-| `SN74LVC2G17DCKR` | 官方 `74xGxx:74LVC2G17`（已核 DCK 引脚） | `SOT-363_SC-70-6`（官方符号无默认封装，放置时指定） | sn74lvc2g17 p3 |
+| `SN74LVC2G17DCKR` | 官方 `74xGxx:74LVC2G17`（已核 DCK 引脚） | `pascal:TI_DCK0006A_SC-70-6`（官方符号无默认封装，放置时指定；10-08 改 TI 焊盘） | sn74lvc2g17 p3 |
 | `SHT40` | 官方 `Sensor_Humidity:SHT4x`（已核） | 官方默认 `Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad` | sht4x §5.4 |
 | `Si2302CDS` / `SI2301CDS`、电感、磁珠、`SKRTLAE010`、`FH26W-33S` | 通用符号（`Q_NMOS_GSD` / `Q_PMOS_GSD`、`L`、`FerriteBead`、`SW_Push`、`Conn_01x33`） | 按 `sourcing-lock.csv` 指定 | — |
 

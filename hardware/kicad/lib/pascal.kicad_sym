@@ -1349,7 +1349,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -12.7 29.21 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS65400QRGZRQ1" (at -12.7 -26.67 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS65400-Q1/tps65400-q1.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 4-channel buck PMIC with PMBus, VQFN-48 RGZ. Pin functions p4-5; thermal pad = SW3/SW4 PGND" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "ki_locked" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
@@ -1583,7 +1583,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "NCV59748MWADJTBG" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/NCV59748/ncv59748-d.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "onsemi 1.5A low-noise LDO with bias input, WDFN-10 3x3. EP to ground plane" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "NCV59748MWADJTBG_1_1"
@@ -1607,7 +1607,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 16.51 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "SGM3833BYTQ16G" (at -7.62 -16.51 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/SGM3833/SGM3833A-B.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "SG Micro triple-output AMOLED supply, TQFN-3x3-16L. EP to AGND/PGND1/PGND2" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "SGM3833BYTQ16G_1_1"
@@ -1637,7 +1637,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -15.24 26.67 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "9FGV0241AKILFT" (at -15.24 -24.13 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/9FGV0241/9fgv0241.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "Renesas 2-output 1.8V PCIe clock generator, VFQFPN-24 4x4. EP = GND" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "9FGV0241AKILFT_1_1"
@@ -1675,7 +1675,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -10.16 36.83 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "USB3320C-EZK-TR" (at -10.16 -34.29 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/USB3320/usb3320.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "Microchip USB 2.0 ULPI PHY, QFN-32 5x5. Table 2-1; VDD33 tied to VBAT on external 3.3V" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "USB3320C-EZK-TR_1_1"
@@ -1772,7 +1772,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS70933DBVR" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0005A_SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS70933/tps709.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 150mA 30V low-Iq LDO 3.3V fixed, SOT-23-5 DBV" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS70933DBVR_1_1"
@@ -1790,7 +1790,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS70918DBVR" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0005A_SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS70933/tps709.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 150mA 30V low-Iq LDO 1.8V fixed, SOT-23-5 DBV (TPS709 pinout, not 709A/709B). Table 5-1 p3" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS70918DBVR_1_1"
@@ -1808,7 +1808,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS70930QDBVRQ1" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0005A_SOT-23-5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS70930/tps709-q1.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 150mA 30V low-Iq LDO 3.0V fixed, AEC-Q100, SOT-23-5 DBV. Table 4-1 p3" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS70930QDBVRQ1_1_1"
@@ -1826,7 +1826,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS72012QDRVRQ1" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS72012/tps720-q1.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 350mA LDO with bias rail 1.2V fixed, AEC-Q100, WSON-6 DRV0006A. VIN <= VBIAS. Pins p3; EP 7 = GND" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS72012QDRVRQ1_1_1"
@@ -1846,7 +1846,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS2552DBVR-1" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0006A_SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS2552/tps2552-tps2553.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI adjustable current-limited power switch, EN active low, latch-off, SOT-23-6 DBV. RILIM 15k-232k. Pin functions p5" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS2552DBVR-1_1_1"
@@ -1865,7 +1865,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS22918DBVR" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0006A_SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS22918/tps22918.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 5.5V 2A 52mOhm load switch with CT and QOD, SOT-23-6 DBV. Pin functions p3" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS22918DBVR_1_1"
@@ -1884,7 +1884,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS3808G01DBVR" (at -7.62 -8.89 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0006A_SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS3808/tps3808.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI adjustable-threshold supervisor (VIT 0.405V), manual reset, open-drain RESET, SOT-23-6 DBV. Table 5-1 p4" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS3808G01DBVR_1_1"
@@ -1903,7 +1903,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "REF3425IDBVR" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_DBV0006A_SOT-23-6" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/REF3425/ref34xx.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 2.5V series voltage reference, 0.05%, 6ppm/C, force/sense outputs, CL 0.1-10uF, SOT-23-6 DBV. Table 5-1 p4" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "REF3425IDBVR_1_1"
@@ -1922,7 +1922,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 19.05 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "SN74AXC4T774RSVR" (at -7.62 -16.51 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/SN74AXC4T774/sn74axc4t774.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 4-bit dual-supply translator, per-bit DIR (H = A to B), OE active low, Ioff, 0.65-3.6 V, UQFN-16 RSV. Table 4-1 p3" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "SN74AXC4T774RSVR_1_1"
@@ -2068,7 +2068,7 @@
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "U" (at -7.62 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS82085SILR" (at -7.62 -6.35 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_LGA:Texas_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Footprint" "pascal:TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TPS82085/tps82085.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "Description" "TI 3A step-down module with inductor, MicroSiP-8 SIL0008C. EP 9 = GND" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(symbol "TPS82085SILR_1_1"

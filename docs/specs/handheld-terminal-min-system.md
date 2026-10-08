@@ -456,7 +456,7 @@ Molex Nano-Fit 105314-1204（测试 12V）─┘      ▲
 
 ### 4.5 按键（共 3 颗）
 
-选型：~~SKSGADE010 / SKSGPCE010~~ → **ALPS `SKRTLAE010`（白色，用户 2026-09-25 指定）**，**三颗同型号**便于采购与壳体统一。`[SPEC]` ALPS 手册：**4.5 × 3.4 × 3.3 mm、侧按（side push）**贴片，1.6 N、行程 0.2 mm、寿命 10 万次、50 mA 12 V DC，带定位柱。~~⚠ 用户给的「3×4×3.5」与手册尺寸不一致~~ → **10-06 以手册为准：4.5 W × 3.4 D × 3.3 H mm**；**10-06 用户再次确认保留 3 颗（电源 / 用户 / 复位）**。侧按意味着按键要贴板边、按压方向平行于 PCB。KiCad 官方封装 `Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010`（手册焊盘图另标有禁止走线区，布局时遵守）。
+选型：~~SKSGADE010 / SKSGPCE010~~ → **ALPS `SKRTLAE010`（白色，用户 2026-09-25 指定）**，**三颗同型号**便于采购与壳体统一。`[SPEC]` ALPS 手册：**4.5 × 3.4 × 3.3 mm、侧按（side push）**贴片，1.6 N、行程 0.2 mm、寿命 10 万次、50 mA 12 V DC，带定位柱。~~⚠ 用户给的「3×4×3.5」与手册尺寸不一致~~ → **10-06 以手册为准：4.5 W × 3.4 D × 3.3 H mm**；**10-06 用户再次确认保留 3 颗（电源 / 用户 / 复位）**。侧按意味着按键要贴板边、按压方向平行于 PCB。封装 `pascal:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout`（KiCad 官方件副本，10-08 把手册禁止走线区补成 F.Cu rule area）。
 
 | 按键 | 连到 | 说明 |
 |------|------|------|
@@ -491,7 +491,7 @@ Molex Nano-Fit 105314-1204（测试 12V）─┘      ▲
 | 10 | `PS_SRST_B` | 与 ARM nRESET 同位，调试器开漏拉低；板上复位键照旧并联 |
 
 - JTAG 四线与 VREF / GND / 复位位置与 **ARM Cortex 10 针**一致，`TC2050-IDC-NL` → ARM 10 针转接可直接给 JTAG 用。
-- 封装：KiCad 10 官方 **`Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip`**（无腿版，3 个定位孔，背面留 `TC2050-CLIP` 夹子区）。焊盘区**正面无元件、无丝印**，背面夹子区同样留空。库存 C1-0014 已有 TC2050 夹具。
+- 封装：**`pascal:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks`**（KiCad 10 官方件副本，10-08 按 TC2050-IDC-NL-FP Note 1 把两排间 keepout 改为禁走线；无腿版，3 个定位孔，背面留 `TC2050-CLIP` 夹子区）。焊盘区**正面无元件、无丝印**，背面夹子区同样留空。库存 C1-0014 已有 TC2050 夹具。
 - 下载 / 串口转接（主板不放料）：
   - **推荐**：自制小转接板 `TC2050-IDC-NL` → **FT4232H / FT2232H**，A 通道用 Vivado `program_ftdi` 写成 Xilinx 兼容 JTAG，B 通道做 1.8 V UART（VCCIO 取 VREF），一根 USB 同时下载与看串口（同 ZCU102 板载做法）。
   - 临时：TC2050 转接到 Digilent JTAG-HS2 / HS3（支持 1.8 V）+ FTDI `TTL-232RG-VREG1V8`（1.8 V USB-TTL）。

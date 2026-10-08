@@ -40,16 +40,16 @@
 | `TPS25730DREFR` ×2 | `Interface_USB:TPS25730D` | `Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4` | REF0038A 一致 |
 | `TPS62913RPUR` ×3 | `Regulator_Switching:TPS62913` | `Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm` | RPU0010A 一致 |
 | `STM6601CM2DDM6F` | `Power_Management:STM6601` | `TDFN-12_2x3mm_P0.5mm` | 手册 TDFN12 2 × 3 |
-| `TVS2200DRVR` ×2 | `Power_Protection:TVS2200DRV` | `WSON-6-1EP_2x2mm` | |
+| `TVS2200DRVR` ×2 | `Power_Protection:TVS2200DRV` | ~~`WSON-6-1EP_2x2mm`~~ → `pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm`（10-08 封装审计） | tvs2200 p19 焊盘 |
 | `TPD2E2U06DRLR` ×2 | `Power_Protection:TPD2E2U06DRL` | `SOT-553` | |
-| `TPD4E02B04DQAR` | `Power_Protection:TPD4E02B04DQA` | `USON-10_2.5x1.0mm` | |
+| `TPD4E02B04DQAR` | `Power_Protection:TPD4E02B04DQA` | ~~`USON-10_2.5x1.0mm`~~ → `pascal:TI_DQA0010A_USON-10_2.5x1mm_P0.5mm`（10-08 封装审计：3/8 脚为宽 GND 焊盘） | tpd4e02b04 p24–25 |
 | `ZED-F9P` | `RF_GPS:ZED-F9P` | `RF_GPS:ublox_ZED` | |
-| `RV-3028-C7` | `Timer_RTC:RV-3028-C7` | `MicroCrystal_C7_SON-8_1.5x3.2mm` | |
+| `RV-3028-C7` | `Timer_RTC:RV-3028-C7` | ~~`MicroCrystal_C7_SON-8_1.5x3.2mm`~~ → `pascal:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm_MfrLand`（10-08） | 手册 p1 推荐焊盘 0.8 × 0.5 |
 | `SHT40-AD1F-R2` | `Sensor_Humidity:SHT4x` | `Sensirion_DFN-4_1.5x1.5mm_..._NoCentralPad` | 带 PTFE 膜版同外形 |
 | `TMP1075DSGR` ×3 | `Sensor_Temperature:TMP1075DSG` | `Texas_DSG0008A_WSON-8` | |
 | `ISM330DHCXTR` | `Sensor_Motion:ISM330DHCX` | `LGA-14_3x2.5mm_P0.5mm` | |
 | `LIS2MDLTR`（DNP） | `Sensor_Magnetic:LIS2MDL` | `LGA-12_2x2mm_P0.5mm` | |
-| ALPS `SKRTLAE010` ×3 | `Switch:SW_Push` | `SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010` | 同料号 |
+| ALPS `SKRTLAE010` ×3 | `Switch:SW_Push` | `pascal:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout`（官方封装副本 + 手册禁铜区 rule area，10-08） | 同料号 |
 | Molex `105314-1204` | `Connector_Generic:Conn_02x02_Odd_Even` | `Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal` | 同系列 |
 
 另外，阻容、磁珠（`Device:R/C/L/FerriteBead`）、晶体符号用自带通用件，0201 / 0402 / 0603 / 1206 封装齐全。
@@ -152,21 +152,21 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 
 | 器件 | 符号 | 封装 | 依据 |
 |---|---|---|---|
-| `XAZU4EV-1SFVC784Q` | `pascal:` 11 单元：HP 64 / 65 / 66、HD 43+44、HD 45+46、PS MIO 500–502、PS 配置 503 + bank 0 + SYSMON、PS DDR 504、GTH 224、PS-GTR 505、核电 + GND | `pascal:Xilinx_SFVC784_…_Pad0.4mm_NSMD` | AMD pkg.txt（784 脚全部分配，脚本断言）；UG1075 v1.13 Fig 5-9 p254 外形 + Table 9-1 p297：焊盘 0.40 NSMD / 阻焊 0.50 / 钢网 0.50 |
+| `XAZU4EV-1SFVC784Q` | `pascal:` 11 单元：HP 64 / 65 / 66、HD 43+44、HD 45+46、PS MIO 500–502、PS 配置 503 + bank 0 + SYSMON、PS DDR 504、GTH 224、PS-GTR 505、核电 + GND | `pascal:Xilinx_SFVC784_…_Pad0.4mm_NSMD` | AMD pkg.txt（784 脚全部分配，脚本断言）；UG1075 v1.13 Fig 5-9 p254 外形 + Table 9-1 p297：焊盘 0.40 NSMD / 阻焊 0.50；p298 钢网 0.50 |
 | `ADRV9009BBCZ` | `pascal:` 3 单元：RF 模拟 / JESD+SPI+GPIO / 电源地 | `pascal:ADI_BC-196-13_…_Pad0.3556mm_NSMD` | 手册 Table 5 p17–22（196 球）；p127 外形。**焊盘取自 ADRV9009-W/PCBZ Rev B 的 U101**：铜 Ø0.014 in（0.3556）、阻焊 Ø0.019 in（单边 +0.0635，NSMD）、钢网 Ø0.014 in（1:1），`l1_primary` / `mask_prm` / `paste_prm` 各 196 个闪光点；评估板 U101 网络名与本库引脚表逐球比对，地 / 非地 0 处不符 |
 | `MT53D512M32D2DS-053`（D9WRW） | `pascal:` 3 单元：通道 A / 通道 B / 电源+ZQ+RESET | `pascal:Micron_WFBGA-200_…_Pad0.35mm` | Micron Figure 6 p22 x32 球图；p25 外形。球位与自带 `BGA-200_10x14.5mm` 逐球一致，仅焊盘 0.27 → 0.35 |
 | `MT25QU01GBBB8E12-0AUT` | `pascal:` | `pascal:Micron_TBGA-24_…_Pad0.4mm` | Fig 4 p9（A1 空） |
-| `TPS65400QRGZRQ1` | `pascal:` | 自带 `VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm` | p4–5；EP 49 = PGND |
+| `TPS65400QRGZRQ1` | `pascal:` | `pascal:TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm`（10-08 按 p75 焊盘 / p76 钢网重建） | p4–5；EP 49 = PGND |
 | `AD9545` | `pascal:` | 自带 `QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm` | p37–40 |
 | `AD9528BCPZ` | `pascal:` | 自带 `LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm` | p17–19；**CP-72-6 图纸 EP 5.15 / 5.30 / 5.45 SQ**（§3 的 "EP?" 已关闭） |
-| `NCV59748MWADJTBG` | `pascal:` | 自带 `WDFN-10-1EP_3x3mm…` | EP 11 与 GND 叠放 |
-| `SGM3833BYTQ16G` | `pascal:` | 自带 `QFN-16-1EP_3x3mm…EP1.7` | EP 17 与 AGND 叠放 |
-| `9FGV0241AKILFT` | `pascal:` | 自带 `VQFN-24-1EP_4x4mm…EP2.45` | EP 25 = GND |
-| `USB3320C-EZK-TR` | `pascal:` | 自带 `QFN-32-1EP_5x5mm…EP3.3` | Table 2-1；VDD18 为外部 1.8 V 输入；VDD33 按与 VBAT 并接外部 3.3 V 标 power_in |
+| `NCV59748MWADJTBG` | `pascal:` | `pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm`（10-08 按 p12 推荐焊盘） | EP 11 与 GND 叠放 |
+| `SGM3833BYTQ16G` | `pascal:` | `pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm`（10-08 按 p12） | EP 17 与 AGND 叠放 |
+| `9FGV0241AKILFT` | `pascal:` | `pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm`（10-08 按 p14） | EP 25 = GND |
+| `USB3320C-EZK-TR` | `pascal:` | `pascal:Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm`（10-08 按 p65 焊盘 / 钢网表） | Table 2-1；VDD18 为外部 1.8 V 输入；VDD33 按与 VBAT 并接外部 3.3 V 标 power_in |
 | `ADS7953-Q1` | `pascal:` | 自带 `TSSOP-38_4.4x9.7mm_P0.5mm` | |
-| `TPS70933DBVR` | `pascal:` | 自带 `SOT-23-5` | 无后缀版脚序 |
+| `TPS70933DBVR` | `pascal:` | `pascal:TI_DBV0005A_SOT-23-5`（10-08；全部 TI DBV 器件改用 TI 焊盘 1.1 × 0.6、跨距 2.6） | 无后缀版脚序 |
 | `HD3SS3212IRKSR` | `pascal:` | `pascal:TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm` | p20 外形、p21 焊盘、p22 钢网（EP 两窗 0.95 × 1.31 @ y ±0.76，83 %） |
-| `TPS82085SILR` | `pascal:` | 自带 `Texas_SIL0008C_…`（EP = 9，已核） | |
+| `TPS82085SILR` | `pascal:` | `pascal:TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD`（EP = 9；10-08 改为 p21 阻焊定义焊盘 + p22 钢网） | |
 | `MPM3860GQW-Z` | `pascal:` | `pascal:MPS_MPM3860_QFN-24_4x6mm` | p19 推荐焊盘（坐标值，图不按比例）；多脚合并焊盘：第一脚号带完整铜皮，其余脚号为仅 F.Cu 的小连接焊盘 |
 | `TPS62916QRPYRQ1` | `pascal:` | `pascal:TI_RPY0014A_VQFN-HR-14_3x2.5mm` | p36 焊盘 + p37 钢网矢量；脚 10 为阻焊定义（SMD） |
 | `TPS259474LRPWR` | `pascal:` | `pascal:TI_RPW0010A_VQFN-HR-10_2x2mm` | p73 焊盘 + p74 钢网矢量（脚 5/6 各两窗） |
@@ -181,8 +181,8 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | `V15P8HM3` | `pascal:`（A, A, K） | 自带 `TO-277A`（与 Vishay 推荐焊盘一致） | 1/2 = 阳极，片 = 阴极 |
 | `ML414H IV01E` | 自带 `Device:Battery_Cell` | `pascal:Battery_ML414H_IV01E` | p13 焊片布局（相对电芯中心） |
 | Samtec `FTSH-105-01-x-DV-K` | 自带 `Conn_ARM_JTAG_SWD_10` | `pascal:Samtec_FTSH-105-01-x-DV-K_2x05_P1.27mm` | Rev H Fig 1：焊盘 0.74 × 2.79，外缘 6.86；-K 无定位柱。**10-07 起本板不用**（改 TC2050，封装保留在库） |
-| Tag-Connect TC2050（JTAG + UART0 合一，10-07） | 自建 10 脚符号或 `Conn_02x05_Odd_Even` | KiCad 官方 `Connector:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip` | 无料焊盘；脚位见 `handheld-terminal-min-system` §4.7 |
-| `SQJ479EP` | 自带 `Transistor_FET:SQJ409EP` 改值 | 自带 `PowerPAK_SO-8L_Single` | 手册已下载核对：1–3 S / 4 G / 5 D |
+| Tag-Connect TC2050（JTAG + UART0 合一，10-07） | 自建 10 脚符号或 `Conn_02x05_Odd_Even` | `pascal:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks`（官方副本，两排间 keepout 改为禁走线，按 FP 图 Note 1；10-08） | 无料焊盘；脚位见 `handheld-terminal-min-system` §4.7 |
+| `SQJ479EP` | 自带 `Transistor_FET:SQJ409EP` 改值 | `pascal:Vishay_PowerPAK_SO-8L_Single_MinPad`（10-08 按 p9 推荐最小焊盘重建） | 手册已下载核对：1–3 S / 4 G / 5 D |
 | `BZB84-B16` | 自带 `Device:D_Zener_Dual_CommonAnode_KKA` | 自带 `SOT-23` | 1 K1 / 2 K2 / 3 公共阳极 |
 | Type-C 座 `UT12113-1240H-7H` ×2 | 自带 `Connector:USB_C_Receptacle`（外壳 `SH`） | `pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H` | DWG 327-0000-3928 第 2 页（矢量，坐标直接取自图形路径并与标注核对）：24 × 0.27 × 0.90 两排错位 0.25，定位孔 Ø0.70 圆 + 0.85 × 0.70 长圆，8 条金属化外壳槽（L 形用两条长圆叠成）。推荐板厚 1.2，本板 1.55（用户已接受）；0.50 金属化槽嘉立创可做。见 [`typec-foxconn-ut12113-2026-09-24.md`](typec-foxconn-ut12113-2026-09-24.md) §6 |
 | 板端射频座 `GPPO-JHD12` ×8（第二货源 `JL-SSMP-JHD02B`） | 自带 `Connector:Conn_Coaxial`（1 中心针 / 2 外壳） | `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm` | Gwave JHD12 图：板边槽 3.15 × 4.2、信号焊盘 0.4、净空 1.3；地焊接区 5 × 6.1 取自同外形的极连图。槽画在 Edge.Cuts，两侧 L 形地焊盘上下两面各一份并标 castellated（槽壁金属化），信号焊盘下 In1.Cu 禁布。摆位时板框要在槽口处断开接上 |

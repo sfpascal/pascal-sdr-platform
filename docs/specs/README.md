@@ -44,6 +44,7 @@
 | [unlocked-items-audit-2026-10-07.md](unlocked-items-audit-2026-10-07.md) | **全板未锁定项总表**：P0 设计输入（Vivado 引脚规划 / 上电时序 + POR 监控器 / XPE）、约 20 项无料号小器件、M.2 / 33P / DF40 连接器、订货待确认、8 项用户决策、建议闭合顺序。**10-07 第二轮**：小器件 / 连接器 / 时序闭合，仅 `PS_POR_B` 监控器待议 |
 | [small-parts-lock-2026-10-07.md](small-parts-lock-2026-10-07.md) | **小器件全部锁定**：01 页改用 `TPS259474L` OVLO / UVLO / ILM（取消比较器与分流放大器）；三颗 LDO；全部电感（`TPS65400` 400 kHz、2V1 预轨 1 MHz）；电平转换 / 缓冲 / MOSFET；晶体与 USB3320 有源晶振；OCXO 衰减与铷钟输入；9009 七子域铁氧体；GNSS 馈电与备份电芯；ESD |
 | [pcb-readiness-audit-2026-10-08.md](pcb-readiness-audit-2026-10-08.md) | **PCB 布线就绪度审计**：结论 BLOCKED（原理图全空、无 PCB 文件、壳体射频口 / 板框未定）；分层状态、符号缺口、`sdr-gates` 逐项、建议顺序 |
+| [footprint-audit-2026-10-08.md](footprint-audit-2026-10-08.md) | **封装 / 焊盘全量审计**：82 个器件逐项对照外形 / 推荐焊盘 / 钢网页；`TPS82085`、`TPD4E02B04`、DRV0006A 等 FAIL 与全部有手册焊盘的 MINOR 已改为 `pascal:` 封装并同步 sourcing-lock；保留项与未闭合项 |
 | [supervisor-mcu-2026-10-08.md](supervisor-mcu-2026-10-08.md) | **监管 MCU**（10-08 已锁；`PS_POR_B` 监控器 `TPS3808G01DBVR`）：`STM32G071EBY6TR` WLCSP-25 2.3×2.5 mm，1.8 V 常电（`TPS70918DBVR`）；引脚表；PD 预判、`EN_SYS`、`PS_POR_B` 线与、`PS_MODE` 救砖、风扇；TC2030 编程 |
 | [external-mcu-eval-2026-10-08.md](external-mcu-eval-2026-10-08.md) | **外部 MCU 评估**（10-08 改为加 MCU 做监管者）：原建议不加；时序维持 EN/PG 链；`PS_POR_B` 用单路监控器测 1.1 V；PD 判档由 FSBL 读 I²C 合约，SSD / OCXO 改 GPIO 门控（防 18 W 充电器重启循环） |
 | [tps25730-strap-eval-2026-10-07.md](tps25730-strap-eval-2026-10-07.md) | **PD strap 评估**：`TPS25730D` 9–15 V 范围取共同最高功率合约，MPN 不换；ADCIN 1/5/3/1 分压值；VIN + `CAP_MIS` 定档；`TPS25730A` 兼容（27 脚接 GND） |

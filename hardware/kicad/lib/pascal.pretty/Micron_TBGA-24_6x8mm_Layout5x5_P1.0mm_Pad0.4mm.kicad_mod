@@ -3,7 +3,7 @@
 	(generator "pascal_gen")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Micron TBGA-24 (package code 12) 6x8 mm, 5x5 (A1 depopulated), 1.0 mm pitch (MT25Q datasheet Fig 4 p9 / package p80+). Land 0.40")
+	(descr "Micron TBGA-24 (package code 12) 6x8 mm, 5x5 (A1 depopulated), 1.0 mm pitch (MT25Q datasheet Fig 4 p9 / package p12). Land 0.40")
 	(tags "BGA 24 1.0mm Micron MT25Q TBGA")
 	(property "Reference" "REF**" (at 0 -5.8 0) (layer "F.SilkS") (uuid "35140088-f31d-5077-b955-4755ccd89974") (effects (font (size 1 1) (thickness 0.15))))
 	(property "Value" "Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm" (at 0 5.8 0) (layer "F.Fab") (uuid "e1bcaa4c-8d7e-51ef-8659-d855952afc1b") (effects (font (size 1 1) (thickness 0.15))))

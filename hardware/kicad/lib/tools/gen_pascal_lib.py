@@ -34,6 +34,8 @@ SYM_OUT = os.path.join(LIB, "pascal.kicad_sym")
 FP_OUT = os.path.join(LIB, "pascal.pretty")
 DS = "${KIPRJMOD}/../../../docs/datasheet/"
 MODEL_DIR = "${KIPRJMOD}/../lib/pascal.3dshapes/"
+STOCK3D = "${KICAD10_3DMODEL_DIR}/"
+KICAD_FP = os.environ.get("KICAD10_FOOTPRINT_DIR", r"D:\Program Files\KiCad\10.0\share\kicad\footprints")
 NS = uuid.UUID("6f1c2d3e-8a4b-4c5d-9e6f-7a8b9c0d1e2f")
 
 GRID = 2.54
@@ -417,7 +419,7 @@ SIMPLE = [
      ["RF / analog", "JESD204B / clocks", "SPI / control / GPIO", "Power / ground"]),
     ("MT25QU01GBBB.csv", "MT25QU01GBBB8E12-0AUT", "pascal:Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm",
      "MT25QU01G/mt25q_qlkt_u_01g_bbb_0.pdf", "Micron 1Gb 1.8V serial NOR flash, TBGA-24 (code 12). Ballout Fig 4 p9", None),
-    ("TPS65400-Q1.csv", "TPS65400QRGZRQ1", "Package_DFN_QFN:VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
+    ("TPS65400-Q1.csv", "TPS65400QRGZRQ1", "pascal:TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
      "TPS65400-Q1/tps65400-q1.pdf", "TI 4-channel buck PMIC with PMBus, VQFN-48 RGZ. Pin functions p4-5; thermal pad = SW3/SW4 PGND",
      ["Control / bias", "Buck 1", "Buck 2", "Buck 3", "Buck 4"]),
     ("AD9545.csv", "AD9545", "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm",
@@ -425,36 +427,36 @@ SIMPLE = [
     ("AD9528.csv", "AD9528BCPZ", "Package_CSP:LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm",
      "AD9528/AD9528.pdf", "ADI JESD204B clock generator, LFCSP-72 CP-72-6. Pin table p17-19; EP = GND",
      ["PLL / reference / control", "Outputs 0-13 + driver supplies"]),
-    ("NCV59748.csv", "NCV59748MWADJTBG", "Package_DFN_QFN:WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm",
+    ("NCV59748.csv", "NCV59748MWADJTBG", "pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm",
      "NCV59748/ncv59748-d.pdf", "onsemi 1.5A low-noise LDO with bias input, WDFN-10 3x3. EP to ground plane", None),
-    ("SGM3833B.csv", "SGM3833BYTQ16G", "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
+    ("SGM3833B.csv", "SGM3833BYTQ16G", "pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
      "SGM3833/SGM3833A-B.pdf", "SG Micro triple-output AMOLED supply, TQFN-3x3-16L. EP to AGND/PGND1/PGND2", None),
-    ("9FGV0241.csv", "9FGV0241AKILFT", "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+    ("9FGV0241.csv", "9FGV0241AKILFT", "pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
      "9FGV0241/9fgv0241.pdf", "Renesas 2-output 1.8V PCIe clock generator, VFQFPN-24 4x4. EP = GND", None),
-    ("USB3320C.csv", "USB3320C-EZK-TR", "Package_DFN_QFN:QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm",
+    ("USB3320C.csv", "USB3320C-EZK-TR", "pascal:Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm",
      "USB3320/usb3320.pdf", "Microchip USB 2.0 ULPI PHY, QFN-32 5x5. Table 2-1; VDD33 tied to VBAT on external 3.3V", None),
     ("ADS7953.csv", "ADS7953-Q1", "Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm",
      "ADS7953-Q1/ads7953-q1.pdf", "TI 12-bit 1MSPS 16-channel SAR ADC, TSSOP-38 DBT", None),
-    ("TPS70933.csv", "TPS70933DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+    ("TPS70933.csv", "TPS70933DBVR", "pascal:TI_DBV0005A_SOT-23-5",
      "TPS70933/tps709.pdf", "TI 150mA 30V low-Iq LDO 3.3V fixed, SOT-23-5 DBV", None),
-    ("TPS70933.csv", "TPS70918DBVR", "Package_TO_SOT_SMD:SOT-23-5",
+    ("TPS70933.csv", "TPS70918DBVR", "pascal:TI_DBV0005A_SOT-23-5",
      "TPS70933/tps709.pdf", "TI 150mA 30V low-Iq LDO 1.8V fixed, SOT-23-5 DBV (TPS709 pinout, not 709A/709B). Table 5-1 p3", None),
-    ("TPS70933.csv", "TPS70930QDBVRQ1", "Package_TO_SOT_SMD:SOT-23-5",
+    ("TPS70933.csv", "TPS70930QDBVRQ1", "pascal:TI_DBV0005A_SOT-23-5",
      "TPS70930/tps709-q1.pdf", "TI 150mA 30V low-Iq LDO 3.0V fixed, AEC-Q100, SOT-23-5 DBV. Table 4-1 p3", None),
-    ("TPS72012-Q1.csv", "TPS72012QDRVRQ1", "Package_SON:WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+    ("TPS72012-Q1.csv", "TPS72012QDRVRQ1", "pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
      "TPS72012/tps720-q1.pdf", "TI 350mA LDO with bias rail 1.2V fixed, AEC-Q100, WSON-6 DRV0006A. VIN <= VBIAS. Pins p3; EP 7 = GND", None),
-    ("TPS2552-1.csv", "TPS2552DBVR-1", "Package_TO_SOT_SMD:SOT-23-6",
+    ("TPS2552-1.csv", "TPS2552DBVR-1", "pascal:TI_DBV0006A_SOT-23-6",
      "TPS2552/tps2552-tps2553.pdf", "TI adjustable current-limited power switch, EN active low, latch-off, SOT-23-6 DBV. "
      "RILIM 15k-232k. Pin functions p5", None),
-    ("TPS22918.csv", "TPS22918DBVR", "Package_TO_SOT_SMD:SOT-23-6",
+    ("TPS22918.csv", "TPS22918DBVR", "pascal:TI_DBV0006A_SOT-23-6",
      "TPS22918/tps22918.pdf", "TI 5.5V 2A 52mOhm load switch with CT and QOD, SOT-23-6 DBV. Pin functions p3", None),
-    ("TPS3808.csv", "TPS3808G01DBVR", "Package_TO_SOT_SMD:SOT-23-6",
+    ("TPS3808.csv", "TPS3808G01DBVR", "pascal:TI_DBV0006A_SOT-23-6",
      "TPS3808/tps3808.pdf", "TI adjustable-threshold supervisor (VIT 0.405V), manual reset, open-drain RESET, SOT-23-6 DBV. "
      "Table 5-1 p4", None),
-    ("REF3425.csv", "REF3425IDBVR", "Package_TO_SOT_SMD:SOT-23-6",
+    ("REF3425.csv", "REF3425IDBVR", "pascal:TI_DBV0006A_SOT-23-6",
      "REF3425/ref34xx.pdf", "TI 2.5V series voltage reference, 0.05%, 6ppm/C, force/sense outputs, CL 0.1-10uF, SOT-23-6 DBV. "
      "Table 5-1 p4", None),
-    ("SN74AXC4T774.csv", "SN74AXC4T774RSVR", "Package_DFN_QFN:UQFN-16_1.8x2.6mm_P0.4mm",
+    ("SN74AXC4T774.csv", "SN74AXC4T774RSVR", "pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm",
      "SN74AXC4T774/sn74axc4t774.pdf", "TI 4-bit dual-supply translator, per-bit DIR (H = A to B), OE active low, "
      "Ioff, 0.65-3.6 V, UQFN-16 RSV. Table 4-1 p3", None),
     ("NXS0506GU.csv", "NXS0506GU", "pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm",
@@ -465,7 +467,7 @@ SIMPLE = [
      "Pin functions p3-5; EP 41 = GND", None),
     ("HD3SS3212.csv", "HD3SS3212IRKSR", "pascal:TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm",
      "HD3SS3212/hd3ss3212.pdf", "TI 2:1 / 1:2 USB3 / PCIe passive mux, VQFN-20 RKS0020A. EP = GND", None),
-    ("TPS82085.csv", "TPS82085SILR", "Package_LGA:Texas_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm",
+    ("TPS82085.csv", "TPS82085SILR", "pascal:TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD",
      "TPS82085/tps82085.pdf", "TI 3A step-down module with inductor, MicroSiP-8 SIL0008C. EP 9 = GND", None),
     ("MPM3860.csv", "MPM3860GQW-Z", "pascal:MPS_MPM3860_QFN-24_4x6mm",
      "MPM3860/MPM3860.pdf", "MPS 6A 16V power module with inductor, QFN-24 4x6. Pins p3-4, land p19", None),
@@ -915,7 +917,7 @@ def footprints():
     rep["SFVC784"] = bga("Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD", zu, 28, 28, 0.8, 0.8, (23.0, 23.0),
                          0.40, 0.05, 0.05,
                          "AMD SFVC784 flip-chip BGA, 23x23 mm, 28x28, 0.8 mm (UG1075 v1.13 Fig 5-9 p254). "
-                         "Land 0.40 NSMD, mask 0.50, stencil 0.50 per UG1075 Table 9-1 p297",
+                         "Land 0.40 NSMD, mask 0.50 per UG1075 Table 9-1 p297; stencil 0.50 per p298",
                          "BGA 784 0.8mm SFVC784 Zynq UltraScale+")
     with open(os.path.join(SRC, "pins", "ADRV9009.csv"), encoding="utf-8") as fh:
         adrv = sorted((r["number"] for r in csv.DictReader(fh) if r["number"] != "-"), key=ball_rc)
@@ -935,7 +937,7 @@ def footprints():
     with open(os.path.join(SRC, "pins", "MT25QU01GBBB.csv"), encoding="utf-8") as fh:
         mt = [r["number"] for r in csv.DictReader(fh) if r["number"] != "-"]
     rep["TBGA24"] = bga("Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm", mt, 5, 5, 1.0, 1.0, (6.0, 8.0), 0.40, 0.05, None,
-                        "Micron TBGA-24 (package code 12) 6x8 mm, 5x5 (A1 depopulated), 1.0 mm pitch (MT25Q datasheet Fig 4 p9 / package p80+). "
+                        "Micron TBGA-24 (package code 12) 6x8 mm, 5x5 (A1 depopulated), 1.0 mm pitch (MT25Q datasheet Fig 4 p9 / package p12). "
                         "Land 0.40",
                         "BGA 24 1.0mm Micron MT25Q TBGA")
 
@@ -1008,14 +1010,15 @@ def footprints():
     f.model = ("Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
-    # TPD2S300 YFF0009: 9x 0.23 NSMD, 0.4 pitch (p35 land), stencil 0.25 square R0.05
+    # TPD2S300 YFF0009: 9x 0.23 NSMD (opening <= 0.05 larger each side), 0.4 pitch (p35 land), stencil 0.25 square R0.05
     f = FP("TI_YFF0009_DSBGA-9_1.36x1.36mm_Layout3x3_P0.4mm",
-           "TI YFF0009 DSBGA-9 1.36 mm, 3x3, 0.4 mm (TPD2S300 datasheet p34 outline, p35 land 0.23 NSMD, stencil 0.25 square)",
+           "TI YFF0009 DSBGA-9 1.36 mm, 3x3, 0.4 mm (TPD2S300 datasheet p34 outline, p35 land 0.23 NSMD with 0.28 mask "
+           "opening, stencil 0.25 square)",
            "DSBGA YFF0009 TPD2S300", (-0.68, -0.68, 0.68, 0.68))
     for ri, r in enumerate("ABC"):
         for c in range(3):
             x, y = (c - 1) * 0.4, (ri - 1) * 0.4
-            f.ball(f"{r}{c + 1}", x, y, 0.23, 0.0, None)
+            f.ball(f"{r}{c + 1}", x, y, 0.23, 0.025, None)
             f.pads[-1] = f.pads[-1].replace('(layers "F.Cu" "F.Mask" "F.Paste")', '(layers "F.Cu" "F.Mask")')
             f.rect("", x, y, 0.25, 0.25, layers=("F.Paste",), r=0.05)
     f.emit()
@@ -1117,7 +1120,264 @@ def footprints():
         f.rect(str(2 * i + 1), -2.035, y, 2.79, 0.74)
         f.rect(str(2 * i + 2), 2.035, y, 2.79, 0.74)
     f.emit()
+
+    # TPS82085 SIL0008C: p21 land is solder-mask defined (opening 0.5 x 0.4, metal 0.05 larger all sides),
+    # p22 stencil 8x 0.5 x 0.4 and EP 2x 1.04 x 0.85 at y +-0.525 (85 %)
+    f = FP("TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD",
+           "TI SIL0008C MicroSiP-8 (TPS82085 datasheet p20 outline, p21 land: solder mask defined 0.5x0.4 openings on "
+           "0.6x0.5 metal, columns 2.2 apart, EP 1.1x1.9; p22 stencil 0.5x0.4, EP 2x 1.04x0.85). "
+           "Place the three 0.2 mm EP vias of p21 in layout",
+           "MicroSiP SIL0008C TPS82085", (-1.4, -1.5, 1.4, 1.5))
+    for n, x, y in (("1", -1.1, -0.975), ("2", -1.1, -0.325), ("3", -1.1, 0.325), ("4", -1.1, 0.975),
+                    ("5", 1.1, 0.975), ("6", 1.1, 0.325), ("7", 1.1, -0.325), ("8", 1.1, -0.975)):
+        f.rect(n, x, y, 0.6, 0.5, r=0.05, mask=-0.05, paste=-0.05)
+    f.rect("9", 0, 0, 1.1, 1.9, layers=("F.Cu", "F.Mask"))
+    for y in (-0.525, 0.525):
+        f.rect("", 0, y, 1.04, 0.85, layers=("F.Paste",), r=0.05)
+    f.emit()
+
+    def two_pad(name, descr, tags, body, w, h, cx, keepout=None, polarity=False, model=None):
+        f = FP(name, descr, tags, (-body[0] / 2, -body[1] / 2, body[0] / 2, body[1] / 2), pin1="tl")
+        f.rect("1", -cx, 0, w, h)
+        f.rect("2", cx, 0, w, h)
+        if keepout:
+            kx, ky = keepout
+            f.keepout("F.Cu", [(-kx, -ky), (kx, -ky), (kx, ky), (-kx, ky)])
+        if polarity:
+            x = -body[0] / 2 - 0.3
+            f.line("F.SilkS", x, -h / 2, x, h / 2, 0.12)
+        if model:
+            f.model = (STOCK3D + model, (0, 0, 0), (0, 0, 0))
+        f.emit()
+
+    two_pad("L_Coilcraft_XGL4020",
+            "Coilcraft XGL4020 molded power inductor 4.0x4.0x2.1 mm (Doc 1529 p3 recommended land 0.98x3.4, "
+            "2.37 centre-to-centre). Pad 1 = start (short) lead under the body stripe: connect the high dv/dt node",
+            "inductor Coilcraft XGL4020", (4.0, 4.0), 0.98, 3.4, 1.185, polarity=True)
+    two_pad("L_Murata_DFE322520F",
+            "Murata DFE322520F metal power inductor 3.2x2.5x2.0 mm (DFE3225RFD spec p4 land 0.95x2.8, gap 1.8, "
+            "outer 3.7; p8 no copper or vias under the coil between the electrodes)",
+            "inductor Murata DFE322520F 1210 3225", (3.2, 2.5), 0.95, 2.8, 1.375, keepout=(0.9, 1.25))
+    two_pad("L_Murata_LQH3NP",
+            "Murata LQH3NP_JR/GR/ME wire-wound inductor 3.0x3.0x1.5 mm (O05E catalogue p139 land a 1.4 / b 3.0 / c 2.7)",
+            "inductor Murata LQH3NP 1212", (3.0, 3.0), 0.8, 2.7, 1.1)
+    two_pad("L_Murata_BLM31KN_1206",
+            "Murata BLM31KN 1206 ferrite bead (BLM31KN121SN1L spec p6 12.1: a 2.0 / b 4.3 / c 1.8). "
+            "6 A needs land and trace width d >= 3.3 mm at 35 um copper (same table)",
+            "ferrite bead Murata BLM31KN 1206", (3.2, 1.6), 1.15, 1.8, 1.575,
+            model="Inductor_SMD.3dshapes/L_1206_3216Metric.step")
+    two_pad("L_Murata_BLM18KG_0603",
+            "Murata BLM18KG 0603 ferrite bead (BLM18KG471SN1D spec p9 10-1 reflow: a 0.7 / b 1.9 (1.8-2.0) / c 0.7)",
+            "ferrite bead Murata BLM18KG 0603", (1.6, 0.8), 0.6, 0.7, 0.65,
+            model="Inductor_SMD.3dshapes/L_0603_1608Metric.step")
+    two_pad("L_TaiyoYuden_FBMJ2125_0805",
+            "Taiyo Yuden FBMJ2125 0805 ferrite bead (FB M series catalogue p109 land: A 1.4 / B 1.2 / C 1.65)",
+            "ferrite bead Taiyo Yuden FBMJ2125 0805", (2.0, 1.25), 1.4, 1.65, 1.3,
+            model="Inductor_SMD.3dshapes/L_0805_2012Metric.step")
+
+    # TI DRV0006A (TPS72012-Q1 p25 outline, p26 land, p27 stencil; TVS2200 p18-20 identical)
+    f = FP("TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm",
+           "TI DRV0006A WSON-6 2x2 mm, 0.65 mm pitch, EP 1x1.6 (tps720-q1 p26 land: 6x 0.45x0.3, columns (1.95); "
+           "p27 stencil EP 2x 1.0x0.7, 88%). Optional 2x 0.2 mm EP vias per p26",
+           "WSON DRV0006A TPS72012 TVS2200", (-1.0, -1.0, 1.0, 1.0))
+    for i, y in enumerate((-0.65, 0.0, 0.65)):
+        f.rect(str(1 + i), -0.975, y, 0.45, 0.3, r=0.05)
+        f.rect(str(6 - i), 0.975, y, 0.45, 0.3, r=0.05)
+    f.rect("7", 0, 0, 1.0, 1.6, layers=("F.Cu", "F.Mask"))
+    for y in (-0.575, 0.575):
+        f.rect("", 0, y, 1.0, 0.7, layers=("F.Paste",), r=0.05)
+    f.model = (STOCK3D + "Package_SON.3dshapes/WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    # TI DQA0010A (TPD4E02B04 p23 outline, p24 land, p25 stencil): pins 3 / 8 are the wide GND leads
+    f = FP("TI_DQA0010A_USON-10_2.5x1mm_P0.5mm",
+           "TI DQA0010A USON-10 2.5x1.0 mm, 0.5 mm pitch (tpd4e02b04 p24 land: 8x 0.565x0.2 + pins 3/8 0.565x0.4, "
+           "columns (0.835); p25 stencil pins 3/8 0.565x0.36, 90%)",
+           "USON DQA0010A TPD4E02B04", (-0.5, -1.25, 0.5, 1.25))
+    for i in range(5):
+        y = -1.0 + 0.5 * i
+        for n, x in ((str(1 + i), -0.4175), (str(10 - i), 0.4175)):
+            if n in ("3", "8"):
+                f.rect(n, x, y, 0.565, 0.4, layers=("F.Cu", "F.Mask"), r=0.05)
+                f.rect("", x, y, 0.565, 0.36, layers=("F.Paste",), r=0.05)
+            else:
+                f.rect(n, x, y, 0.565, 0.2, r=0.05)
+    f.model = (STOCK3D + "Package_SON.3dshapes/USON-10_2.5x1.0mm_P0.5mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    def gullwing(name, descr, tags, body, n, pitch, w, h, cx, model):
+        f = FP(name, descr, tags, body)
+        half = n // 2
+        for i in range(half):
+            y = (i - (half - 1) / 2) * pitch
+            f.rect(str(1 + i), -cx, y, w, h, r=0.05)
+            f.rect(str(n - i), cx, y, w, h, r=0.05)
+        f.model = (STOCK3D + model, (0, 0, 0), (0, 0, 0))
+        f.emit()
+
+    # TI DBV0005A: pin 1-3 left, 4 right-bottom, 5 right-top, nothing opposite pin 2
+    f = FP("TI_DBV0005A_SOT-23-5",
+           "TI DBV0005A SOT-23-5 (tps709 p34 / lp5907 p38 land: 5x 1.1x0.6, (2.6) span, 0.95 pitch)",
+           "SOT-23-5 DBV0005A TPS709 LP5907", (-0.8, -1.45, 0.8, 1.45))
+    for n, x, y in (("1", -1.3, -0.95), ("2", -1.3, 0.0), ("3", -1.3, 0.95), ("4", 1.3, 0.95), ("5", 1.3, -0.95)):
+        f.rect(n, x, y, 1.1, 0.6, r=0.05)
+    f.model = (STOCK3D + "Package_TO_SOT_SMD.3dshapes/SOT-23-5.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+    gullwing("TI_DBV0006A_SOT-23-6",
+             "TI DBV0006A SOT-23-6 (tps2552 p42 / tps22918 p28 / tps3808 p37 / ref34xx p27 land: 6x 1.1x0.6, (2.6) span, "
+             "0.95 pitch)", "SOT-23-6 DBV0006A", (-0.8, -1.45, 0.8, 1.45), 6, 0.95, 1.1, 0.6, 1.3,
+             "Package_TO_SOT_SMD.3dshapes/SOT-23-6.step")
+    gullwing("TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm",
+             "TI DCU0008A VSSOP-8 2.3x2.0 mm (pca9306 p32 land: 8x 0.85x0.3, (3.1) span, 0.5 pitch)",
+             "VSSOP-8 DCU0008A PCA9306", (-1.0, -1.15, 1.0, 1.15), 8, 0.5, 0.85, 0.3, 1.55,
+             "Package_SO.3dshapes/VSSOP-8_2.3x2mm_P0.5mm.step")
+    gullwing("TI_DCK0006A_SC-70-6",
+             "TI DCK0006A SC-70-6 (sn74lvc2g17 p21 land: 6x 0.9x0.4, (2.2) span, 0.65 pitch)",
+             "SC-70-6 SOT-363 DCK0006A", (-0.625, -1.0, 0.625, 1.0), 6, 0.65, 0.9, 0.4, 1.1,
+             "Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step")
+
+    # TI RSV0016A (sn74axc4t774 p40 outline, p41 land): 0.6 long pads, pin 1 0.7 long
+    f = FP("TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm",
+           "TI RSV0016A UQFN-16 1.8x2.6 mm, 0.4 mm pitch (sn74axc4t774 p41 land: 0.2 wide, 0.6 long, side centres "
+           "+-0.8, end centres +-1.2; pin 1 0.7 long)",
+           "UQFN RSV0016A SN74AXC4T774", (-0.9, -1.3, 0.9, 1.3))
+    for i in range(4):
+        y = -0.6 + 0.4 * i
+        if i == 0:
+            f.rect("1", -0.75, y, 0.7, 0.2, r=0.05)
+        else:
+            f.rect(str(1 + i), -0.8, y, 0.6, 0.2, r=0.05)
+        f.rect(str(12 - i), 0.8, y, 0.6, 0.2, r=0.05)
+        x = -0.6 + 0.4 * i
+        f.rect(str(5 + i), x, 1.2, 0.2, 0.6, r=0.05)
+        f.rect(str(16 - i), x, -1.2, 0.2, 0.6, r=0.05)
+    f.model = (STOCK3D + "Package_DFN_QFN.3dshapes/UQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    def qfn(name, descr, tags, size, per_side, w, h, c, ep, paste_n, paste_s, paste_p, model, pad_paste=None):
+        f = FP(name, descr, tags, (-size / 2, -size / 2, size / 2, size / 2))
+        n = per_side
+        lay = ("F.Cu", "F.Mask") if pad_paste else ("F.Cu", "F.Mask", "F.Paste")
+        for i in range(n):
+            t = (i - (n - 1) / 2) * 0.5
+            for num, x, y, pw, ph in ((1 + i, -c, t, h, w), (n + 1 + i, t, c, w, h),
+                                      (2 * n + 1 + i, c, -t, h, w), (3 * n + 1 + i, -t, -c, w, h)):
+                f.rect(str(num), x, y, pw, ph, layers=lay, r=0.05)
+                if pad_paste:
+                    pw2, ph2 = (pad_paste[1], pad_paste[0]) if pw > ph else pad_paste
+                    f.rect("", x, y, pw2, ph2, layers=("F.Paste",), r=0.05)
+        epx, epy = ep
+        f.rect(str(4 * n + 1), 0, 0, epx, epy, layers=("F.Cu", "F.Mask"))
+        for i in range(paste_n):
+            for j in range(paste_n):
+                px = (i - (paste_n - 1) / 2) * paste_p
+                py = (j - (paste_n - 1) / 2) * paste_p
+                f.rect("", px, py, paste_s, paste_s, layers=("F.Paste",), r=0.05)
+        f.model = (STOCK3D + model, (0, 0, 0), (0, 0, 0))
+        f.emit()
+
+    qfn("TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
+        "TI RGZ0048B VQFN-48 7x7 mm (tps65400-q1 p74 outline, p75 land: 48x 0.24x0.6, (6.8) span, EP 4.1; "
+        "p76 stencil EP 9x 1.17 at 1.37, 73%)", "VQFN RGZ0048B TPS65400", 7.0, 12, 0.24, 0.6, 3.4, (4.1, 4.1),
+        3, 1.17, 1.37, "Package_DFN_QFN.3dshapes/VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm.step")
+    qfn("SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
+        "SG Micro TQFN-3x3-16L (SGM3833A/B datasheet p12 recommended land: 0.24x0.7, outer 3.6 / inner 2.2, EP 1.7). "
+        "EP paste 4x 0.69 (about 66%)", "TQFN SGM3833", 3.0, 4, 0.24, 0.7, 1.45, (1.7, 1.7),
+        2, 0.69, 0.85, "Package_DFN_QFN.3dshapes/QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm.step")
+    qfn("Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+        "Renesas NLG24P1 VFQFPN-24 4x4 mm (9FGV0241 datasheet p14 recommended land: 0.25x0.55, inner 3.20 / outer 4.30, "
+        "EP 2.45). EP paste 9x 0.66 (about 65%)", "VFQFPN NLG24P1 9FGV0241", 4.0, 6, 0.25, 0.55, 1.875, (2.45, 2.45),
+        3, 0.66, 0.82, "Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step")
+    qfn("Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm",
+        "Microchip 32QFN-5x5B (USB3320 DS00001792E p64 outline, p65 land: X 0.24 / Y 0.69, GD 4.00, D2' 3.30; "
+        "stencil Xs 0.23 / Ys 0.62, EP 3x3 0.80 openings)", "QFN-32 USB3320", 5.0, 8, 0.24, 0.69, 2.345, (3.3, 3.3),
+        3, 0.80, 1.10, "Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm.step", pad_paste=(0.23, 0.62))
+
+    # onsemi DFN10 case 485C (NCV59748 p11 ordering -> p12 recommended mounting footprint), rows vertical
+    f = FP("onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm",
+           "onsemi DFN10 3x3 case 485C (ncv59748-d p12 recommended footprint: 10x 0.30x0.55, outer span 3.30, "
+           "EP 2.64x1.90). EP paste 4x 0.75x1.1 (about 66%)",
+           "DFN-10 485C NCV59748", (-1.5, -1.5, 1.5, 1.5))
+    for i in range(5):
+        y = -1.0 + 0.5 * i
+        f.rect(str(1 + i), -1.375, y, 0.55, 0.3, r=0.05)
+        f.rect(str(10 - i), 1.375, y, 0.55, 0.3, r=0.05)
+    f.rect("11", 0, 0, 1.9, 2.64, layers=("F.Cu", "F.Mask"))
+    for x in (-0.475, 0.475):
+        for y in (-0.66, 0.66):
+            f.rect("", x, y, 0.75, 1.1, layers=("F.Paste",), r=0.05)
+    f.model = (STOCK3D + "Package_DFN_QFN.3dshapes/WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    # Vishay PowerPAK SO-8L single, recommended minimum pad (sqj479ep p9, doc 63818); same origin as the KiCad stock
+    # footprint (lead row x = -2.715, side tabs on x = 0)
+    f = FP("Vishay_PowerPAK_SO-8L_Single_MinPad",
+           "Vishay PowerPAK SO-8L single (SQJ479EP datasheet p9 recommended minimum pad: leads 0.41x0.82 at 1.27, "
+           "drain 4.061x3.63 + 5.0x0.51 bar + 0.595x0.61 side tabs, 1.291 lead-to-drain gap). Drain paste 4x 1.5x1.65",
+           "PowerPAK SO-8L SQJ479EP", (-3.075, -2.575, 3.075, 2.575))
+    for i in range(4):
+        f.rect(str(1 + i), -2.715, -1.905 + 1.27 * i, 0.82, 0.41, r=0.05)
+    hw, tab = 4.061 / 2, 4.061 / 2 + 0.595
+    f.poly("5", [(-1.015, -hw), (-0.305, -hw), (-0.305, -tab), (0.305, -tab), (0.305, -hw), (2.615, -hw),
+                 (2.615, -2.5), (3.125, -2.5), (3.125, 2.5), (2.615, 2.5), (2.615, hw), (0.305, hw), (0.305, tab),
+                 (-0.305, tab), (-0.305, hw), (-1.015, hw)], layers=("F.Cu", "F.Mask"))
+    for x in (-0.1075, 1.7075):
+        for y in (-1.0, 1.0):
+            f.rect("", x, y, 1.5, 1.65, layers=("F.Paste",), r=0.05)
+    f.model = (STOCK3D + "Package_SO.3dshapes/PowerPAK_SO-8L_Single.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    f = FP("MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm_MfrLand",
+           "Micro Crystal C7 SON-8 1.5x3.2 mm (RV-3028-C7 datasheet p1 / App-Manual p107 recommended land: "
+           "0.8x0.5, rows 0.4 apart, 2.0 span, 0.9 pitch)",
+           "RV-3028-C7 C7 SON-8", (-0.75, -1.6, 0.75, 1.6))
+    for i in range(4):
+        y = -1.35 + 0.9 * i
+        f.rect(str(1 + i), -0.6, y, 0.8, 0.5, r=0.05)
+        f.rect(str(8 - i), 0.6, y, 0.8, 0.5, r=0.05)
+    f.model = (STOCK3D + "Package_SON.3dshapes/MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    f = FP("Oscillator_YXC_YSO110TR_3.2x2.5mm",
+           "YXC YSO110TR 3225 oscillator (OT322524MJBA4SL datasheet p3 recommended land: 1.3x1.2, gaps 0.8 / 0.7). "
+           "1 OE, 2 GND, 3 OUT, 4 VDD (p2)",
+           "oscillator 3225 YXC OT3225", (-1.6, -1.25, 1.6, 1.25), pin1="bl")
+    for n, x, y in (("1", -1.05, 0.95), ("2", 1.05, 0.95), ("3", 1.05, -0.95), ("4", -1.05, -0.95)):
+        f.rect(n, x, y, 1.3, 1.2, r=0.05)
+    f.model = (STOCK3D + "Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
+    stock_copy("Connector", "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip",
+               "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks",
+               "TC2050-IDC-NL-FP note 1: no tracks or vias between the contact rows",
+               [("(tracks allowed)", "(tracks not_allowed)")])
+    stock_copy("Button_Switch_SMD", "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010",
+               "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout",
+               "SKRTLAE010 p1 prohibited area of copper tracks as an F.Cu rule area",
+               [], keepout=[(-1.0, 0.3), (1.0, 0.3), (1.0, 1.5), (-1.0, 1.5)])
     return rep
+
+
+def stock_copy(lib, src, dst, note, subs, keepout=None):
+    with open(os.path.join(KICAD_FP, lib + ".pretty", src + ".kicad_mod"), encoding="utf-8") as fh:
+        txt = fh.read()
+    txt = txt.replace(f'(footprint "{src}"', f'(footprint "{dst}"', 1)
+    txt = re.sub(r'\(descr "([^"]*)"\)', lambda m: f'(descr "{m.group(1)}. Pascal copy: {note}")', txt, count=1)
+    txt = re.sub(r'\(property "Value" "[^"]*"', f'(property "Value" "{dst}"', txt, count=1)
+    for a, b in subs:
+        if a not in txt:
+            raise ValueError(f"{src}: {a} not found")
+        txt = txt.replace(a, b)
+    if keepout:
+        p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in keepout)
+        zone = (f'\t(zone (layer "F.Cu") (uuid "{uuid.uuid5(NS, dst + "/keepout")}") (hatch full 0.5) '
+                f'(connect_pads (clearance 0)) (min_thickness 0.25) (keepout (tracks not_allowed) (vias not_allowed) '
+                f'(pads allowed) (copperpour not_allowed) (footprints allowed)) (placement (enabled no) (sheetname "")) '
+                f'(fill (thermal_gap 0.5) (thermal_bridge_width 0.5) (island_removal_mode 0)) (polygon (pts {p})))\n')
+        i = txt.rindex("\t(embedded_fonts")
+        txt = txt[:i] + zone + txt[i:]
+    with open(os.path.join(FP_OUT, dst + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(txt)
 
 
 # --------------------------------------------------------------------------- main

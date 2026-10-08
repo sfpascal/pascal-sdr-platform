@@ -3,7 +3,7 @@
 	(generator "pascal_gen")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "AMD SFVC784 flip-chip BGA, 23x23 mm, 28x28, 0.8 mm (UG1075 v1.13 Fig 5-9 p254). Land 0.40 NSMD, mask 0.50, stencil 0.50 per UG1075 Table 9-1 p297")
+	(descr "AMD SFVC784 flip-chip BGA, 23x23 mm, 28x28, 0.8 mm (UG1075 v1.13 Fig 5-9 p254). Land 0.40 NSMD, mask 0.50 per UG1075 Table 9-1 p297; stencil 0.50 per p298")
 	(tags "BGA 784 0.8mm SFVC784 Zynq UltraScale+")
 	(property "Reference" "REF**" (at 0 -13.3 0) (layer "F.SilkS") (uuid "c1b9049e-4324-57ab-a162-e6d2321e6c8d") (effects (font (size 1 1) (thickness 0.15))))
 	(property "Value" "Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD" (at 0 13.3 0) (layer "F.Fab") (uuid "582f776a-243a-5d13-8dd6-fcbf8b458db4") (effects (font (size 1 1) (thickness 0.15))))

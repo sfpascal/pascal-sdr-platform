@@ -1,0 +1,84 @@
+# 全部器件封装 / 焊盘对照原厂手册审计（2026-10-08）
+
+范围：当前 BOM 中全部 82 个器件（含 DNP、无料焊盘 TC2050），逐个对照 `docs/datasheet/<器件>/` 中的外形图、推荐焊盘（land pattern）和钢网页。核对项：焊盘数量与编号、pin 1 位置与旋向、节距、行/列跨距、焊盘尺寸、EP 尺寸与编号、阻焊（NSMD/SMD）、钢网开口、符号引脚号 ↔ 焊盘号。页码为 PDF 物理页。
+
+判定口径：
+
+- **PASS**：编号/位置正确，尺寸与手册推荐焊盘一致或偏差 ≤ 0.05 mm；手册不给焊盘时按外形图核对焊盘完全覆盖引脚。
+- **MINOR**：编号正确，但尺寸偏离手册推荐焊盘（KiCad IPC 加长等）。
+- **FAIL**：尺寸或阻焊方式与手册冲突，影响焊接质量。
+
+用户要求"严格按照手册"，所以 **所有 FAIL 和手册给出明确推荐焊盘的 MINOR 都已改为 `pascal:` 自建封装**（生成器 `hardware/kicad/lib/tools/gen_pascal_lib.py`），符号默认封装和 `.pcba-workflow/sourcing-lock.csv` 已同步。
+
+## 1. 结论
+
+| 类别 | 数量 | 处理 |
+|---|---|---|
+| FAIL | 4（`TPS82085` SIL0008C、`TPD4E02B04` DQA、`TPS72012` / `TVS2200` DRV） | 全部重建 |
+| MINOR / 缺封装 → 已改 | 21 个新封装（含 3 颗原无官方件的电感） | 按手册焊盘重建；TC2050、SKRTLAE010 补禁布区 |
+| MINOR → 保留 | 6 | 见 §4（符号映射提醒或手册无可用焊盘） |
+| UNVERIFIED | 1（Molex `105314-1204`） | 原厂图纸下载不到 |
+| PASS | 其余 | — |
+
+改完后：46 个 `pascal:` 封装全部经 `kicad-cli fp upgrade` 解析通过；35 个自建符号"引脚号 ↔ 名称 / 类型"映射与改前一致（`sym_equiv.py` 差异 0），ADRV9009 196 球坐标不变；`lib_smoke_test.py` ERC 只有未连接 / 未驱动等孤立实例预期项。
+
+## 2. 新建 / 替换的封装
+
+| 器件 | 原封装 | 新封装 `pascal:` | 依据（手册页） | 主要差异 |
+|---|---|---|---|---|
+| `TPS82085SILR` ×7 | `Package_LGA:Texas_SIL0008C_…` | `TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD` | tps82085 p20 外形、p21 焊盘、p22 钢网 | 原为 0.65 × 0.5 非阻焊定义；改为铜 0.6 × 0.5 + 阻焊/钢网 0.5 × 0.4（SMD），EP 钢网 2 × 1.04 × 0.85（85 %） |
+| `TPD4E02B04DQAR` | `USON-10_2.5x1.0mm_P0.5mm` | `TI_DQA0010A_USON-10_2.5x1mm_P0.5mm` | p23–25 | 原 10 × 0.55 × 0.30；手册 8 × 0.565 × 0.2 + 3/8 脚（宽 GND 引脚）0.565 × 0.4，列中心距 0.835，3/8 钢网 0.36 |
+| `TPS72012QDRVRQ1`、`TVS2200DRVR` ×2 | `WSON-6-1EP_2x2mm_…` | `TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm` | tps720-q1 p25–27；tvs2200 p18–20 | 原 0.375 × 0.40（宽于引脚最大 0.30）；改 0.45 × 0.30 @ ±0.975，EP 钢网 2 × 1.0 × 0.7（88 %） |
+| `TPS709xx` ×3、`LP5907` | `SOT-23-5` | `TI_DBV0005A_SOT-23-5` | tps709 p34、tps709-q1 p32、lp5907 p38 | 1.325 × 0.6 @ ±1.1375 → 1.1 × 0.6，跨距 2.6 |
+| `TPS2552-1`、`TPS22918` ×3、`TPS3808`、`REF3425`、`SN74LVC1T45` ×4 | `SOT-23-6` | `TI_DBV0006A_SOT-23-6` | 各手册 DBV0006A 焊盘页 | 同上 |
+| `PCA9306DCUR` | `VSSOP-8_2.3x2mm_P0.5mm` | `TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm` | pca9306 p32 | 1.25 × 0.35 @ ±1.40 → 0.85 × 0.30 @ ±1.55 |
+| `SN74LVC2G17DCKR` | `SOT-363_SC-70-6` | `TI_DCK0006A_SC-70-6` | sn74lvc2g17 p21 | 1.025 × 0.35 @ ±0.8375 → 0.9 × 0.4 @ ±1.1 |
+| `SN74AXC4T774RSVR` ×2 | `UQFN-16_1.8x2.6mm_P0.4mm` | `TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm` | p40–41 | 焊盘长 0.8 → 0.6（pin 1 0.7），不再伸出本体 |
+| `TPS65400QRGZRQ1` | `VQFN-48-1EP_7x7mm_…EP4.1` | `TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm` | p74–76 | 0.25 × 0.875 → 0.24 × 0.6 @ 跨距 6.8；EP 钢网 9 × 1.17（73 %） |
+| `NCV59748MWADJTBG` ×6 | `WDFN-10-1EP_3x3mm_…EP1.8x2.5` | `onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm` | p11 订货 → Case 485C，p12 推荐焊盘 | 0.25 × 0.75 → 0.30 × 0.55，外跨距 3.30；EP 1.8 × 2.5 → 1.90 × 2.64（焊盘–EP 间隙 0.15，为原厂值） |
+| `SGM3833BYTQ16G` | `QFN-16-1EP_3x3mm_…EP1.7` | `SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm` | p12 | 0.25 × 0.825 → 0.24 × 0.7，外/内跨距 3.6 / 2.2 |
+| `9FGV0241AKILFT` | `VQFN-24-1EP_4x4mm_…EP2.45` | `Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm` | p14 | 焊盘长 0.775 → 0.55，外跨距 4.75 → 4.30 |
+| `USB3320C-EZK-TR` | `QFN-32-1EP_5x5mm_…EP3.3` | `Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm` | DS00001792E p64–65 | 0.25 × 0.875（超 Y max 0.75）→ X 0.24 / Y 0.69；钢网 0.23 × 0.62，EP 3 × 3 × 0.80 |
+| `SQJ479EP` | `PowerPAK_SO-8L_Single` | `Vishay_PowerPAK_SO-8L_Single_MinPad` | p9（doc 63818） | 原比"推荐最小焊盘"小 0.05–0.10；改为引脚 0.41 × 0.82、漏极 4.061 × 3.63 + 5.0 × 0.51 横条 + 0.595 × 0.61 侧耳（单一多边形焊盘），原点与官方件相同 |
+| `RV-3028-C7` | `MicroCrystal_C7_SON-8_…` | `MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm_MfrLand` | 手册 p1 / App-Manual p107 | 0.95 × 0.65 @ ±0.65 → 0.8 × 0.5 @ ±0.6，相邻间隙 0.25 → 0.4 |
+| `OT322524MJBA4SL` | `Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm` | `Oscillator_YXC_YSO110TR_3.2x2.5mm` | YSO110TR p2–3 | 1.3 × 1.1 @ ±0.825 → 1.3 × 1.2 @ ±0.95 |
+| `BLM31KN121SN1L` ×2 | `L_1206_3216Metric` | `L_Murata_BLM31KN_1206` | Murata 规格 p6 §12.1 | 1.15 × 1.8 @ ±1.575 |
+| `BLM18KG471SN1D` | `L_0603_1608Metric` | `L_Murata_BLM18KG_0603` | Murata 规格 p9 §10-1 | 0.6 × 0.7 @ ±0.65（外跨 1.9，间隙 0.7） |
+| `FBMJ2125HS420-T` | `L_0805_2012Metric` | `L_TaiyoYuden_FBMJ2125_0805` | FB M 目录 p109（已入库 `FBMJ2125HS420/TaiyoYuden_FB-M_catalog.pdf`） | 0.875 × 1.2 → 1.4 × 1.65 @ ±1.3（原长度只有推荐值 62 %） |
+| `XGL4020-102MEC` | 无官方件 | `L_Coilcraft_XGL4020` | Doc 1529 p3 | 0.98 × 3.4，中心距 2.37；丝印标起始端（接 SW 节点） |
+| `DFE322520FD-4R7M=P2` ×2 | 无官方件 | `L_Murata_DFE322520F` | 规格 p4、p8 | 0.95 × 2.8 @ ±1.375；线圈下 F.Cu 禁布区 |
+| `LQH3NPN100MMEL` | 无官方件 | `L_Murata_LQH3NP` | O05E 目录 PDF p141 | 0.8 × 2.7 @ ±1.1 |
+| Tag-Connect `TC2050-IDC-NL` | 官方 `…_with_bottom_clip` | `Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks` | TC2050-IDC-NL-FP Note 1 | 官方副本，keepout 由"允许走线"改为禁走线 |
+| ALPS `SKRTLAE010` ×3 | 官方 `…_Alps_SKRTLAE010` | `SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout` | 手册 p1 | 官方副本，把只画在 Dwgs.User 的"禁止走铜区"（x ±1.0，y 0.3–1.5）补成 F.Cu rule area |
+
+另外修正：`TPD2S300` YFF0009 阻焊外扩 0 → 0.025（开窗 0.28，p35 NSMD）；`MT25QU01G` 描述页码 p80+ → p12；`XAZU4EV` 描述补"钢网 p298"。
+
+3D 模型：上述新封装引用同外形的 KiCad 官方 STEP（`${KICAD10_3DMODEL_DIR}`），原点一致；XGL4020 / DFE322520F / LQH3NP 暂无模型。
+
+## 3. PASS（已逐项核对，无需改动）
+
+- **BGA / CSP / 模块**：`XAZU4EV` SFVC784（UG1075 p254、p297–298，784 球双向比对）、`ADRV9009` BC-196-13（p127 + 评估板 U101 焊盘）、`MT53D512M32D2DS` WFBGA-200（p22、p25）、`MT25QU01G` TBGA-24（p9、p12）、`STM32G071EBY6TR` WLCSP-25（p113–114）。
+- **QFN / DFN**：`AD9545`（CP-48-13 p173）、`AD9528`（CP-72-6）、`HD3SS3212`（RKS0020A p20–22）、`TUSB1044`（RNQ0040A p65–67）、`MPM3860`（p19）、`TPS62916`（RPY0014A p35–37）、`TPS259474L`（RPW0010A p72–74）、`TPS62913`（RPU0010A p38–40）、`STM6601`（TDFN-12 p43–44）、`TMP1075`（DSG0008A p44）、`NXS0506GU`（SOT1161-1 Fig 2）。
+- **小封装 / 分立**：`ADS7953-Q1`（DBT0038A p49–50）、`TPD2E2U06`（DRL0005A p17–18）、`TPD1E10B06`（DPY0002A p19–20）、`74LVC1G125`（SOT353-1 外形 p10）、`Si2302CDS` / `SI2301CDS`（SOT-23，Vishay AN826）、`BAT54S`、`BAT54J`、`PESD5V0F1BL`、`V15P8HM3`（TO-277A p4）、`SHT40`（p16）、`ISM330DHCX`（p146）、`LIS2MDL`（p28）。
+- **无源 / 晶振 / 连接器**：`S3225000081040`、`ROM1490X`、`CVHD-950X`、`VCC1`、`IHLP-2525CZ`、`74438356022`、`TCM1-83X+`（DB1627）、`ADT1-1+`（CD542）、`SK6805-1515`、`ML414H IV01E`、`FH26W-33S-0.3SHW`、`FX23L-60S`、TE M.2 `1-2199230-5`、`UT12113-1240H-7H`、`GPPO-JHD12`、Molex `53261-0471`（焊盘 PASS，pin 1 方向待 3D/实物复核）。
+
+## 4. 保留的 MINOR / 提醒（不改封装）
+
+| 器件 | 说明 |
+|---|---|
+| `ZED-F9P`（官方 `RF_GPS:ublox_ZED`） | 长边焊盘中心 ±7.50，-04B 手册 p20 推算 ±7.45（差 0.05）；courtyard 不含 0.3 mm 分板残留 tab（p21）。本地只有 -04B 手册，-15B 未入库；布局时按 tab 留空 |
+| `TPS25730DREFR`（官方 REF0038A） | 几何正确；合并焊盘只有 20 / 23 / 32 / 34 号（无 21、22、24、25、33、35），EP 为 39 / 40。建符号时合并引脚必须映射到这些号 |
+| `BZB84-B16`（SOT-23） | 封装 PASS；KiCad 无专用符号，必须用 `Device:D_Zener_Dual_CommonAnode_KKA`（1 K1 / 2 K2 / 3 A），**不能**用 `BZX84Cxx` |
+| `AD9545` / `AD9528` | ADI 不给焊盘图，IPC 加长焊盘是唯一参考；外形全部吻合 |
+| `BLM31KN121SN1L` | 封装已改；另需走线/焊盘宽 ≥ 3.3 mm（35 µm 铜，6 A，p6），属布线规则 |
+| `SHT40` / `74438356022` / `TCM1-83X+` | 器件下方禁铜 / 禁走线 / 整片 GND + 7 孔，属布局约束 |
+
+## 5. 未闭合
+
+- **Molex `105314-1204`**：molex.com / TME / y-ic 只返回 HTML，SD-105314-100-000 图纸未拿到；官方封装（Ø1.2 钻孔 / Ø1.7 焊盘 ×4，2.5 × 2.5；NPTH Ø1.7 @ x 9.68）**UNVERIFIED**，需手动下载核对。
+- **Molex `53261-0471` pin 1 方向**：图纸视图无法唯一换算到 PCB 顶视，出图前用 3D 模型或实物核对线序。
+- 3 颗新建电感无 3D 模型，装配前补。
+
+## 6. 证据
+
+审计工作区 `D:\pascal-build\fp_audit\`（不入库）：`parts.csv` / `geometry.txt`（82 件清单与几何）、`findings_bga.md`、`findings_qfn.md`、`findings_discrete.md`、`findings_passive_conn.md`、`findings_smallic.md`、各手册页渲染 PNG、`newfp/` 新封装 SVG/PNG、`pads.py`（焊盘坐标导出）。
