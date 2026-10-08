@@ -1366,6 +1366,15 @@ def footprints():
                "SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout",
                "SKRTLAE010 p1 prohibited area of copper tracks as an F.Cu rule area",
                [], keepout=[(-1.0, 0.3), (1.0, 0.3), (1.0, 1.5), (-1.0, 1.5)])
+    # SD-105314-100 rev H1 sheet 1: datum U peg (LAST CKT side) round 1.60 +0.05, other peg slot 1.75 +0.10 (across)
+    # x 1.60 +0.05; pin holes 1.20 at 7.18 / 9.68 from the pegs already match the stock footprint
+    stock_copy("Connector_Molex", "Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal",
+               "Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal_SD105314",
+               "SD-105314-100 H1 sheet 1 peg holes: datum U 1.625 round at pin 2/4 side, 1.625x1.80 slot at pin 1/3 side",
+               [("(pad \"\" np_thru_hole circle\n\t\t(at 9.68 0)\n\t\t(size 1.7 1.7)\n\t\t(drill 1.7)",
+                 "(pad \"\" np_thru_hole oval\n\t\t(at 9.68 0)\n\t\t(size 1.625 1.8)\n\t\t(drill oval 1.625 1.8)"),
+                ("(pad \"\" np_thru_hole circle\n\t\t(at 9.68 2.5)\n\t\t(size 1.7 1.7)\n\t\t(drill 1.7)",
+                 "(pad \"\" np_thru_hole circle\n\t\t(at 9.68 2.5)\n\t\t(size 1.625 1.625)\n\t\t(drill 1.625)")])
     return rep
 
 

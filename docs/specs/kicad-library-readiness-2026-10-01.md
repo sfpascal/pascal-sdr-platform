@@ -50,7 +50,7 @@
 | `ISM330DHCXTR` | `Sensor_Motion:ISM330DHCX` | `LGA-14_3x2.5mm_P0.5mm` | |
 | `LIS2MDLTR`（DNP） | `Sensor_Magnetic:LIS2MDL` | `LGA-12_2x2mm_P0.5mm` | |
 | ALPS `SKRTLAE010` ×3 | `Switch:SW_Push` | `pascal:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010_Keepout`（官方封装副本 + 手册禁铜区 rule area，10-08） | 同料号 |
-| Molex `105314-1204` | `Connector_Generic:Conn_02x02_Odd_Even` | `Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal` | 同系列 |
+| Molex `105314-1204` | `Connector_Generic:Conn_02x02_Odd_Even` | `pascal:Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal_SD105314`（官方件副本，10-08 按 SD-105314-100 H1 改定位孔：U 基准 Ø1.625 圆孔 + 1.625 × 1.80 长圆孔） | 同系列 |
 
 另外，阻容、磁珠（`Device:R/C/L/FerriteBead`）、晶体符号用自带通用件，0201 / 0402 / 0603 / 1206 封装齐全。
 

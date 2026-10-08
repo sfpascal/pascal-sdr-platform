@@ -79,6 +79,7 @@
 | [S3225000081040/](S3225000081040/) · [OT322524MJBA4SL/](OT322524MJBA4SL/) | 9FGV0241 25 MHz 晶体、USB3320 24 MHz 有源晶振（10-08） |
 | [BAT54J/](BAT54J/) · [BAT54S/](BAT54S/) · [LIS2MDL/](LIS2MDL/) | 肖特基二极管、磁力计（DNP）（10-08） |
 | [53261-0471/](53261-0471/) · [TC2050-IDC-NL/](TC2050-IDC-NL/) | Molex PicoBlade 4P 风扇座图纸、Tag-Connect TC2050 焊盘图（10-08） |
+| [105314-1204/](105314-1204/) | Molex Nano-Fit 12 V 测试电源座 SD-105314-100 图纸与 PS-105300-100（10-08） |
 
 `AD9528/cp_72_6-package.pdf` 是 ADI CP-72-6 封装图（EP 5.30 SQ 标称）；`MPSOC/ug1075-zynq-ultrascale-pkg-pinout-v1.13.pdf` 是 SFVC784 封装与 PCB 焊盘依据（Fig 5-9 p254、Table 9-1 p297）。
 

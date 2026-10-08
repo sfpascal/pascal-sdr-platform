@@ -31,9 +31,14 @@
 - sourcing-lock：`74LVC1G125` 封装更新；`LP5907` / `PCA9306` / `SN74LVC1T45` 的 `pinout_verified` 改为 yes（已逐脚核对手册引脚表）。
 - 板级阻焊外扩：建 `.kicad_pcb` 时设 0.05 mm（TI ≤ 0.07，VSSOP ≤ 0.05）。
 
+## 补充（Molex 105314-1204 图纸）
+
+- 用户给出产品页 `molex.com/en-us/products/part-detail/1053141204`。脚本直连（WebFetch / curl）被站点拦截，改用 IDE 浏览器打开页面后在页面上下文中 fetch，取得 `1053141204_sd.pdf`（SD-105314-100 H1）与 `PS-105300-100-001.pdf`，入库 `docs/datasheet/105314-1204/`。
+- 核对：引脚孔 Ø1.20、节距 2.50、定位柱到两排 7.18 / 9.68、CKT 1/2 远排 —— 官方封装一致；定位孔不符（图纸 Ø1.60 +0.05 圆 + 1.75 × 1.60 长圆，官方两孔 Ø1.7）→ 新增 `stock_copy` 副本 `pascal:Molex_Nano-Fit_105314-xx04_2x02_P2.50mm_Horizontal_SD105314`，库共 48 个封装。PCB 图 "9.99" 与 7.18 + 2.50 不自洽，以侧视图为准。
+
 ## 未决 / 下一步
 
-- Molex `105314-1204` 图纸仍未下载到，封装 UNVERIFIED。
+- ~~Molex `105314-1204` 图纸仍未下载到~~（已闭合，见上）。
 - Molex `53261-0471` pin 1 方向待 3D 模型或实物核对。
 - XGL4020 / DFE322520F / LQH3NP 缺 3D 模型。
 - ZED-F9P -15B 手册未入库。
