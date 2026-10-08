@@ -25,6 +25,12 @@
 - `sym_equiv.py`：35 个符号引脚映射差异 0，BC-196 球坐标不变。
 - `lib_smoke_test.py` ERC：只有孤立实例预期项（未连接 / 未驱动 / lib_symbol_issues），无引脚冲突。
 
+## 补充（小 IC 子审计 A / B 回报后）
+
+- 两份子审计与已提交修改一致；新增 `pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A`（`74LVC1G125`，Nexperia SOT353-1 p3），PDF 入库 `docs/datasheet/74LVC1G125/Nexperia_SOT353-1.pdf`。
+- sourcing-lock：`74LVC1G125` 封装更新；`LP5907` / `PCA9306` / `SN74LVC1T45` 的 `pinout_verified` 改为 yes（已逐脚核对手册引脚表）。
+- 板级阻焊外扩：建 `.kicad_pcb` 时设 0.05 mm（TI ≤ 0.07，VSSOP ≤ 0.05）。
+
 ## 未决 / 下一步
 
 - Molex `105314-1204` 图纸仍未下载到，封装 UNVERIFIED。

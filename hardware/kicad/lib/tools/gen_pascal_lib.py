@@ -1236,6 +1236,17 @@ def footprints():
              "SC-70-6 SOT-363 DCK0006A", (-0.625, -1.0, 0.625, 1.0), 6, 0.65, 0.9, 0.4, 1.1,
              "Package_TO_SOT_SMD.3dshapes/SOT-363_SC-70-6.step")
 
+    # Nexperia SOT353-1 (package information 15 Nov 2022, p3 Fig 2 reflow footprint): pin 1-3 left, 4 right-bottom, 5 right-top
+    f = FP("Nexperia_SOT353-1_TSSOP-5_SC-88A",
+           "Nexperia SOT353-1 TSSOP5 / SC-88A (SOT353-1 package information p3 reflow footprint: 5x 0.75x0.40 land, "
+           "1.95 span, 0.65 pitch; paste 0.65x0.30)",
+           "SOT353-1 SC-88A SC-70-5 74LVC1G125", (-0.625, -1.0, 0.625, 1.0))
+    for n, x, y in (("1", -0.975, -0.65), ("2", -0.975, 0.0), ("3", -0.975, 0.65), ("4", 0.975, 0.65), ("5", 0.975, -0.65)):
+        f.rect(n, x, y, 0.75, 0.4, layers=("F.Cu", "F.Mask"), r=0.05)
+        f.rect("", x, y, 0.65, 0.3, layers=("F.Paste",), r=0.05)
+    f.model = (STOCK3D + "Package_TO_SOT_SMD.3dshapes/SOT-353_SC-70-5.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
     # TI RSV0016A (sn74axc4t774 p40 outline, p41 land): 0.6 long pads, pin 1 0.7 long
     f = FP("TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm",
            "TI RSV0016A UQFN-16 1.8x2.6 mm, 0.4 mm pitch (sn74axc4t774 p41 land: 0.2 wide, 0.6 long, side centres "

@@ -146,7 +146,7 @@
 - **上下拉**（沿用逐球表注释，落到 A 侧，对 1.8V_DIG / GND）：`spi_csn_ad9528` 10 kΩ 上拉；`ad9528_reset_b` 10 kΩ 下拉（PL 起来前保持复位）；`ad9528_sysref_req` 10 kΩ 下拉。B 侧 CS 另加 100 kΩ 上拉到 `3P3V_CLK1`、RESET 100 kΩ 下拉，覆盖 `1.8V_DIG` 掉电而 `3P3V_CLK1` 仍在的窗口。
 - **SP0 / SP1 strap**：两脚都为低 = SPI 模式（手册 Table 24），芯片内部各 30 kΩ 下拉。U0411 这两路 DIR = 低，B 口是输入（漏电 ≤ 8 µA），不干扰 strap；B 侧另加 **10 kΩ 下拉**确保 SPI 模式。A 侧不加电阻。
 - **时序**：AXC 1.8 ↔ 3.3 V 传播延时为个位 ns，SDO 读回路径（SCLK A→B + `AD9528` 输出 + SDO B→A + 缓冲）约 15–20 ns，`AD9528` 读操作 SPI 时钟限 **≤ 20 MHz**（写可到手册 50 MHz 上限）。
-- 符号：转换器自建 `pascal:SN74AXC4T774RSVR`（Table 4-1 RSV 列），封装 `pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm`（10-08 按 p41 焊盘替换官方 `UQFN-16_1.8x2.6mm_P0.4mm`）；缓冲用官方 `74xGxx:74LVC1G125`（脚 1 OE̅ / 2 A / 3 GND / 4 Y / 5 VCC 与 Nexperia Table 3 一致），封装 `Package_TO_SOT_SMD:SOT-353_SC-70-5`。手册：`docs/datasheet/SN74AXC4T774/`、`docs/datasheet/74LVC1G125/`。
+- 符号：转换器自建 `pascal:SN74AXC4T774RSVR`（Table 4-1 RSV 列），封装 `pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm`（10-08 按 p41 焊盘替换官方 `UQFN-16_1.8x2.6mm_P0.4mm`）；缓冲用官方 `74xGxx:74LVC1G125`（脚 1 OE̅ / 2 A / 3 GND / 4 Y / 5 VCC 与 Nexperia Table 3 一致），封装 `pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A`（10-08 按 Nexperia SOT353-1 p3 焊盘替换官方 `SOT-353_SC-70-5`）。手册：`docs/datasheet/SN74AXC4T774/`、`docs/datasheet/74LVC1G125/`。
 
 `SN74LVC1T45` 任一侧 V<sub>CC</sub> = 0 时输出全高阻，F9P 备份模式下 UART 脚满足"浮空或高阻"。`BSS138` 不再使用：1.8 V 栅驱时 VGS(th) max 1.5 V 不够，全板统一 `Si2302CDS`。
 

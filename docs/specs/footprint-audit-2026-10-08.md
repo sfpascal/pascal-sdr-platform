@@ -15,12 +15,14 @@
 | 类别 | 数量 | 处理 |
 |---|---|---|
 | FAIL | 4（`TPS82085` SIL0008C、`TPD4E02B04` DQA、`TPS72012` / `TVS2200` DRV） | 全部重建 |
-| MINOR / 缺封装 → 已改 | 21 个新封装（含 3 颗原无官方件的电感） | 按手册焊盘重建；TC2050、SKRTLAE010 补禁布区 |
+| MINOR / 缺封装 → 已改 | 22 个新封装（含 3 颗原无官方件的电感） | 按手册焊盘重建；TC2050、SKRTLAE010 补禁布区 |
 | MINOR → 保留 | 6 | 见 §4（符号映射提醒或手册无可用焊盘） |
 | UNVERIFIED | 1（Molex `105314-1204`） | 原厂图纸下载不到 |
 | PASS | 其余 | — |
 
-改完后：46 个 `pascal:` 封装全部经 `kicad-cli fp upgrade` 解析通过；35 个自建符号"引脚号 ↔ 名称 / 类型"映射与改前一致（`sym_equiv.py` 差异 0），ADRV9009 196 球坐标不变；`lib_smoke_test.py` ERC 只有未连接 / 未驱动等孤立实例预期项。
+小 IC 组另由两个独立子审计复核（结论一致，补出 `74LVC1G125` 一项；`TPD2E2U06` 宽 +0.05、`ADS7953` 跨距 −0.075 判为可忽略）。
+
+改完后：47 个 `pascal:` 封装全部经 `kicad-cli fp upgrade` 解析通过；35 个自建符号"引脚号 ↔ 名称 / 类型"映射与改前一致（`sym_equiv.py` 差异 0），ADRV9009 196 球坐标不变；`lib_smoke_test.py` ERC 只有未连接 / 未驱动等孤立实例预期项。
 
 ## 2. 新建 / 替换的封装
 
@@ -40,6 +42,7 @@
 | `9FGV0241AKILFT` | `VQFN-24-1EP_4x4mm_…EP2.45` | `Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm` | p14 | 焊盘长 0.775 → 0.55，外跨距 4.75 → 4.30 |
 | `USB3320C-EZK-TR` | `QFN-32-1EP_5x5mm_…EP3.3` | `Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm` | DS00001792E p64–65 | 0.25 × 0.875（超 Y max 0.75）→ X 0.24 / Y 0.69；钢网 0.23 × 0.62，EP 3 × 3 × 0.80 |
 | `SQJ479EP` | `PowerPAK_SO-8L_Single` | `Vishay_PowerPAK_SO-8L_Single_MinPad` | p9（doc 63818） | 原比"推荐最小焊盘"小 0.05–0.10；改为引脚 0.41 × 0.82、漏极 4.061 × 3.63 + 5.0 × 0.51 横条 + 0.595 × 0.61 侧耳（单一多边形焊盘），原点与官方件相同 |
+| `74LVC1G125GW,125` | `SOT-353_SC-70-5` | `Nexperia_SOT353-1_TSSOP-5_SC-88A` | Nexperia SOT353-1 封装文件 p3（已入库 `74LVC1G125/Nexperia_SOT353-1.pdf`） | 1.025 × 0.35 @ ±0.838 → 0.75 × 0.40 @ ±0.975，钢网 0.65 × 0.30 |
 | `RV-3028-C7` | `MicroCrystal_C7_SON-8_…` | `MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm_MfrLand` | 手册 p1 / App-Manual p107 | 0.95 × 0.65 @ ±0.65 → 0.8 × 0.5 @ ±0.6，相邻间隙 0.25 → 0.4 |
 | `OT322524MJBA4SL` | `Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm` | `Oscillator_YXC_YSO110TR_3.2x2.5mm` | YSO110TR p2–3 | 1.3 × 1.1 @ ±0.825 → 1.3 × 1.2 @ ±0.95 |
 | `BLM31KN121SN1L` ×2 | `L_1206_3216Metric` | `L_Murata_BLM31KN_1206` | Murata 规格 p6 §12.1 | 1.15 × 1.8 @ ±1.575 |
@@ -59,7 +62,7 @@
 
 - **BGA / CSP / 模块**：`XAZU4EV` SFVC784（UG1075 p254、p297–298，784 球双向比对）、`ADRV9009` BC-196-13（p127 + 评估板 U101 焊盘）、`MT53D512M32D2DS` WFBGA-200（p22、p25）、`MT25QU01G` TBGA-24（p9、p12）、`STM32G071EBY6TR` WLCSP-25（p113–114）。
 - **QFN / DFN**：`AD9545`（CP-48-13 p173）、`AD9528`（CP-72-6）、`HD3SS3212`（RKS0020A p20–22）、`TUSB1044`（RNQ0040A p65–67）、`MPM3860`（p19）、`TPS62916`（RPY0014A p35–37）、`TPS259474L`（RPW0010A p72–74）、`TPS62913`（RPU0010A p38–40）、`STM6601`（TDFN-12 p43–44）、`TMP1075`（DSG0008A p44）、`NXS0506GU`（SOT1161-1 Fig 2）。
-- **小封装 / 分立**：`ADS7953-Q1`（DBT0038A p49–50）、`TPD2E2U06`（DRL0005A p17–18）、`TPD1E10B06`（DPY0002A p19–20）、`74LVC1G125`（SOT353-1 外形 p10）、`Si2302CDS` / `SI2301CDS`（SOT-23，Vishay AN826）、`BAT54S`、`BAT54J`、`PESD5V0F1BL`、`V15P8HM3`（TO-277A p4）、`SHT40`（p16）、`ISM330DHCX`（p146）、`LIS2MDL`（p28）。
+- **小封装 / 分立**：`ADS7953-Q1`（DBT0038A p49–50）、`TPD2E2U06`（DRL0005A p17–18）、`TPD1E10B06`（DPY0002A p19–20）、`Si2302CDS` / `SI2301CDS`（SOT-23，Vishay AN826）、`BAT54S`、`BAT54J`、`PESD5V0F1BL`、`V15P8HM3`（TO-277A p4）、`SHT40`（p16）、`ISM330DHCX`（p146）、`LIS2MDL`（p28）。
 - **无源 / 晶振 / 连接器**：`S3225000081040`、`ROM1490X`、`CVHD-950X`、`VCC1`、`IHLP-2525CZ`、`74438356022`、`TCM1-83X+`（DB1627）、`ADT1-1+`（CD542）、`SK6805-1515`、`ML414H IV01E`、`FH26W-33S-0.3SHW`、`FX23L-60S`、TE M.2 `1-2199230-5`、`UT12113-1240H-7H`、`GPPO-JHD12`、Molex `53261-0471`（焊盘 PASS，pin 1 方向待 3D/实物复核）。
 
 ## 4. 保留的 MINOR / 提醒（不改封装）
