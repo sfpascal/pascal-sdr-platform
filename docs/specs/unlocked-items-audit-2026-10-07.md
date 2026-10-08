@@ -2,7 +2,7 @@
 
 范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；~~无 Vivado I/O 规划工程、无 XPE~~（10-07 已补，见 §1 #1 / #3）、~~无 `.pcba-workflow/sourcing-lock.csv`~~（10-07 已建，见 §4 / §6）、~~无上电时序文档~~（10-07 已补，见 §1 #2）。
 
-> **10-08 第三轮（全芯片接口审计）**：D1 闭合（`SN74AXC4T774RSVR` ×2 + `74LVC1G125GW,125`）。新增阻塞项 **`STM6601` 订货码**（`AQ2B` 开机门限 3.30 V 不低于 3.3V_ALWAYS，待用户定 `CM2D` / `CA2B`）；其余 16 项缺陷改法已回写，见 [`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md)。`SN74LVC1T45` 数量 3 → 4（M.2 `PERST#`）。
+> **10-08 第三轮（全芯片接口审计）**：D1 闭合（`SN74AXC4T774RSVR` ×2 + `74LVC1G125GW,125`）。新增阻塞项 **`STM6601` 订货码**（`AQ2B` 开机门限 3.30 V 不低于 3.3V_ALWAYS），**同日用户定 `STM6601CM2DDM6F`，已闭合**（嘉立创仅 1 片，代理采购客供）；其余 16 项缺陷改法已回写，见 [`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md)。`SN74LVC1T45` 数量 3 → 4（M.2 `PERST#`）。
 >
 > **10-08 原理图就绪度复评**（[`schematic-readiness-2026-10-08.md`](schematic-readiness-2026-10-08.md)）：逐项回手册核对后，发现 **3 个跨电压域缺陷**：D1 `AD9528` SPI / 控制脚 3.3 V 直连 HP 1.8 V；D2 PPS 3.3 V 直进 `AD9545` REF（绝对最大 2.3 V）；D3 铷钟输入幅度超 `AD9545` 工作范围。另有 **5 个定义缺口**：`ADS7953` 外部基准未选且通道表过时、时钟芯片 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位。04 / 09 页待 D1–D3 改完再画，其余页可开画。§2 中“铷钟输入口”“TIMEPULSE 缓冲”两行的 ✅ 因此降级。
 >

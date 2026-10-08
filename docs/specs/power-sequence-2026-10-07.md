@@ -113,7 +113,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | 项 | 状态 |
 |---|---|
 | EN / PG 链与 DS925 / LPDDR4 / ADRV9009 顺序一致 | **PASS**（10-08 修正 ENSW3 死锁、eFuse PGTH 后） |
-| `STM6601` 订货码 | **BLOCKED**：`AQ2B` 开机门限 3.30 V ≥ 3.3V_ALWAYS，待定 `CM2D` / `CA2B`（`io-interface-audit` P1） |
+| `STM6601` 订货码 | **LOCKED（10-08）**：`STM6601CM2DDM6F`，V<sub>TH+</sub> 3.10 V（≤ 3.20 V < 3.267 V），t<sub>ON_BLANK</sub> 5.6 s；原 `AQ2B` 作废（`io-interface-audit` P1） |
 | 引脚电压上限（ENSW、CE、MPM3860 PG） | **PASS**（统一 `PG_PU` 3.0 V） |
 | 分压阻值 | 已给出；画原理图时按 E96 复核 |
 | `PS_POR_B` 监控器 | **LOCKED（10-08）**：`TPS3808G01DBVR`，C19653 |

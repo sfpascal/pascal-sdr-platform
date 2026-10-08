@@ -16,7 +16,7 @@
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | **原理图就绪度复评（现行）**：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
-| [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——待定型号；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
+| [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
 | [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
 | [kicad-library-readiness-2026-10-01.md](kicad-library-readiness-2026-10-01.md) | **符号 / 封装就绪度**：全部上板器件对照 KiCad 10 自带库与手册机械图，A–E 五档；三处自带默认封装与手册冲突；D9WRW / MT25QU 焊盘须改；建库顺序。**§8 建库结果**：`hardware/kicad/lib/` 项目库 25 符号 / 16 封装（脚本从手册数据生成；ADRV9009 / A0145 焊盘取自 ADI 评估板 Gerber）、校验结果、未决项（Type-C 座、SSMP） |
 | [mpsoc-core-power-2026-10-01.md](mpsoc-core-power-2026-10-01.md) | **MPSoC 核电改定**：`LP87524-Q1` 各 OTP 变体无 0.85 V 默认 → 撤；照 TE0820 改 `MPM3860GQW-Z`（VCCINT）+ `TPS82085` ×3（PSINTFP / PSINTLP / VCCINT_IO+BRAM），分压值、预算影响、时序接口 |
@@ -53,7 +53,7 @@
 | [mpsoc-te0820-tps82085-2026-09-24.md](mpsoc-te0820-tps82085-2026-09-24.md) | **MPSoC 点负载**：对 TE0820，`TPS82085SILR` ×5（VCU / MGTAVCC / MGTAVTT / PS GTR）；核电仍 `LP87524` |
 | [usb-ulpi-ss-protect-2026-09-24.md](usb-ulpi-ss-protect-2026-09-24.md) | **USB**：`USB3320C` 评估 ULPI；C1 SS = `HD3SS3212` + `TPD4E02B04`（不与 PD 抢 CC） |
 | [rtc-rv3028-2026-09-24.md](rtc-rv3028-2026-09-24.md) | **RTC**：`RV-3028-C7` + `ML414H IV01E`；VDD 须 3.0–3.1 V，禁止 3.3 V 直灌涓流 |
-| [pwr-stm6601-tps25947-2026-09-24.md](pwr-stm6601-tps25947-2026-09-24.md) | **开关机**：`STM6601AQ2B` + `TPS259474L` + 常电 `TPS70933DBVR` |
+| [pwr-stm6601-tps25947-2026-09-24.md](pwr-stm6601-tps25947-2026-09-24.md) | **开关机**：`STM6601CM2D` + `TPS259474L` + 常电 `TPS70933DBVR` |
 | [gtr-refclk-9fgv0241-2026-09-24.md](gtr-refclk-9fgv0241-2026-09-24.md) | **GTR 钟**：USB3+PCIe 共 100 MHz，`9FGV0241AKILFT` |
 | [tps65400-mpsoc-feasibility-2026-09-24.md](tps65400-mpsoc-feasibility-2026-09-24.md) | **`TPS65400Q`**：可作数字第一级，不能单独喂核电 |
 | [rf-balun-tcm1-83x-2026-09-24.md](rf-balun-tcm1-83x-2026-09-24.md) | **巴伦**：全频谱 `TCM1-83X+`（TX/RX/ORx 同焊盘） |

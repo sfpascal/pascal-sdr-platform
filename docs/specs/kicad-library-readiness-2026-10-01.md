@@ -39,7 +39,7 @@
 |---|---|---|---|
 | `TPS25730DREFR` ×2 | `Interface_USB:TPS25730D` | `Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4` | REF0038A 一致 |
 | `TPS62913RPUR` ×3 | `Regulator_Switching:TPS62913` | `Texas_RPU0010A_VQFN-HR-10_2x2mm_P0.5mm` | RPU0010A 一致 |
-| `STM6601AQ2BDM6F` | `Power_Management:STM6601` | `TDFN-12_2x3mm_P0.5mm` | 手册 TDFN12 2 × 3 |
+| `STM6601CM2DDM6F` | `Power_Management:STM6601` | `TDFN-12_2x3mm_P0.5mm` | 手册 TDFN12 2 × 3 |
 | `TVS2200DRVR` ×2 | `Power_Protection:TVS2200DRV` | `WSON-6-1EP_2x2mm` | |
 | `TPD2E2U06DRLR` ×2 | `Power_Protection:TPD2E2U06DRL` | `SOT-553` | |
 | `TPD4E02B04DQAR` | `Power_Protection:TPD4E02B04DQA` | `USON-10_2.5x1.0mm` | |

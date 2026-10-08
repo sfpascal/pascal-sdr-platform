@@ -14,7 +14,7 @@
 | 1   | `[specs/handheld-terminal-min-system.md](specs/handheld-terminal-min-system.md)` **§13 已决表**                                                                              | 产品形态与已锁决策（VIN、双 Type-C、器件、接口）                          |
 | 2   | `[specs/power-architecture-2026-09-22.md](specs/power-architecture-2026-09-22.md)`                                                                                        | 电源树、PD、保护 ×2、ADS7953 通道                                |
 | 2   | `[specs/stackup-impedance-10l-2026-09-22.md](specs/stackup-impedance-10l-2026-09-22.md)` + `[specs/jlcpcb-fab-reply-2026-09-23.md](specs/jlcpcb-fab-reply-2026-09-23.md)` | 10 层叠层 / 阻抗 / 板厂已确认工艺                                  |
-| 3   | `[specs/schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md)`                                                                                      | 现在能不能画原理图（10-08 第三轮：D1 闭合，01–14 页可开画（`STM6601` 料号待定）；原第二轮：只剩 D1 挡 09 页，其余可开画）                  |
+| 3   | `[specs/schematic-readiness-2026-10-08.md](specs/schematic-readiness-2026-10-08.md)`                                                                                      | 现在能不能画原理图（10-08 第三轮：D1 闭合，01–14 页可开画（`STM6601` 10-08 改 `CM2D`）；原第二轮：只剩 D1 挡 09 页，其余可开画）                  |
 | 3   | `[specs/bom-audit-2026-09-23.md](specs/bom-audit-2026-09-23.md)` + `[specs/current-bom-min-system-map.md](specs/current-bom-min-system-map.md)`                           | 已锁 MPN、库存抽料、缺口                                         |
 | 4   | `[specs/minimum-system-hardware-framework.md](specs/minimum-system-hardware-framework.md)`                                                                                | 早期最小系统框架；手持形态下**部分被取代**（桶座/SMA/网口/电源链），拓扑与 9009 七子轨仍引用 |
 | 5   | `docs/sessions/`                                                                                                                                                          | 决策过程；结论须已回写 specs 才算冻结                                 |
@@ -91,7 +91,7 @@ enclosure/README.md
 | [mpsoc-te0820-tps82085-2026-09-24.md](specs/mpsoc-te0820-tps82085-2026-09-24.md) | 已锁 | MPSoC 点负载 `TPS82085SILR` ×5（含 MGTAVCC） |
 | [usb-ulpi-ss-protect-2026-09-24.md](specs/usb-ulpi-ss-protect-2026-09-24.md) | 已锁 | `USB3320C` 评估 + C1 SS 保护栈 |
 | [rtc-rv3028-2026-09-24.md](specs/rtc-rv3028-2026-09-24.md) | 已锁 | `RV-3028-C7` + `ML414H IV01E` |
-| [pwr-stm6601-tps25947-2026-09-24.md](specs/pwr-stm6601-tps25947-2026-09-24.md) | 已锁 | `STM6601AQ2B` + `TPS259474L` + `TPS70933` |
+| [pwr-stm6601-tps25947-2026-09-24.md](specs/pwr-stm6601-tps25947-2026-09-24.md) | 已锁 | `STM6601CM2D` + `TPS259474L` + `TPS70933` |
 | [gtr-refclk-9fgv0241-2026-09-24.md](specs/gtr-refclk-9fgv0241-2026-09-24.md) | 已锁 | USB3+PCIe 共 100 MHz，`9FGV0241AKILFT` |
 | [tps65400-mpsoc-feasibility-2026-09-24.md](specs/tps65400-mpsoc-feasibility-2026-09-24.md) | 可行 | `TPS65400Q` 只做数字第一级（核电 10-01 改 MPM3860 + TPS82085） |
 | [rf-balun-tcm1-83x-2026-09-24.md](specs/rf-balun-tcm1-83x-2026-09-24.md) | 已锁 | 全频谱 `TCM1-83X+` ×6 焊盘 |
