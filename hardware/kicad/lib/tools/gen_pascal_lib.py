@@ -122,7 +122,9 @@ def sym_text(sym):
     name = sym["name"]
     plen = sym.get("pin_len", GRID)
     units = [layout_unit(u, plen) for u in sym["units"]]
-    b0 = units[0][1]
+    b0 = (min(u[1][0] for u in units), max(u[1][1] for u in units), 0, min(u[1][3] for u in units))
+    if len(units) > 1 and sym.get("unit_titles"):
+        b0 = (b0[0], b0[1] + 2.54, 0, b0[3])
     L = []
     L.append(f'\t(symbol {q(name)}')
     L.append('\t\t(pin_names (offset 1.016))')
@@ -284,10 +286,10 @@ def zu_symbol():
     mio_pw = take(lambda p: p.name.startswith("VCCO_PSIO") and p.name[-3:] in ("500", "501", "502"))
     mio = take(lambda p: p.name.startswith("PS_MIO"))
     mio.sort(key=lambda p: int(p.name[6:]))
-    grp = [mio[i:i + 13] for i in range(0, 78, 13)]
-    units.append({"L": join([[p for p in mio_pw if p.name.endswith(("500", "501"))]] + grp[:3]),
-                  "R": join([[p for p in mio_pw if p.name.endswith("502")]] + grp[3:])})
-    titles.append("PS MIO banks 500 / 501 / 502")
+    for k, bank in enumerate(("500", "501", "502")):
+        seg = mio[26 * k:26 * k + 26]
+        units.append({"L": join([[p for p in mio_pw if p.name.endswith(bank)], seg[:13]]), "R": seg[13:]})
+        titles.append(f"PS MIO bank {bank} (MIO{26 * k}-{26 * k + 25})")
 
     names = lambda *ns: take(lambda p: p.name in ns)
     cfg_groups = [
@@ -314,8 +316,14 @@ def zu_symbol():
     lane_set = {p.number for g in lanes for p in g}
     ctrl = [p for p in ddr if p.number not in lane_set]
     assert sum(map(len, lanes)) == 99 and len(ctrl) == 37
-    units.append({"L": join([ddr_pw] + lanes[:5]), "R": join(lanes[5:] + [ctrl])})
-    titles.append("PS DDR bank 504")
+    units.append({"L": join([ddr_pw] + lanes[:2]), "R": join(lanes[2:4])})
+    titles.append("PS DDR 504 byte lanes 0-3 (DQ0-31)")
+    units.append({"L": join(lanes[4:6]), "R": join(lanes[6:])})
+    titles.append("PS DDR 504 byte lanes 4-8 (DQ32-71, unused in x32)")
+    addr = [p for p in ctrl if re.match(r"PS_DDR_(A|BA|BG)\d", p.name)]
+    rest = [p for p in ctrl if p not in addr]
+    units.append({"L": addr, "R": rest})
+    titles.append("PS DDR 504 command / address")
 
     gth_pw = take(lambda p: p.name in ("MGTAVCC_R", "MGTAVTT_R", "MGTVCCAUX_R"))
     gth = take(lambda p: p.name.endswith("_224"))
@@ -349,7 +357,7 @@ def zu_symbol():
         "name": "XAZU4EV-1SFVC784Q", "ref": "U", "units": units, "unit_titles": titles, "pin_len": 2 * GRID,
         "footprint": "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD",
         "datasheet": DS + "MPSOC/xczu4evsfvc784pkg.txt",
-        "descr": "AMD XA Zynq UltraScale+ ZU4EV, SFVC784 (784 balls). Pins from AMD package file xczu4evsfvc784pkg.txt; 11 units by bank",
+        "descr": "AMD XA Zynq UltraScale+ ZU4EV, SFVC784 (784 balls). Pins from AMD package file xczu4evsfvc784pkg.txt; 15 units by bank / function",
         "keywords": "Zynq UltraScale+ MPSoC XAZU4EV SFVC784",
         "fp_filters": "*SFVC784*",
     }
@@ -406,15 +414,17 @@ SIMPLE = [
     # csv, symbol name (orderable code as written in current-bom-min-system-map.md), footprint, datasheet, description
     ("ADRV9009.csv", "ADRV9009BBCZ", "pascal:ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD",
      "ADRV9009/ADRV9009.pdf", "ADI ADRV9009 wideband transceiver, 196-ball CSP_BGA BC-196-13. Pin table Table 5 p17-22",
-     ["RF / analog", "JESD204B / SPI / GPIO", "Power / ground"]),
+     ["RF / analog", "JESD204B / clocks", "SPI / control / GPIO", "Power / ground"]),
     ("MT25QU01GBBB.csv", "MT25QU01GBBB8E12-0AUT", "pascal:Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm",
      "MT25QU01G/mt25q_qlkt_u_01g_bbb_0.pdf", "Micron 1Gb 1.8V serial NOR flash, TBGA-24 (code 12). Ballout Fig 4 p9", None),
     ("TPS65400-Q1.csv", "TPS65400QRGZRQ1", "Package_DFN_QFN:VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm",
-     "TPS65400-Q1/tps65400-q1.pdf", "TI 4-channel buck PMIC with PMBus, VQFN-48 RGZ. Pin functions p4-5; thermal pad = SW3/SW4 PGND", None),
+     "TPS65400-Q1/tps65400-q1.pdf", "TI 4-channel buck PMIC with PMBus, VQFN-48 RGZ. Pin functions p4-5; thermal pad = SW3/SW4 PGND",
+     ["Control / bias", "Buck 1", "Buck 2", "Buck 3", "Buck 4"]),
     ("AD9545.csv", "AD9545", "Package_DFN_QFN:QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm",
      "AD9545/ad9545.pdf", "ADI quad-input 10-output digital PLL, LFCSP-48 7x7. Pin table p37-40; EP = GND", None),
     ("AD9528.csv", "AD9528BCPZ", "Package_CSP:LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm",
-     "AD9528/AD9528.pdf", "ADI JESD204B clock generator, LFCSP-72 CP-72-6. Pin table p17-19; EP = GND", None),
+     "AD9528/AD9528.pdf", "ADI JESD204B clock generator, LFCSP-72 CP-72-6. Pin table p17-19; EP = GND",
+     ["PLL / reference / control", "Outputs 0-13 + driver supplies"]),
     ("NCV59748.csv", "NCV59748MWADJTBG", "Package_DFN_QFN:WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm",
      "NCV59748/ncv59748-d.pdf", "onsemi 1.5A low-noise LDO with bias input, WDFN-10 3x3. EP to ground plane", None),
     ("SGM3833B.csv", "SGM3833BYTQ16G", "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
@@ -908,7 +918,7 @@ def footprints():
                          "Land 0.40 NSMD, mask 0.50, stencil 0.50 per UG1075 Table 9-1 p297",
                          "BGA 784 0.8mm SFVC784 Zynq UltraScale+")
     with open(os.path.join(SRC, "pins", "ADRV9009.csv"), encoding="utf-8") as fh:
-        adrv = [r["number"] for r in csv.DictReader(fh) if r["number"] != "-"]
+        adrv = sorted((r["number"] for r in csv.DictReader(fh) if r["number"] != "-"), key=ball_rc)
     rep["BC-196-13"] = bga("ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD", adrv, 14, 14, 0.8, 0.8,
                            (12.0, 12.0), 0.3556, 0.0635, None,
                            "ADI BC-196-13 CSP_BGA 12x12 mm, 14x14, 0.8 mm (ADRV9009 datasheet p127, JEDEC MO-275-GGAB-1). "
