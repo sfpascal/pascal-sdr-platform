@@ -171,11 +171,11 @@ USB 2.0 侧另需一个 D+/D− 的 2:1 模拟开关（成本低，速率无压�
 ## 2. 保护前端（按指定器件）
 
 > **已定（2026-09-24）：双口保护前端各 ×2**（与 §1.4.2 拓扑一致）；Nano-Fit 仍用 `V15P8HM3` ×1。  
-> **10-08 改**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：撤每口 `SQJ479EP` + `BZB84-B16`（与 `TPS25730D` 内置通路重叠）；每口 VBUS 加 `SS34` 对地肖特基（`TPS25730` §8.5）；VIN 节点加 `TVS2200DRVR` + `EEE-FK1V470P` 阻尼电容；测试口规格改 **≤ 20 V，不支持 24 V 误接**。
+> **10-08 改**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：撤每口 `SQJ479EP` + `BZB84-B16`（与 `TPS25730D` 内置通路重叠）；每口 VBUS 加 `SS34` 对地肖特基（`TPS25730` §8.5）；VIN 节点加 `TVS2200DRVR`，VIN MLCC 定为 8 × `GRM32ER71H106KA12L`（~~`EEE-FK1V470P` 铝电解~~ 当日撤：违反 `passive-cap-policy` 不用电解与 2.7 mm 限高）；测试口规格改 **≤ 20 V，不支持 24 V 误接**。
 
 ```
 C1 ─[TVS2200 ∥ SS34]─[TPS25730D]─┐
-C2 ─[TVS2200 ∥ SS34]─[TPS25730D]─┼─► VIN ─┬─ TVS2200 ∥ 47 µF 铝电解 ─► [TPS259474L：OVLO / UVLO / ILM] ─► SYS ─► 各域
+C2 ─[TVS2200 ∥ SS34]─[TPS25730D]─┼─► VIN ─┬─ TVS2200 ∥ 8 × 10 µF/50 V 1210 ─► [TPS259474L：OVLO / UVLO / ILM] ─► SYS ─► 各域
 Nano-Fit 12V ───[V15P8HM3 ×1]────┘                                         ▲ EN ← STM6601CM2D
 ```
 
@@ -190,10 +190,10 @@ Nano-Fit 12V ───[V15P8HM3 ×1]────┘                             
 | **SS34**（MDD，C8678） | **×2**（10-08 加） | 肖特基 40 V / 3 A，I<sub>FSM</sub> 80 A，SMA | 每口 VBUS → GND，吸收拔线时电缆电感的负向尖峰（`TPS25730` §8.5，VBUS 绝对最小 −0.3 V） | 紧贴座子，与 `TVS2200` 并排 |
 | **V15P8HM3** | **×1** | TMBS 肖特基，**80 V / 15 A**，V<sub>F</sub> 0.36 V@5 A、0.55 V@15 A，SMPC | **仅测试口**防反接 / OR-ing | 3 A 下 V<sub>F</sub>≈0.4 V → **≈1.2 W** |
 | **VIN TVS** `TVS2200DRVR` | **×1**（10-08 加） | V<sub>RWM</sub> 22 V，V<sub>BR</sub> 24.6–27.6 V，V<sub>C</sub> ≤ 28 V @ 40 A | VIN 节点钳位，紧贴 `V15P8HM3` 阴极 / Nano-Fit；护 `TPS259474L` IN 与 `TPS25730` PPHV（28 V） | 直流 ≥ 24.6 V 会击穿烧管 → 测试口限 ≤ 20 V |
-| **VIN 阻尼电容** Panasonic `EEE-FK1V470P` | **×1**（10-08 加） | 47 µF / 35 V 铝电解，D6.3 × 5.8 mm，Z 0.36 Ω @ 100 kHz | 阻尼热插拔时引线电感与陶瓷电容的 LC 振铃 | 高 5.8 mm，布局放 Nano-Fit 旁、避开壳体限高区 |
+| **VIN MLCC** Murata `GRM32ER71H106KA12L` | **×8**（10-08） | 10 µF / 50 V X7R 1210，15 V 下约 7 µF | 每颗 `TPS25730D` PPHV 旁 4（C<sub>PPHV</sub> 47–100 µF 有效）；兼作热插拔储能，15 V 热插峰值 ≤ 24.5 V（仿真，`surge-protection-review` §6） | 不贴 Nano-Fit 座边 / 板边（插拔应力裂片）；~~`EEE-FK1V470P`~~ 撤 |
 | OVP / UVLO / OCP | — | `TPS259474L` OVLO 16.4 V / UVLO 8.1 V / ILM ≈ 5 A | 10-07 取消分立比较器，见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §1 | — |
 
-**取舍说明**：`V15P8HM3` 80 V 对 15 V 系统余量大，反接容错强。VIN 上 `TPS259474L` 与 `TPS25730D` PPHV 绝对最大 28 V，热插拔振铃（可达设定电压约 2 倍）靠 VIN `TVS2200` + 阻尼电容压住；**测试口只接 ≤ 20 V 电源，24 V 误接不再保证**（10-08 用户确认）。双口各套前端是对称取电与反灌阻断的硬前提，**不做「单套保护 + 两口硬并」**。
+**取舍说明**：`V15P8HM3` 80 V 对 15 V 系统余量大，反接容错强。VIN 上 `TPS259474L` 与 `TPS25730D` PPHV 绝对最大 28 V，热插拔振铃靠 VIN 约 56 µF MLCC + `TVS2200` 压住（15 V 峰值 ≤ 24.5 V，20 V 钳在约 28 V）；**测试口只接 ≤ 20 V 电源，24 V 误接不再保证**（10-08 用户确认）。双口各套前端是对称取电与反灌阻断的硬前提，**不做「单套保护 + 两口硬并」**。
 
 ---
 

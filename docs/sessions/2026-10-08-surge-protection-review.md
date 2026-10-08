@@ -26,8 +26,22 @@
   - `TPD1E10B06DPYR` 3 → 5。
   - 新增 `SS34`、VIN `TVS2200DRVR`、`EEE-FK1V470P` 三行。
 
+## 补充：VIN 铝电解改 MLCC 阵列（用户："评估EEE-FK1V470P 换成mlcc阵列"）
+
+- 发现 `EEE-FK1V470P` 违反 `passive-cap-policy` 的"主电源不用电解"和 2.7 mm 限高（它高 5.8 mm）。
+- `TPS25730` Table 6.4 要求 C<sub>PPHV</sub> 47–100 µF，VIN 本来就需要大 MLCC，此前文档没写。
+- 热插仿真（`D:\pascal-build\fp_audit\hotplug_sim.py`），VIN 约 56 µF MLCC：
+  - 15 V 热插峰值 ≤ 24.5 V。
+  - 20 V 靠 `TVS2200` 钳在约 28 V。
+  - 铝电解只多压 0.5–4 V。
+- 用户确认：
+  - 撤 `EEE-FK1V470P`：锁料表删行，手册目录删除。
+  - VIN 定为 8 × `GRM32ER71H106KA12L`，每口 PPHV 旁 4 颗。
+  - 同步修改 `passive-cap-policy` §2、`power-architecture`、`port-tvs`、`small-parts-lock`、`handheld`、`current-bom-min-system-map`、`kicad-library-readiness`、`docs/datasheet/README.md`、审查文档 §6。
+
 ## 待办
 
 - 画 01 页后按网表复查浪涌链路（TVS / 肖特基贴座、GND 过孔）。
-- `EEE-FK1V470P` 高 5.8 mm，布局时核对壳体限高。
+- 首板用示波器实测 Nano-Fit 热插 VIN 波形；超标时启用聚合物钽阻尼位。
+- VIN 1210 不贴 Nano-Fit 座边或板边。
 - 锁料表原有行的校验错误（费用为空、3D 未核等）未在本次处理。

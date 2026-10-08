@@ -1780,7 +1780,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 26 | **多腔屏蔽罩（一体框 + 内墙 + 可拆盖）** | 未选型；需定框高、内墙布置、盖板厚度与材质、卡扣方式（§9.4） |
 | 27 | 9009 导热垫 | 未选型；厚度与压缩率要配合盖板间隙，且压紧后不破坏内墙接触 |
 | 28 | MPSoC / 9009 局部散热片 | 未选型；鳍片方向顺风道（§1.2 / §4.14） |
-| 29 | **口级 TVS（Type-C ×2）** | **已锁：** VBUS `TVS2200DRVR` ×2、CC `TPD2S300YFFR` ×2、D± `TPD2E2U06DRLR` ×2 焊盘（C1 贴）、SS 仍 `TPD4E02B04` ×1；**10-08 加** VBUS 对地 `SS34` ×2、VIN 节点 `TVS2200DRVR` ×1 + `EEE-FK1V470P`（测试口限 ≤ 20 V），见 [`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)。按键/TF/RF 座另表，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
+| 29 | **口级 TVS（Type-C ×2）** | **已锁：** VBUS `TVS2200DRVR` ×2、CC `TPD2S300YFFR` ×2、D± `TPD2E2U06DRLR` ×2 焊盘（C1 贴）、SS 仍 `TPD4E02B04` ×1；**10-08 加** VBUS 对地 `SS34` ×2、VIN 节点 `TVS2200DRVR` ×1 + 8 × 1210 MLCC（测试口限 ≤ 20 V），见 [`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)。按键/TF/RF 座另表，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
 
 库存（`current-bom-min-system-map.md`）里除 **AAVID 5 V 风扇（C1-0072，可先用于验证）** 外基本没有，其余全部外购。库存的 12 V DC 座与板端 SMA 在手持形态下不再使用。
 

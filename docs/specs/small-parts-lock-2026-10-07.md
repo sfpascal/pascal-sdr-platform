@@ -25,7 +25,6 @@
 | 多页 | 按键 + 风扇线 ESD | TI **`TPD1E10B06DPYR`** | C48260 / 299 655 | **5**（电源 / 用户 / 复位键 + `FAN_TACH` / `FAN_PWM`；10-08 由 3 改 5） |
 | 01 | Type-C VBUS 对地肖特基（10-08） | MDD **`SS34`**（40 V / 3 A，SMA） | C8678 / 4 280 546（基础库） | 2 |
 | 01 | VIN 节点 TVS（10-08） | TI **`TVS2200DRVR`**（与口级同料） | C523793 / 2 992 | 1（口级另 2） |
-| 01 | VIN 阻尼电容（10-08） | Panasonic **`EEE-FK1V470P`**（47 µF / 35 V，D6.3×5.8） | C178565 / 25 146 | 1 |
 | 11 | GNSS 射频口 ESD | Nexperia **`PESD5V0F1BL,315`**（0.4 pF，VRWM 5.5 V） | C45961 / 51 094 | 1 |
 | 04 | 铷钟输入钳位（差分两腿各 1） | Nexperia **`BAT54S,215`** | C47546 / 278 191 | **2**（10-08 由 1 改 2） |
 | 04 | 铷钟输入 1:1 巴伦（10-08） | Mini-Circuits **`ADT1-1+`**（50 Ω，0.15–400 MHz，CD542）；同封装备选 `ADT1-1WT+`（C6835853 / 1 114，75 Ω） | C2683432 / 129 | 1 |
@@ -34,7 +33,7 @@
 | 02 | `ADS7953` 外部 2.5 V 基准（10-08） | TI **`REF3425IDBVR`**（±0.05 %，6 ppm/°C，SOT-23-6） | C187836 / 25 608 | 1 |
 | 01 / 11 | UVLO 线与、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 2 |
 
-电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34,EEE-FK1V470P}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
+电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
 
 ---
 
@@ -55,7 +54,7 @@
 
 **10-08 浪涌补充**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：
 
-- VIN 节点（`V15P8HM3` 阴极侧，紧贴 Nano-Fit）加 `TVS2200DRVR` + `EEE-FK1V470P`。后者 100 kHz 阻抗 0.36 Ω，大于"引线约 1 µH / VIN 陶瓷约 70 µF"的特征阻抗约 0.12 Ω，起阻尼作用；`TVS2200` 把 VIN 压在 28 V 以内（`TPS259474L` IN、`TPS25730` PPHV 绝对最大 28 V）。**测试口限 ≤ 20 V**：`TVS2200` V<sub>BR</sub> 最低 24.6 V，接 24 V 直流会击穿烧管。
+- VIN 节点（`V15P8HM3` 阴极侧，紧贴 Nano-Fit）加 `TVS2200DRVR`；VIN MLCC 按 `passive-cap-policy` §2 定为 8 × `GRM32ER71H106KA12L`（每口 PPHV 旁 4，约 56 µF 有效）。~~`EEE-FK1V470P` 铝电解~~ 当日撤（违反不用电解 / 2.7 mm 限高；仿真显示它只多压 0.5–4 V，见 review §6）。`TVS2200` 把 VIN 压在 28 V 以内（`TPS259474L` IN、`TPS25730` PPHV 绝对最大 28 V）。**测试口限 ≤ 20 V**：`TVS2200` V<sub>BR</sub> 最低 24.6 V，接 24 V 直流会击穿烧管。
 - C1 / C2 VBUS 各加 `SS34`（阴极 VBUS），手册 `docs/datasheet/SS34/`：V<sub>RRM</sub> 40 V、I<sub>FSM</sub> 80 A、V<sub>F</sub> 0.55 V @ 3 A、I<sub>R</sub> ≤ 0.5 mA @ 40 V / 25 °C。
 - 撤每口 `SQJ479EP` + `BZB84-B16`（各 −2）。
 - `TPS259474L` OUT 侧按手册 p63 留一颗保护肖特基位（DNP），型号画 01 页时与 `SS34` 同料。

@@ -90,11 +90,36 @@ OVLO 门限 1.20 V（分压 2.49 MΩ / 196 kΩ，1 %）→ 最坏约 16.9 V；`T
 
 | # | 决定 | 料号 / 数量 | 嘉立创 C 号 / 库存（10-08） |
 |---|---|---|---|
-| S1 | VIN 加 TVS + 阻尼电容；**测试口限 ≤ 20 V，放弃 24 V 误接** | `TVS2200DRVR` ×1 + Panasonic `EEE-FK1V470P` ×1（47 µF / 35 V，D6.3 × 5.8，Z 0.36 Ω @ 100 kHz） | C523793 / 2 992；C178565 / 25 146 |
+| S1 | VIN 加 TVS + MLCC 储能；**测试口限 ≤ 20 V，放弃 24 V 误接** | `TVS2200DRVR` ×1 + VIN 8 × `GRM32ER71H106KA12L`（~~`EEE-FK1V470P`~~ 当日撤，见 §6） | C523793 / 2 992 |
 | S2 | C1 / C2 VBUS 各加对地肖特基 | MDD `SS34` ×2（40 V / 3 A，I<sub>FSM</sub> 80 A，SMA） | C8678 / 4 280 546（基础库） |
 | S3 | 删除 `SQJ479EP` + `BZB84-B16` | 各 −2 | — |
 | S4 | 风扇 `FAN_TACH` / `FAN_PWM` 加 ESD；TF 维持不加（见 S4 更正） | `TPD1E10B06DPYR` +2（共 5） | C48260 |
 
 另：`TPS259474L` OUT 侧按手册 p63 留一颗肖特基位（DNP，同 `SS34`）。
 
-同步文件：`power-architecture` §1.4.2 / §1.4.6 / §2、`port-tvs` §2 / §3.1 / §6 / §7、`small-parts-lock` §0 / §1 / §6.4、`connectors-fpc-b2b-fan` §3.1、`handheld` §4 / 表 29 / 汇流拓扑、`bom-audit`、`current-bom-min-system-map`、`kicad-library-readiness`、`power-budget`、`tps25730-strap-eval`、`footprint-audit`、`.pcba-workflow/sourcing-lock.csv`、`docs/datasheet/{SS34,EEE-FK1V470P}/`。
+同步文件：`power-architecture` §1.4.2 / §1.4.6 / §2、`port-tvs` §2 / §3.1 / §6 / §7、`small-parts-lock` §0 / §1 / §6.4、`connectors-fpc-b2b-fan` §3.1、`handheld` §4 / 表 29 / 汇流拓扑、`bom-audit`、`current-bom-min-system-map`、`kicad-library-readiness`、`power-budget`、`tps25730-strap-eval`、`footprint-audit`、`.pcba-workflow/sourcing-lock.csv`、`docs/datasheet/SS34/`。
+
+## 6. 补充：VIN 铝电解改 MLCC 阵列（10-08 晚，用户确认）
+
+**撤 `EEE-FK1V470P` 的原因**：违反 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md) §2「主电源不用电解」与 1210 高度 2.5 mm / 壳体 2.7 mm 的限高（它高 5.8 mm）。
+
+**VIN 本来就需要大 MLCC**：`TPS25730` 手册 Table 6.4（p10）要求 C<sub>PPHV</sub> **47–100 µF**（不含降额）。PPHV 即 VIN，两口共用一个节点，因此 VIN 有效电容取 47–100 µF。定为 8 × `GRM32ER71H106KA12L`（15 V 下约 7 µF），每口 PPHV 旁 4 颗，约 56 µF 有效。§3 S1 里"PPHV 侧 22 µF + 10 µF"的估计作废。
+
+**热插仿真**（`D:\pascal-build\fp_audit\hotplug_sim.py`）。条件：电源阶跃 → 线缆 L / R（取偏坏的 0.03 Ω）→ `V15P8HM3`（0.35 V + 15 mΩ，阻反向）→ VIN MLCC（ESR 2 mΩ）∥ `TVS2200`（V<sub>BR</sub> 25.9 V，动态电阻 52 mΩ）：
+
+| VIN 有效 MLCC | 电源 / 线缆 L | 只有 MLCC | + `TVS2200` | 再并 47 µF / 0.36 Ω 铝电解 |
+|---|---|---|---|---|
+| 56 µF | 15 V / 1 µH | 23.0 V | 23.0 V | 19.4 V |
+| 56 µF | 15 V / 2 µH | 24.5 V | 24.5 V | 20.6 V |
+| 56 µF | 20 V / 1 µH | 30.9 V | 27.9 V | 26.1 V |
+| 56 µF | 20 V / 2 µH | 32.9 V | **28.1 V** | 27.6 V |
+| 100 µF | 20 V / 2 µH | 31.2 V | 28.0 V | 27.8 V |
+
+结论：
+- 15 V 正常最高档只靠 MLCC 就 ≤ 24.5 V，`TVS2200` 不动作。
+- 20 V 测试口上限靠 `TVS2200` 钳在约 28 V。
+- 铝电解只多压 0.5–4 V，不是必需。
+
+峰值浪涌电流理论值 60–180 A（实际受电源内阻与接触电阻限制），在 `V15P8HM3` I<sub>FSM</sub> 220 A 以内。仿真是理想化模型，**首板用示波器实测 Nano-Fit 热插 VIN 波形**；超标时贴 SYS 侧 `25TQC22MYFD` 阻尼预留位，或在 VIN 加同类聚合物钽位。
+
+**布局**：VIN 1210 不贴 Nano-Fit 座边与板边（插拔应力会让 MLCC 裂片），每颗两端 ≥ 2 过孔。
