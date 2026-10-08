@@ -1,7 +1,7 @@
 # PL bank 电压与引脚规划（XAZU4EV SFVC784）— 2026-10-07
 
 > **10-08 接口审计更正（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) §3 #4 / #11–#13）**：
-> - `pwr_status0–7` **不接 PG 网络**（PG 先于 `VCCO_HD_3V3` 有电），保留为 HD 3.3 V 备用。
+> - `pwr_status0–7` **不接 PG 网络**（PG 先于 `VCCO_HD_3V3` 有电），保留为 HD 3.3 V 备用。**10-09**：`pwr_status0`（W12）改作 `RF_EN` 输出（→ TPS62916 EN，100 kΩ 下拉），剩 `pwr_status1–7`。
 > - `gnss_ant_off_drv` / `gnss_ant_short` / `gnss_ant_open` **释放**：天线开关与短路检测改由 F9P `ANT_OFF` / `ANT_SHORT_N` 直接接 `TPS2552`。
 > - §4.1 GTH `MGTREFCLK0` / 9009 DEV_CLK 由 AD9528 输出 **LVDS**（不用 HSTL），GTH refclk 两腿 10 nF AC 耦合。
 > - `RF_EN` 前：9009 SYNC 输出用 OBUFTDS 三态，共享 SPI / GPIO 驱动低；`spi_csn_adrv9009` 上拉接 9009 VDD_INTERFACE 所在轨。

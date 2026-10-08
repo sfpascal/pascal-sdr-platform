@@ -39,13 +39,13 @@
 		(effects (font (size 1.5 1.5)) (justify left bottom))
 		(uuid "2409afc6-49ae-5635-ab24-ad1553c74154")
 	)
-	(text "· RF_EN 球位未分配（逐球表缺）：建议用 HD 44 备用 pwr_status0，待确认后回写逐球表"
+	(text "· RF_EN = W12（IO_L11P_AD9P_44，原 pwr_status0，10-09 用户确认），板上 100k 下拉在 03 页"
 		(exclude_from_sim no)
 		(at 20.32 35.56 0)
 		(effects (font (size 1.5 1.5)) (justify left bottom))
 		(uuid "a01af3c5-18ed-5fb7-8aca-b943ecc841ab")
 	)
-	(text "· pwr_status0–7 不接 PG 网络，保留为 HD 3.3 V 备用（io-interface-audit §3 #4）"
+	(text "· pwr_status1–7 不接 PG 网络，保留为 HD 3.3 V 备用（io-interface-audit §3 #4）"
 		(exclude_from_sim no)
 		(at 20.32 38.1 0)
 		(effects (font (size 1.5 1.5)) (justify left bottom))

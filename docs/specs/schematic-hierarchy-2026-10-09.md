@@ -78,5 +78,5 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 
 ## 5. 未决
 
-- **`RF_EN` 球位未分配**：逐球表 `hardware/pinout/pascal_pl_pins.csv` 里没有这一项。建议用 HD 44 的备用脚 `pwr_status0`（3.3 V），用户确认后回写逐球表、XDC 和 05b 页。
+- ~~`RF_EN` 球位未分配~~ **10-09 用户确认**：`RF_EN` = W12（`IO_L11P_AD9P_44`，原备用 `pwr_status0`，HD 3.3 V，`DRIVE 8`、`SLEW SLOW`）。已回写 `gen_io_plan.py`、`pascal_pl_pins.csv` / `.xdc`，并重新生成 `firmware/hdl/pl/pascal_top.v`（之后 inout 口的 EMIO 编号后移一位，只影响点灯验证工程）。`PUDC_B` 高电平，PL 配置前 HD 脚高阻无上拉，由 03 页 TPS62916 EN 的 100 kΩ 下拉保持关断；`VCCO_HD_3V3` 断电时 EN 为低，不会倒灌 bank 44。
 - 01 页 Option A 控制脚、21 路反馈电阻、`AD9528` OUTn 分配属于"边画边定"，见 `schematic-readiness-2026-10-09` §3。

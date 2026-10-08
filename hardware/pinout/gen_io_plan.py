@@ -139,8 +139,9 @@ b44 = [
     ("adc_sclk", "OUT", "L9N", "ADS7953"),
     ("adc_sdi", "OUT", "L10P", "ADS7953"),
     ("adc_sdo", "IN", "L10N", "ADS7953"),
+    ("rf_en", "OUT", "L11P", "-> TPS62916 EN (1P3_RF), 100k pull-down; PUDC_B high = Hi-Z until configured"),
 ]
-for i, loc in enumerate(["L11P", "L11N", "L12P", "L12N", "L7P", "L7N", "L8P", "L8N"]):
+for i, loc in enumerate(["L11N", "L12P", "L12N", "L7P", "L7N", "L8P", "L8N"], start=1):
     b44.append((f"pwr_status{i}", "IN", loc, "open-drain PG/fault, pull-up 3V3; mapping TBD"))
 for port, d, loc, note in b44:
     se(port, d, "LVCMOS33", "44:" + loc, note)

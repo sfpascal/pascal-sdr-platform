@@ -46,9 +46,15 @@
   - ERC：29 个 `label_dangling` + 11 个 `unconnected_wire_endpoint`，空页阶段预期内。
   - 生成的封装经 `kicad-cli fp export svg` 解析通过。
 
+- **`RF_EN` 球位**（用户确认）：W12（`IO_L11P_AD9P_44`，原备用 `pwr_status0`）。
+  - 已改 `hardware/pinout/gen_io_plan.py`、`pascal_pl_pins.csv` / `.xdc`，并用 `gen_top.py` 重新生成 `firmware/hdl/pl/pascal_top.v`。
+  - inout 口的 EMIO 编号因此后移一位，只影响点灯验证工程，没有软件按编号引用。
+  - `PUDC_B` 为高，配置前 HD 脚高阻，靠 100 kΩ 下拉保持射频电源关断。
+- 下一步先画 01 页（用户选定）。
+
 ## 待办
 
-- `RF_EN` 球位未分配，建议 HD 44 `pwr_status0`，待用户确认后回写逐球表 / XDC / 05b 页。
+- 画 01 页：Option A 四个控制脚边画边定。
 - D0115 库存只有 966，下单前复查；没有 3D 模型（锁料表 `model_3d_status = missing`）。
 - 首板确认：两色亮度（调电阻）、`nBOOT_SEL`、风扇 PWM 0 % 是否停转。
 - 选第一张开画的页图。

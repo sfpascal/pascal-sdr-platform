@@ -15,7 +15,7 @@
 | [xazu3eg-vs-xazu4ev-sfvc784.md](xazu3eg-vs-xazu4ev-sfvc784.md) | SFVC784 上 3EG/4EV 引脚差；LPDDR4 不能 ×64 |
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
-| [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 15 张页图；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 球位未分配 |
+| [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 15 张页图；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
 | [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn、01 页 Option A 控制脚；BOM 冻结 BLOCKED（`AD9545` 货源、41 项主料未锁）；PCB BLOCKED（RF 口坐标 / 板框 / 天线频段） |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | ~~现行~~ **10-09 结论被取代**（缺陷闭合记录仍有效）：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
 | [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |

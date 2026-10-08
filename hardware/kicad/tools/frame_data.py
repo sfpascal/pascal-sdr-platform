@@ -51,8 +51,8 @@ PAGES = {
     "05b": ("05b_mpsoc_pl_io", "05b_mpsoc_pl_io.kicad_sch", "05b MPSoC PL IO bank", [
         "XAZU4EV 单元 1–3（HP 64/65/66）、单元 4–5（HD 43+44、45+46）",
         "逐球按 hardware/pinout/pascal_pl_pins.csv（Vivado DRC 0 违例）",
-        "RF_EN 球位未分配（逐球表缺）：建议用 HD 44 备用 pwr_status0，待确认后回写逐球表",
-        "pwr_status0–7 不接 PG 网络，保留为 HD 3.3 V 备用（io-interface-audit §3 #4）",
+        "RF_EN = W12（IO_L11P_AD9P_44，原 pwr_status0，10-09 用户确认），板上 100k 下拉在 03 页",
+        "pwr_status1–7 不接 PG 网络，保留为 HD 3.3 V 备用（io-interface-audit §3 #4）",
         "RF_EN 前 9009 相关输出驱动低或三态（pl-bank-plan §5）",
     ]),
     "06": ("06_ps_mio", "06_ps_mio.kicad_sch", "06 PS MIO", [

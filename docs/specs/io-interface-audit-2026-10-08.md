@@ -53,7 +53,7 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 | 1 | `ADS7953` ch0 ← VIN 分压 | 关机时 VIN 仍在：分压 15 V 下常耗约 130 µA（超关机 10 µA 目标），且 2 V 灌进 +VA = 0 的 ADC（ads7953 §7.1 p5：输入 ≤ +VA + 0.3 V） | **ch0 改取 SYS**（eFuse 之后，关机即无）；分压不变，判 PD 档位功能不变 |
 | 2 | `MCU_INT`（PA8 推挽，常电 1V8_AON）→ MIO26 | PS 断电时推高 → 违反 DS925 Table 1 / 2（V<sub>IN</sub> ≤ VCCO + 0.55 V） | **改开漏、低有效**：PA8 开漏，**10 kΩ 上拉到 1.8V_DIG**（取消 4.7 kΩ 下拉）；PS 断电时线上无源，MCU 不可能倒灌。PMU GPI0 唤醒极性随之设为低有效 |
 | 3 | `PG_PU` 源阻 | 10 k / 15 k 分压戴维南 6 kΩ，多路 PG 漏电（`MPM3860` ≤ 10 µA）把高电平往 ENSW 门限压 | 改 **2.00 kΩ / 3.01 kΩ**（3.0 V，源阻 1.2 kΩ，静态 1 mA） |
-| 4 | `pwr_status0–7` → HD 44 | 映射 TBD；PG 网络挂在 `PG_PU` / 常电上，先于 `VCCO_HD_3V3` 有电，直连 HD 违反 DS925 | **不接 PG 网络**，8 根球保留为 HD 3.3 V 备用；各轨状态由 `ADS7953`（全轨电压）+ `SYS_PG` 经 MCU 读 |
+| 4 | `pwr_status0–7` → HD 44 | 映射 TBD；PG 网络挂在 `PG_PU` / 常电上，先于 `VCCO_HD_3V3` 有电，直连 HD 违反 DS925 | **不接 PG 网络**，8 根球保留为 HD 3.3 V 备用；各轨状态由 `ADS7953`（全轨电压）+ `SYS_PG` 经 MCU 读。**10-09**：`pwr_status0`（W12）改作 `RF_EN` 输出，剩 7 根备用（`schematic-hierarchy-2026-10-09` §5） |
 | 5 | `HD3SS3212` SEL / OEn | Rev F 删除了 SEL 内部下拉（p2、p4）；无确定电平 | VCC = 3.3V_DIG；**SEL 10 kΩ 上拉到 3.3V_DIG**（不接 PD 常电 LDO_3V3，否则关机时超 VCC + 0.5 V）；`TPS25730` PLUG_FLIP（开漏，1 = CC2 / 插反，tps25730 Table 5-1 p7）直连 SEL；SEL 高 = A → C，**C 口接连接器 TX2/RX2，B 口接 TX1/RX1**；OEn 接 GND |
 | 6 | `USB3320` VDD18 | 文档只写 VDDIO；VDD18 = 0 时 VDDIO 绝对最大仅 0.7 V（Table 3-1 p9） | **VDD18 与 VDDIO 短接到 1.8V_DIG**（手册 p24 允许） |
 | 7 | `USB3320` VBUS | 仅设备模式要求 R<sub>VBUS</sub> = 10 kΩ（Table 5-7）；过压保护靠芯片自身供电，关机时 C1 口 15 V 经 10 k / 内部 75 k 分到约 13 V > 6 V 绝对最大（p9） | R<sub>VBUS</sub> **10 kΩ 0402** + VBUS 脚 **约 5.6 V 稳压管到地**（基础库选型，画 06 页时定料号）；C<sub>VBUS</sub> 放连接器侧 |

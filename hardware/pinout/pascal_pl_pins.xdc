@@ -122,7 +122,7 @@ set_property -dict {PACKAGE_PIN W14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_
 set_property -dict {PACKAGE_PIN W13 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports adc_sclk] ; # IO_L9N_AD11N_44 ADS7953
 set_property -dict {PACKAGE_PIN Y14 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports adc_sdi] ; # IO_L10P_AD10P_44 ADS7953
 set_property -dict {PACKAGE_PIN Y13 IOSTANDARD LVCMOS33} [get_ports adc_sdo] ; # IO_L10N_AD10N_44 ADS7953
-set_property -dict {PACKAGE_PIN W12 IOSTANDARD LVCMOS33} [get_ports pwr_status0] ; # IO_L11P_AD9P_44 open-drain PG/fault, pull-up 3V3; mapping TBD
+set_property -dict {PACKAGE_PIN W12 IOSTANDARD LVCMOS33 DRIVE 8 SLEW SLOW} [get_ports rf_en] ; # IO_L11P_AD9P_44 -> TPS62916 EN (1P3_RF), 100k pull-down; PUDC_B high = Hi-Z until configured
 set_property -dict {PACKAGE_PIN W11 IOSTANDARD LVCMOS33} [get_ports pwr_status1] ; # IO_L11N_AD9N_44 open-drain PG/fault, pull-up 3V3; mapping TBD
 set_property -dict {PACKAGE_PIN Y12 IOSTANDARD LVCMOS33} [get_ports pwr_status2] ; # IO_L12P_AD8P_44 open-drain PG/fault, pull-up 3V3; mapping TBD
 set_property -dict {PACKAGE_PIN AA12 IOSTANDARD LVCMOS33} [get_ports pwr_status3] ; # IO_L12N_AD8N_44 open-drain PG/fault, pull-up 3V3; mapping TBD

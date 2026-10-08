@@ -118,7 +118,7 @@ adc_csn,OUT,LVCMOS33,W14,IO_L9P_AD11P_44,44,"ADS7953, VBD 3V3, pull-up"
 adc_sclk,OUT,LVCMOS33,W13,IO_L9N_AD11N_44,44,ADS7953
 adc_sdi,OUT,LVCMOS33,Y14,IO_L10P_AD10P_44,44,ADS7953
 adc_sdo,IN,LVCMOS33,Y13,IO_L10N_AD10N_44,44,ADS7953
-pwr_status0,IN,LVCMOS33,W12,IO_L11P_AD9P_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
+rf_en,OUT,LVCMOS33,W12,IO_L11P_AD9P_44,44,"10-09 was pwr_status0: -> TPS62916 EN (1P3_RF), 100k pull-down; PUDC_B high = Hi-Z until configured (schematic-hierarchy 5)"
 pwr_status1,IN,LVCMOS33,W11,IO_L11N_AD9N_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
 pwr_status2,IN,LVCMOS33,Y12,IO_L12P_AD8P_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
 pwr_status3,IN,LVCMOS33,AA12,IO_L12N_AD8N_44,44,RESERVED 10-08: do not tie PG nets (live before VCCO_HD_3V3); rails monitored by ADS7953 (io-interface-audit 3#4); NC
