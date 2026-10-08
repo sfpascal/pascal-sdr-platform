@@ -34,7 +34,7 @@
 |---|---|---|---|---|
 | 26 | `MCU_INT` | 入 | 监管 MCU PA8（高有效推挽） | **10-08**；4.7 kΩ 下拉；PMU GPI0，可唤醒 |
 | 27 | `SSD_PWR_EN` | 出 | `TPS62913` #3 EN（3V3_SSD） | **10-08**；4.7 kΩ 下拉 = 默认关，FSBL 判档后拉高 |
-| 28 | `OCXO_EN` | 出 | `NCV59748` 3P3V_OCXO EN | **10-08**；4.7 kΩ 下拉 = 默认关 |
+| 28 | `OCXO_EN` | 出 | `NCV59744` 3P3V_OCXO EN | **10-08**；4.7 kΩ 下拉 = 默认关 |
 | 29 | 空 | | | PMU GPI 区，留作扩展 |
 | 30 | `M2_CLKREQ_N` | 入 | M.2 `CLKREQ#` | 10 kΩ 上拉；不用 ASPM L1 时可只留焊盘 |
 | 31 | `M2_PERST_N` | 出 | M.2 `PERST#` | Vivado `PSU__PCIE__RESET__POLARITY = Active Low`；**外部 4.7 kΩ 下拉**，FSBL 前保持复位；MIO 号同 ZCU102 习惯 |
@@ -108,7 +108,7 @@
 | 24 | `TEMP_ALERT_N` | 10 kΩ 上拉 | TMP1075 ×3 `ALERT` 线与 | |
 | 25 | `RTC_INT_N` | 10 kΩ 上拉 | RV-3028 `INT` | RV-3028 在 3.0 V 域，`INT` 开漏，上拉只接 1.8 V |
 | 26 | `MCU_INT` | **4.7 kΩ 下拉** | 监管 MCU PA8 | 10-08 |
-| 27 / 28 | `SSD_PWR_EN` / `OCXO_EN` | **4.7 kΩ 下拉** ×2 | `TPS62913` #3 EN / `NCV59748` EN | 10-08 |
+| 27 / 28 | `SSD_PWR_EN` / `OCXO_EN` | **4.7 kΩ 下拉** ×2 | `TPS62913` #3 EN / `NCV59744` EN | 10-08 |
 | 30 | `M2_CLKREQ_N` | 10 kΩ 上拉 | M.2 `CLKREQ#` | |
 | 31 | `M2_PERST_N` | **4.7 kΩ 下拉** | M.2 `PERST#` | |
 | 38 | `USB_PHY_RESET_N` | **4.7 kΩ 下拉** | `USB3320C` `RESETB` | |

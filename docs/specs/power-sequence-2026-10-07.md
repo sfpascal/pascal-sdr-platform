@@ -55,10 +55,10 @@ VIN(PD 9–15 V)
 ⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（bank 44/45）
 SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（仅 M.2；microSD 10-08 改由 3.3V_DIG 供）
 ⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
-OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59748 3P3V_OCXO EN（FSBL 判档后才预热）
-   2V1_PRE PG ─→ NCV59748 1.8V_AD9545 EN
+OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59744 3P3V_OCXO EN（FSBL 判档后才预热）
+   2V1_PRE PG ─→ NCV59744 1.8V_AD9545 EN
 RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
-⑩ 1P3_RF PG ─→ NCV59748 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF EN
+⑩ 1P3_RF PG ─→ NCV59744 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF EN
 ```
 
 > **10-08 接口审计更正**（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) P2 / P3 / §3 #8 / §4）：
@@ -81,8 +81,8 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
 | ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；之后 M.2 `PERST#` 保持 ≥ 100 ms 再释放 |
-| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN（3P3V_VCXO 10-08 移到 ⑩） | 全部 `NCV59748` 的 VBIAS 来自 3V6_PRE，先于各自 VIN |
-| ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59748` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V）；4.7 kΩ 下拉 | 3V6_PRE 在 SYS_PG 后约 10 ms 即有，远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
+| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN（3P3V_VCXO 10-08 移到 ⑩） | **10-08 改**（LDO 换 `NCV59744`）：1.8 V 三路 VBIAS 来自 3V6_PRE；3.3 V 三路 VBIAS 来自 `5V_BIAS`（5V_DIG 经磁珠，① 级即有，早于 3V6_PRE 约 10 ms）。两组 VBIAS 都先于各自 VIN |
+| ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59744` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V，与 `NCV59748` 相同）；4.7 kΩ 下拉 | 5V_BIAS（VBIAS）与 3V6_PRE（VIN）都远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
 | ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
 
 ### 3.2 与 DS925 推荐顺序的小偏差（可接受）

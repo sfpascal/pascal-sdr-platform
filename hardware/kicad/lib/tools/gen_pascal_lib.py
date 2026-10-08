@@ -429,6 +429,9 @@ SIMPLE = [
      ["PLL / reference / control", "Outputs 0-13 + driver supplies"]),
     ("NCV59748.csv", "NCV59748MWADJTBG", "pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm",
      "NCV59748/ncv59748-d.pdf", "onsemi 1.5A low-noise LDO with bias input, WDFN-10 3x3. EP to ground plane", None),
+    ("NCV59744.csv", "NCV59744MNADJTBG", "pascal:onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm",
+     "NCV59744/ncv59744-d.pdf", "onsemi 3A dual-rail VLDO, QFN20 5x5 case 485DB. Pin table p2; EP 21 = GND; "
+     "NC may be tied to GND for heat", None),
     ("SGM3833B.csv", "SGM3833BYTQ16G", "pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
      "SGM3833/SGM3833A-B.pdf", "SG Micro triple-output AMOLED supply, TQFN-3x3-16L. EP to AGND/PGND1/PGND2", None),
     ("9FGV0241.csv", "9FGV0241AKILFT", "pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
@@ -1271,12 +1274,13 @@ def footprints():
     f.model = (STOCK3D + "Package_DFN_QFN.3dshapes/UQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
-    def qfn(name, descr, tags, size, per_side, w, h, c, ep, paste_n, paste_s, paste_p, model, pad_paste=None):
+    def qfn(name, descr, tags, size, per_side, w, h, c, ep, paste_n, paste_s, paste_p, model, pad_paste=None,
+            pitch=0.5):
         f = FP(name, descr, tags, (-size / 2, -size / 2, size / 2, size / 2))
         n = per_side
         lay = ("F.Cu", "F.Mask") if pad_paste else ("F.Cu", "F.Mask", "F.Paste")
         for i in range(n):
-            t = (i - (n - 1) / 2) * 0.5
+            t = (i - (n - 1) / 2) * pitch
             for num, x, y, pw, ph in ((1 + i, -c, t, h, w), (n + 1 + i, t, c, w, h),
                                       (2 * n + 1 + i, c, -t, h, w), (3 * n + 1 + i, -t, -c, w, h)):
                 f.rect(str(num), x, y, pw, ph, layers=lay, r=0.05)
@@ -1309,6 +1313,10 @@ def footprints():
         "Microchip 32QFN-5x5B (USB3320 DS00001792E p64 outline, p65 land: X 0.24 / Y 0.69, GD 4.00, D2' 3.30; "
         "stencil Xs 0.23 / Ys 0.62, EP 3x3 0.80 openings)", "QFN-32 USB3320", 5.0, 8, 0.24, 0.69, 2.345, (3.3, 3.3),
         3, 0.80, 1.10, "Package_DFN_QFN.3dshapes/QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm.step", pad_paste=(0.23, 0.62))
+    qfn("onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm",
+        "onsemi QFN20 5x5 case 485DB (ncv59744-d p11 soldering footprint: 20x 0.40x0.78 at 0.65, outer span 5.30, "
+        "EP 3.30). EP paste 9x 0.90 (about 67%)", "QFN-20 485DB NCV59744", 5.0, 5, 0.40, 0.78, 2.26, (3.3, 3.3),
+        3, 0.90, 1.10, "Package_DFN_QFN.3dshapes/QFN-20-1EP_5x5mm_P0.65mm_EP3.35x3.35mm.step", pitch=0.65)
 
     # onsemi DFN10 case 485C (NCV59748 p11 ordering -> p12 recommended mounting footprint), rows vertical
     f = FP("onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm",

@@ -5,13 +5,13 @@
 	(uuid "6e53f060-4422-4096-a954-257649e9127f")
 	(paper "A3")
 	(title_block
-		(title "03 RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6")
+		(title "03 RF / clock power: TPS62916, TPS62913 x3, NCV59744 x6")
 		(date "2026-10-01")
 		(rev "A0")
 		(company "Pascal SDR")
 	)
 	(lib_symbols)
-	(text "03 RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
+	(text "03 RF / clock power: TPS62916, TPS62913 x3, NCV59744 x6 - placeholder, see docs/specs/schematic-readiness-2026-10-01.md section 5"
 		(exclude_from_sim no)
 		(at 20.32 25.4 0)
 		(effects

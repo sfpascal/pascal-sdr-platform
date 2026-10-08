@@ -180,7 +180,7 @@
 			)
 		)
 	)
-	(text "RF / clock power: TPS62916, TPS62913 x3, NCV59748 x6"
+	(text "RF / clock power: TPS62916, TPS62913 x3, NCV59744 x6"
 		(exclude_from_sim no)
 		(at 213.36 73.66 0)
 		(effects

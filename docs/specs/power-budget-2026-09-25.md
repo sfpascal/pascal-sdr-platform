@@ -246,23 +246,27 @@ D2 = 2 die，×32 两 die 同时工作，按 **2×** 取；本板 −1 档 SFVC7
 VIN 9–15 V
  ├─ TPS62916-Q1 @ 1.3 V, 1 MHz → 1P3_RF（不变）
  ├─ TPS62913 #1 @ 2.1 V  → 2V1_PRE
- │     ├ NCV59748 → 1.8V_TX          0.455 A  热 0.14 W
- │     ├ NCV59748 → 1.8V_BB + VDD_IF 0.10 A   热 0.03 W
- │     └ NCV59748 → 1.8V_AD9545      0.44 A   热 0.13 W
- ├─ TPS62913 #2 @ 3.6 V  → 3V6_PRE  （同时作全部 NCV59748 的 VBIAS，2.7–5.5 V 合规）
- │     ├ NCV59748 → 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）0.31 A  热 0.09 W
- │     ├ NCV59748 → 3P3V_VCXO        0.09 A   热 0.03 W
- │     └ NCV59748 → 3P3V_OCXO        0.455 A  热 0.14 W（预热）
+ │     ├ NCV59744 → 1.8V_TX          0.455 A  热 0.14 W   VBIAS ← 3V6_PRE
+ │     ├ NCV59744 → 1.8V_BB + VDD_IF 0.10 A   热 0.03 W   VBIAS ← 3V6_PRE
+ │     └ NCV59744 → 1.8V_AD9545      0.44 A   热 0.13 W   VBIAS ← 3V6_PRE
+ ├─ TPS62913 #2 @ 3.6 V  → 3V6_PRE
+ │     ├ NCV59744 → 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）0.31 A  热 0.09 W   VBIAS ← 5V_BIAS
+ │     ├ NCV59744 → 3P3V_VCXO        0.09 A   热 0.03 W   VBIAS ← 5V_BIAS
+ │     └ NCV59744 → 3P3V_OCXO        0.455 A  热 0.14 W（预热）   VBIAS ← 5V_BIAS
  └─ TPS62913 #3 @ 3.3 V  → 3V3_SSD（M.2 + microSD，§3.4 案 A）
+
+5V_DIG ─ BLM18KG471SN1D ─ 5V_BIAS（每颗 BIAS 脚就近 1 µF）
 ```
+
+> **10-08 改**（[`ncv59744-eval-2026-10-08.md`](ncv59744-eval-2026-10-08.md)，用户确认）：6 颗 `NCV59748` 全换库存 `NCV59744MNADJTBG`（3 A，QFN20 5×5）。原"VBIAS 全接 3V6_PRE"对 3.3 V 三路**不成立**：N 沟道调整管要求 V<sub>BIAS</sub> − V<sub>OUT</sub> ≥ VBIAS 压差（`NCV59744` ≤ 1.5 V），3.6 − 3.3 = 0.3 V 不能稳压。现 3.3 V 三路 VBIAS 改 `5V_BIAS`（差 1.7 V），1.8 V 三路保持 `3V6_PRE`（差 1.8 V），都满足 `NCV59744` VIN 压差的规格条件 V<sub>BIAS</sub> − V<sub>OUT</sub> ≥ 1.62 V。
 
 | 项 | 现方案 | 改后 |
 |---|---|---|
 | LDO 总热 | 4.0–4.6 W | **≈ 0.55 W** |
 | 从 VIN 取电（射频 1.8 + 时钟） | (2.75 + 4.8) / 0.9 = **8.4 W** | 1.16/0.88 + 1.87/0.9 + 0.79/0.88 = **4.3 W** |
-| `NCV59748` 数量 | 「×N」未定 | **×6** |
+| LDO 数量 | 「×N」未定 | **×6**（10-08 型号改 `NCV59744`） |
 | `TPS62913` 数量 | 2 | **3**（含 SSD） |
-| 预轨余量 | — | 2.1 − 1.8 = 300 mV ≥ 压差 60 mV + 纹波/精度 ≈ 100 mV；3.6 − 3.3 同 |
+| 预轨余量 | — | VIN：2.1 − 1.8 = 300 mV、3.6 − 3.3 = 300 mV，均 > `NCV59744` 压差 195 mV（3 A 最坏）。VBIAS：见上方 10-08 注 |
 
 > 保留样板做法的备选：ADI `ADRV9009-W/PCBZ` 的 `VDDA1P8` 是 **buck 直出、LDO 位 DNI**。若布局阶段 1.8V_TX 的 LDO 放不下，可把 `TPS62913 #1` 改 1.8 V 直出 + 铁氧体，但 AD9545 仍应吃 LDO（其 1.8 V 决定 holdover 相噪），此时 AD9545 需另取预轨。**默认按上图走。**
 
@@ -304,7 +308,7 @@ VIN 9–15 V
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁，BIAS 接 5V_DIG） |
 | `TPS62916QRPYRQ1` | 1 | 1.3 V，**f<sub>SW</sub> = 1 MHz** |
 | `TPS62913RPUR` | **3** | #1 **2.1 V**；#2 **3.6 V**；#3 **3.3 V**（`3V3_SSD`） |
-| `NCV59748MWADJTBG` | **6** | 1.8V_TX、1.8V_BB+IF、1.8V_AD9545、3P3V_CLK1、3P3V_VCXO、3P3V_OCXO；VBIAS 全部接 3V6_PRE |
+| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8V_TX、1.8V_BB+IF、1.8V_AD9545（VBIAS ← 3V6_PRE）；3P3V_CLK1、3P3V_VCXO、3P3V_OCXO（VBIAS ← `5V_BIAS` = 5V_DIG 经 `BLM18KG471SN1D`）；QFN20 5×5，NC 脚接 GND |
 | **`SGM3833BYTQ16G/TR`**（B 版已定，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） | 1 | VO1 = ELVDD 4.6 V、VO2 = ELVSS，VO3（AVDD）不用；**输入 3.3V_DIG 经 P-FET 负载开关**（VIN 2.9–4.5 V） |
 | ZED-F9P 3.0 V LDO **`LP5907MFX-3.0/NOPB`** | 1（10-07 锁） | 0.25 A，从 3.3V_DIG |
 | RTC 3.0 V LDO **`TPS70930QDBVRQ1`** | 1（10-07 锁） | µA 级 |
@@ -323,7 +327,8 @@ VIN 9–15 V
 | `TPS82085/` | `tps82085.pdf` | TI |
 | `TPS62913/` | `tps62913.pdf` | TI |
 | `TPS62916-Q1/` | `tps62916-q1.pdf` | TI |
-| `NCV59748/` | `ncv59748-d.pdf` | onsemi |
+| `NCV59748/` | `ncv59748-d.pdf` | onsemi（10-08 起不用） |
+| `NCV59744/` | `ncv59744-d.pdf`、`ncp59744-d.pdf` | onsemi NCV59744/D Rev 2（10-08） |
 | `TPS25730/` | `tps25730.pdf` | TI |
 | `ADS7953-Q1/` | `ads7953-q1.pdf` | SBAS652A |
 | `USB3320/` | `usb3320.pdf` | DS00001792E |

@@ -37,7 +37,7 @@
 | `SN74LVC2G17DCKR` | `SOT-363_SC-70-6` | `TI_DCK0006A_SC-70-6` | sn74lvc2g17 p21 | 1.025 × 0.35 @ ±0.8375 → 0.9 × 0.4 @ ±1.1 |
 | `SN74AXC4T774RSVR` ×2 | `UQFN-16_1.8x2.6mm_P0.4mm` | `TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm` | p40–41 | 焊盘长 0.8 → 0.6（pin 1 0.7），不再伸出本体 |
 | `TPS65400QRGZRQ1` | `VQFN-48-1EP_7x7mm_…EP4.1` | `TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm` | p74–76 | 0.25 × 0.875 → 0.24 × 0.6 @ 跨距 6.8；EP 钢网 9 × 1.17（73 %） |
-| `NCV59748MWADJTBG` ×6 | `WDFN-10-1EP_3x3mm_…EP1.8x2.5` | `onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm` | p11 订货 → Case 485C，p12 推荐焊盘 | 0.25 × 0.75 → 0.30 × 0.55，外跨距 3.30；EP 1.8 × 2.5 → 1.90 × 2.64（焊盘–EP 间隙 0.15，为原厂值） |
+| `NCV59748MWADJTBG`（10-08 晚换 `NCV59744`，新封装 `onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm` 按 ncv59744-d p11） | `WDFN-10-1EP_3x3mm_…EP1.8x2.5` | `onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm` | p11 订货 → Case 485C，p12 推荐焊盘 | 0.25 × 0.75 → 0.30 × 0.55，外跨距 3.30；EP 1.8 × 2.5 → 1.90 × 2.64（焊盘–EP 间隙 0.15，为原厂值） |
 | `SGM3833BYTQ16G` | `QFN-16-1EP_3x3mm_…EP1.7` | `SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm` | p12 | 0.25 × 0.825 → 0.24 × 0.7，外/内跨距 3.6 / 2.2 |
 | `9FGV0241AKILFT` | `VQFN-24-1EP_4x4mm_…EP2.45` | `Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm` | p14 | 焊盘长 0.775 → 0.55，外跨距 4.75 → 4.30 |
 | `USB3320C-EZK-TR` | `QFN-32-1EP_5x5mm_…EP3.3` | `Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm` | DS00001792E p64–65 | 0.25 × 0.875（超 Y max 0.75）→ X 0.24 / Y 0.69；钢网 0.23 × 0.62，EP 3 × 3 × 0.80 |

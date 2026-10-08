@@ -159,7 +159,8 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | `TPS65400QRGZRQ1` | `pascal:` | `pascal:TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm`（10-08 按 p75 焊盘 / p76 钢网重建） | p4–5；EP 49 = PGND |
 | `AD9545` | `pascal:` | 自带 `QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm` | p37–40 |
 | `AD9528BCPZ` | `pascal:` | 自带 `LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm` | p17–19；**CP-72-6 图纸 EP 5.15 / 5.30 / 5.45 SQ**（§3 的 "EP?" 已关闭） |
-| `NCV59748MWADJTBG` | `pascal:` | `pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm`（10-08 按 p12 推荐焊盘） | EP 11 与 GND 叠放 |
+| ~~`NCV59748MWADJTBG`~~（10-08 停用，库件保留） | `pascal:` | `pascal:onsemi_485C_DFN-10-1EP_3x3mm_P0.5mm_EP1.9x2.64mm`（10-08 按 p12 推荐焊盘） | EP 11 与 GND 叠放 |
+| **`NCV59744MNADJTBG`** ×6（10-08） | `pascal:NCV59744MNADJTBG`（`src/pins/NCV59744.csv`，手册 p2 引脚表） | `pascal:onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm`（p11：20 × 0.40 × 0.78 @ 0.65，外跨 5.30，EP 3.30，钢网 9 × 0.90 ≈ 67 %） | IN 5–8 / OUT 1、18–20 / FB 16 / SS 15 / EN 11 / GND 12 + EP 21 / BIAS 10 / PG 9 / NC 2–4、13、14、17（passive，可接 GND） |
 | `SGM3833BYTQ16G` | `pascal:` | `pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm`（10-08 按 p12） | EP 17 与 AGND 叠放 |
 | `9FGV0241AKILFT` | `pascal:` | `pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm`（10-08 按 p14） | EP 25 = GND |
 | `USB3320C-EZK-TR` | `pascal:` | `pascal:Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm`（10-08 按 p65 焊盘 / 钢网表） | Table 2-1；VDD18 为外部 1.8 V 输入；VDD33 按与 VBAT 并接外部 3.3 V 标 power_in |

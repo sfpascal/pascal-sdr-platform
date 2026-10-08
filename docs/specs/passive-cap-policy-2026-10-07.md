@@ -81,7 +81,7 @@
 | 5V_DIG 母线 | `TPS65400` SW1 | `10TPB220ML` | **1** | 喂 `MPM3860` + 7 × `TPS82085` 的公共母线，吸收核电阶跃；`TPS65400` 外部补偿须把该电容的 ESR 零点算进去 |
 | SYS 阻尼 | eFuse 后 | `25TQC22MYFD` | 0（**DNP 预留**） | 全陶瓷输入热插拔振铃过大时再贴；16.5 V / 25 V = 66 % < 80 % |
 
-**不用钽**的核心相关轨：PSINTLP、VCCINT_IO + BRAM、VCCINT_VCU、MGTAVCC / MGTAVTT / PS_MGTRAVCC（收发器轨要低噪声，按 UG583 / PDM 用陶瓷）；`TPS62913` / `TPS62916`（TI 推荐 0805 及以下陶瓷，有效输出电容有上下限）；`NCV59748` 等 LDO；`SGM3833`。
+**不用钽**的核心相关轨：PSINTLP、VCCINT_IO + BRAM、VCCINT_VCU、MGTAVCC / MGTAVTT / PS_MGTRAVCC（收发器轨要低噪声，按 UG583 / PDM 用陶瓷）；`TPS62913` / `TPS62916`（TI 推荐 0805 及以下陶瓷，有效输出电容有上下限）；`NCV59744` 等 LDO；`SGM3833`。
 
 库存可支撑 **10 块板**（`4TPB68M`、`10TPB220ML` 各 10 颗是瓶颈）。
 
