@@ -116,7 +116,7 @@
 | MIO UART TX → F9P `RXD` | `SN74LVC1T45DBVR` #1 | VCCA = 1.8V_DIG，VCCB = F9P 3.0 V，DIR = 高（A→B） |
 | F9P `TXD` → MIO UART RX | `SN74LVC1T45DBVR` #2 | VCCA = F9P 3.0 V，VCCB = 1.8V_DIG，DIR = 高 |
 | `SK6805` DIN | `SN74LVC1T45DBVR` #3 | VCCA = 3.3 V（HD 44），VCCB = 5V_DIG，DIR = 高；B 侧 33 Ω 串阻 |
-| TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P |
+| TIMEPULSE / TIMEPULSE2 → HD 44 + AD9545 | `SN74LVC2G17DCKR` | VCC = 3.3V_DIG；输入是 F9P 3.0 V CMOS；**Ioff**：3.3 V 未上电时不倒灌 F9P。⚠ **10-08**：进 `AD9545` 的支路必须加 1.00 kΩ 串联 + 820 Ω 到地（≈ 1.49 V，1.8 V CMOS 模式），REF 脚绝对最大 2.3 V（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D2） |
 | F9P `RESET_N` / `SAFEBOOT_N` | `Si2302CDS` ×2 | 栅极 MIO（1.8 V）+ 100 kΩ 下拉；漏极直接接模组脚（内部上拉） |
 | 风扇 PWM | `Si2302CDS` ×1 | 见连接器文档 §3 |
 | `SGM3833` Q2 / Q1 | `Si2302CDS` / `SI2301CDS` | 按 QT18 p10：OL_EN（1.8 V）→ 10 kΩ → Q2 栅；Q1 G–S 100 kΩ |
@@ -130,7 +130,7 @@
 - **`9FGV0241` 晶体 `S3225000081040`**：手册 p11 推荐 25 MHz、ESR ≤ 50 Ω、C<sub>L</sub> ≤ 8 pF、C<sub>0</sub> ≤ 7 pF、±20 ppm、驱动 ≤ 0.3 mW。本件 40 Ω / 8 pF / ±10 ppm / −40~85 °C。外部负载电容按 0402 DNP 预留，首板测频偏后定。
 - **`USB3320` 改有源晶振**：手册 Table 4-11 要求晶体 ESR ≤ 30 Ω、驱动 ≥ 0.5 mW，3225 档 24 MHz 晶体普遍达不到。§5.4.2 允许 REFCLK 直接吃 0–VDD18 方波 → `OT322524MJBA4SL` 由 1.8V_DIG 供电，输出 22 Ω 串阻进 `REFCLK`，`XO` 悬空，`REFSEL[2:0]` 按 24 MHz 档拉。
 - **OCXO → AD9545 `XOA` 衰减（实贴）**：`AD9545` Table 5：XOA 内部偏置 0.75 V、输入阻抗 5 kΩ，**任一脚瞬时 ≤ 1.2 V**，推荐 800 mV p-p。OCXO CMOS 输出 → **1.50 kΩ 串联 → 560 Ω 到地** → 0.1 µF → XOA；XOB 0.1 µF 到地。下臂 560 Ω ∥ 5 kΩ = 504 Ω → 3.3 × 504 / 2004 = **0.83 V p-p**，摆幅 0.34–1.16 V。OCXO 负载约 2 kΩ（手册只限容性 ≤ 50 pF）。戴维南源阻 377 Ω × ≈ 5 pF ≈ 1.9 ns，38.88 MHz 下边沿约 200 V/µs ≫ 31 V/µs。
-- **铷钟 10 MHz 输入**：SSMP → 49.9 Ω 到地端接 → 0.1 µF 隔直 → 100 Ω 串联 → `BAT54S` 钳到 1.8 V / GND → AD9545 REF 输入（单端交流耦合）。允许输入 ≤ +13 dBm，端接电阻 0402 足够（+13 dBm = 20 mW）。
+- **铷钟 10 MHz 输入**：SSMP → 49.9 Ω 到地端接 → 0.1 µF 隔直 → 100 Ω 串联 → `BAT54S` 钳到 1.8 V / GND → AD9545 REF 输入（单端交流耦合）。允许输入 ≤ +13 dBm，端接电阻 0402 足够（+13 dBm = 20 mW）。⚠ **10-08 复评不通过**：单端交流耦合工作范围 360–1200 mV p-p、瞬时 ≤ 1.3 V，+13 dBm = 2.83 V p-p 超出，钳位只保绝对最大；推荐改差分交流耦合（350–2100 mV p-p）+ 1:1 巴伦 + 约 3 dB π 衰减，`BAT54S` 保留作误插保护（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D3）。
 - **`AD9545BCPZ`**：嘉立创仅 2 片，样机走 Digi-Key / Mouser 或客供。
 
 ---

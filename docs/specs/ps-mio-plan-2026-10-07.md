@@ -19,7 +19,7 @@
 | **6** | QSPI 反馈时钟 `FBCLK` | — | **悬空，不得它用** | 与 ZCU102 同（> 40 MHz 必需） |
 | 7–12 | QSPI 上片：`CS_B`、`IO0–IO3`、`SCLK` | — | `MT25QU01GBBB` #2 | |
 | 13 | `USER_KEY_N` | 入 | `SKRTLAE010` #2 → GND；10 kΩ 上拉 1.8 V、100 nF 消抖、TVS | 按下 = 0 |
-| 14 / 15 | `I2C0_SCL` / `I2C0_SDA` | 双向 | 1.8 V 主总线：AD9545、TMP1075 ×3、SHT40；经 1.8↔3.0 V 转换挂 RV-3028 | 2.2 kΩ 上拉 1.8 V；同 ZCU102 |
+| 14 / 15 | `I2C0_SCL` / `I2C0_SDA` | 双向 | 1.8 V 主总线：AD9545、TMP1075 ×3、SHT40、监管 MCU（0x30，bootloader 0x51）；经 1.8↔3.0 V 转换挂 RV-3028 | 2.2 kΩ 上拉 1.8 V；同 ZCU102 |
 | 16 / 17 | `I2C1_SCL` / `I2C1_SDA`（预留） | 双向 | 空 | PS8 中 I2C1 未使能，当前为 GPIO0；需要时再在 Vivado 打开 I2C1（MIO 16..17），保留给后续 PD / 电量计 |
 | 18 / 19 | `UART0_RX` / `UART0_TX` | 入 / 出 | 调试串口：TC2050 第 9 脚（RX）/ 第 7 脚（TX），与 PS JTAG 合一（10-07） | 同 ZCU102 |
 | 20 / 21 | `UART1_TX` / `UART1_RX` | 出 / 入 | ZED-F9P UART1，经 **1.8↔3.0 V 2 bit 转换器**（带 Ioff） | 同 ZCU106 |

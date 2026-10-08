@@ -102,7 +102,7 @@
 
 | 子系统 | 配置 | 相对基线 |
 |--------|------|----------|
-| 处理 | `XAZU4EV-1SFVC784Q`，PL GTH Quad 224，4 lane（2TX+2RX） | 不变 |
+| 处理 | `XAZU4EV-1SFVC784Q`，PL GTH Quad 224；硬件按逐球表 v3 **收发各 4 对全接**（9009 SERDOUTA–D → RX0–3、SERDINA–D ← TX0–3，`pl-bank-plan` §7.1），实际 lane 数由固件 JESD profile 定（10-08 订正：原“4 lane（2TX+2RX）”把 4 个 GTH 通道误当 4 条单向 lane） | 不变 |
 | 内存 | **1 × D9WRW LPDDR4 ×32 单 rank 2 GB** | 2026-09-21 改定（原 2 × D9WQZ 双 rank） |
 | 射频 | 1 × ADRV9009BBCZ，TX1/TX2、RX1/RX2 | 不变 |
 | 时钟 | AD9528 + 122.88 MHz VCXO，DEV_CLK 245.76 MHz | 不变 |

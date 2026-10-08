@@ -59,6 +59,7 @@
 | [GDH04S04/](GDH04S04/) | TE GDH 系列目录页（Catalogue 8-1773450-9，p A11 含 PCB 布局）。2026-10-06 起拨码改 `CVS-04TB`，本目录只作历史 |
 | [CVS-04TB/](CVS-04TB/) | Nidec CVS 系列 1 mm 节距贴片拨码目录（p3 推荐焊盘）；**2026-10-06 锁 `CVS-04TB`**（`PS_MODE[3:0]`），见 `specs/boot-mode-bank503-2026-10-06.md` |
 | [NXS0506/](NXS0506/) | Nexperia SD 3.0 自动方向电平转换器规格书 Rev 4.1 + SOT1161-1 焊盘图 + AN90037（**10-06 锁 `NXS0506GU`**，TF 卡 SD1-LS），见 `specs/sd-levelshift-gbe-2026-10-06.md` |
+| [STM32G071/](STM32G071/) | 10-08 入库：监管 MCU `STM32G071EBY6TR`（DS12232 Rev 5） |
 | [TPS3808/](TPS3808/) · [TPS70930/](TPS70930/) | 10-08 入库：`PS_POR_B` 监控 `TPS3808G01DBVR`、RTC 3.0 V LDO `TPS70930QDBVRQ1`（`tps709-q1`） |
 | [TPS2116/](TPS2116/) | TI 电源多路器（TF 卡 VCCB 3.3/1.8 V 切换，推荐 `TPS2116DRLR`） |
 | [TPS22918/](TPS22918/) | TI 负载开关（TF 卡 VDD 可断电，推荐 `TPS22918DBVR`） |

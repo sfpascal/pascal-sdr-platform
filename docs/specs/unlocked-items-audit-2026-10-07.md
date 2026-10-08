@@ -2,6 +2,8 @@
 
 范围：`handheld-terminal-min-system.md` §11 / §13、[`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md)、[`kicad-library-readiness-2026-10-01.md`](kicad-library-readiness-2026-10-01.md) 与 10-01 之后各专题文档的 Gate 表，按 2026-10-07 实际状态重新核对。仓库现状：KiCad 15 页原理图**均为空页**；~~无 Vivado I/O 规划工程、无 XPE~~（10-07 已补，见 §1 #1 / #3）、~~无 `.pcba-workflow/sourcing-lock.csv`~~（10-07 已建，见 §4 / §6）、~~无上电时序文档~~（10-07 已补，见 §1 #2）。
 
+> **10-08 原理图就绪度复评**（[`schematic-readiness-2026-10-08.md`](schematic-readiness-2026-10-08.md)）：逐项回手册核对后，发现 **3 个跨电压域缺陷**：D1 `AD9528` SPI / 控制脚 3.3 V 直连 HP 1.8 V；D2 PPS 3.3 V 直进 `AD9545` REF（绝对最大 2.3 V）；D3 铷钟输入幅度超 `AD9545` 工作范围。另有 **5 个定义缺口**：`ADS7953` 外部基准未选且通道表过时、时钟芯片 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位。04 / 09 页待 D1–D3 改完再画，其余页可开画。§2 中“铷钟输入口”“TIMEPULSE 缓冲”两行的 ✅ 因此降级。
+>
 > **10-07 第二轮更新**：§2 小器件全部闭合（[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)），§3 连接器闭合（[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)），上电时序已出（[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)）。`PS_POR_B` 监控器按用户指示留空待议；屏蔽罩 / 导热垫 / 散热片本轮不考虑。
 
 ## 0. 结论
@@ -47,9 +49,9 @@
 | 04 | `9FGV0241` 25 MHz 晶体、`USB3320` 24 MHz 晶体 | ✅ `S3225000081040`；USB3320 改 24 MHz 有源晶振 `OT322524MJBA4SL` |
 | 04 | `AD9545` 订货后缀；30.72 MHz 输出格式（no-OS 默认 REFA 差分） | ✅ `AD9545BCPZ` |
 | 04 | OCXO → XOA 衰减阻容值（约 4:1） | ✅ 1.50 kΩ / 560 Ω + 0.1 µF（0.83 V p-p） |
-| 04 | 铷钟输入口过压钳位 + AC 耦合 | ✅ 49.9 Ω 端接 + 0.1 µF + 100 Ω + `BAT54S,215` |
+| 04 | 铷钟输入口过压钳位 + AC 耦合 | ⚠ **10-08 降级**：49.9 Ω 端接 + 0.1 µF + 100 Ω + `BAT54S,215` 只保住绝对最大，+13 dBm（2.83 V p-p）超出 `AD9545` 单端交流耦合 360–1200 mV p-p / 瞬时 ≤ 1.3 V 的工作范围；推荐改差分交流耦合 + 巴伦 + 约 3 dB 衰减（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D3） |
 | 11 | ZED-F9P 3.0 V 低噪 LDO（0.25 A，无磁珠） | ✅ `LP5907MFX-3.0/NOPB` |
-| 11 | F9P UART 1.8 ↔ 3.0 V 转换（留 MIO）；TIMEPULSE 缓冲（带 Ioff，输出进 HD 44 HDGC）；`RESET_N` / `SAFEBOOT_N` 开漏 MOSFET | ✅ `SN74LVC1T45DBVR` ×2、`SN74LVC2G17DCKR`、`Si2302CDS` ×2 |
+| 11 | F9P UART 1.8 ↔ 3.0 V 转换（留 MIO）；TIMEPULSE 缓冲（带 Ioff，输出进 HD 44 HDGC）；`RESET_N` / `SAFEBOOT_N` 开漏 MOSFET | ✅ `SN74LVC1T45DBVR` ×2、`SN74LVC2G17DCKR`、`Si2302CDS` ×2；⚠ **10-08**：`SN74LVC2G17` 3.3 V 输出进 `AD9545` REF 超绝对最大（VDD + 0.5 = 2.3 V），该支路须加 1.00 k / 820 Ω 分压（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D2） |
 | 11 | GNSS 有源天线馈电（电感 / LDO + 限流 + 短路检测） | ✅ `TPS2552DBVR-1`（RILIM 210 kΩ）+ `PESD5V0F1BL` |
 | 11 | F9P 专用备份电芯（与 RTC 电芯分开） | ✅ 第二颗 `ML414H IV01E`（客供），`BAT54J` + 1 kΩ 充电 |
 | 11 | GNSS 前端 SAW 预留位 | ✅ 改为 π 型预留位（0 Ω + 两颗 DNP） |

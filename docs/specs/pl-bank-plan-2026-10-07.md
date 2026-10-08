@@ -161,6 +161,7 @@
 
 ### 7.1 逐球 v1 要点
 
+- ⚠ **10-08 复评**：`AD9528` 由 3.3 V 供电，SDO / STATUS 输出高约 3 V，不能直连本 bank（且会经共享 `spi_miso` 顶到 9009 SDO）；须在 `AD9528` 侧加 1.8 ↔ 3.3 V 电平转换（SCLK、MOSI、CS、RESET_B、SYSREF_REQ 出，SDO、STATUS0/1 入），SDO 单独占一根空脚或转换器 OE 跟 CS（[`schematic-readiness-2026-10-08`](schematic-readiness-2026-10-08.md) D1）。
 - bank 65：T1 字节组 = 全部 LVDS（`adrv9009_sysref` L12 GC = L3/L2，`tx_sync` L11 GC = K4/K3，`tx_sync_1` L10，`rx_sync` L9，`rx_os_sync` L8）；T0 = SPI + AD9528 + 9009 复位/中断/TEST；T2 = 4 个 ENABLE + GPIO_00..08；T3 = GPIO_09..18；空 7（VRP W9、T1U H2、L7 对、L24 对、T3U）。
 - bank 64：T0 = 屏 QSPI 10 根；T3 = IMU 6 + AD9545 M0–M3。
 - bank 66：RX 组在 T2L（`rgmii_rxc` = L13P GC_QBC D7），TX 组在 T3L，MDC/MDIO = L22；`df40_b66_*` 28 根（L1–L12、L16–L17）→ J1301，L18 / L23 / L24 / T0U–T3U 备用。

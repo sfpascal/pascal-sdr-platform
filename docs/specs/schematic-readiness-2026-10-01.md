@@ -1,5 +1,7 @@
 # 原理图开工就绪度（2026-10-01）
 
+> **2026-10-08 已被 [`schematic-readiness-2026-10-08.md`](schematic-readiness-2026-10-08.md) 取代**（逐项回手册复评；3 个跨电压域缺陷 + 5 个定义缺口；04 / 09 页待改后开画）。本页仅作历史记录。
+
 > **2026-10-07**：未锁定项已按最新状态汇总到 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md)，以该表为准。同日第二轮：§1.2 上电时序已出（[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)，`PS_POR_B` 监控器待议），§1.4–§1.8 的小器件与连接器已锁（[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。
 
 取代 [`schematic-readiness-2026-09-24.md`](schematic-readiness-2026-09-24.md)。对照：09-25 的复盘、电流预算、预轨 / M.2 / 屏电源三项锁定，以及 `hardware/kicad/`、`.pcba-workflow/` 的实际状态。

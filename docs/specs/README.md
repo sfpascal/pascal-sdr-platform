@@ -15,7 +15,8 @@
 | [xazu3eg-vs-xazu4ev-sfvc784.md](xazu3eg-vs-xazu4ev-sfvc784.md) | SFVC784 上 3EG/4EV 引脚差；LPDDR4 不能 ×64 |
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
-| [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | **原理图开工就绪度（现行）**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
+| [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | **原理图就绪度复评（现行）**：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）；04 / 09 页待改，其余可开画 |
+| [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
 | [kicad-library-readiness-2026-10-01.md](kicad-library-readiness-2026-10-01.md) | **符号 / 封装就绪度**：全部上板器件对照 KiCad 10 自带库与手册机械图，A–E 五档；三处自带默认封装与手册冲突；D9WRW / MT25QU 焊盘须改；建库顺序。**§8 建库结果**：`hardware/kicad/lib/` 项目库 25 符号 / 16 封装（脚本从手册数据生成；ADRV9009 / A0145 焊盘取自 ADI 评估板 Gerber）、校验结果、未决项（Type-C 座、SSMP） |
 | [mpsoc-core-power-2026-10-01.md](mpsoc-core-power-2026-10-01.md) | **MPSoC 核电改定**：`LP87524-Q1` 各 OTP 变体无 0.85 V 默认 → 撤；照 TE0820 改 `MPM3860GQW-Z`（VCCINT）+ `TPS82085` ×3（PSINTFP / PSINTLP / VCCINT_IO+BRAM），分压值、预算影响、时序接口 |
 | [amoled-power-sgm3833-2026-09-25.md](amoled-power-sgm3833-2026-09-25.md) | **AMOLED 电源**：`SGM3833` 参考电路（QT18 p.10）与本板改法；B 版（NRND 锁货）；屏 FPC 无 MIPI → 改 QSPI、33P 直连 |
