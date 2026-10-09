@@ -1,0 +1,133 @@
+{
+  "board": {
+    "design_settings": {
+      "defaults": {},
+      "diff_pair_dimensions": [],
+      "drc_exclusions": [],
+      "rules": {},
+      "track_widths": [],
+      "via_dimensions": []
+    }
+  },
+  "boards": [],
+  "libraries": {
+    "pinned_footprint_libs": [],
+    "pinned_symbol_libs": []
+  },
+  "meta": {
+    "filename": "pascal-sdr-min.kicad_pro",
+    "version": 1
+  },
+  "net_settings": {
+    "classes": [],
+    "meta": {
+      "version": 0
+    }
+  },
+  "pcbnew": {
+    "page_layout_descr_file": ""
+  },
+  "sheets": [
+    [
+      "69c972df-5c66-45a5-9c95-f5e6be31673d",
+      "Root"
+    ],
+    [
+      "2ee4f89e-5258-5e3e-94fb-b55a9a1e2104",
+      "M1_POWER"
+    ],
+    [
+      "93665c4e-ac27-589d-8357-89e50a870c6a",
+      "01_power_entry"
+    ],
+    [
+      "b617c427-352f-5a3a-bf0e-ba55ea4028ca",
+      "01b_vin_efuse"
+    ],
+    [
+      "b11c294b-2092-5e67-a056-14a86095f784",
+      "01c_supervisor_mcu"
+    ],
+    [
+      "2baf0e47-4351-5e7a-95ef-724a7b4d0b91",
+      "02_power_digital"
+    ],
+    [
+      "4fd1bc07-f12e-56f8-be24-104dfe123b15",
+      "02b_power_core"
+    ],
+    [
+      "d5a98ebd-fd8b-5262-a93a-34157196b615",
+      "03_power_rf_clk"
+    ],
+    [
+      "4e450f67-2476-5f73-8cce-46d8259d40aa",
+      "M2_CLOCK"
+    ],
+    [
+      "bb747bec-c5c9-5df9-90e1-48f22f76f953",
+      "04_clocks"
+    ],
+    [
+      "27d2a9bc-0dbf-59f2-9bab-1d7f835240f7",
+      "M3_MPSOC"
+    ],
+    [
+      "f0f0483a-c6da-5ce3-8832-682ac7040c70",
+      "05_mpsoc_power_cfg"
+    ],
+    [
+      "d293c10d-b9ff-5531-8bc0-2d80c76ffec8",
+      "05b_mpsoc_pl_io"
+    ],
+    [
+      "942ba4ba-49f7-57be-8728-545c0c9f2d29",
+      "06_ps_mio"
+    ],
+    [
+      "bb42e7fa-a213-58e2-888b-8ae8b233c4b1",
+      "07_lpddr4"
+    ],
+    [
+      "7fd5708e-484d-5dec-8c1a-e98aa25bd54e",
+      "08_gth_gtr"
+    ],
+    [
+      "8fd18ff9-9bff-50c3-bc65-a102ca04225e",
+      "M4_RF"
+    ],
+    [
+      "0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d",
+      "09_adrv9009_digital"
+    ],
+    [
+      "8d49d511-a59c-51de-ba70-fdc14686b772",
+      "10_adrv9009_rf"
+    ],
+    [
+      "7fbe91ec-9973-5027-a607-be811c2222ca",
+      "M5_PERIPH"
+    ],
+    [
+      "661606e9-d5fc-53f9-a257-92190de1e1c2",
+      "11_gnss"
+    ],
+    [
+      "b3286cd2-6366-5ffa-b26a-978b98e80e99",
+      "12_hmi"
+    ],
+    [
+      "0602b359-6496-5c4b-ac77-5517455308ab",
+      "13_storage_m2"
+    ],
+    [
+      "b169473c-6253-5051-8143-0e754bb95ef3",
+      "M6_MECH"
+    ],
+    [
+      "094e90b8-e2b7-58b6-a54d-4b9944136537",
+      "14_mechanical"
+    ]
+  ],
+  "text_variables": {}
+}
