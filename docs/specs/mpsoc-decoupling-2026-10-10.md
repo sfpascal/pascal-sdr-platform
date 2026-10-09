@@ -28,7 +28,12 @@
 | PS_MGTRAVTT + MGTVCCAUX | 10 µF + 4.7 µF | 10 µF + 4.7 µF | 满足（本次补 4.7 µF） |
 | VCCINT_VCU | VCU 未用 | 22 µF、4.7 µF、3×100 nF | 满足 |
 
-稳压器输出电容上限：PSINTFP 由 `TPS82085` 供电，合计约 315 µF 超过手册推荐 150 µF；手册只要求启动期降载。按 0.8 ms 软启动算峰值约 1.15 A，低于 I<sub>LIM</sub> 最小 3.7 A，可接受（详见 `passive-cap-policy` §3.2）。PSINTLP 约 132 µF、VCCINT_IO 约 80 µF，均在 150 µF 内。候选料号见 `passive-cap-policy` §4.2。
+稳压器输出电容上限：PSINTFP 由 `TPS82085` 供电，合计约 315 µF 超过手册推荐 150 µF；手册只要求启动期降载。按 0.8 ms 软启动算峰值约 1.15 A，低于 I<sub>LIM</sub> 最小 3.7 A，可接受（详见 `passive-cap-policy` §3.2）。PSINTLP 约 132 µF、VCCINT_IO 约 80 µF，均在 150 µF 内。料号已锁定（含 LCSC 编号与库存），见 `passive-cap-policy` §4.2。
+
+## 仍需外部条件的项
+
+- PDM 复算：需完整 PL 设计导出 XPE，并在 PDM GUI 中运行。
+- 布局核对：需 `.kicad_pcb`，按下节约束逐颗核对。
 
 100 nF 不在 Xilinx 表内（封装内已有高频去耦），保留但优先级最低。
 

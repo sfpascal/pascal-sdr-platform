@@ -117,19 +117,21 @@
 | 钽电容分配 | **已定**（§3.2，库存） |
 | 0402 去耦 / 匹配 / 上下拉的具体料号（Murata GRM155 / 国巨 0402 系列） | 待 `$qualify-pcba-sourcing` 按嘉立创基础库批量锁 |
 | `6TPG150M` 规格 | `[待核]` |
-| MPSoC AR39033 去耦新增容值（10-10，见 [`mpsoc-decoupling`](mpsoc-decoupling-2026-10-10.md)） | 候选如下，待 `$qualify-pcba-sourcing` 核嘉立创库存 / 规格书 DC 偏压曲线 |
-
-MPSoC 去耦候选（BGA 背面靠热区优先 X6S / X7R，105 °C）：
-
-| 位置 | 值 | 候选料号 | 备注 |
-|---|---|---|---|
-| VCCINT 大容量 | 330 µF / 2.5 V 1210 | Murata `GRM32EC80E337ME05L`（X6S） | 0.85 V 轨，2.5 V 档足够 |
-| VCCINT、PSINTFP、PSINTLP、PSPLL、PSAUX / PSIO | 100 µF / 6.3 V 0805 | Murata `GRM21BR60J107ME15L`（X5R） | 远离热区；靠热区按 2 × 47 µF X6S 代 |
-| VCCINT、VCCINT_IO、VCCAUX、HP bank | 47 µF / 6.3 V 0603 | Murata `GRM188R60J476ME15D`（X5R） | — |
-| HD bank 3.3 V | 47 µF / 10 V 0805 | Murata `GRM21BR61A476ME15L`（X5R） | 3.3 V 下有效约 40 % |
-| BGA 背面 ≤ 1.8 V | 10 µF / 6.3 V 0402 | Murata `GRM155C80J106ME11D`（X6S，UG583 原用） | 与 `VCC_PSDDR_PLL` 同料 |
-| BGA 背面 HD 3.3 V | 10 µF / 10 V 0402 | Samsung `CL05A106MP8NUB8`（X5R） | 3.3 V 下有效约 3–4 µF；不足时升 0603 库存 10 µF |
 | 库存「1206 100 µF / 220 µF」MLCC、两种无料号 470 µF 钽 | 核实标签前不用 |
+| MPSoC AR39033 去耦新增容值（10-10，见 [`mpsoc-decoupling`](mpsoc-decoupling-2026-10-10.md)） | ✅ 10-10 锁定，见下表 |
+
+MPSoC 去耦锁定（10-10 核 Murata / Samsung 规格页与 LCSC 库存；BGA 背面靠热区用 X6S，105 °C）：
+
+| 位置 | 值 | 料号 | LCSC | 每板 | 库存（10-10） | 备注 |
+|---|---|---|---|---|---|---|
+| VCCINT 大容量 | 330 µF / 2.5 V X6S 1210 | Murata `GRM32EC80E337ME05L` | C314600 | 1 | 1 688 | 0.85 V 轨；扩展库 |
+| VCCINT ×4、PSINTFP ×2、PSINTLP、PSPLL、1.8V_DIG ×2 | 100 µF / 6.3 V X5R 0805 | Samsung `CL21A107MQYNNWE` | C6882730 | 10 | 约 6 500（JLC） | 原候选 `GRM21BR60J107ME15L` 库存仅数十颗，改此料；X5R 85 °C，放离热区 ≥ 0.5 英寸 |
+| VCCINT、VCCINT_IO、1.8V_DIG ×2 | 47 µF / 6.3 V X5R 0603 | Murata `GRM188R60J476ME15D` | C140782 | 4 | 38 340 | — |
+| VCCO_HD_3V3 | 47 µF / 10 V X5R 0805 | Murata `GRM21BR61A476ME15L` | C124129 | 1 | 20 400 | 3.3 V 下有效约 40 % |
+| BGA 背面 ≤ 1.8 V | 10 µF / 6.3 V X6S 0402 | Murata `GRM155C80J106ME11D` | C237279 | 15（+ PSDDR_PLL 1） | 40 660 | UG583 原用料 |
+| BGA 背面 HD 3.3 V | 10 µF / 10 V X5R 0402 | Samsung `CL05A106MP8NUB8` | C307415 | 4 | 16 550 | 3.3 V 下有效估约 3–4 µF；HD bank 低速，可接受 |
+
+10 块板用量均在库存内；全部为嘉立创扩展库料，每种计一次换料费。
 
 ### 4.3 VCU 不用时 `VCCINT_VCU` 可接地（已裁定：不接地）
 
