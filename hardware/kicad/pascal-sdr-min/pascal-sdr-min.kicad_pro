@@ -129,5 +129,300 @@
       "14_mechanical"
     ]
   ],
-  "text_variables": {}
+  "text_variables": {},
+  "schematic": {
+    "bus_aliases": {
+      "ADC_SPI": [
+        "CSN",
+        "SCLK",
+        "SDI",
+        "SDO"
+      ],
+      "ADRV_CTL": [
+        "RESET_B",
+        "GPINT",
+        "TEST",
+        "TX1_EN",
+        "TX2_EN",
+        "RX1_EN",
+        "RX2_EN"
+      ],
+      "ADRV_GPIO": [
+        "GPIO00",
+        "GPIO01",
+        "GPIO02",
+        "GPIO03",
+        "GPIO04",
+        "GPIO05",
+        "GPIO06",
+        "GPIO07",
+        "GPIO08",
+        "GPIO09",
+        "GPIO10",
+        "GPIO11",
+        "GPIO12",
+        "GPIO13",
+        "GPIO14",
+        "GPIO15",
+        "GPIO16",
+        "GPIO17",
+        "GPIO18"
+      ],
+      "ADRV_SPI": [
+        "SCLK",
+        "MOSI",
+        "MISO",
+        "CS_ADRV",
+        "CS_9528"
+      ],
+      "B2B_HD45": [
+        "L1P",
+        "L1N",
+        "L2P",
+        "L2N",
+        "L3P",
+        "L3N",
+        "L4P",
+        "L4N",
+        "L5P",
+        "L5N",
+        "L6P",
+        "L6N",
+        "L7P",
+        "L7N",
+        "L8P",
+        "L8N",
+        "L9P",
+        "L9N",
+        "L10P",
+        "L10N",
+        "L11P",
+        "L11N",
+        "L12P",
+        "L12N"
+      ],
+      "B2B_HD46": [
+        "L1P",
+        "L1N",
+        "L2P",
+        "L2N",
+        "L3P",
+        "L3N",
+        "L4P",
+        "L4N",
+        "L5P",
+        "L5N",
+        "L6P",
+        "L6N"
+      ],
+      "B2B_HP66": [
+        "L1P",
+        "L1N",
+        "L2P",
+        "L2N",
+        "L3P",
+        "L3N",
+        "L4P",
+        "L4N",
+        "L5P",
+        "L5N",
+        "L6P",
+        "L6N",
+        "L7P",
+        "L7N",
+        "L8P",
+        "L8N",
+        "L9P",
+        "L9N",
+        "L10P",
+        "L10N",
+        "L11P",
+        "L11N",
+        "L12P",
+        "L12N",
+        "L16P",
+        "L16N",
+        "L17P",
+        "L17N"
+      ],
+      "CLK_CTL": [
+        "AD9528_RESET_B",
+        "AD9528_SYSREF_REQ",
+        "AD9528_STATUS0",
+        "AD9528_STATUS1",
+        "AD9545_M0",
+        "AD9545_M1",
+        "AD9545_M2",
+        "AD9545_M3"
+      ],
+      "DEVCLK": [
+        "DEV_CLK_P",
+        "DEV_CLK_N",
+        "SYSREF_P",
+        "SYSREF_N"
+      ],
+      "GNSS": [
+        "UART_TX",
+        "UART_RX",
+        "RESET_N",
+        "SAFEBOOT_N",
+        "TIMEPULSE2"
+      ],
+      "GTR3": [
+        "TX_P",
+        "TX_N",
+        "RX_P",
+        "RX_N",
+        "REFCLK_P",
+        "REFCLK_N"
+      ],
+      "HMI_IO": [
+        "LED_DIN",
+        "USER_KEY_N",
+        "RST_KEY_N",
+        "TEMP_ALERT_N",
+        "RTC_INT_N"
+      ],
+      "I2C0": [
+        "SCL",
+        "SDA"
+      ],
+      "IMU": [
+        "CSN",
+        "SCK",
+        "SDI",
+        "SDO",
+        "INT1",
+        "INT2"
+      ],
+      "JESD": [
+        "TX0_P",
+        "TX0_N",
+        "TX1_P",
+        "TX1_N",
+        "TX2_P",
+        "TX2_N",
+        "TX3_P",
+        "TX3_N",
+        "RX0_P",
+        "RX0_N",
+        "RX1_P",
+        "RX1_N",
+        "RX2_P",
+        "RX2_N",
+        "RX3_P",
+        "RX3_N"
+      ],
+      "JSYNC": [
+        "TX_SYNC_P",
+        "TX_SYNC_N",
+        "TX_SYNC1_P",
+        "TX_SYNC1_N",
+        "RX_SYNC_P",
+        "RX_SYNC_N",
+        "ORX_SYNC_P",
+        "ORX_SYNC_N"
+      ],
+      "LCD": [
+        "SCLK",
+        "CSN",
+        "D0",
+        "D1",
+        "D2",
+        "D3",
+        "RESET_N",
+        "TE",
+        "SWIRE",
+        "OL_EN"
+      ],
+      "M2": [
+        "PERST_N",
+        "CLKREQ_N",
+        "REFCLK_P",
+        "REFCLK_N"
+      ],
+      "PCIE": [
+        "TX0_P",
+        "TX0_N",
+        "TX1_P",
+        "TX1_N",
+        "RX0_P",
+        "RX0_N",
+        "RX1_P",
+        "RX1_N"
+      ],
+      "PD_I2C": [
+        "C1_SCL",
+        "C1_SDA",
+        "C2_SCL",
+        "C2_SDA"
+      ],
+      "PG_CORE": [
+        "ENSW3"
+      ],
+      "PWRCTL": [
+        "PSHOLD",
+        "PB_INT_N",
+        "MCU_INT",
+        "POR_MR_N",
+        "SSD_PWR_EN",
+        "OCXO_EN",
+        "RF_EN",
+        "PS_MODE0",
+        "PS_MODE1",
+        "PS_MODE2",
+        "PS_MODE3"
+      ],
+      "REFCLK": [
+        "GTH0_P",
+        "GTH0_N",
+        "GTH1_P",
+        "GTH1_N",
+        "FSYSREF_P",
+        "FSYSREF_N",
+        "PS_REF_CLK",
+        "GTR0_P",
+        "GTR0_N"
+      ],
+      "RGMII": [
+        "RXC",
+        "RX_CTL",
+        "RXD0",
+        "RXD1",
+        "RXD2",
+        "RXD3",
+        "TXC",
+        "TX_CTL",
+        "TXD0",
+        "TXD1",
+        "TXD2",
+        "TXD3",
+        "MDC",
+        "MDIO"
+      ],
+      "SUPV": [
+        "FAN_PWM",
+        "FAN_TACH",
+        "PWR_KEY"
+      ],
+      "UART0": [
+        "TX",
+        "RX"
+      ],
+      "USB_C1": [
+        "DP",
+        "DN",
+        "VBUS",
+        "SSTX1_P",
+        "SSTX1_N",
+        "SSRX1_P",
+        "SSRX1_N",
+        "SSTX2_P",
+        "SSTX2_N",
+        "SSRX2_P",
+        "SSRX2_N",
+        "PLUG_FLIP"
+      ]
+    }
+  }
 }

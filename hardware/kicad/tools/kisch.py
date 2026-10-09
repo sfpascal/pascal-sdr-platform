@@ -1,6 +1,7 @@
 """Minimal KiCad 10 schematic writer (S-expression text)."""
 import os
 import re
+import time
 import uuid
 
 NS = uuid.UUID("6f1c2a52-6a0e-4b7e-9d1a-0b5c1d2e3f40")
@@ -160,20 +161,48 @@ class Sheet:
             tb.append(f'\t\t(comment {i} {q(c)})')
         libs = "\n".join(self.lib_symbols.values())
         body = "\n".join(self.items)
-        return ("(kicad_sch\n\t(version 20250610)\n\t(generator \"eeschema\")\n\t(generator_version \"9.99\")\n"
-                f"\t(uuid {q(self.uuid)})\n\t(paper {q(self.paper)})\n\t(title_block\n" + "\n".join(tb) + "\n\t)\n"
+        paper = self._fit_paper(body)
+        return ("(kicad_sch\n\t(version 20260306)\n\t(generator \"eeschema\")\n\t(generator_version \"10.0\")\n"
+                f"\t(uuid {q(self.uuid)})\n\t(paper {paper})\n\t(title_block\n" + "\n".join(tb) + "\n\t)\n"
                 f"\t(lib_symbols\n{libs}\n\t)\n{body}\n" + self._tail() + "\t(embedded_fonts no)\n)\n")
 
+    PAPERS = (("A3", 420, 297), ("A3", 297, 420), ("A2", 594, 420), ("A2", 420, 594),
+              ("A1", 841, 594), ("A1", 594, 841), ("A0", 1189, 841), ("A0", 841, 1189))
+
+    def _fit_paper(self, body):
+        """Smallest paper (not below the requested one, landscape before portrait) holding all
+        placed items; bottom margin clears the title block. Returns the (paper ...) argument text."""
+        xs, ys = [0.0], [0.0]
+        for m in re.finditer(r"\((?:at|xy|start|end) (-?[\d.]+) (-?[\d.]+)", body):
+            xs.append(float(m.group(1)))
+            ys.append(float(m.group(2)))
+        need_w, need_h = max(xs) + 20, max(ys) + 45
+        names = [p[0] for p in self.PAPERS]
+        start = names.index(self.paper) if self.paper in names else 0
+        for name, w, h in self.PAPERS[start:]:
+            if need_w <= w and need_h <= h:
+                return q(name) + (" portrait" if h > w else "")
+        return q(self.PAPERS[-1][0])
+
     def _tail(self):
+        # KiCad 10 keeps bus aliases in the project file (schematic.bus_aliases) and drops them from sheets
         out = ""
-        for name, members in self.aliases.items():
-            out += f'\t(bus_alias {q(name)} (members {" ".join(q(m) for m in members)}))\n'
         if self.root_page is not None:
             out += f'\t(sheet_instances (path "/" (page {q(self.root_page)})))\n'
         return out
 
     def write(self, path, **kw):
-        open(path, "w", encoding="utf-8", newline="\n").write(self.render(**kw))
+        text = self.render(**kw)
+        # Windows: editor / indexer may hold the file briefly (EINVAL / EACCES)
+        for attempt in range(5):
+            try:
+                with open(path, "w", encoding="utf-8", newline="\n") as f:
+                    f.write(text)
+                return
+            except OSError:
+                if attempt == 4:
+                    raise
+                time.sleep(0.5)
 
 
 def _block(text, start):

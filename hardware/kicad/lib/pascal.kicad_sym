@@ -2335,7 +2335,7 @@
 			(pin passive line (at -12.7 2.54 0) (length 2.54) (name "PRI" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at 12.7 5.08 180) (length 2.54) (name "SEC_DOT" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at 12.7 2.54 180) (length 2.54) (name "SEC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
-			(pin no_connect line (at 12.7 0 180) (length 2.54) (name "NU" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at 12.7 0 180) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 			(pin no_connect line (at 12.7 -2.54 180) (length 2.54) (name "NU" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
 		)
 		(embedded_fonts no)

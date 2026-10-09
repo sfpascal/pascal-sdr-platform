@@ -24,9 +24,9 @@ PWR = {
     "VDDA1P3_RF_VCO_LDO": "VDDA1P3_ANLG",
     "VDDA1P3_CLOCK_VCO_LDO": "VDDA1P3_ANLG",
     "VDDA1P3_AUX_VCO_LDO": "VDDA1P3_ANLG",
-    "VDDA1P1_RF_VCO": "VDDA1P3_ANLG",  # 内部 LDO 输入侧按子域汇流
-    "VDDA1P1_CLOCK_VCO": "VDDA1P3_ANLG",
-    "VDDA1P1_AUX_VCO": "VDDA1P3_ANLG",
+    "VDDA1P1_RF_VCO": "VDDA1P1_RF_VCO",  # 片内 VCO LDO 输出，只挂 1 µF
+    "VDDA1P1_CLOCK_VCO": "VDDA1P1_CLOCK_VCO",
+    "VDDA1P1_AUX_VCO": "VDDA1P1_AUX_VCO",
     "VDDA1P8_TX": "1.8V_TX",
     "VDDA1P8_BB": "1.8V_BB+IF",
     "VDDA_3P3": "VDDA_3P3",
@@ -61,32 +61,37 @@ def draw(sheet, inst):
             i = nm[7:-1]
             t2[num] = f"JESD.RX{i}_N"
         elif nm == "REF_CLK_IN+":
-            t2[num] = "DEVCLK.DEV_CLK_P"
+            t2[num] = "DEV_CLK_AC_P"
         elif nm == "REF_CLK_IN-":
-            t2[num] = "DEVCLK.DEV_CLK_N"
+            t2[num] = "DEV_CLK_AC_N"
         elif nm == "SYSREF_IN+":
             t2[num] = "DEVCLK.SYSREF_P"
         elif nm == "SYSREF_IN-":
             t2[num] = "DEVCLK.SYSREF_N"
+        # pascal_pl_pins.csv: tx_sync/tx_sync_1 = SYNCOUT0/1 → FPGA；rx_sync/rx_os_sync = FPGA → SYNCIN0/1
         elif nm == "SYNCIN0+":
-            t2[num] = "JSYNC.TX_SYNC_P"
-        elif nm == "SYNCIN0-":
-            t2[num] = "JSYNC.TX_SYNC_N"
-        elif nm == "SYNCIN1+":
-            t2[num] = "JSYNC.TX_SYNC1_P"
-        elif nm == "SYNCIN1-":
-            t2[num] = "JSYNC.TX_SYNC1_N"
-        elif nm == "SYNCOUT0+":
             t2[num] = "JSYNC.RX_SYNC_P"
-        elif nm == "SYNCOUT0-":
+        elif nm == "SYNCIN0-":
             t2[num] = "JSYNC.RX_SYNC_N"
-        elif nm == "SYNCOUT1+":
+        elif nm == "SYNCIN1+":
             t2[num] = "JSYNC.ORX_SYNC_P"
-        elif nm == "SYNCOUT1-":
+        elif nm == "SYNCIN1-":
             t2[num] = "JSYNC.ORX_SYNC_N"
+        elif nm == "SYNCOUT0+":
+            t2[num] = "JSYNC.TX_SYNC_P"
+        elif nm == "SYNCOUT0-":
+            t2[num] = "JSYNC.TX_SYNC_N"
+        elif nm == "SYNCOUT1+":
+            t2[num] = "JSYNC.TX_SYNC1_P"
+        elif nm == "SYNCOUT1-":
+            t2[num] = "JSYNC.TX_SYNC1_N"
         else:
             t2[num] = None
     pg.pins(U2, t2, n=1, keep=tuple(t2.keys()))
+    # DS Fig. 435：REF_CLK_IN± 交流耦合 + 100 Ω 端接，均靠近管脚
+    pg.passive("C", g(124), g(134), "100nF/10V", C0402, "DEVCLK.DEV_CLK_P", "DEV_CLK_AC_P", horiz=True)
+    pg.passive("C", g(124), g(142), "100nF/10V", C0402, "DEVCLK.DEV_CLK_N", "DEV_CLK_AC_N", horiz=True)
+    pg.passive("R", g(148), g(138), "100 1%", R0402, "DEV_CLK_AC_P", "DEV_CLK_AC_N")
 
     # ---- unit 3 control ----
     pg.box(g(168), g(24), g(318), g(150), "U0901 单元3 — SPI / GPIO / ENABLE / RESET")
@@ -100,7 +105,7 @@ def draw(sheet, inst):
         elif nm == "SDIO":
             t3[num] = "ADRV_SPI.MOSI"
         elif nm == "SDO":
-            t3[num] = "ADRV_SPI.MISO"
+            t3[num] = "ADRV_SDO_1V8"
         elif nm == "~{CS}":
             t3[num] = "ADRV_SPI.CS_ADRV"
         elif nm == "~{RESET}":
@@ -124,6 +129,15 @@ def draw(sheet, inst):
             t3[num] = None  # GPIO_3P3_* NC
     pg.pins(U3, t3, n=1, keep=tuple(t3.keys()))
     pg.passive("R", g(280), g(50), "10.0k", R0402, "1.8V_DIG", "ADRV_SPI.CS_ADRV")
+    # 与 AD9528 共用 MISO：同 ADRV9009-W/PCBZ，各自经三态缓冲，CS 有效才驱动
+    Bf = pg.part("74xGxx:74LVC1G125", g(280), g(118), "U0902", "74LVC1G125GW,125",
+                 "pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A", dy=7.62)
+    # OE label stands next to the VCC rail name: start it above that text
+    pg.conn(Bf, "1", "ADRV_SPI.CS_ADRV", 6)
+    pg.pins(Bf, {"2": "ADRV_SDO_1V8", "4": "ADRV_SPI.MISO",
+                 "5": "1.8V_DIG", "3": "GND"}, n=1, keep=("2", "4", "5"))
+    pg.passive("C", g(304), g(110), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.text("GPIO_3P3_x 未用：悬空，固件设为输出低（DS 引脚表）", g(172), g(146), size=1.27)
 
     # ---- unit 4 power ----
     pg.box(g(14), g(160), g(200), g(280), "U0901 单元4 — 电源 / 地")
@@ -141,4 +155,6 @@ def draw(sheet, inst):
         pg.passive("C", g(224 + (i % 4) * 22), g(180 + (i // 4) * 28), "100nF/10V", C0402, rail, "GND")
     pg.passive("C", g(224), g(250), "4.7uF/10V", C0603, "VDDD1P3_DIG", "GND")
     pg.passive("C", g(250), g(250), "4.7uF/10V", C0603, "1.8V_DIG", "GND")
+    for i, vco in enumerate(("VDDA1P1_RF_VCO", "VDDA1P1_CLOCK_VCO", "VDDA1P1_AUX_VCO")):
+        pg.passive("C", g(276), g(232 + i * 18), "1uF/10V", C0402, vco, "GND")
     return pg

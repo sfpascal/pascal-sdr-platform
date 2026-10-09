@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250610)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.99")
+	(generator_version "10.0")
 	(uuid "e1145f82-8a4c-5b49-80bc-8930bad6bee0")
 	(paper "A3")
 	(title_block
@@ -77,11 +77,5 @@
 	(hierarchical_label "RB_10M" (shape bidirectional) (at 96.52 81.28 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "17138e19-a162-5bb1-8aa6-1dc50553e940"))
 	(bus (pts (xy 88.9 86.36) (xy 96.52 86.36)) (stroke (width 0) (type default)) (uuid "03a1a7c9-7cf9-5631-9d51-bf63aabbbb75"))
 	(hierarchical_label "M2{M2}" (shape bidirectional) (at 96.52 86.36 0) (effects (font (size 1.27 1.27)) (justify left)) (uuid "35825a12-68a6-5ec2-856e-d00c3c9c2127"))
-	(bus_alias "ADRV_SPI" (members "SCLK" "MOSI" "MISO" "CS_ADRV" "CS_9528"))
-	(bus_alias "CLK_CTL" (members "AD9528_RESET_B" "AD9528_SYSREF_REQ" "AD9528_STATUS0" "AD9528_STATUS1" "AD9545_M0" "AD9545_M1" "AD9545_M2" "AD9545_M3"))
-	(bus_alias "DEVCLK" (members "DEV_CLK_P" "DEV_CLK_N" "SYSREF_P" "SYSREF_N"))
-	(bus_alias "I2C0" (members "SCL" "SDA"))
-	(bus_alias "M2" (members "PERST_N" "CLKREQ_N" "REFCLK_P" "REFCLK_N"))
-	(bus_alias "REFCLK" (members "GTH0_P" "GTH0_N" "GTH1_P" "GTH1_N" "FSYSREF_P" "FSYSREF_N" "PS_REF_CLK" "GTR0_P" "GTR0_N"))
 	(embedded_fonts no)
 )

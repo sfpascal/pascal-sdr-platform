@@ -52,8 +52,8 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 
 ## `rf_match`
 
-- TX1/TX2/RX1/RX2：巴伦 + 一阶匹配 + **SSMP `JL-SSMP-JHD02B`**。ORx1/2 座保留，可 DNP。GNSS 与铷钟各 1 座，共 8。板上**无 SMA、无 GPPO**。
-- 通用 SDR 全频段，巴伦/匹配按宽带。RF 区无开关电源；SSMP 外壳就近多过孔。
+- TX1/TX2/RX1/RX2：巴伦 + 一阶匹配 + **`GPPO-JHD12`**（第二货源 `JL-SSMP-JHD02B` 同外形）。ORx1/2 座保留，可 DNP。GNSS 与铷钟各 1 座，共 8。板边开槽嵌入 + 槽壁镀覆；板上**无 SMA**。
+- 通用 SDR 全频段，巴伦/匹配按宽带。RF 区无开关电源；GPPO 座槽壁与外壳就近多过孔。
 - 数字地与射频地不分割成孤岛；一颗星形连接点加密过孔。
 
 ## `pdn_sequence`

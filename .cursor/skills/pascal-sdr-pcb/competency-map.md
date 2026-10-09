@@ -13,7 +13,7 @@
 | 2 工艺 | 10 层阻抗、HDI/0.8 mm BGA、ENIG | 「超过 2 层」、BGA 一格 |
 | 3 数字岛 | LPDDR4 ×32、QSPI 1.8 V、USB-C、JTAG（网口不做） | 带 MCU 的板 |
 | 4 高速 | GTH 9.83 Gb/s、JESD204B、SYSREF 窗口 | 无对应格 |
-| 5 射频 | 9009 巴伦匹配、完整地、SSMP 座 | 无对应格（业余无线电树是 ham，不是 transceiver PCB） |
+| 5 射频 | 9009 巴伦匹配、完整地、GPPO-JHD12 座 | 无对应格（业余无线电树是 ham，不是 transceiver PCB） |
 | 6 电源 | MPSoC 多轨 + 9009 模拟 LDO 时序 | 按电流算线宽 |
 | 7 量产移交 | 叠层报告、BOM 盒号、CPL、上电跳步 | 工厂组装、文档 |
 | 8 实测 | Talise CLKPLL、JESD 建链、单音环回 | 万用表/示波器/逻辑分析仪 |

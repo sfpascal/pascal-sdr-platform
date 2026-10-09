@@ -7,11 +7,13 @@ RC_START = (1500, 1500)
 def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
     pg.text("机械：安装孔 / 屏蔽罩焊盘 / 测试点 / 基准点。板框约 95–105 mm 近正方形。",
-            g(16), g(16), size=1.5)
-    pg.box(g(14), g(28), g(200), g(120), "安装孔（示意）")
-    for i, name in enumerate(("MH1", "MH2", "MH3", "MH4")):
-        pg.part("Mechanical:MountingHole_Pad", g(50 + i * 36), g(70), name, "3.2mm",
-                "MountingHole:MountingHole_3.2mm_Pad_Around")
+            g(16), g(20), size=1.5)
+    pg.box(g(14), g(28), g(200), g(120), "M2 铜柱 ×5（⌀2.2 孔 / ⌀4.0 焊盘接 GND）")
+    for i, name in enumerate(("MH1", "MH2", "MH3", "MH4", "MH5")):
+        mh = pg.part("Mechanical:MountingHole_Pad", g(36 + i * 34), g(70), name, "M2",
+                     "MountingHole:MountingHole_2.2mm_M2_Pad_Via")
+        pg.conn(mh, "1", "GND")
+    pg.text("MH1–4 扩展板四角，MH5 两座之间；定位非对称（偏 3 mm）", g(20), g(100), size=1.27)
     pg.box(g(14), g(130), g(200), g(220), "基准点 / 测试点")
     pg.text("Fiducial ×3（对角+中心偏置）；TP 网名随电源/时钟页", g(20), g(160), size=1.5)
     pg.text("屏蔽罩焊盘：MPSoC / 9009 / AD9528 岛（尺寸壳体定稿后回填）", g(20), g(180), size=1.5)

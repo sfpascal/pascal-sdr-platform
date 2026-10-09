@@ -35,10 +35,10 @@ def draw(sheet, inst):
             t13[num] = f"GTH_TX{i}_N"
         elif nm.startswith("MGTHRXP"):
             i = nm.replace("MGTHRXP", "").split("_")[0]
-            t13[num] = f"JESD.RX{i}_P"
+            t13[num] = f"GTH_RX{i}_P"
         elif nm.startswith("MGTHRXN"):
             i = nm.replace("MGTHRXN", "").split("_")[0]
-            t13[num] = f"JESD.RX{i}_N"
+            t13[num] = f"GTH_RX{i}_N"
         elif nm == "MGTREFCLK0P_224":
             t13[num] = "GTH_REF0_P"
         elif nm == "MGTREFCLK0N_224":
@@ -58,13 +58,16 @@ def draw(sheet, inst):
         else:
             t13[num] = None
     pg.pins(U13, t13, n=1, keep=tuple(t13.keys()))
-    pg.passive("R", g(130), g(60), "100 1%", R0402, "GTH_RREF", "GND")
+    pg.passive("R", g(130), g(60), "100 1%", R0402, "MGTAVTT", "GTH_RREF")
+    pg.text("UG576：RREF 跨接 MGTRREF↔MGTAVTTRCAL，RCAL 单独走线到电阻", g(100), g(72), size=1.27)
     # TX AC + hier to JESD
-    pg.box(g(168), g(28), g(318), g(120), "GTH TX AC 0.01µF → JESD.TX*（靠 9009 接收端）")
+    pg.box(g(168), g(28), g(318), g(120), "GTH AC 0.01µF：TX→JESD.TX*（靠 9009）/ JESD.RX*→RX（靠 MPSoC）")
     for i in range(4):
         y = g(44 + 16 * i)
         pg.passive("C", g(190), y, "10nF/25V", C0402, f"GTH_TX{i}_P", f"JESD.TX{i}_P")
         pg.passive("C", g(210), y, "10nF/25V", C0402, f"GTH_TX{i}_N", f"JESD.TX{i}_N")
+        pg.passive("C", g(250), y, "10nF/25V", C0402, f"JESD.RX{i}_P", f"GTH_RX{i}_P")
+        pg.passive("C", g(270), y, "10nF/25V", C0402, f"JESD.RX{i}_N", f"GTH_RX{i}_N")
     # REFCLK AC
     pg.box(g(168), g(126), g(318), g(160), "MGTREFCLK0 ← REFCLK.GTH0（10 nF AC）")
     pg.passive("C", g(200), g(144), "10nF/25V", C0402, "REFCLK.GTH0_P", "GTH_REF0_P")
@@ -82,7 +85,7 @@ def draw(sheet, inst):
             if i < 2:
                 t14[num] = f"PCIE.TX{i}_P"
             elif i == 2:
-                t14[num] = "USB_SS_TX_P"
+                t14[num] = "USB_SS_TX_SOC_P"
             else:
                 t14[num] = "GTR3.TX_P"
         elif nm.startswith("PS_MGTRTXN"):
@@ -90,7 +93,7 @@ def draw(sheet, inst):
             if i < 2:
                 t14[num] = f"PCIE.TX{i}_N"
             elif i == 2:
-                t14[num] = "USB_SS_TX_N"
+                t14[num] = "USB_SS_TX_SOC_N"
             else:
                 t14[num] = "GTR3.TX_N"
         elif nm.startswith("PS_MGTRRXP"):
@@ -113,30 +116,33 @@ def draw(sheet, inst):
             t14[num] = "GTR_REF0_P"
         elif nm == "PS_MGTREFCLK0N_505":
             t14[num] = "GTR_REF0_N"
-        elif nm == "PS_MGTREFCLK2P_505":
-            t14[num] = "GTR_REF0_P"  # USB 与 PCIe 共用 Ref Clk0
-        elif nm == "PS_MGTREFCLK2N_505":
-            t14[num] = "GTR_REF0_N"
         elif nm == "PS_MGTREFCLK3P_505":
             t14[num] = "GTR3.REFCLK_P"
         elif nm == "PS_MGTREFCLK3N_505":
             t14[num] = "GTR3.REFCLK_N"
-        elif nm.startswith("PS_MGTREFCLK1"):
-            t14[num] = None
+        elif nm.startswith(("PS_MGTREFCLK1", "PS_MGTREFCLK2")):
+            t14[num] = None  # USB 与 PCIe 共用 Ref Clk0；未用 REFCLK 悬空（UG583）
         elif nm == "PS_MGTRAVCC":
             t14[num] = "PS_MGTRAVCC"
         elif nm == "PS_MGTRAVTT":
-            t14[num] = "1.8V_DIG"  # 经磁珠在 02b；原理图接轨名
+            t14[num] = "PS_MGTRAVTT"
         elif nm == "PS_MGTRREF_505":
             t14[num] = "GTR_RREF"
         else:
             t14[num] = None
     pg.pins(U14, t14, n=1, keep=tuple(t14.keys()))
-    pg.passive("R", g(130), g(200), "100 1%", R0402, "GTR_RREF", "GND")
+    pg.passive("R", g(130), g(200), "500 0.5%", R0402, "GTR_RREF", "GND")
+    pg.passive("L", g(116), g(282), "BLM18KG471", "pascal:L_Murata_BLM18KG_0603", "1.8V_DIG", "PS_MGTRAVTT",
+               ref="FB0801")
+    pg.passive("C", g(132), g(284), "10uF/10V", "Capacitor_SMD:C_0603_1608Metric", "PS_MGTRAVTT", "GND")
+    pg.passive("C", g(144), g(284), "100nF/10V", C0402, "PS_MGTRAVTT", "GND")
+    pg.flag("PS_MGTRAVTT", g(104), g(294))
     # GTR refclk AC
-    pg.box(g(168), g(170), g(318), g(210), "PS_MGTREFCLK0/2 ← REFCLK.GTR0（10 nF AC）")
+    pg.box(g(168), g(170), g(318), g(210), "REFCLK0 ← GTR0（10 nF）；USB SS TX AC 100 nF")
     pg.passive("C", g(200), g(190), "10nF/25V", C0402, "REFCLK.GTR0_P", "GTR_REF0_P")
     pg.passive("C", g(220), g(190), "10nF/25V", C0402, "REFCLK.GTR0_N", "GTR_REF0_N")
+    pg.passive("C", g(250), g(190), "100nF/10V", C0402, "USB_SS_TX_SOC_P", "USB_SS_TX_P")
+    pg.passive("C", g(270), g(190), "100nF/10V", C0402, "USB_SS_TX_SOC_N", "USB_SS_TX_N")
 
     # ---- HD3SS3212 ----
     pg.box(g(168), g(216), g(318), g(320), "HD3SS3212：SEL←PLUG_FLIP；C=TX2/RX2，B=TX1/RX1")

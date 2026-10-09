@@ -43,7 +43,7 @@ DS891：PS DDR 控制器对 DDR4 / DDR3 / DDR3L / LPDDR3 支持 32 位和 64 位
   - 统一 LPDDR4/LPDDR4X 器件，`:D` 在 **1.10 V VDDQ 即标准 LPDDR4**，不用 4X 的 0.6 V；VDD1 1.8 V / VDD2 1.1 V
   - 512M32 = 2 通道 × 16，`D2` = 512M16 × 2 die，**单 rank**；3733 Mb/s；AUT:D −40 ~ +125 °C
   - 封装 200-ball WFBGA 10 × 14.5 × 0.8 mm（`DS`），与原 D9WQZ 同焊盘
-  - 双 die 各有 ZQ：**ZQ0 / ZQ1 各 240 Ω 到 VDDQ**
+  - **ZQ0 一颗 240 Ω 到 VDDQ**（Micron Fig. 3 双 die 单 rank 只有 ZQ0；A8 为 NC；10-09 更正）
 - 作废方案（2026-09-18 ~ 09-21 曾冻结）：2 × `MT53E256M32D2DS-053 AUT`（D9WQZ），×32 双 rank 共 2 GB
 - 要带宽翻倍只能换协议：4 × IS46QR16256B 组 DDR4 ×64（2 GB，−1 档 2400 MT/s）
 

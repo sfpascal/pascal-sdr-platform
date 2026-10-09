@@ -157,7 +157,7 @@ def draw(sheet, inst):
     pg.pins(B, tb, n=1, keep=tuple(tb.keys()))
 
     # unit 3 power
-    P = pg.part(U_DRAM, g(200), g(310), "U0701", "MT53D512M32D2DS-053 AUT:D", FP_DRAM, unit=3, label_side="t")
+    P = pg.part(U_DRAM, g(200), g(324), "U0701", "MT53D512M32D2DS-053 AUT:D", FP_DRAM, unit=3, label_side="t")
     tp = {}
     for num, nm, _et, u, *_ in symgeom.pins(U_DRAM):
         if u != 3:
@@ -175,19 +175,19 @@ def draw(sheet, inst):
         else:
             tp[num] = None  # DNU / NC
     pg.pins(P, tp, n=1, keep=tuple(tp.keys()))
-    pg.box(g(148), g(282), g(330), g(360), "U0701 单元3 — VDD1=1.8V_DIG；VDD2/VDDQ=1.1V")
+    pg.box(g(148), g(284), g(330), g(380), "U0701 单元3 — VDD1=1.8V_DIG；VDD2/VDDQ=1.1V")
 
     # terminations / ZQ / RESET
     pg.box(g(14), g(290), g(140), g(380), "端接 / ZQ / 去耦示意")
-    pg.passive("R", g(36), g(308), "160", R0603, "1.1V", "DDR_CKE0")
-    pg.passive("R", g(56), g(308), "160", R0603, "DDR_CKE0", "GND")
+    pg.passive("R", g(36), g(304), "160", R0603, "1.1V", "DDR_CKE0")
+    pg.passive("R", g(56), g(304), "160", R0603, "DDR_CKE0", "GND")
     pg.passive("R", g(36), g(324), "4.70k", R0402, "DDR_RESET_N", "GND")
     pg.passive("R", g(56), g(324), "240 1%", R0603, "DDR_ZQ0", "1.1V")
     pg.passive("R", g(76), g(324), "240 1%", R0603, "DDR_ZQ_FPGA", "GND")
     pg.text("CKE：160↑VDDQ + 160↓；ZQ0→VDDQ；FPGA ZQ→GND", g(18), g(340), size=1.27)
     # decoupling sketch
     for i, rail in enumerate(("1.1V", "1.1V", "1.8V_DIG", "1.1V")):
-        pg.passive("C", g(36 + 20 * i), g(356), "100nF/10V", C0402, rail, "GND")
-    pg.passive("C", g(36), g(372), "4.7uF/10V", C0603, "1.1V", "GND")
-    pg.passive("C", g(56), g(372), "4.7uF/10V", C0603, "1.8V_DIG", "GND")
+        pg.passive("C", g(30 + 18 * i), g(356), "100nF/10V", C0402, rail, "GND")
+    pg.passive("C", g(102), g(356), "4.7uF/10V", C0603, "1.1V", "GND")
+    pg.passive("C", g(120), g(356), "4.7uF/10V", C0603, "1.8V_DIG", "GND")
     return pg

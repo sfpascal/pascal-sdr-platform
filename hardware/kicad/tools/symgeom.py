@@ -25,6 +25,27 @@ def pins(lib_id):
     return out
 
 
+_RECT = re.compile(r'\(rectangle\s*\(start ([-\d.]+) ([-\d.]+)\)\s*\(end ([-\d.]+) ([-\d.]+)\)')
+_TEXT = re.compile(r'\(text "[^"]*"\s*\(at ([-\d.]+) ([-\d.]+)[^)]*\)\s*\(effects\s*\(font\s*\(size ([-\d.]+)')
+
+
+def graphics(lib_id):
+    """[(unit, x, y)] library points bounding body rectangles and graphic text (text grown upward by its size)."""
+    lib, name = lib_id.split(":", 1)
+    blk = kisch.extract_symbol(kisch.PASCAL_LIB if lib == "pascal" else f"{kisch.KICAD}\\{lib}.kicad_sym", name, lib)
+    out = []
+    for m in re.finditer(r'\(symbol "[^"]*?_(\d+)_(\d+)"', blk):
+        unit = int(m.group(1))
+        sub = kisch._block(blk, m.start())
+        for r in _RECT.finditer(sub):
+            x1, y1, x2, y2 = map(float, r.groups())
+            out += [(unit, x1, y1), (unit, x2, y2)]
+        for t in _TEXT.finditer(sub):
+            x, y, sz = map(float, t.groups())
+            out += [(unit, x, y), (unit, x, y + sz)]
+    return out
+
+
 def place(px, py, sx, sy, angle=0, mirror=None):
     """Library point -> sheet point for a symbol at (sx, sy) with rotation (deg, CCW in lib) and mirror."""
     x, y = px, -py

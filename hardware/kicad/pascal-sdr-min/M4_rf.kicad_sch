@@ -1,7 +1,7 @@
 (kicad_sch
-	(version 20250610)
+	(version 20260306)
 	(generator "eeschema")
-	(generator_version "9.99")
+	(generator_version "10.0")
 	(uuid "2a13488a-0d23-5e5f-a3ea-6b3751ab3c96")
 	(paper "A3")
 	(title_block
@@ -92,11 +92,5 @@
 		(effects (font (size 1.5 1.5)) (justify left bottom))
 		(uuid "1920555d-e57f-50a9-976e-50dae80b7d0c")
 	)
-	(bus_alias "ADRV_CTL" (members "RESET_B" "GPINT" "TEST" "TX1_EN" "TX2_EN" "RX1_EN" "RX2_EN"))
-	(bus_alias "ADRV_GPIO" (members "GPIO00" "GPIO01" "GPIO02" "GPIO03" "GPIO04" "GPIO05" "GPIO06" "GPIO07" "GPIO08" "GPIO09" "GPIO10" "GPIO11" "GPIO12" "GPIO13" "GPIO14" "GPIO15" "GPIO16" "GPIO17" "GPIO18"))
-	(bus_alias "ADRV_SPI" (members "SCLK" "MOSI" "MISO" "CS_ADRV" "CS_9528"))
-	(bus_alias "DEVCLK" (members "DEV_CLK_P" "DEV_CLK_N" "SYSREF_P" "SYSREF_N"))
-	(bus_alias "JESD" (members "TX0_P" "TX0_N" "TX1_P" "TX1_N" "TX2_P" "TX2_N" "TX3_P" "TX3_N" "RX0_P" "RX0_N" "RX1_P" "RX1_N" "RX2_P" "RX2_N" "RX3_P" "RX3_N"))
-	(bus_alias "JSYNC" (members "TX_SYNC_P" "TX_SYNC_N" "TX_SYNC1_P" "TX_SYNC1_N" "RX_SYNC_P" "RX_SYNC_N" "ORX_SYNC_P" "ORX_SYNC_N"))
 	(embedded_fonts no)
 )

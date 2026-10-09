@@ -18,7 +18,7 @@ def port(pg, n, Y):
     data = n == 1
     vbus = "USB_C1.VBUS" if data else "C2_VBUS"
     ldo = f"{c}_LDO_3V3"
-    pg.box(g(14), Y - g(32), g(300), Y + g(46), f"Type-C {c}" + ("（供电 + USB2 + USB3）" if data else "（供电；数据岛 rev A 不贴）"))
+    pg.box(g(14), Y - g(32), g(306), Y + g(52), f"Type-C {c}" + ("（供电 + USB2 + USB3）" if data else "（供电；数据岛 rev A 不贴）"))
 
     # ---- connector
     J = pg.part("Connector:USB_C_Receptacle", g(30), Y, f"J010{n}", "UT12113-1240H-7H", USB_FP)
@@ -28,7 +28,7 @@ def port(pg, n, Y):
     tbl = {"A4": vbus, "A5": f"{c}_CON_CC1", "B5": f"{c}_CON_CC2", "A7": dn, "B7": dn, "A6": dp, "B6": dp,
            "A8": f"{c}_SBU1", "B8": f"{c}_SBU2", "A1": "GND", "SH": "GND"}
     for pin, m in ss.items():
-        tbl[pin] = f"USB_{c}.{m}"
+        tbl[pin] = f"USB_{c}.{m}" if data else None  # C2 SS 预留给 TUSB1044 岛，rev A 不接
     pg.pins(J, tbl)
 
     # ---- VBUS clamp, reverse clamp, SBU
@@ -75,11 +75,12 @@ def port(pg, n, Y):
 
     # ---- PD support passives (values: SLVSGP9 §6.4 recommended capacitance, Fig 9-3)
     xs = [g(226 + 14 * i) for i in range(5)]
-    y1, y2, y3, y4 = Y - g(20), Y - g(6), Y + g(8), Y + g(34)
+    y1, y2, y3, y4 = Y - g(22), Y - g(4), Y + g(14), Y + g(42)
     pg.passive("C", xs[0], y1, "10nF/50V", C0402, vbus, "GND")
     pg.passive("C", xs[1], y1, "4.7uF/35V", C0805, vbus, "GND")
-    pg.passive("C", xs[2], y1, "10uF/10V", C0603, ldo, "GND")
-    pg.passive("C", xs[3], y1, "4.7uF/6.3V", C0603, f"{c}_LDO_1V5", "GND")
+    # DS 推荐电容表：CLDO_3V3 有效 5–25 µF、CLDO_1V5 有效 4.5–12 µF（直流偏压降额后）
+    pg.passive("C", xs[2], y1, "10uF/10V", C0805, ldo, "GND")
+    pg.passive("C", xs[3], y1, "10uF/6.3V", C0603, f"{c}_LDO_1V5", "GND")
     pg.passive("C", xs[4], y1, "10uF/10V", C0603, "3.3V_ALWAYS", "GND")
     pg.passive("C", xs[0], y2, "220pF C0G", C0402, f"{c}_CC1", "GND")
     pg.passive("C", xs[1], y2, "220pF C0G", C0402, f"{c}_CC2", "GND")
@@ -96,11 +97,11 @@ def port(pg, n, Y):
     for i in range(4):
         pg.passive("C", xs[i], y4, "10uF/50V", C1210, "VIN", "GND")
     if data:
-        V = pg.part("Power_Protection:TVS2200DRV", xs[4] + g(4), y4, "D0112", "TVS2200DRVR",
+        V = pg.part("Power_Protection:TVS2200DRV", g(292), y4, "D0112", "TVS2200DRVR",
                     "pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm", label_side="r", tx=g(7))
         pg.conn(V, "4", "VIN")
         pg.conn(V, "1", "GND")
-        pg.flag("VIN", xs[4] + g(14), y4 - g(4))
+        pg.flag("VIN", g(210), y4 + g(4))
 
 
 def draw(sheet, inst):
@@ -111,7 +112,7 @@ def draw(sheet, inst):
             "RESERVED 26/27/36 接 GND（兼容 TPS25730A）。MLCC 未注明介质者为 X7R。", g(16), g(22), size=1.5)
     pg.text("C1 SuperSpeed 8 根线需 2 颗 TPD4E02B04（每颗 4 路）：U0107 护 RX，U0108 护 TX——原文档按 1 颗计，待确认改 BOM 数量。",
             g(16), g(24), size=1.5)
-    pg.flag("GND", g(16), g(108))
+    pg.flag("GND", g(16), g(115))
     port(pg, 1, g(62))
-    port(pg, 2, g(142))
+    port(pg, 2, g(154))
     return pg

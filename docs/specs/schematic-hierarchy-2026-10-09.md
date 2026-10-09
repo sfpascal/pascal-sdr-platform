@@ -44,7 +44,7 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 | `EN_SYS_N` | 单网络 | 01c（出）、01b（入） | M1 |
 | `ADC_SPI` | 4：`CSN` `SCLK` `SDI` `SDO` | 02（双向）、05b（双向） | M1 / M3 |
 | `USB_C1` | 12：`DP` `DN` `VBUS` `SSTX1_P` `SSTX1_N` `SSRX1_P` `SSRX1_N` `SSTX2_P` `SSTX2_N` `SSRX2_P` `SSRX2_N` `PLUG_FLIP` | 01（双向）、06（双向）、08（双向） | M1 / M3 |
-| `USB_C2` | 8：`SSTX1_P` `SSTX1_N` `SSRX1_P` `SSRX1_N` `SSTX2_P` `SSTX2_N` `SSRX2_P` `SSRX2_N` | 01（双向）、08（双向） | M1 / M3 |
+| ~~`USB_C2`~~ | 10-09 删除：rev A 的 C2 SS 脚 NC，`TUSB1044` 岛 DNP 且不接线；启用 C2 USB3 时再恢复 | — | — |
 | `SUPV` | 3：`FAN_PWM` `FAN_TACH` `PWR_KEY` | 01b（入，`PWR_KEY`）、01c（双向）、12（双向） | M1 / M5 |
 | `ADRV_SPI` | 5：`SCLK` `MOSI` `MISO` `CS_ADRV` `CS_9528` | 05b（双向）、09（双向）、04（双向） | M3 / M4 / M2 |
 | `CLK_CTL` | 8：`AD9528_RESET_B` `AD9528_SYSREF_REQ` `AD9528_STATUS0` `AD9528_STATUS1` `AD9545_M0` `AD9545_M1` `AD9545_M2` `AD9545_M3` | 05b（双向）、04（双向） | M3 / M2 |
@@ -54,7 +54,8 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 | `JSYNC` | 8：`TX_SYNC_P` `TX_SYNC_N` `TX_SYNC1_P` `TX_SYNC1_N` `RX_SYNC_P` `RX_SYNC_N` `ORX_SYNC_P` `ORX_SYNC_N` | 05b（双向）、09（双向） | M3 / M4 |
 | `ADRV_CTL` | 7：`RESET_B` `GPINT` `TEST` `TX1_EN` `TX2_EN` `RX1_EN` `RX2_EN` | 05b（双向）、09（双向） | M3 / M4 |
 | `ADRV_GPIO` | 19：`GPIO00` … `GPIO18` | 05b（双向）、09（双向） | M3 / M4 |
-| `GNSS` | 8：`UART_TX` `UART_RX` `RESET_N` `SAFEBOOT_N` `TIMEPULSE2` `ANT_OFF` `ANT_SHORT` `ANT_OPEN` | 06（双向）、05b（双向）、11（双向） | M3 / M5 |
+| `GNSS` | 5：`UART_TX` `UART_RX` `RESET_N` `SAFEBOOT_N` `TIMEPULSE2`（10-09 删 `ANT_*`：天线监控留在 F9P↔TPS2552 本地，PL 侧 NC，见 io-interface-audit §3 #11；`RESET_N` / `SAFEBOOT_N` 为 PL 高有效驱动，经 Si2302 拉低 F9P） | 06（双向）、05b（双向）、11（双向） | M3 / M5 |
+| `UART0` | 2：`TX` `RX`（10-09 新增，取代 05/06 页同名全局标签） | 05（双向）、06（双向） | M3 |
 | `GNSS_PPS` | 单网络 | 11（出）、04（入）、05b（入） | M5 / M2 / M3 |
 | `RB_10M` | 单网络 | 11（出）、04（入） | M5 / M2 |
 | `LCD` | 10：`SCLK` `CSN` `D0` `D1` `D2` `D3` `RESET_N` `TE` `SWIRE` `OL_EN` | 05b（双向）、12（双向） | M3 / M5 |
@@ -67,7 +68,7 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 | `B2B_HD46` | 12：`L1P` `L1N` … `L6N` | 05b（双向）、13（双向） | M3 / M5 |
 | `RGMII` | 14：`RXC` `RX_CTL` `RXD0`–`RXD3` `TXC` `TX_CTL` `TXD0`–`TXD3` `MDC` `MDIO` | 05b（双向）、13（双向） | M3 / M5 |
 | `GTR3` | 6：`TX_P` `TX_N` `RX_P` `RX_N` `REFCLK_P` `REFCLK_N` | 08（双向）、13（双向） | M3 / M5 |
-| `SYS_PG` | 单网络 | 01b（出）、02（入）、02b（入）、03（入）、12（入） | M1 / M5 |
+| `SYS_PG` | 单网络 | 01b（出）、02（入）、03（入）、12（入）（10-09 去掉 02b：该页不用） | M1 / M5 |
 | `ILM` | 单网络 | 01b（出）、02b（入，ADS7953 ch15） | M1 |
 | `PG_CORE` | 1：`ENSW3` | 02b（出，PG#7 ∧ PG#4）、02（入 → TPS65400 ENSW3） | M1 |
 | `ADC_SPI` | 4：`CSN` `SCLK` `SDI` `SDO` | 02b（双向）、05b（双向） | M1 / M3 |

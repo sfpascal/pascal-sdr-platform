@@ -61,7 +61,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | 功能 | 订货 | 备注 |
 |------|------|------|
 | MPSoC | `XAZU4EV-1SFVC784Q` | 焊盘可预留换 `XAZU5EV-SFVC784`；GTH 仍 4 |
-| DRAM | **1 × `MT53D512M32D2DS-053 AUT:D`（D9WRW）** | PS LPDDR4 **×32 单 rank，共 2 GB**；`:D` 取 1.10 V VDDQ（非 4X）；ZQ0/ZQ1 各 240 Ω |
+| DRAM | **1 × `MT53D512M32D2DS-053 AUT:D`（D9WRW）** | PS LPDDR4 **×32 单 rank，共 2 GB**；`:D` 取 1.10 V VDDQ（非 4X）；ZQ0 240 Ω→VDDQ（本料无 ZQ1） |
 | 射频 | `ADRV9009BBCZ` | 196 球 CSP_BGA |
 | 时钟 | `AD9528BCPZ` + 122.88 MHz VCXO | LVDS DEV_CLK / SYSREF |
 | 启动闪存 | **Micron `MT25QU01GBBB8E12-0AUT`（丝印 `RW320`）× 2**，1.8 V，1 Gbit/片 | QSPI **dual-parallel x8 = 256 MB**，**QSPI32**；FSBL 用 `mt25qu01g` |

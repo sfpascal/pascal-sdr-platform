@@ -68,8 +68,8 @@ def hier(port: str) -> str:
         return "GNSS.RESET_N"
     if p == "gnss_safeboot_drv":
         return "GNSS.SAFEBOOT_N"
-    if p == "gnss_ant_off_drv":
-        return "GNSS.ANT_OFF"
+    if p in ("gnss_ant_off_drv", "gnss_ant_short", "gnss_ant_open"):
+        return None  # 10-08 释放：天线偏置由 F9P 自管（io-audit 3#11）
     if p == "gnss_timepulse":
         return "GNSS_PPS"
     if p == "gnss_timepulse2":
@@ -144,26 +144,20 @@ def draw(sheet, inst):
                 bank = nm.split("_")[-1]
                 tbl[num] = BANK_VCCO.get(bank, "1.8V_DIG")
             elif nm.startswith("VREF"):
-                tbl[num] = "1.8V_DIG" if unit <= 3 else "VCCO_HD_3V3"
+                tbl[num] = nm  # 未用外部 VREF：1 kΩ 到 GND（UG571）
             else:
                 tbl[num] = None  # unused IO NC
         pg.pins(U, tbl, n=1, keep=tuple(tbl.keys()))
 
     # bank 65 / 64 上下拉（CSV note）；放在单元 4 右侧，躲开单元 5
     pg.box(g(200), g(300), g(330), g(390), "PL 上下拉（CSV note）")
-    pg.passive("R", g(220), g(316), "10.0k", R0402, "ADRV_SPI.CS_ADRV", "1.8V_DIG")
-    pg.passive("R", g(240), g(316), "10.0k", R0402, "ADRV_SPI.CS_9528", "1.8V_DIG")
-    pg.passive("R", g(260), g(316), "10.0k", R0402, "ADRV_SPI.MISO", "GND")
-    pg.passive("R", g(280), g(316), "10.0k", R0402, "CLK_CTL.AD9528_RESET_B", "GND")
-    pg.passive("R", g(300), g(316), "10.0k", R0402, "CLK_CTL.AD9528_SYSREF_REQ", "GND")
-    pg.passive("R", g(220), g(332), "10.0k", R0402, "ADRV_CTL.RESET_B", "GND")
-    pg.passive("R", g(240), g(332), "10.0k", R0402, "ADRV_CTL.TEST", "GND")
+    # SPI 片选 / MISO / AD9528 控制 / AD9545 M 脚的上下拉在器件页（04 / 09），此处不重复
+    for i, vref in enumerate(("VREF_64", "VREF_65", "VREF_66")):
+        pg.passive("R", g(220 + 20 * i), g(316), "1.00k", R0402, vref, "GND")
+    pg.passive("R", g(220), g(334), "10.0k", R0402, "ADRV_CTL.RESET_B", "GND")
+    pg.passive("R", g(240), g(334), "10.0k", R0402, "ADRV_CTL.TEST", "GND")
     for net, x in (("ADRV_CTL.TX1_EN", g(260)), ("ADRV_CTL.TX2_EN", g(280)),
                    ("ADRV_CTL.RX1_EN", g(300)), ("ADRV_CTL.RX2_EN", g(220))):
-        pg.passive("R", x, g(348), "10.0k", R0402, net, "GND")
-    for i, net in enumerate(("CLK_CTL.AD9545_M0", "CLK_CTL.AD9545_M1",
-                             "CLK_CTL.AD9545_M2", "CLK_CTL.AD9545_M3")):
-        pg.passive("R", g(240 + 20 * i), g(364), "100k", R0402, net, "GND")
-    pg.passive("R", g(220), g(380), "10.0k", R0402, "HMI_IO.LED_DIN", "GND")
+        pg.passive("R", x, g(352), "10.0k", R0402, net, "GND")
     pg.passive("C", g(310), g(380), "100nF/10V", C0402, "1.8V_DIG", "GND")
     return pg

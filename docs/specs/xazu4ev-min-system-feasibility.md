@@ -161,7 +161,7 @@ ADI HDL / device tree / no-OS 默认 8 transceiver。本板必须改：
 | 单颗 | 512M×32 = **16 Gb = 2 GB**（双 die 双通道，各 512M16） |
 | 拓扑 | **单 rank 点对点**：CS0_A/CS0_B、CKE0_A/CKE0_B；DQ[31:0] 直连一颗 BGA |
 | 电源 | 1.1 V VDD2/VDDQ（`:D` 取 LPDDR4 1.10 V 模式，**不用 LPDDR4X 0.6 V**），1.8 V VDD1；**无 VTT** |
-| 校准 | 双 die 各有 ZQ 球：**ZQ0 / ZQ1 各接 240 Ω 到 VDDQ**；FPGA 侧 ZQ 240 Ω 到 GND |
+| 校准 | **ZQ0（A5）240 Ω 到 VDDQ**（Micron Fig. 3 双 die 单 rank 只有 ZQ0；ZQ1 只在四 die 双 rank 料上，A8 为 NC；10-09 更正）；FPGA 侧 ZQ 240 Ω 到 GND |
 | 封装 | 200-ball WFBGA 10 × 14.5 × 0.8 mm（`DS`），与原 D9WQZ 同焊盘 |
 | 速率 / 温度 | XA −1；按 DS925 上限降频（远低于颗粒 3733 MT/s）；AUT:D −40 ~ +125 °C |
 

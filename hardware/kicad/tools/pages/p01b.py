@@ -78,14 +78,16 @@ def efuse(pg, Y):
     xs = [g(120 + 12 * i) for i in range(5)]
     pg.passive("R", xs[0], Y - g(2), "100k", R0402, "3.3V_ALWAYS", "SYS_PG")
     chain(pg, xs[2], Y - g(2), [("R", "523k 1%", R0402), ("R", "100k 1%", R0402)], ["SYS", "EFUSE_PGTH", "GND"])
-    pg.passive("C", xs[0], Y + g(22), "3.3nF/16V", C0402, "EFUSE_DVDT", "GND")
+    pg.passive("C", xs[0], Y + g(22), "3.3nF/50V", C0402, "EFUSE_DVDT", "GND")
     pg.passive("R", xs[1], Y + g(22), "665R 1%", R0402, "ILM", "GND")
     pg.passive("C", xs[2], Y + g(22), "2.2nF/16V", C0402, "EFUSE_ITIMER", "GND")
     pg.passive("C", xs[4], Y - g(2), "100nF/50V", C0603, "VIN", "GND")
     pg.diode("Device:D_Schottky", xs[3], Y + g(22), "D0116", "SS34", "Diode_SMD:D_SMA", "SYS", "GND", dnp=True)
     pg.passive("C", xs[4], Y + g(22), "1uF/50V", C0805, "SYS", "GND")
+    pg.passive("CP", xs[3], Y - g(2), "22uF/25V", "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
+               "SYS", "GND", dnp=True)
     pg.text("OVLO 2.49M/196k → 16.4 V；PG 阈值 7.48 V（523k/100k）；ILM 665 Ω → 5.0 A", g(110), Y + g(36), size=1.27)
-    pg.text("dVdt 3.3 nF ≈ 0.6 V/ms；ITIMER 2.2 nF ≈ 1.9 ms；OUT 肖特基 DNP + 1 µF（p63）", g(110), Y + g(38), size=1.27)
+    pg.text("dVdt 3.3 nF ≈ 0.6 V/ms；ITIMER 2.2 nF ≈ 1.9 ms；OUT 肖特基 DNP + 1 µF（p63）；C0168 = 25TQC22MYFD（DNP）", g(110), Y + g(38), size=1.27)
 
 
 def always_on(pg, Y):
@@ -96,24 +98,24 @@ def always_on(pg, Y):
         U = pg.part(f"pascal:{mpn}", g(216), y, ref, mpn, "pascal:TI_DBV0005A_SOT-23-5")
         pg.pins(U, {"1": vin, "3": None, "2": "GND", "5": vout, "4": None}, n=2)
         pg.passive("C", g(192), y + g(2), cin[0], cin[1], vin, "GND")
-        pg.passive("C", g(240), y + g(2), "2.2uF/10V", C0402, vout, "GND")
+        pg.passive("C", g(240), y + g(2), "4.7uF/10V", C0603, vout, "GND")  # TPS709 COUT 有效 ≥1.5 µF
 
 
 def stm6601(pg, Y):
-    pg.box(g(256), Y - g(14), g(320), Y + g(50), "按键开关机 STM6601CM2DDM6F")
-    U = pg.part("Power_Management:STM6601", g(288), Y + g(14), "U0114", "STM6601CM2DDM6F",
+    pg.box(g(256), Y - g(14), g(320), Y + g(56), "按键开关机 STM6601CM2DDM6F")
+    U = pg.part("Power_Management:STM6601", g(288), Y + g(16), "U0114", "STM6601CM2DDM6F",
                 "Package_DFN_QFN:TDFN-12_2x3mm_P0.5mm")
     pg.pins(U, {"2": "SUPV.PWR_KEY", "6": "SUPV.PWR_KEY", "5": "STM_CSRD", "4": "STM_PSHOLD",
                 "1": "3.3V_ALWAYS", "12": "GND", "11": "PWRCTL.PB_INT_N", "10": None, "9": "SYS_EN",
                 "8": None, "7": None, "3": "STM_VREF"})
     pg.passive("C", g(262), Y - g(2), "100nF/10V", C0402, "3.3V_ALWAYS", "GND")
-    pg.passive("R", g(296), Y + g(36), "0R", R0402, "PWRCTL.PSHOLD", "STM_PSHOLD")
+    pg.passive("R", g(294), Y + g(42), "0R", R0402, "PWRCTL.PSHOLD", "STM_PSHOLD")
     pg.passive("R", g(306), Y - g(2), "10k", R0402, "1.8V_DIG", "PWRCTL.PB_INT_N")
     pg.passive("C", g(262), Y + g(34), "820nF/10V", C0402, "STM_CSRD", "GND")
     pg.passive("R", g(274), Y + g(34), "4.7k", R0402, "STM_PSHOLD", "GND")
     pg.passive("C", g(306), Y + g(34), "1uF/10V", C0402, "STM_VREF", "GND")
-    pg.text("PB / SR 共用电源键（12 页）；C_SRD 0.82 µF → t_SRD ≈ 8.2 s", g(258), Y + g(46), size=1.27)
-    pg.text("PSHOLD ← MIO22（FSBL 拉高）；INT → MIO23；RST / PB_OUT / VCC_LO 悬空", g(258), Y + g(48), size=1.27)
+    pg.text("PB / SR 共用电源键（12 页）；C_SRD 0.82 µF → t_SRD ≈ 8.2 s", g(258), Y + g(51), size=1.27)
+    pg.text("PSHOLD ← MIO22（FSBL 拉高）；INT → MIO23；RST / PB_OUT / VCC_LO 悬空", g(258), Y + g(53), size=1.27)
 
 
 def draw(sheet, inst):

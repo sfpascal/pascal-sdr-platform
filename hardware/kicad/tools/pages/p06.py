@@ -15,7 +15,7 @@ FP_22918 = "pascal:TI_DBV0006A_SOT-23-6"
 FP_2116 = "Package_TO_SOT_SMD:SOT-563"
 FP_DM3 = "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
 FP_OSC = "pascal:Oscillator_YXC_YSO110TR_3.2x2.5mm"
-FP_ZEN = "Package_TO_SOT_SMD:SOD-123"
+FP_ZEN = "Diode_SMD:D_SOD-123"
 U_SOC = "pascal:XAZU4EV-1SFVC784Q"
 
 # ball → net for MIO units (by PS_MIOn name lookup below)
@@ -30,7 +30,7 @@ MIO_NET = {
     13: "HMI_IO.USER_KEY_N",
     14: "I2C0.SCL", 15: "I2C0.SDA",
     16: None, 17: None,  # I2C1 预留
-    18: "UART0_RX", 19: "UART0_TX",
+    18: "UART0.RX", 19: "UART0.TX",
     20: "GNSS.UART_RX", 21: "GNSS.UART_TX",  # MPSoC TX→F9P RX；F9P TX→MPSoC RX
     22: "PWRCTL.PSHOLD", 23: "PWRCTL.PB_INT_N",
     24: "HMI_IO.TEMP_ALERT_N", 25: "HMI_IO.RTC_INT_N",
@@ -87,7 +87,7 @@ def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
     pg.text("PS MIO：单元6–8（bank 500/501/502 = 1.8V_DIG）。QSPI 双并联；SD1-LS；USB3320 ULPI。",
             g(16), g(16), size=1.5)
-    pg.text("UART0_* 全局标签接 05 页 TC2050；TF 供电 3.3V_DIG（io-audit §3 #8）；MIO43 10k 上拉默认有电。",
+    pg.text("UART0 经层次总线接 05 页 TC2050；TF 供电 3.3V_DIG（io-audit §3 #8）；MIO43 10k 上拉默认有电。",
             g(16), g(19), size=1.5)
 
     # ---- three MIO units ----
@@ -132,7 +132,9 @@ def draw(sheet, inst):
     pg.passive("R", g(188), g(316), "4.70k", R0402, "SDIO1_WP", "GND")
     pg.passive("R", g(208), g(316), "4.70k", R0402, "1.8V_DIG", "SDIO1_CD_N")
     pg.passive("R", g(228), g(316), "4.70k", R0402, "SDIO1_BUS_POW", "GND", dnp=True)
-    pg.text("BUS_POW：10k↑默认有电；4.7k↓ DNP 退路", g(248), g(316), size=1.27)
+    pg.passive("R", g(288), g(316), "10.0k", R0402, "1.8V_DIG", "QSPI_CS0_N")
+    pg.passive("R", g(308), g(316), "10.0k", R0402, "1.8V_DIG", "QSPI_CS1_N")
+    pg.text("BUS_POW：10k↑默认有电，4.7k↓ DNP 退路；QSPI CS 10k↑", g(168), g(327), size=1.27)
 
     # ---- SD path ----
     pg.box(g(14), g(290), g(140), g(400), "SD1-LS：TPS22918 + TPS2116 + NXS0506")
@@ -143,23 +145,24 @@ def draw(sheet, inst):
         "2": "GND", "6": "SD_VDD", "5": "SD_VDD",
     }, n=1, keep=("1", "3", "4", "6", "5"))
     pg.passive("C", g(64), g(304), "1uF/10V", C0402, "3.3V_DIG", "GND")
-    pg.passive("C", g(64), g(316), "1000pF/50V", C0402, "SD_CT", "GND")
-    pg.passive("C", g(64), g(328), "10uF/10V", C0603, "SD_VDD", "GND")
-    pg.passive("C", g(80), g(328), "100nF/10V", C0402, "SD_VDD", "GND")
+    pg.passive("C", g(84), g(304), "1000pF/50V", C0402, "SD_CT", "GND")
+    pg.passive("C", g(64), g(326), "10uF/10V", C0603, "SD_VDD", "GND")
+    pg.passive("C", g(84), g(326), "100nF/10V", C0402, "SD_VDD", "GND")
 
     # TPS2116 VCCB mux
-    M = pg.part("Power_Management:TPS2116DRL", g(40), g(360), "U0604", "TPS2116DRLR", FP_2116)
+    M = pg.part("Power_Management:TPS2116DRL", g(40), g(370), "U0604", "TPS2116DRLR", FP_2116)
     pg.pins(M, {
         "3": "1.8V_DIG", "6": "3.3V_DIG", "4": "SDIO1_SEL",
         "5": "SD_MODE", "1": "GND", "2": "SD_VCCB", "7": "SD_VCCB", "8": None,
     }, n=1, keep=("3", "6", "4", "5", "2", "7"))
-    pg.passive("R", g(70), g(348), "10.0k", R0402, "3.3V_DIG", "SD_MODE")
-    pg.passive("C", g(70), g(360), "100nF/10V", C0402, "1.8V_DIG", "GND")
-    pg.passive("C", g(86), g(360), "100nF/10V", C0402, "3.3V_DIG", "GND")
-    pg.passive("C", g(70), g(372), "1uF/10V", C0402, "SD_VCCB", "GND")
-    pg.passive("R", g(86), g(372), "1.00k", R0402, "SD_VCCB", "GND")
+    pg.passive("R", g(70), g(358), "10.0k", R0402, "3.3V_DIG", "SD_MODE")
+    pg.passive("C", g(88), g(358), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.passive("C", g(106), g(358), "100nF/10V", C0402, "3.3V_DIG", "GND")
+    pg.passive("C", g(70), g(382), "1uF/10V", C0402, "SD_VCCB", "GND")
+    pg.passive("R", g(88), g(382), "1.00k", R0402, "SD_VCCB", "GND")
 
     # NXS0506
+    pg.box(g(148), g(336), g(330), g(402), "SD 电平转换 NXS0506 + DM3AT（MIO→A 侧 0 Ω 位）")
     N = pg.part("pascal:NXS0506GU", g(200), g(360), "U0605", "NXS0506GU", FP_NXS)
     pg.pins(N, {
         "15": "1.8V_DIG", "14": "SD_VCCB", "7": "GND",
@@ -169,8 +172,8 @@ def draw(sheet, inst):
         "8": "SD_CLKB", "13": "SD_CMDB",
         "10": "SD_DAT0B", "9": "SD_DAT1B", "12": "SD_DAT2B", "11": "SD_DAT3B",
     }, n=1, keep=("15", "14", "5", "16", "3", "4", "1", "2", "8", "13", "10", "9", "12", "11"))
-    pg.passive("C", g(240), g(340), "100nF/10V", C0402, "1.8V_DIG", "GND")
-    pg.passive("C", g(256), g(340), "100nF/10V", C0402, "SD_VCCB", "GND")
+    pg.passive("C", g(240), g(354), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.passive("C", g(256), g(354), "100nF/10V", C0402, "SD_VCCB", "GND")
     # MIO→A 侧 0 Ω 串阻位（调试用；首板直通）
     for a, b, x in (
         ("SDIO1_CLK", "SD_CLKA", g(168)), ("SDIO1_CMD", "SD_CMDA", g(188)),
@@ -189,7 +192,7 @@ def draw(sheet, inst):
     }, n=1, keep=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "SH"))
 
     # ---- USB3320 ----
-    pg.box(g(14), g(410), g(330), g(520), "USB3320C ULPI + 24 MHz OT3225；D±→USB_C1；VBUS 10k+5.6V")
+    pg.box(g(14), g(410), g(330), g(500), "USB3320C ULPI + 24 MHz OT3225；D±→USB_C1；VBUS 10k+5.6V")
     U = pg.part("pascal:USB3320C-EZK-TR", g(70), g(460), "U0606", "USB3320C-EZK-TR", FP_USB)
     pg.pins(U, {
         "21": "3.3V_DIG", "20": "3.3V_DIG",  # VBAT+VDD33
@@ -208,21 +211,18 @@ def draw(sheet, inst):
     }, n=1, keep=("21", "20", "28", "30", "32", "26", "8", "11", "14", "27",
                   "1", "31", "2", "29", "3", "4", "5", "6", "7", "9", "10", "13",
                   "18", "19", "22", "24"))
-    pg.passive("R", g(120), g(430), "12.0k 1%", R0402, "USB_RBIAS", "GND")
+    pg.passive("R", g(120), g(430), "8.06k 1%", R0402, "USB_RBIAS", "GND")
     pg.passive("R", g(140), g(430), "10.0k", R0402, "USB_C1.VBUS", "USB_VBUS_SENSE")
-    Z = pg.part("Device:D_Zener", g(160), g(430), "D0601", "BZT52C5V6", FP_ZEN)
+    Z = pg.part("Device:D_Zener", g(176), g(430), "D0601", "BZT52C5V6", FP_ZEN)
     pg.pins(Z, {"1": "USB_VBUS_SENSE", "2": "GND"}, n=1)  # K=1 A=2
-    for rail, x in (("3.3V_DIG", g(120)), ("1.8V_DIG", g(140))):
-        pg.passive("C", x, g(448), "100nF/10V", C0402, rail, "GND")
-        pg.passive("C", x, g(460), "1uF/10V", C0402, rail, "GND")
+    # VDD33 需 2.2 µF（ESR<1 Ω）贴近 pin 20
+    for rail, x, bulk in (("3.3V_DIG", g(120), "2.2uF/10V"), ("1.8V_DIG", g(140), "1uF/10V")):
+        pg.passive("C", x, g(456), "100nF/10V", C0402, rail, "GND")
+        pg.passive("C", x, g(478), bulk, C0402, rail, "GND")
 
     Y = pg.part("pascal:VCC1-H3D-33M3333000", g(220), g(450), "Y0601", "OT322524MJBA4SL", FP_OSC)
     pg.pins(Y, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "USB_OSC"},
             n=1, keep=("4", "1", "3"))
     pg.passive("R", g(250), g(440), "22.0", R0402, "USB_OSC", "USB_REFCLK")
     pg.passive("C", g(250), g(456), "100nF/10V", C0402, "1.8V_DIG", "GND")
-
-    pg.s.glabel("UART0_TX", g(148), g(150), shape="input", angle=0)
-    pg.s.glabel("UART0_RX", g(148), g(162), shape="output", angle=0)
-    pg.text("UART0 与 05 页 TC2050 全局相连", g(148), g(174), size=1.27)
     return pg

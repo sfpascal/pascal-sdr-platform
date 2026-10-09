@@ -56,21 +56,17 @@ def draw(sheet, inst):
 
     # representative decoupling (schematic intent)
     pg.box(g(206), g(24), g(318), g(100), "核电去耦示意（UG583；PCB 扇出补全）")
-    y0 = g(40)
-    for i, (rail, n) in enumerate((
+    caps = [(rail, "100nF/10V", C0402) for rail, n in (
         ("VCCINT", 4), ("VCC_PSINTFP", 2), ("VCC_PSINTLP", 2),
         ("VCCINT_IO", 2), ("VCCINT_VCU", 2), ("VCC_PSPLL", 2), ("1.8V_DIG", 2),
-    )):
-        x = g(220 + (i % 4) * 24)
-        y = y0 + g(18) * (i // 4)
-        for k in range(n):
-            pg.passive("C", x + g(6) * k, y, "100nF/10V", C0402, rail, "GND")
-    pg.passive("C", g(220), g(88), "4.7uF/10V", C0603, "VCCINT", "GND")
-    pg.passive("C", g(240), g(88), "4.7uF/10V", C0603, "VCC_PSINTFP", "GND")
-    pg.passive("C", g(260), g(88), "4.7uF/10V", C0603, "1.8V_DIG", "GND")
+    ) for _ in range(n)]
+    caps += [(rail, "4.7uF/10V", C0603) for rail in ("VCCINT", "VCC_PSINTFP", "1.8V_DIG")]
+    # 12 g pitch: one rail name + "100nF/10V" per column without overlap
+    for i, (rail, val, fp) in enumerate(caps):
+        pg.passive("C", g(214 + 12 * (i % 8)), g(40 + 20 * (i // 8)), val, fp, rail, "GND")
 
     # ---- unit 9 bank 503 ----
-    pg.box(g(14), g(166), g(200), g(280), "U0501 单元9 — bank 503 配置 / JTAG / MODE")
+    pg.box(g(14), g(166), g(200), g(286), "U0501 单元9 — bank 503 配置 / JTAG / MODE")
     U9 = pg.part(U_SOC, g(70), g(224), "U0501", "XAZU4EV-1SFVC784Q", FP_XAZU, unit=9, label_side="t")
     # map by pin name via numbers
     name_net = {
@@ -95,12 +91,13 @@ def draw(sheet, inst):
         "POR_OVERRIDE": "GND",  # external POR
         "PS_PADI": "PS_RTC_XI",
         "PS_PADO": "PS_RTC_XO",
-        "VCC_PSBATT": "1.8V_DIG",  # 无纽扣电池时接 VCCO_PSIO（UG1085）
+        "VCC_PSBATT": "GND",  # 无纽扣电池：UG1075 tie to GND（RTC 仅在 PS 上电时走时，掉电保持靠 RV-3028）
         "VCCADC": "1.8V_DIG",
         "VCC_PSADC": "1.8V_DIG",
         "GNDADC": "GND",
         "GND_PSADC": "GND",
-        "DXP": None, "DXN": None, "VP": None, "VN": None, "VREFP": None, "VREFN": None,
+        # 热二极管不用 → GND（UG1075）；SYSMON 用片内参考 → VREFP/VREFN/VP/VN 接 GNDADC
+        "DXP": "GND", "DXN": "GND", "VP": "GND", "VN": "GND", "VREFP": "GND", "VREFN": "GND",
     }
     t9 = {}
     for num, nm, _et, u, *_ in symgeom.pins(U_SOC):
@@ -108,27 +105,23 @@ def draw(sheet, inst):
             t9[num] = name_net[nm]
     pg.pins(U9, t9, n=1, keep=tuple(t9.keys()))
 
-    # MODE straps QSPI32 = 0010 → MODE1↑ MODE0/2/3↓
-    pg.passive("R", g(130), g(180), "4.70k", R0402, "1.8V_DIG", "PWRCTL.PS_MODE1")
-    pg.passive("R", g(144), g(180), "4.70k", R0402, "PWRCTL.PS_MODE0", "GND")
-    pg.passive("R", g(130), g(192), "4.70k", R0402, "PWRCTL.PS_MODE2", "GND")
-    pg.passive("R", g(144), g(192), "4.70k", R0402, "PWRCTL.PS_MODE3", "GND")
-    # JTAG pull-ups
-    for net, x in (("PS_JTAG_TMS", g(130)), ("PS_JTAG_TCK", g(144)), ("PS_JTAG_TDI", g(158))):
-        pg.passive("R", x, g(204), "4.70k", R0402, "1.8V_DIG", net)
-    # PROG_B / DONE / INIT / ERROR 上拉
-    pg.passive("R", g(130), g(216), "4.70k", R0402, "1.8V_DIG", "PS_PROG_B")
-    pg.passive("R", g(144), g(216), "4.70k", R0402, "1.8V_DIG", "PS_INIT_B")
-    pg.passive("R", g(158), g(216), "4.70k", R0402, "1.8V_DIG", "PS_DONE")
-    pg.passive("R", g(130), g(228), "4.70k", R0402, "1.8V_DIG", "PS_ERROR_OUT")
-    pg.passive("R", g(144), g(228), "4.70k", R0402, "1.8V_DIG", "PS_ERROR_STATUS")
+    # MODE straps QSPI32 = 0010 → MODE1↑ MODE0/2/3↓；JTAG / PROG_B / INIT_B / DONE / ERROR 4.7k 上拉
+    straps = (
+        ("1.8V_DIG", "PWRCTL.PS_MODE1"), ("PWRCTL.PS_MODE0", "GND"),
+        ("PWRCTL.PS_MODE2", "GND"), ("PWRCTL.PS_MODE3", "GND"),
+        ("1.8V_DIG", "PS_JTAG_TMS"), ("1.8V_DIG", "PS_JTAG_TCK"), ("1.8V_DIG", "PS_JTAG_TDI"),
+        ("1.8V_DIG", "PS_PROG_B"), ("1.8V_DIG", "PS_INIT_B"), ("1.8V_DIG", "PS_DONE"),
+        ("1.8V_DIG", "PS_ERROR_OUT"), ("1.8V_DIG", "PS_ERROR_STATUS"),
+    )
+    for i, (top, bot) in enumerate(straps):
+        pg.passive("R", g(126 + 22 * (i % 3)), g(178 + 20 * (i // 3)), "4.70k", R0402, top, bot)
     # RTC 32.768 kHz
-    Y = pg.part("Device:Crystal", g(170), g(250), "Y0501", "ABS07-32.768KHZ-T",
+    Y = pg.part("Device:Crystal", g(170), g(258), "Y0501", "ABS07-32.768KHZ-T",
                 "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm")
     pg.pins(Y, {"1": "PS_RTC_XI", "2": "PS_RTC_XO"}, n=1)
-    pg.passive("C", g(170), g(268), "12pF/50V", C0402, "PS_RTC_XI", "GND")
-    pg.passive("C", g(182), g(268), "12pF/50V", C0402, "PS_RTC_XO", "GND")
-    pg.text("MODE 0010=QSPI32；PUDC_B↑；POR_OVERRIDE↓=外部 POR", g(18), g(274), size=1.27)
+    pg.passive("C", g(166), g(272), "12pF/50V", C0402, "PS_RTC_XI", "GND")
+    pg.passive("C", g(182), g(272), "12pF/50V", C0402, "PS_RTC_XO", "GND")
+    pg.text("MODE 0010=QSPI32；PUDC_B↑；POR_OVERRIDE↓=外部 POR", g(18), g(282), size=1.27)
 
     # ---- TPS3808 POR ----
     pg.box(g(206), g(110), g(318), g(170), "TPS3808 → PS_POR_B（监测 1.1V）")
@@ -155,10 +148,7 @@ def draw(sheet, inst):
     J = pg.part("Connector:TC2050", g(250), g(250), "J0501", "TC2050-IDC-NL", FP_TC)
     pg.pins(J, {
         "1": "1.8V_DIG", "2": "PS_JTAG_TMS", "3": "GND", "4": "PS_JTAG_TCK", "5": "GND",
-        "6": "PS_JTAG_TDO", "7": "UART0_TX", "8": "PS_JTAG_TDI", "9": "UART0_RX", "10": "PS_SRST_B",
+        "6": "PS_JTAG_TDO", "7": "UART0.TX", "8": "PS_JTAG_TDI", "9": "UART0.RX", "10": "PS_SRST_B",
     }, n=1, keep=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"))
-    # UART0 全局标签，06 页 MIO18/19 同名接入
-    pg.s.glabel("UART0_TX", g(292), g(244), shape="output", angle=0)
-    pg.s.glabel("UART0_RX", g(292), g(256), shape="input", angle=0)
-    pg.text("脚7/9 → 06 页 MIO19/18（全局标签 UART0_*）", g(210), g(274), size=1.27)
+    pg.text("脚7/9 → 06 页 MIO19/18（层次总线 UART0）", g(210), g(274), size=1.27)
     return pg

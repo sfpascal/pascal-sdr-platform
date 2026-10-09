@@ -207,7 +207,7 @@ UG583 对 LPDDR4 给了两套互斥的规则：
 | `DM0..DM3` | `DMI0_A / DMI1_A / DMI0_B / DMI1_B` | 无 |
 | `DQS0..DQS3 _P/N` | `DQS0/1_t/c_A`、`DQS0/1_t/c_B` | 无 |
 | `RESET_N` | `RESET_n` | **4.7 kΩ→GND** |
-| — | **`ZQ0`、`ZQ1` 各 240 Ω→VDDQ**（双 die 各一颗） | — |
+| — | **`ZQ0`（A5）240 Ω→VDDQ**；本料号 A8 为 NC（ZQ1 只在双 rank 料上有），10-09 按球位表更正 | — |
 | `ZQ`（FPGA） | — | 240 Ω→GND |
 
 `CS1 / CKE1` 在单 rank 下**不使用**，MPSoC 侧按 UG1075 单 rank 配置处理；FPGA 的 ODT 引脚悬空。

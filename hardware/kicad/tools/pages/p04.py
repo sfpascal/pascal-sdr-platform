@@ -12,7 +12,7 @@ AD9528 SPI via SN74AXC4T774 ×2 + 74LVC1G125 (small-parts-lock §4.1).
 """
 from pagekit import C0402, C0603, R0402, Page, g
 
-RC_START = (500, 500)
+RC_START = (460, 450)  # 03 页用到 R0434 / C0449，05 页从 0500 起
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 FP_AXC = "pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm"
 FP_1G125 = "pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A"
@@ -38,6 +38,8 @@ def draw(sheet, inst):
     pg.passive("C", g(58), g(36), "100nF/50V", C0402, "OCXO_OUT", "OCXO_ATT")
     pg.passive("R", g(72), g(36), "1.00k 1%", R0402, "OCXO_ATT", "AD9545_XOA")
     pg.passive("R", g(72), g(48), "330 1%", R0402, "AD9545_XOA", "GND")
+    pg.passive("C", g(90), g(36), "10uF/10V", C0603, "3P3V_OCXO", "GND")
+    pg.passive("C", g(102), g(36), "100nF/10V", C0402, "3P3V_OCXO", "GND")
 
     # ---- PS_REF ----
     pg.box(g(116), g(22), g(200), g(68), "PS_REF_CLK 33.3333 MHz")
@@ -49,7 +51,7 @@ def draw(sheet, inst):
 
     # ---- Rubidium → REFA (small-parts-lock §5) ----
     # π 294∥ / 17.4 串 / 294∥ → ADT1-1+（脚3信号/脚1 GND）→ 49.9 → AC+100Ω → BAT54S×2
-    pg.box(g(206), g(22), g(318), g(68), "RB_10M → REFA（π + ADT1-1+ + BAT54S×2）")
+    pg.box(g(206), g(22), g(358), g(68), "RB_10M → REFA（π + ADT1-1+ + BAT54S×2）")
     pg.passive("R", g(214), g(52), "294 1%", R0402, "RB_10M", "GND")
     pg.passive("R", g(226), g(36), "17.4 1%", R0402, "RB_10M", "RB_PI")
     pg.passive("R", g(238), g(52), "294 1%", R0402, "RB_PI", "GND")
@@ -61,9 +63,9 @@ def draw(sheet, inst):
     pg.passive("R", g(302), g(32), "100 1%", R0402, "RB_AC_P", "AD9545_REFA")
     pg.passive("R", g(302), g(52), "100 1%", R0402, "RB_AC_N", "AD9545_REFAA")
     # BAT54S: pin1→GND, pin2→VDD, pin3→signal（双向钳位）
-    D1 = pg.part("Diode:BAT54S", g(314), g(32), "D0401", "BAT54S,215", FP_BAT)
+    D1 = pg.part("Diode:BAT54S", g(330), g(32), "D0401", "BAT54S,215", FP_BAT, label_side="r")
     pg.pins(D1, {"1": "GND", "2": "1.8V_AD9545", "3": "AD9545_REFA"}, n=1, keep=("1", "2", "3"))
-    D2 = pg.part("Diode:BAT54S", g(314), g(52), "D0402", "BAT54S,215", FP_BAT)
+    D2 = pg.part("Diode:BAT54S", g(330), g(52), "D0402", "BAT54S,215", FP_BAT, label_side="r")
     pg.pins(D2, {"1": "GND", "2": "1.8V_AD9545", "3": "AD9545_REFAA"}, n=1, keep=("1", "2", "3"))
 
     # ---- AD9545 ----
@@ -75,8 +77,8 @@ def draw(sheet, inst):
         "3": "1.8V_DIG", "34": "1.8V_DIG",  # VDDIOA / VDDIOB（io-audit）
         "47": "AD9545_REFA", "46": "AD9545_REFAA",
         "38": "AD9545_REFB", "39": None,
-        "42": "AD9545_XOA", "43": None,
-        "48": "AD9545_RESET",  # 内部上拉，留 TP
+        "42": "AD9545_XOA", "43": "AD9545_XOB",  # 单端驱动：XOB 100 nF 到地
+        "48": "AD9545_RESET",
         "5": None,  # M6 不接（内部 10k 上拉 = 1）
         "2": "I2C0.SCL", "4": "I2C0.SDA",
         "1": "AD9545_M5",  # 100k→GND = 0
@@ -91,24 +93,27 @@ def draw(sheet, inst):
         "16": None, "21": None, "44": None,
     }
     pg.pins(U45, tbl, n=1, keep=tuple(tbl.keys()))
-    pg.passive("R", g(120), g(86), "4.70k", R0402, "1.8V_DIG", "AD9545_M4")
-    pg.passive("R", g(134), g(86), "100k", R0402, "AD9545_M5", "GND")
-    pg.passive("R", g(120), g(98), "100k", R0402, "CLK_CTL.AD9545_M0", "GND")
-    pg.passive("R", g(134), g(98), "100k", R0402, "CLK_CTL.AD9545_M1", "GND")
-    pg.passive("R", g(120), g(110), "100k", R0402, "CLK_CTL.AD9545_M2", "GND")
-    pg.passive("R", g(134), g(110), "100k", R0402, "CLK_CTL.AD9545_M3", "GND")
-    pg.passive("C", g(148), g(86), "10uF/10V", C0603, "1.8V_AD9545", "GND")
-    pg.passive("C", g(160), g(86), "100nF/10V", C0402, "1.8V_AD9545", "GND")
-    pg.passive("C", g(148), g(100), "100nF/10V", C0402, "AD9545_LDO0", "GND")
-    pg.passive("C", g(160), g(100), "100nF/10V", C0402, "AD9545_LDO1", "GND")
-    pg.passive("C", g(148), g(114), "47nF/10V", C0402, "AD9545_LF0", "GND")
-    pg.passive("C", g(160), g(114), "47nF/10V", C0402, "AD9545_LF1", "GND")
+    pg.passive("R", g(118), g(84), "4.70k", R0402, "1.8V_DIG", "AD9545_M4")
+    pg.passive("R", g(136), g(84), "100k", R0402, "AD9545_M5", "GND")
+    pg.passive("R", g(118), g(102), "100k", R0402, "CLK_CTL.AD9545_M0", "GND")
+    pg.passive("R", g(136), g(102), "100k", R0402, "CLK_CTL.AD9545_M1", "GND")
+    pg.passive("R", g(118), g(120), "100k", R0402, "CLK_CTL.AD9545_M2", "GND")
+    pg.passive("R", g(136), g(120), "100k", R0402, "CLK_CTL.AD9545_M3", "GND")
+    pg.passive("C", g(154), g(84), "10uF/10V", C0603, "1.8V_AD9545", "GND")
+    pg.passive("C", g(168), g(84), "100nF/10V", C0402, "1.8V_AD9545", "GND")
+    pg.passive("C", g(154), g(102), "220nF/10V", C0402, "AD9545_LDO0", "GND")
+    pg.passive("C", g(168), g(102), "220nF/10V", C0402, "AD9545_LDO1", "GND")
+    pg.passive("C", g(154), g(120), "3.9nF/50V C0G", C0402, "AD9545_LF0", "AD9545_LDO0")
+    pg.passive("C", g(168), g(120), "3.9nF/50V C0G", C0402, "AD9545_LF1", "AD9545_LDO1")
     # HCSL 源端 50 Ω/腿 + AC 耦合进 AD9528 REFA
-    pg.passive("R", g(120), g(130), "49.9 1%", R0402, "AD9545_OUT0AP", "GND")
-    pg.passive("R", g(134), g(130), "49.9 1%", R0402, "AD9545_OUT0AN", "GND")
-    pg.passive("C", g(148), g(130), "100nF/50V", C0402, "AD9545_OUT0AP", "AD9528_REFA")
-    pg.passive("C", g(160), g(130), "100nF/50V", C0402, "AD9545_OUT0AN", "AD9528_REFAA")
-    pg.text("M4=4.7k↑ M5=100k↓ M6=NC → 0x4A；VDDIO=1.8V_DIG；RESET 内部上拉", g(18), g(152), size=1.27)
+    pg.passive("R", g(118), g(138), "49.9 1%", R0402, "AD9545_OUT0AP", "GND")
+    pg.passive("R", g(136), g(138), "49.9 1%", R0402, "AD9545_OUT0AN", "GND")
+    pg.passive("C", g(154), g(138), "100nF/50V", C0402, "AD9545_OUT0AP", "AD9528_REFA")
+    pg.passive("C", g(168), g(138), "100nF/50V", C0402, "AD9545_OUT0AN", "AD9528_REFAA")
+    pg.passive("R", g(182), g(84), "10.0k", R0402, "1.8V_DIG", "AD9545_RESET")
+    pg.passive("C", g(182), g(102), "100nF/10V", C0402, "AD9545_XOB", "GND")
+    pg.passive("C", g(190), g(120), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.text("M4=4.7k↑ M5=100k↓ M6=NC → 0x4A；VDDIO=1.8V_DIG；RESET 10k↑", g(18), g(154), size=1.27)
 
     # ---- GNSS_PPS → REFB ----
     pg.box(g(206), g(72), g(310), g(110), "GNSS_PPS → REFB（1.00k/820 → ≈1.49 V）")
@@ -120,16 +125,19 @@ def draw(sheet, inst):
     pg.box(g(206), g(114), g(310), g(158), "CVHD-950 → AD9528 VCXO_IN（单端）")
     V = pg.part("pascal:CVHD-950X-122.880", g(236), g(136), "Y0402", "CVHD-950X-122.880",
                 "pascal:Oscillator_Crystek_CVHD-950_14.2x9.14mm")
-    pg.pins(V, {"4": "3P3V_VCXO", "1": "VCXO_VT", "2": "GND", "3": "VCXO_OUT"}, n=1, keep=("4", "1", "3"))
+    pg.pins(V, {"4": "3P3V_VCXO", "1": "VCXO_VT", "2": "GND", "3": "VCXO_OUT"}, n=1, keep=("1", "3"))
     pg.passive("R", g(268), g(128), "27", R0402, "VCXO_OUT", "VCXO_IN")
     pg.passive("C", g(282), g(128), "100nF/50V", C0402, "VCXO_IN_N", "GND")
     pg.passive("R", g(268), g(144), "0", R0402, "VCXO_VT", "VCXO_VT_EXT", dnp=True)
-    pg.label("VCXO_VT_EXT", g(282), g(144), (1, 0))
-    pg.wire((g(268), g(144)), (g(282), g(144)))
+    Tp = pg.part("Connector:TestPoint", g(282), g(140), "TP0401", "VT_EXT", "TestPoint:TestPoint_Pad_D1.0mm",
+                 label_side="r")
+    pg.conn(Tp, "1", "VCXO_VT_EXT", n=0)
+    pg.passive("C", g(296), g(128), "10uF/10V", C0603, "3P3V_VCXO", "GND")
+    pg.passive("C", g(296), g(148), "100nF/10V", C0402, "3P3V_VCXO", "GND")
 
     # ---- AD9528 unit 1 ----
-    pg.box(g(14), g(164), g(160), g(238), "AD9528 控制 / PLL")
-    U28 = pg.part("pascal:AD9528BCPZ", g(56), g(202), "U0401", "AD9528BCPZ", FP_9528, unit=1)
+    pg.box(g(14), g(164), g(162), g(242), "AD9528 控制 / PLL")
+    U28 = pg.part("pascal:AD9528BCPZ", g(56), g(202), "U0401", "AD9528BCPZ", FP_9528, unit=1, dy=3.81)
     t1 = {
         "1": "3P3V_CLK1", "10": "3P3V_CLK1", "16": "3P3V_CLK1", "20": "3P3V_CLK1", "72": "3P3V_CLK1",
         "2": "AD9528_REFA", "3": "AD9528_REFAA",
@@ -141,23 +149,26 @@ def draw(sheet, inst):
         "19": "AD9528_RESET_3V3", "21": "AD9528_CS_3V3", "22": "AD9528_SCLK_3V3",
         "23": "AD9528_SDIO_3V3", "24": "AD9528_SDO_3V3",
         "55": "AD9528_STATUS0_3V3", "56": "AD9528_STATUS1_3V3",
-        "73": "GND", "7": "AD9528_LF1", "8": "VCXO_VT", "14": "AD9528_LF2", "15": "AD9528_LDO_VCO",
+        "73": "GND", "7": "AD9528_LF1", "8": "AD9528_VT", "14": "AD9528_LF2", "15": "AD9528_LDO_VCO",
         "9": None, "13": None, "17": None, "18": None,
     }
     pg.pins(U28, t1, n=1, keep=tuple(t1.keys()))
-    pg.passive("R", g(100), g(176), "10.0k", R0402, "AD9528_REF_SEL", "GND")
-    pg.passive("C", g(114), g(176), "100nF/10V", C0402, "AD9528_REFB", "GND")
-    pg.passive("C", g(128), g(176), "100nF/10V", C0402, "AD9528_REFBB", "GND")
-    pg.passive("C", g(114), g(188), "100nF/10V", C0402, "AD9528_SYSREF_IN", "GND")
-    pg.passive("C", g(128), g(188), "100nF/10V", C0402, "AD9528_SYSREF_INB", "GND")
-    pg.passive("R", g(100), g(200), "10.0k", R0402, "AD9528_LF1", "AD9528_LF1_MID")
-    pg.passive("C", g(100), g(212), "1uF/10V", C0402, "AD9528_LF1_MID", "GND")
-    pg.passive("C", g(114), g(200), "200pF/50V", C0402, "AD9528_LF1", "GND")
-    pg.passive("C", g(100), g(224), "100nF/10V", C0402, "AD9528_LDO_VCO", "GND")
-    pg.passive("C", g(114), g(224), "10nF/10V", C0402, "AD9528_LF2", "GND")
-    pg.passive("R", g(128), g(212), "10.0k", R0402, "AD9528_STATUS0_3V3", "GND")
-    pg.passive("R", g(142), g(212), "10.0k", R0402, "AD9528_STATUS1_3V3", "GND")
-    pg.text("REF_SEL↓=REFA；REFB/SYSREF_IN 各 100nF→GND；SP0/SP1↓=SPI", g(18), g(232), size=1.27)
+    pg.passive("R", g(92), g(174), "10.0k", R0402, "AD9528_REF_SEL", "GND")
+    pg.passive("C", g(110), g(174), "100nF/10V", C0402, "AD9528_REFB", "GND")
+    pg.passive("C", g(128), g(174), "100nF/10V", C0402, "AD9528_REFBB", "GND")
+    pg.passive("C", g(128), g(192), "100nF/10V", C0402, "AD9528_SYSREF_IN", "GND")
+    pg.passive("C", g(146), g(192), "100nF/10V", C0402, "AD9528_SYSREF_INB", "GND")
+    pg.passive("R", g(92), g(192), "10.0k", R0402, "AD9528_LF1", "AD9528_LF1_MID")
+    pg.passive("C", g(92), g(210), "1uF/10V", C0402, "AD9528_LF1_MID", "GND")
+    pg.passive("C", g(110), g(192), "200pF/50V", C0402, "AD9528_LF1", "GND")
+    # VCXO_VT 后级 RC 低通位（DS「PLL1 Loop Filter」；W/PCBZ R407 0 Ω + C406 0.33 µF DNI），极点须远高于 PLL1 环宽
+    pg.passive("R", g(128), g(210), "0", R0402, "AD9528_VT", "VCXO_VT")
+    pg.passive("C", g(146), g(210), "330nF/10V", C0402, "VCXO_VT", "GND", dnp=True)
+    pg.passive("C", g(92), g(228), "470nF/10V", C0402, "AD9528_LDO_VCO", "GND")
+    pg.passive("C", g(110), g(210), "1nF/50V C0G", C0402, "AD9528_LF2", "AD9528_LDO_VCO")
+    pg.passive("R", g(128), g(228), "10.0k", R0402, "AD9528_STATUS0_3V3", "GND")
+    pg.passive("R", g(146), g(228), "10.0k", R0402, "AD9528_STATUS1_3V3", "GND")
+    pg.text("REF_SEL↓=REFA；REFB/SYSREF_IN 各 100nF→GND；SP0/SP1↓=SPI", g(18), g(240), size=1.27)
 
     # ---- AD9528 unit 2 outputs ----
     pg.box(g(166), g(164), g(310), g(238), "AD9528 OUTn")
@@ -178,7 +189,10 @@ def draw(sheet, inst):
         "25": None, "26": None,
     }
     pg.pins(U28b, t2, n=1, keep=tuple(t2.keys()))
-    pg.text("OUT0=DEV_CLK；OUT5=SYSREF；OUT6=FSYSREF；OUT12=GTH0；OUT13 NC", g(170), g(232), size=1.27)
+    pg.passive("C", g(256), g(176), "10uF/10V", C0603, "3P3V_CLK1", "GND")
+    for i in range(4):
+        pg.passive("C", g(268 + 12 * i), g(176), "100nF/10V", C0402, "3P3V_CLK1", "GND")
+    pg.text("OUT0=DEV_CLK；OUT5=SYSREF；OUT6=FSYSREF；OUT12=GTH0；OUT13 NC", g(216), g(234), size=1.27)
 
     # ---- SPI level shift (small-parts-lock §4.1) ----
     pg.box(g(14), g(244), g(200), g(318), "AD9528 SPI / 控制 1.8↔3.3（AXC×2 + 1G125）")
@@ -208,9 +222,14 @@ def draw(sheet, inst):
     pg.passive("R", g(160), g(288), "100k", R0402, "AD9528_SDO_3V3", "GND")
     # 1G125：OE̅=CS（选中才驱动共享 MISO）；VCC=1.8V_DIG
     B = pg.part("74xGxx:74LVC1G125", g(50), g(300), "U0412", "74LVC1G125GW,125", FP_1G125)
-    pg.pins(B, {"1": "ADRV_SPI.CS_9528", "2": "AD9528_SDO_1V8", "4": "ADRV_SPI.MISO",
-                "5": "1.8V_DIG", "3": "GND"}, n=1, keep=("1", "2", "4", "5"))
+    # OE label stands next to the VCC rail name: start it above that text
+    pg.conn(B, "1", "ADRV_SPI.CS_9528", 6)
+    pg.pins(B, {"2": "AD9528_SDO_1V8", "4": "ADRV_SPI.MISO",
+                "5": "1.8V_DIG", "3": "GND"}, n=1, keep=("2", "4", "5"))
     pg.passive("R", g(80), g(300), "10.0k", R0402, "ADRV_SPI.MISO", "GND")
+    for i, rail in enumerate(("1.8V_DIG", "3P3V_CLK1", "1.8V_DIG", "3P3V_CLK1", "1.8V_DIG")):
+        pg.passive("C", g(100 + 12 * i), g(310), "100nF/10V", C0402, rail, "GND")
+    pg.text("AXC×2 VCCA/VCCB + 1G125 去耦", g(100), g(318), size=1.27)
 
     # ---- 9FGV0241 ----
     pg.box(g(206), g(244), g(318), g(318), "9FGV0241：DIF0→GTR0 / DIF1→M.2（SSC 关）")
@@ -233,5 +252,7 @@ def draw(sheet, inst):
     pg.passive("C", g(292), g(292), "8pF/50V", C0402, "XO_25_X1", "GND", dnp=True)
     pg.passive("C", g(304), g(292), "8pF/50V", C0402, "XO_25_X2", "GND", dnp=True)
     pg.passive("C", g(278), g(304), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.passive("C", g(254), g(312), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    pg.passive("C", g(266), g(312), "10uF/10V", C0603, "1.8V_DIG", "GND")
     pg.text("晶体负载电容 DNP；PS_MGTREFCLK AC 10 nF 在 08 页", g(210), g(312), size=1.27)
     return pg

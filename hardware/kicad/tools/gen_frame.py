@@ -101,7 +101,7 @@ def _sheet_max_y(sheet):
     """Largest Y among placed items (so hierarchical stubs sit below drawn content)."""
     ymax = 0.0
     for item in sheet.items:
-        for m in re.finditer(r"\(at [-\d.]+ ([-\d.]+)", item):
+        for m in re.finditer(r"\((?:at|xy) [-\d.]+ ([-\d.]+)", item):
             ymax = max(ymax, float(m.group(1)))
     return ymax
 
@@ -114,7 +114,7 @@ def build_page(key, inst_path, selftest):
     s = Sheet(f"page-{key}", title, paper="A3", comments=comments)
     buses = page_buses(key)
     add_aliases(s, buses)
-    s.text(title, g(16), g(16), size=3.0, bold=True)
+    s.text(title, g(16), g(13), size=3.0, bold=True)
     if drawn:
         DRAWN[key](s, inst_path)
         # Keep interface / selftest clear of circuit (dense pages exceed the old g(198) band).
@@ -138,12 +138,14 @@ def build_page(key, inst_path, selftest):
         if members is None:
             s.hlabel(b, lx, ly, shape=shape, angle=180)
             s.wire([(lx, ly), (lx + g(6), ly)])
+            s.label(b, lx + g(6), ly)
             used = [b]
         else:
             s.hlabel(pin_name(b), lx, ly, shape=shape, angle=180)
             s.bus([(lx, ly), (lx + g(6), ly)])
             used = USES.get((b, key), members)
-        lines = wrap([f"{b}.{m}" if members else m for m in used])
+        # a single-wire net is already named by its label; listing it again stacks the same text
+        lines = wrap([f"{b}.{m}" for m in used]) if members else []
         for i, ln in enumerate(lines):
             s.text(ln, lx + g(8), ly + i * g(1.6) + g(0.5), size=1.1)
         row += g(max(4, int(round(1.6 * len(lines) + 2.5))))
@@ -289,6 +291,7 @@ def update_project(out, sheets):
     pro = os.path.join(out, "pascal-sdr-min.kicad_pro")
     d = json.load(open(pro, encoding="utf-8"))
     d["sheets"] = sheets
+    d.setdefault("schematic", {})["bus_aliases"] = {b: list(m) for b, (m, _) in sorted(BUSES.items()) if m is not None}
     json.dump(d, open(pro, "w", encoding="utf-8", newline="\n"), indent=2)
 
 

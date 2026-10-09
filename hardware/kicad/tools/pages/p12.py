@@ -16,10 +16,11 @@ FP_9306 = "Package_SO:VSSOP-8_2.3x2mm_P0.5mm"
 FP_FAN = "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal"
 FP_LED = "pascal:LED_SK6805-1515_1.5x1.5mm"
 FP_KEY = "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
-FP_BAT = "Battery:BatteryHolder_Keystone_3000_1x12mm"
 FP_L47 = "pascal:L_Murata_DFE322520F"
 FP_L10 = "pascal:L_Murata_LQH3NP"
 FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
+FP_ESD = "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"  # TPD1E10B06DPYR X1SON-2
+FP_ML414 = "pascal:Battery_ML414H_IV01E"
 
 
 def fh26_table():
@@ -29,8 +30,8 @@ def fh26_table():
         "6": "GND",
         "7": "3.3V_DIG",          # VCI
         "8": "1.8V_DIG",          # IOVCC
-        "9": "LCD.SWIRE",
-        "10": "LCD.OL_EN",
+        "9": "LCD_SWIRE_P",
+        "10": "LCD_OL_EN_P",
         "11": "LCD.TE",
         "12": "LCD.RESET_N",
         "13": "LCD_SDO",          # 0Ω DNP → D0
@@ -41,7 +42,7 @@ def fh26_table():
         "18": "LCD.D2",
         "19": "LCD.D3",
         "20": None, "21": None, "22": None, "23": None, "24": None, "25": None,
-        "26": None, "27": None, "28": None,
+        "26": "LCD_IM1", "27": "LCD_IM0", "28": "GND",
         "29": None,               # VPP
         "30": "ELVDD", "31": "ELVDD",
         "32": "ELVSS", "33": "ELVSS",
@@ -57,38 +58,53 @@ def draw(sheet, inst):
 
     # ===== SGM3833 + Q1/Q2 + L =====
     pg.box(g(14), g(24), g(200), g(150), "SGM3833B + SI2301/Si2302 + 电感")
-    # Q1 P-MOS load switch
-    Q1 = pg.part("Device:Q_PMOS", g(36), g(50), "Q1201", "SI2301CDS-T1-GE3", FP_SOT23, label_side="t")
-    pg.pins(Q1, {"S": "3.3V_DIG", "D": "SGM_VIN", "G": "SGM_QG"}, n=1, keep=("S", "D", "G"))
+    # Q1 P-MOS load switch（SOT-23：1 G / 2 S / 3 D）
+    Q1 = pg.part("Transistor_FET:BSS84", g(36), g(50), "Q1201", "SI2301CDS-T1-GE3", FP_SOT23, label_side="r")
+    pg.pins(Q1, {"2": "3.3V_DIG", "3": "SGM_VIN", "1": "SGM_QG"}, n=1, keep=("2", "3", "1"))
     pg.passive("R", g(56), g(40), "100k", R0402, "3.3V_DIG", "SGM_QG")
-    # Q2 N-MOS driven by OL_EN
-    Q2 = pg.part("Device:Q_NMOS", g(36), g(80), "Q1202", "Si2302CDS-T1-GE3", FP_SOT23, label_side="t")
-    pg.pins(Q2, {"G": "LCD.OL_EN", "D": "SGM_QG", "S": "GND"}, n=1, keep=("G", "D"))
-    pg.passive("R", g(56), g(70), "10.0k", R0402, "LCD.OL_EN", "GND")
+    # Q2 N-MOS：面板 OL_EN → 10k → 栅
+    Q2 = pg.part("Transistor_FET:2N7002", g(36), g(80), "Q1202", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
+    pg.pins(Q2, {"1": "SGM_Q2G", "3": "SGM_QG", "2": "GND"}, n=1, keep=("1", "3"))
+    pg.flag("SGM_VIN", g(70), g(56))
 
     U = pg.part("pascal:SGM3833BYTQ16G", g(110), g(70), "U1201", "SGM3833BYTQ16G", FP_SGM)
     st = {}
     for num, nm, *_ in symgeom.pins("pascal:SGM3833BYTQ16G"):
         m = {
             "PVIN": "SGM_VIN", "AVIN": "SGM_VIN",
-            "AGND": "GND", "PGND1": "GND", "PGND2": "GND",
-            "CTRL": "LCD.SWIRE", "EN_VO3": "LCD.OL_EN",
+            "AGND": "GND", "PGND1": "GND", "PGND2": "GND", "CT": "GND",
+            "CTRL": "LCD_SWIRE_P", "EN_VO3": "SGM_EN3", "FD": "SGM_FD",
             "SW1": "SGM_SW1", "VO1": "ELVDD", "FBS": "ELVDD",
             "SW2": "SGM_SW2", "VO2": "ELVSS",
-            "SW3": "SGM_SW3", "VO3": None,
-            "FD": None, "CT": None,
+            "SW3": "SGM_SW3", "VO3": "SGM_VO3",
         }
         st[num] = m.get(nm)
     pg.pins(U, st, n=1, keep=tuple(k for k, v in st.items() if v and v not in ("GND", "SGM_VIN")))
     pg.passive("L", g(150), g(40), "4.7uH", FP_L47, "SGM_VIN", "SGM_SW1", ref="L1201", horiz=True)
-    pg.passive("L", g(150), g(60), "4.7uH", FP_L47, "SGM_VIN", "SGM_SW2", ref="L1202", horiz=True)
+    pg.passive("L", g(150), g(60), "4.7uH", FP_L47, "SGM_SW2", "GND", ref="L1202", horiz=True)
     pg.passive("L", g(150), g(80), "10uH", FP_L10, "SGM_VIN", "SGM_SW3", ref="L1203", horiz=True)
     pg.passive("C", g(170), g(50), "10uF/10V", C0603, "ELVDD", "GND")
     pg.passive("C", g(170), g(70), "10uF/10V", C0603, "ELVSS", "GND")
-    pg.passive("C", g(170), g(90), "10uF/10V", C0603, "SGM_VIN", "GND")
-    pg.flag("ELVDD", g(190), g(40))
-    pg.flag("ELVSS", g(190), g(70))
-    pg.text("VO3 悬空；IM[1:0]=10 在面板侧", g(18), g(140), size=1.27)
+    pg.passive("C", g(186), g(90), "10uF/10V", C0603, "SGM_VIN", "GND")
+    # DS Typical Application：VIN 3×10 µF、ELVSS 2×10 µF、VO3 10 µF；参考板 C5 在开关前
+    for x, net in ((g(22), "3.3V_DIG"), (g(38), "SGM_VIN"), (g(54), "SGM_VIN"),
+                   (g(150), "ELVSS"), (g(166), "SGM_VO3")):
+        pg.passive("C", x, g(104), "10uF/10V", C0603, net, "GND")
+    row = (
+        ("10k", "3.3V_DIG", "SGM_FD", False),        # FD 放电使能
+        ("10k", "SGM_FD", "GND", True),
+        ("10k", "SGM_EN3", "GND", False),            # VO3 关
+        ("10k", "3.3V_DIG", "SGM_EN3", True),
+        ("10k", "1.8V_DIG", "LCD_SWIRE_P", True),    # SWIRE 由面板 IOVCC 域驱动
+        ("100k", "SGM_Q2G", "GND", False),
+        ("10k", "LCD_OL_EN_P", "SGM_Q2G", False),
+        ("0", "LCD_SWIRE_P", "LCD.SWIRE", True),     # 主机接管位
+        ("0", "LCD_OL_EN_P", "LCD.OL_EN", True),
+    )
+    for i, (val, top, bot, dnp) in enumerate(row):
+        pg.passive("R", g(22 + 18 * i), g(126), val + (" DNP" if dnp else ""), R0402, top, bot, dnp=dnp)
+    pg.text("L1202 为 VO2 反相 buck-boost 电感（SW2→GND）；CT=GND；IM[1:0]=10 在 FH26 侧", g(18), g(144),
+            size=1.27)
 
     # ===== FH26 =====
     pg.box(g(210), g(24), g(400), g(150), "J1201 FH26W-33S — HD191001C33 QSPI")
@@ -101,6 +117,12 @@ def draw(sheet, inst):
     pg.passive("R", g(370), g(60), "10.0k", R0402, "LCD.RESET_N", "GND")
     pg.passive("C", g(370), g(80), "100nF/10V", C0402, "1.8V_DIG", "GND")
     pg.passive("C", g(370), g(100), "100nF/10V", C0402, "3.3V_DIG", "GND")
+    # IM[1:0] = 10 → QSPI；四个电阻位全留，可回退 4 线 SPI（IM=01）
+    for i, (val, top, bot, dnp) in enumerate((
+        ("10k", "1.8V_DIG", "LCD_IM1", False), ("10k", "LCD_IM1", "GND", True),
+        ("10k", "LCD_IM0", "GND", False), ("10k", "1.8V_DIG", "LCD_IM0", True),
+    )):
+        pg.passive("R", g(338 + 16 * i), g(134), val + (" DNP" if dnp else ""), R0402, top, bot, dnp=dnp)
 
     # ===== Keys =====
     pg.box(g(14), g(160), g(160), g(230), "按键 SKRTLAE010×3")
@@ -111,23 +133,28 @@ def draw(sheet, inst):
     ):
         S = pg.part("Switch:SW_Push", x, g(185), ref, "SKRTLAE010", FP_KEY, label_side="t")
         pg.pins(S, {"1": net, "2": "GND"}, n=1, keep=("1",))
-        pg.passive("R", x, g(210), "10.0k", R0402, rail, net)
-    pg.passive("C", g(80), g(220), "100nF/10V", C0402, "HMI_IO.USER_KEY_N", "GND")
+        if ref != "SW1202":
+            pg.passive("R", x, g(210), "10.0k", R0402, rail, net)
+        pg.diode("Device:D_TVS", x + g(16), g(204), f"D12{int(ref[-2:]) + 10:02d}", "TPD1E10B06DPYR", FP_ESD,
+                 net, "GND")
     pg.passive("C", g(120), g(220), "100nF/10V", C0402, "HMI_IO.RST_KEY_N", "GND")
-    pg.text("+TPD1E10B06×3 @座侧", g(18), g(224), size=1.27)
+    pg.text("TPD1E10B06 贴座；USER_KEY 上拉/滤波在 06 页", g(18), g(228), size=1.27)
 
     # ===== SK6805 =====
-    pg.box(g(170), g(160), g(318), g(230), "SK6805×2 + LVC1T45（3.3→5）")
-    Lv = pg.part("Logic_LevelTranslator:SN74LVC1T45DBV", g(200), g(185), "U1202",
-                 "SN74LVC1T45DBVR", FP_1T45)
-    pg.pins(Lv, {"1": "3.3V_DIG", "6": "5V_DIG", "2": "GND",
-                 "3": "HMI_IO.LED_DIN", "4": "LED_DIN_5V", "5": "3.3V_DIG"},
-            n=1, keep=("1", "6", "3", "4", "5"))
-    pg.passive("R", g(240), g(170), "100k", R0402, "HMI_IO.LED_DIN", "GND")
-    pg.passive("R", g(240), g(190), "33", R0402, "LED_DIN_5V", "LED_DIN_SER")
-    D1 = pg.part("pascal:SK6805-1515", g(270), g(185), "D1201", "SK6805-1515", FP_LED)
+    pg.box(g(210), g(390), g(358), g(460), "SK6805×2 + LVC1T45（3.3→5）")
+    Lv = pg.part("Logic_LevelTranslator:SN74LVC1T45DBV", g(240), g(415), "U1202",
+                 "SN74LVC1T45DBVR", FP_1T45, dy=7.62)
+    pg.pins(Lv, {"2": "GND", "3": "HMI_IO.LED_DIN", "4": "LED_DIN_5V", "5": "3.3V_DIG"},
+            n=1, keep=("3", "4", "5"))
+    # VCCA / VCCB sit one pin apart: stagger the stubs so the two rail names do not overlap
+    pg.conn(Lv, "1", "3.3V_DIG", 1)
+    pg.conn(Lv, "6", "5V_DIG", 4)
+    pg.passive("R", g(280), g(400), "100k", R0402, "HMI_IO.LED_DIN", "GND")
+    pg.passive("R", g(280), g(420), "33", R0402, "LED_DIN_5V", "LED_DIN_SER")
+    pg.passive("R", g(280), g(442), "100k", R0402, "LED_DIN_5V", "GND")  # 3.3V_DIG 未上电时 B 口高阻
+    D1 = pg.part("pascal:SK6805-1515", g(310), g(415), "D1201", "SK6805-1515", FP_LED)
     pg.pins(D1, {"1": "LED_DIN_SER", "2": "5V_DIG", "4": "GND", "3": "LED_DOUT"}, n=1, keep=("1", "3"))
-    D2 = pg.part("pascal:SK6805-1515", g(300), g(185), "D1202", "SK6805-1515", FP_LED)
+    D2 = pg.part("pascal:SK6805-1515", g(340), g(415), "D1202", "SK6805-1515", FP_LED)
     pg.pins(D2, {"1": "LED_DOUT", "2": "5V_DIG", "4": "GND", "3": None}, n=1, keep=("1",))
 
     # ===== Fan =====
@@ -136,21 +163,19 @@ def draw(sheet, inst):
     pg.pins(Sw, {"1": "5V_DIG", "3": "SYS_PG", "2": "GND", "6": "FAN_5V", "4": None, "5": None},
             n=1, keep=("1", "3", "6"))
     pg.passive("C", g(70), g(255), "10uF/10V", C0603, "FAN_5V", "GND")
-    pg.flag("FAN_5V", g(90), g(255))
-    Qf = pg.part("Device:Q_NMOS", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="t")
-    pg.pins(Qf, {"G": "SUPV.FAN_PWM", "D": "FAN_PWM_OD", "S": "GND"}, n=1, keep=("G", "D"))
+    Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
+    pg.pins(Qf, {"1": "SUPV.FAN_PWM", "3": "FAN_PWM_OD", "2": "GND"}, n=1, keep=("1", "3"))
     pg.passive("R", g(70), g(290), "100k", R0402, "SUPV.FAN_PWM", "GND")
-    pg.passive("R", g(70), g(310), "10.0k", R0402, "1.8V_DIG", "SUPV.FAN_TACH")
     pg.passive("R", g(90), g(310), "1.00k", R0402, "FAN_TACH_J", "SUPV.FAN_TACH")
     Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "53261-0471", FP_FAN, label_side="t")
     pg.pins(Fan, {"1": "GND", "2": "FAN_5V", "3": "FAN_TACH_J", "4": "FAN_PWM_OD"}, n=1,
             keep=("1", "2", "3", "4"))
-    pg.text("ON=SYS_PG；PWM 开漏；TACH↑1.8 V", g(18), g(324), size=1.27)
+    pg.diode("Device:D_TVS", g(160), g(310), "D1214", "TPD1E10B06DPYR", FP_ESD, "FAN_TACH_J", "GND")
+    pg.diode("Device:D_TVS", g(180), g(310), "D1215", "TPD1E10B06DPYR", FP_ESD, "FAN_PWM_OD", "GND")
+    pg.text("ON=SYS_PG；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c", g(18), g(324), size=1.27)
 
     # ===== Sensors I2C0 =====
-    pg.box(g(210), g(160), g(400), g(280), "I2C0：TMP1075×3 + SHT40 + 上拉")
-    pg.passive("R", g(230), g(175), "2.20k", R0402, "1.8V_DIG", "I2C0.SCL")
-    pg.passive("R", g(250), g(175), "2.20k", R0402, "1.8V_DIG", "I2C0.SDA")
+    pg.box(g(210), g(160), g(400), g(280), "I2C0：TMP1075×3 + SHT40（上拉在 06 页）")
     # TMP#1 0x4C A2=1 A1=0 A0=0
     addrs = [
         ("U1204", "0x4C", "1.8V_DIG", "GND", "GND", g(250), g(210)),
@@ -158,26 +183,30 @@ def draw(sheet, inst):
         ("U1206", "0x4E", "1.8V_DIG", "1.8V_DIG", "GND", g(350), g(210)),
     ]
     for ref, _a, a2, a1, a0, x, y in addrs:
-        T = pg.part("Sensor_Temperature:TMP1075DSG", x, y, ref, "TMP1075DSGR", FP_TMP, label_side="t")
-        pg.pins(T, {"8": "1.8V_DIG", "4": "GND", "9": "GND",
+        T = pg.part("Sensor_Temperature:TMP1075DSG", x, y, ref, "TMP1075DSGR", FP_TMP, label_side="t", dy=5.08)
+        pg.conn(T, "9", "GND", 4)
+        pg.pins(T, {"8": "1.8V_DIG", "4": "GND",
                     "1": "I2C0.SDA", "2": "I2C0.SCL", "3": "HMI_IO.TEMP_ALERT_N",
                     "5": a2, "6": a1, "7": a0},
                 n=1, keep=("1", "2", "3", "5", "6", "7"))
-        pg.passive("C", x + g(16), y - g(10), "10nF/10V", C0402, "1.8V_DIG", "GND")
-    pg.passive("R", g(230), g(250), "10.0k", R0402, "1.8V_DIG", "HMI_IO.TEMP_ALERT_N")
-    Sh = pg.part("Sensor_Humidity:SHT4x", g(250), g(260), "U1207", "SHT40-AD1F-R2", FP_SHT, label_side="t")
+        pg.passive("C", x + g(24), y - g(16), "10nF/10V", C0402, "1.8V_DIG", "GND")
+    Sh = pg.part("Sensor_Humidity:SHT4x", g(250), g(260), "U1207", "SHT40-AD1F-R2", FP_SHT, label_side="t",
+                  dy=7.62)
     pg.pins(Sh, {"1": "I2C0.SDA", "2": "I2C0.SCL", "3": "1.8V_DIG", "4": "GND"}, n=1, keep=("1", "2"))
     pg.passive("C", g(280), g(260), "100nF/10V", C0402, "1.8V_DIG", "GND")
 
     # ===== IMU =====
     pg.box(g(210), g(290), g(318), g(380), "ISM330DHCX SPI（PL）")
-    Im = pg.part("Sensor_Motion:ISM330DHCX", g(255), g(335), "U1208", "ISM330DHCXTR", FP_ISM, label_side="t")
+    Im = pg.part("Sensor_Motion:ISM330DHCX", g(255), g(335), "U1208", "ISM330DHCXTR", FP_ISM, label_side="t",
+                  dy=12.7)
+    pg.conn(Im, "5", "1.8V_DIG", 4)
     pg.pins(Im, {
-        "8": "1.8V_DIG", "5": "1.8V_DIG", "6": "GND", "7": "GND",
+        "8": "1.8V_DIG", "6": "GND", "7": "GND",
         "12": "IMU.CSN", "13": "IMU.SCK", "14": "IMU.SDI", "1": "IMU.SDO",
         "4": "IMU.INT1", "9": "IMU.INT2",
-        "2": None, "3": None, "10": None, "11": None,
-    }, n=1, keep=("12", "13", "14", "1", "4", "9"))
+        "2": "GND", "3": "GND",  # SDx / SCx 不用：DS 要求接 VDDIO 或 GND
+        "10": None, "11": None,  # OCS_Aux / SDO_Aux 悬空（内部上拉）
+    }, n=1, keep=("12", "13", "14", "1", "4", "9", "2", "3"))
     pg.passive("C", g(290), g(310), "100nF/10V", C0402, "1.8V_DIG", "GND")
 
     # ===== RTC =====
@@ -186,20 +215,31 @@ def draw(sheet, inst):
     pg.pins(Ld, {"1": "3.3V_DIG", "3": "3.3V_DIG", "2": "GND", "5": "RTC_3V0", "4": None},
             n=1, keep=("1", "3", "5"))
     pg.passive("C", g(70), g(355), "1uF/10V", C0402, "3.3V_DIG", "GND")
-    pg.passive("C", g(70), g(375), "1uF/10V", C0402, "RTC_3V0", "GND")
-    pg.flag("RTC_3V0", g(90), g(355))
-    Br = pg.part("Interface:PCA9306DC", g(120), g(365), "U1210", "PCA9306DCUR", FP_9306, label_side="t")
-    pg.pins(Br, {"1": "GND", "2": "1.8V_DIG", "7": "RTC_3V0", "8": "RTC_3V0",
+    pg.passive("C", g(70), g(375), "4.7uF/10V", C0603, "RTC_3V0", "GND")  # TPS709 COUT 有效 ≥1.5 µF
+    Br = pg.part("Interface:PCA9306DC", g(120), g(365), "U1210", "PCA9306DCUR", FP_9306, label_side="t",
+                  dy=10.16)
+    # EN / VREF2 labels stand next to the VREF1 rail name: start them above that text
+    pg.conn(Br, "7", "PCA_EN", 6)
+    pg.conn(Br, "8", "PCA_EN", 6)
+    pg.pins(Br, {"1": "GND", "2": "1.8V_DIG",
                  "3": "I2C0.SCL", "4": "I2C0.SDA", "6": "RTC_SCL", "5": "RTC_SDA"},
-            n=1, keep=("2", "7", "8", "3", "4", "6", "5"))
-    Rt = pg.part("Timer_RTC:RV-3028-C7", g(50), g(410), "U1211", "RV-3028-C7", FP_RTC, label_side="t")
+            n=1, keep=("2", "3", "4", "6", "5"))
+    # PCA9306 DS：VREF2 与 EN 并接，经 200 kΩ 到 VDPU；B 侧上拉到 VDPU
+    pg.passive("R", g(160), g(355), "200k", R0402, "RTC_3V0", "PCA_EN")
+    pg.passive("C", g(176), g(355), "100pF/50V", C0402, "PCA_EN", "GND")
+    pg.flag("PCA_EN", g(160), g(343))
+    pg.passive("R", g(160), g(380), "4.7k", R0402, "RTC_3V0", "RTC_SCL")
+    pg.passive("R", g(176), g(380), "4.7k", R0402, "RTC_3V0", "RTC_SDA")
+    Rt = pg.part("Timer_RTC:RV-3028-C7", g(50), g(410), "U1211", "RV-3028-C7", FP_RTC, label_side="t",
+                  dy=10.16)
     pg.pins(Rt, {"7": "RTC_3V0", "5": "GND", "6": "RTC_VBAT",
                  "3": "RTC_SCL", "4": "RTC_SDA", "2": "HMI_IO.RTC_INT_N",
-                 "1": None, "8": None},
-            n=1, keep=("7", "6", "3", "4", "2"))
-    pg.passive("R", g(90), g(400), "10.0k", R0402, "1.8V_DIG", "HMI_IO.RTC_INT_N")
+                 "1": None, "8": "RTC_EVI"},
+            n=1, keep=("7", "6", "3", "4", "2", "8"))
+    pg.passive("R", g(20), g(422), "10k", R0402, "RTC_EVI", "GND")  # EVI 不用：10 kΩ→VSS
     pg.passive("C", g(90), g(420), "4.7uF/10V", C0603, "RTC_VBAT", "GND")
-    Bat = pg.part("Device:Battery", g(140), g(410), "BT1201", "ML414H IV01E", FP_BAT, label_side="t")
+    pg.flag("RTC_VBAT", g(104), g(400))
+    Bat = pg.part("Device:Battery_Cell", g(140), g(410), "BT1201", "ML414H IV01E", FP_ML414, label_side="t")
     pg.pins(Bat, {"1": "RTC_VBAT", "2": "GND"}, n=1, keep=("1",))
-    pg.text("涓流充电由 RV-3028 内部；关机靠电芯", g(18), g(434), size=1.27)
+    pg.text("涓流充电由 RV-3028 内部（TCE=1，TCR=3k）；RTC_INT_N 上拉在 06 页", g(18), g(438), size=1.27)
     return pg

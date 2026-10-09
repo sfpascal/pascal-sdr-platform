@@ -19,6 +19,8 @@ RAILS = {
     "VCCINT", "VCCINT_VCU", "MGTAVCC", "MGTAVTT", "PS_MGTRAVCC", "VCC_PSINTFP", "VCC_PSINTLP", "VCCINT_IO", "VCC_PSPLL",
     "1P3_RF", "2V1_PRE", "3V6_PRE", "3V3_SSD",
     "1.8V_TX", "1.8V_BB+IF", "1.8V_AD9545", "3P3V_CLK1", "3P3V_VCXO", "3P3V_OCXO",
+    "VDDD1P3_DIG", "VDDA1P3_ANLG", "VDDA1P3_BB", "VDDA1P3_RX_TX", "VDDA1P3_DES", "VDDA1P3_SER",
+    "VDDA1P3_RX_RF", "VDDA1P3_RF_LO", "VDDA_3P3",
 }
 
 
@@ -33,6 +35,7 @@ def _snap(v):
 class Sym:
     def __init__(self, page, lib_id, x, y, angle, mirror, unit):
         self.page, self.lib_id, self.x, self.y, self.angle, self.mirror = page, lib_id, x, y, angle, mirror
+        self.unit = unit
         self.pins = {}
         for num, name, _et, u, px, py, a, _ln in symgeom.pins(lib_id):
             if u in (0, unit):
@@ -53,6 +56,12 @@ class Sym:
         pts = [self.p(n) for n in self.pins]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         return min(xs), min(ys), max(xs), max(ys)
+
+    def top(self):
+        """Topmost sheet y of the body rectangle / graphic text of this unit (None if the symbol has neither)."""
+        ys = [symgeom.place(px, py, self.x, self.y, self.angle, self.mirror)[1]
+              for u, px, py in symgeom.graphics(self.lib_id) if u in (0, self.unit)]
+        return min(ys) if ys else None
 
 
 def _label_angle(d):
@@ -78,17 +87,21 @@ class Page:
 
     # ---------- parts ----------
     def part(self, lib_id, x, y, ref, value, fp="", angle=0, mirror=None, unit=1, dnp=False, fields=None,
-             label_side="tb", tx=None, dy=0):
+             label_side="tb", tx=None, dy=0, vdy=0):
         """label_side: "tb" ref above / value below, "t" both above, "r" both to the right (at x + tx if given).
-        dy lifts the above-symbol text further (clears graphic text in the library symbol)."""
+        dy lifts the above-symbol text further (clears graphic text in the library symbol); vdy drops the
+        below-symbol value further (clears power symbols hanging off the bottom pins)."""
         sym = Sym(self, lib_id, x, y, angle, mirror, unit)
         x0, y0, x1, y1 = sym.bbox()
+        gt = sym.top()
+        gt = y0 if gt is None else gt - 0.76
         if label_side == "tb":
-            ra = (x0 + 2.54, y0 - 3.81 - dy, "left bottom")
-            va = (x + 2.54, y1 + 3.81, "left top")
+            ra = (x0 + 2.54, min(y0 - 3.81, gt) - dy, "left bottom")
+            va = (x + 2.54, y1 + 3.81 + vdy, "left top")
         elif label_side == "t":
-            ra = (x0 + 2.54, y0 - 5.08 - dy, "left bottom")
-            va = (x0 + 2.54, y0 - 2.54 - dy, "left bottom")
+            vy = min(y0 - 2.54, gt) - dy
+            ra = (x0 + 2.54, vy - 2.54, "left bottom")
+            va = (x0 + 2.54, vy, "left bottom")
         else:
             rx = x + tx if tx is not None else x1 + 2.03
             ra = (rx, (y0 + y1) / 2 - 0.64, "left bottom")
@@ -97,9 +110,12 @@ class Page:
                       fields=fields, pin_numbers=tuple(sym.pins), ref_at=ra, val_at=va, dnp=dnp)
         return sym
 
-    def passive(self, kind, x, y, value, fp, top, bot, ref=None, horiz=False, dnp=False, stub=1, ldir=(1, 0)):
+    def passive(self, kind, x, y, value, fp, top, bot, ref=None, horiz=False, dnp=False, stub=1, ldir="auto"):
         """Two-pin R / C / L / CP (polarised, pin 1 = +). Vertical: pin 1 at top. Horizontal: pin 1 at left.
-        Nets: None = leave open. L needs an explicit ref."""
+        Nets: None = leave open. L needs an explicit ref.
+        ldir "auto": vertical labels read rightwards; horizontal labels point away from the body."""
+        if ldir == "auto":
+            ldir = None if horiz else (1, 0)
         ref = ref or self.next_ref("C" if kind == "CP" else kind)
         lib = {"R": "Device:R", "C": "Device:C", "L": "Device:L", "CP": "Device:C_Polarized"}[kind]
         if horiz:
@@ -112,7 +128,12 @@ class Page:
                           ref_at=(x + 2.03, y - 0.64, "left bottom"), val_at=(x + 2.03, y + 0.64, "left top"),
                           dnp=dnp)
         for pin, net in (("1", top), ("2", bot)):
-            if net is not None:
+            if net is None:
+                continue
+            if horiz and (net == "GND" or net in RAILS):
+                # sideways power symbols put their text over the body: stub out, then stand the symbol upright
+                self.tie(sym, [pin], net, stub)
+            else:
                 self.conn(sym, pin, net, stub, ldir=ldir)
         return sym
 
@@ -201,17 +222,24 @@ class Page:
             ang = {(0, -1): 0, (-1, 0): 90, (0, 1): 180, (1, 0): 270}[d]
             lib = "power:VCC"
             va = symgeom.place(0, 3.81, x, y, ang)
+        just = None
+        if d[1] == 0:
+            # sideways: centred text sits on the arrow; centre it past the tip instead (justify flips with
+            # the symbol rotation, centring does not); lift it above the wire like a label so it clears the
+            # label on the next pin 2.54 mm below
+            va = (_snap(x + d[0] * (5.08 + 0.45 * len(net))), y - 1.0)
         self.s.symbol(lib, x, y, ref, net, self.inst, angle=ang, pin_numbers=("1",), hide_ref=True,
-                      ref_at=(x, y, None), val_at=(va[0], va[1], None), power=True)
+                      ref_at=(x, y, None), val_at=(va[0], va[1], just), power=True)
 
     def flag(self, net, x, y):
         """PWR_FLAG on net (for nets fed from connectors / passive power pins)."""
         self._pwr += 1
         self.s.symbol("power:PWR_FLAG", x, y, f"#FLG{self.s.key}_{self._pwr:03d}", "PWR_FLAG", self.inst,
                       pin_numbers=("1",), hide_ref=True, ref_at=(x, y, None), val_at=(x, y - 3.81, None), power=True)
-        self.s.wire([(x, y), (x + 5.08, y)])
+        # 12.7 mm keeps the PWR_FLAG caption clear of an 11-character rail name
+        self.s.wire([(x, y), (x + 12.7, y)])
         d = (0, 1) if net == "GND" else (0, -1) if net in RAILS else (1, 0)
-        self.term(net, x + 5.08, y, d)
+        self.term(net, x + 12.7, y, d)
 
     def wire(self, *pts):
         self.s.wire([(round(a, 4), round(b, 4)) for a, b in pts])

@@ -4,7 +4,7 @@ Sources: power-sequence-2026-10-07 §2–§3, small-parts-lock-2026-10-07 §3.1,
 passive-cap-policy-2026-10-07 §2–§3, TPS65400-Q1 (VREF 0.8 V, ROSC eq.3, Type II Table 3,
 Css eq.2, VDDx §7.7). Feedback: Vout = 0.8 × (1 + Rtop/Rbot).
 """
-from pagekit import C0402, C0603, C1210, R0402, Page, g
+from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
 RC_START = (200, 200)
 L_IHLP = "Inductor_SMD:L_Vishay_IHLP-2525"
@@ -16,9 +16,9 @@ BLM18 = "pascal:L_Murata_BLM18KG_0603"
 def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lval,
             Rtop, Rbot, Rc, Cc, Croll, out, Cout, n_cout, poscap=False, extra_sw=()):
     """One TPS65400 switcher unit + L / boot / FB / Type II / SS / Cout."""
-    pg.box(g(112), Y - g(16), g(320), Y + g(20), title)
+    pg.box(g(112), Y - g(18), g(320), Y + g(20), title)
     S = pg.part("pascal:TPS65400QRGZRQ1", g(140), Y, "U0203", "TPS65400QRGZRQ1",
-                FP_65400, unit=unit, label_side="t")
+                FP_65400, unit=unit, label_side="t", dy=3.81)
     tbl = {pvin: "SYS", en_net[0]: en_net[1], cb: f"CB{unit - 1}", vfb: f"FB{unit - 1}",
            comp: f"COMP{unit - 1}", ss: f"SS{unit - 1}", sw: f"SW{unit - 1}"}
     for p in extra_sw:
@@ -31,8 +31,8 @@ def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lv
 
     pg.passive("L", g(180), Y - g(6), Lval, L_IHLP, f"SW{unit - 1}", out, ref=Lref, horiz=True)
     pg.passive("C", g(166), Y + g(8), "100nF/25V", C0402, f"CB{unit - 1}", f"SW{unit - 1}")
-    pg.passive("R", g(204), Y - g(6), Rtop, R0402, out, f"FB{unit - 1}")
-    pg.passive("R", g(204), Y, Rbot, R0402, f"FB{unit - 1}", "GND")
+    pg.passive("R", g(204), Y - g(8), Rtop, R0402, out, f"FB{unit - 1}")
+    pg.passive("R", g(204), Y + g(4), Rbot, R0402, f"FB{unit - 1}", "GND")
     # Type II: COMP — Rc — mid — Cc — GND; Croll COMP—GND
     rx, cx = g(224), g(224)
     pg.passive("R", rx, Y + g(2), Rc, R0402, f"COMP{unit - 1}", None)
@@ -45,10 +45,10 @@ def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lv
     for k in range(n_cout):
         pg.passive("C", g(264 + 14 * k), Y - g(6), Cout, C1210, out, "GND")
     if poscap:
-        pg.passive("CP", g(292), Y + g(8), "220uF/10V", C_POSCAP, out, "GND", ref="C0290")
-        pg.text("10TPB220ML", g(286), Y + g(16), size=1.27)
+        pg.passive("CP", g(306), Y - g(6), "220uF/10V", C_POSCAP, out, "GND", ref="C0290")
+        pg.text("10TPB220ML", g(302), Y + g(6), size=1.27)
     # SW is power_out but behind the inductor; flag the filtered rail for ERC
-    pg.flag(out, g(300), Y - g(14))
+    pg.flag(out, g(296), Y + g(14))
 
 
 def draw(sheet, inst):
@@ -60,26 +60,27 @@ def draw(sheet, inst):
 
     # ---- control ----
     pg.box(g(14), g(26), g(108), g(118), "控制 / 内部 LDO / 时钟")
-    U = pg.part("pascal:TPS65400QRGZRQ1", g(48), g(70), "U0203", "TPS65400QRGZRQ1", FP_65400, unit=1)
+    U = pg.part("pascal:TPS65400QRGZRQ1", g(48), g(70), "U0203", "TPS65400QRGZRQ1", FP_65400, unit=1, dy=3.81)
     pg.pins(U, {
         "22": "SYS", "23": "SYS_PG",
-        "43": None, "42": None, "41": None,
+        "43": "3.3V_VDDD", "42": "3.3V_VDDD", "41": None,
         "38": "3.3V_VDDD", "39": "3.3V_VDDD",
         "40": "OSC_RCLOCK", "44": None, "17": None,
         "18": "VDDG", "19": "VDDA", "20": "3.3V_VDDD",
         "21": "GND", "49": "GND",
-    }, n=2, keep=("22", "23", "38", "39", "40", "18", "19", "20"))
-    pg.passive("R", g(22), g(70), "475k 1%", R0402, "OSC_RCLOCK", "GND")
-    pg.passive("C", g(84), g(40), "10uF/10V", C0603, "VDDG", "GND")
-    pg.passive("C", g(96), g(40), "4.7uF/10V", C0603, "VDDA", "GND")
-    pg.passive("C", g(84), g(54), "3.3uF/10V", C0603, "3.3V_VDDD", "GND")
-    pg.passive("C", g(96), g(54), "100nF/10V", C0402, "3.3V_VDDD", "GND")
-    pg.passive("C", g(84), g(96), "10uF/50V", C1210, "SYS", "GND")
-    pg.passive("C", g(96), g(96), "10uF/50V", C1210, "SYS", "GND")
-    pg.passive("C", g(84), g(108), "10uF/50V", C1210, "SYS", "GND")
-    pg.passive("C", g(96), g(108), "10uF/50V", C1210, "SYS", "GND")
-    pg.text("I2CADDR/RST_N→VDDD；SDA/SCL/ALERT/CLK_OUT/PGOOD 悬空", g(16), g(30), size=1.27)
-    pg.text("SYS 输入 4×10µF/50V；VDDG/VDDA/VDDD 按 §7.7", g(16), g(114), size=1.27)
+    }, n=2, keep=("22", "23", "38", "39", "40", "18", "19", "20", "43", "42"))
+    pg.passive("R", g(20), g(90), "475k 1%", R0402, "OSC_RCLOCK", "GND")
+    # VDDG/VDDA ≈ 6.1 V（Vin > 6.6 V）：用 50 V 1210 保住有效容量（DS 7.7 CG 10 µF / CA 4.7 µF / CD 3.3 µF）
+    pg.passive("C", g(84), g(40), "10uF/50V", C1210, "VDDG", "GND")
+    pg.passive("C", g(96), g(40), "4.7uF/50V", C1210, "VDDA", "GND")
+    pg.passive("C", g(84), g(58), "4.7uF/10V", C0805, "3.3V_VDDD", "GND")
+    pg.passive("C", g(96), g(58), "100nF/10V", C0402, "3.3V_VDDD", "GND")
+    pg.passive("C", g(64), g(104), "10uF/50V", C1210, "SYS", "GND")
+    pg.passive("C", g(76), g(104), "10uF/50V", C1210, "SYS", "GND")
+    pg.passive("C", g(88), g(104), "10uF/50V", C1210, "SYS", "GND")
+    pg.passive("C", g(100), g(104), "10uF/50V", C1210, "SYS", "GND")
+    pg.text("I2CADDR/RST_N/SCL/SDA→VDDD（不用 I²C，输入不悬空）；ALERT/CLK_OUT/PGOOD 悬空", g(16), g(30), size=1.27)
+    pg.text("SYS 输入 4×10µF/50V；VDDG/VDDA/VDDD 按 §7.7", g(16), g(116), size=1.27)
 
     # ---- PG_PU / 5V_BIAS ----
     pg.box(g(14), g(122), g(108), g(176), "PG_PU · 5V_BIAS")
@@ -94,10 +95,10 @@ def draw(sheet, inst):
     pg.text("PG_PU≈3.0 V；PG 经 47k 上拉到此（02b）", g(16), g(170), size=1.27)
 
     # ---- ENSW2/4 divider ----
-    pg.box(g(14), g(180), g(108), g(196), "ENSW2/4 分压")
+    pg.box(g(14), g(180), g(108), g(200), "ENSW2/4 分压")
     pg.passive("R", g(36), g(188), "10.0k 1%", R0402, "1.8V_DIG", "1V8_ENSW")
     pg.passive("R", g(52), g(188), "36.5k 1%", R0402, "1V8_ENSW", "GND")
-    pg.text("1.8V→1.41V（ENSW VIH 1.20V）", g(16), g(194), size=1.27)
+    pg.text("1.8V→1.41V（ENSW VIH 1.20V）", g(16), g(198), size=1.27)
 
     # ---- four bucks ----
     channel(pg, 2, g(42), title="SW1 → 5V_DIG（2.3 A）",

@@ -59,7 +59,7 @@ LPDDR4 用片内 ODT，**板级不要 VTT 岛**。
 | 颗粒 | **1 × D9WRW**，DQ[31:0] / DQS / DM 点对点，**单 rank（CS0_A/CS0_B）** |
 | 通道 | 按 Micron 数据手册把封装的 CHA/CHB（各 ×16）接到控制器的 LPDDR4 双通道；球位表用 **UG1085 / UG1075 的 LPDDR4 映射**，禁止沿用 TE0820 的 `DDR4-A*` 网名 |
 | 电源 | 1.1 V 给 `VDD2`+`VDDQ`（可同源，星形/平面按数据手册）；1.8 V 给 `VDD1`；`VCCO_PSDDR_504` 跟 1.1 V |
-| ZQ | 双 die 各一颗：**ZQ0 / ZQ1 各 240 Ω 到 VDDQ**；FPGA 侧 ZQ 240 Ω 到 GND。不要抄 DDR4 的 ZQ 值当 LPDDR4 |
+| ZQ | **ZQ0（A5）240 Ω 到 VDDQ**；`MT53D512M32D2DS` 球位表 A8 为 NC，没有 ZQ1（10-09 更正）；FPGA 侧 ZQ 240 Ω 到 GND。不要抄 DDR4 的 ZQ 值当 LPDDR4 |
 | 封装 | D9WRW 是 LPDDR4 **200-ball WFBGA 10 × 14.5 × 0.8 mm（DS）**，与 K4A8G165 的 96-ball **焊盘完全不同**，KiCad 新做封装 |
 | 布线 | **点对点**（UG583 Table 45），字节组内等长；不要 fly-by，也不留第二颗的分支桩 |
 | 速率 | DS925 Table 30：SFVC784 −1Q 单 rank LPDDR4 **最高 2400 Mb/s**（远低于颗粒 3733 MT/s）。PCB 按 2400 约束设计，首板固件用 2133，见 [`ddr-tf-headroom-2026-10-07.md`](ddr-tf-headroom-2026-10-07.md) |

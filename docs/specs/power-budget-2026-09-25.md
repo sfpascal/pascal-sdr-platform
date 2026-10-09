@@ -316,7 +316,7 @@ VIN 9–15 V
 
 ### 7.1 反馈 / 补偿初值（2026-10-09 回填，与原理图 02 / 02b / 03 一致）
 
-公式：`TPS65400` V<sub>REF</sub> = 0.8 V → V<sub>OUT</sub> = 0.8(1+R<sub>top</sub>/R<sub>bot</sub>)；`MPM3860` / `TPS82085` V<sub>FB</sub> = 0.6 V；`TPS62913` / `TPS62916` / `NCV59744` V<sub>FB</sub> = 0.8 V。补偿为手册典型 Type II / 模块内置，首板再调。
+公式：`TPS65400` V<sub>REF</sub> = 0.8 V → V<sub>OUT</sub> = 0.8(1+R<sub>top</sub>/R<sub>bot</sub>)；`MPM3860` V<sub>FB</sub> = 0.6 V；`TPS82085` / `TPS62913` / `TPS62916` / `NCV59744` V<sub>FB</sub> = 0.8 V（10-09 更正：`TPS82085` 原误写 0.6 V，原理图分压按 0.8 V 计算）。补偿为手册典型 Type II / 模块内置，首板再调。
 
 | 轨 | 器件 | R<sub>top</sub> | R<sub>bot</sub> | 设定 | 补偿 / 其它 |
 |---|---|---|---|---|---|

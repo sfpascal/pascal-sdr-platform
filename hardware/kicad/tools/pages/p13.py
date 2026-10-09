@@ -53,7 +53,7 @@ def j1302_signal_table():
     for n in range(1, 7):
         low.append(f"B2B_HD46.L{n}P")
         low.append(f"B2B_HD46.L{n}N")
-    low.append("3.3V_DIG")  # VCCO_HD_3V3
+    low.append("VCCO_HD_3V3")
     assert len(low) == 37
     free = [p for p in list(range(8, 31)) + list(range(35, 61)) if str(p) not in t]
     # 12 GND among free; rest = 37 low-speed
@@ -83,10 +83,11 @@ def m2_table():
         "1": "GND", "3": "GND", "9": "GND", "15": "GND", "21": "GND", "27": "GND",
         "33": "GND", "39": "GND", "45": "GND", "51": "GND", "57": "GND",
         "71": "GND", "73": "GND", "75": "GND",
-        "49": "PCIE.TX0_P", "47": "PCIE.TX0_N",
-        "43": "PCIE.RX0_P", "41": "PCIE.RX0_N",
-        "37": "PCIE.TX1_P", "35": "PCIE.TX1_N",
-        "31": "PCIE.RX1_P", "29": "PCIE.RX1_N",
+        # PET = 模块入 ← 主机 RX；PER = 模块出 → 主机 TX（经 220 nF）
+        "49": "PCIE.RX0_P", "47": "PCIE.RX0_N",
+        "43": "M2_PER0_P", "41": "M2_PER0_N",
+        "37": "PCIE.RX1_P", "35": "PCIE.RX1_N",
+        "31": "M2_PER1_P", "29": "M2_PER1_N",
         "55": "M2.REFCLK_P", "53": "M2.REFCLK_N",
         "50": "M2_PERST_3V3", "52": "M2.CLKREQ_N",
     }
@@ -106,19 +107,25 @@ def draw(sheet, inst):
     M = pg.part(U_M2, g(90), g(78), "J1303", "1-2199230-5", FP_M2, label_side="t")
     mt = m2_table()
     pg.pins(M, mt, n=1, keep=tuple(mt.keys()))
-    pg.flag("3V3_SSD", g(30), g(40))
-    pg.passive("C", g(50), g(40), "10uF/10V", C0402, "3V3_SSD", "GND")
-    pg.passive("C", g(70), g(40), "100nF/10V", C0402, "3V3_SSD", "GND")
+    pg.passive("C", g(28), g(40), "10uF/10V", C0402, "3V3_SSD", "GND")
+    pg.passive("C", g(44), g(40), "100nF/10V", C0402, "3V3_SSD", "GND")
     pg.passive("R", g(160), g(50), "10.0k", R0402, "M2_PERST_3V3", "GND")
-    pg.passive("R", g(180), g(50), "10.0k", R0402, "3V3_SSD", "M2.CLKREQ_N")
+    pg.text("CLKREQ# 上拉 10k→1.8V_DIG 在 06 页", g(150), g(104), size=1.27)
+    for k, (lane, pol) in enumerate((("0", "P"), ("0", "N"), ("1", "P"), ("1", "N"))):
+        pg.passive("C", g(170), g(70 + 7 * k), "220nF/16V", C0402, f"PCIE.TX{lane}_{pol}",
+                   f"M2_PER{lane}_{pol}", horiz=True)
+    pg.text("主机 TX AC 220 nF（模块 TX 的 AC 在模块上）", g(150), g(100), size=1.27)
 
     # PERST 1.8→3.3
     pg.box(g(210), g(24), g(318), g(90), "PERST# LVC1T45（1.8→3V3_SSD）")
     L = pg.part("Logic_LevelTranslator:SN74LVC1T45DBV", g(250), g(55), "U1301",
-                "SN74LVC1T45DBVR", FP_1T45)
-    pg.pins(L, {"1": "1.8V_DIG", "6": "3V3_SSD", "2": "GND",
+                "SN74LVC1T45DBVR", FP_1T45, dy=7.62)
+    # VCCA / VCCB sit one pin apart: stagger the stubs so the two rail names do not overlap
+    pg.conn(L, "1", "1.8V_DIG", 1)
+    pg.conn(L, "6", "3V3_SSD", 4)
+    pg.pins(L, {"2": "GND",
                 "3": "M2.PERST_N", "4": "M2_PERST_3V3", "5": "1.8V_DIG"},
-            n=1, keep=("1", "6", "3", "4", "5"))
+            n=1, keep=("3", "4", "5"))
     pg.text("PERST#≥100 ms；REFCLK=9FGV DIF1 直连（无 AC）", g(214), g(82), size=1.27)
 
     # --- J1301 ---
