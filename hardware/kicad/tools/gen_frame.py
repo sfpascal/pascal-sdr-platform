@@ -97,6 +97,15 @@ def wrap(words, width=90):
     return lines
 
 
+def _sheet_max_y(sheet):
+    """Largest Y among placed items (so hierarchical stubs sit below drawn content)."""
+    ymax = 0.0
+    for item in sheet.items:
+        for m in re.finditer(r"\(at [-\d.]+ ([-\d.]+)", item):
+            ymax = max(ymax, float(m.group(1)))
+    return ymax
+
+
 # ---------------------------------------------------------------- pages
 def build_page(key, inst_path, selftest):
     name, file, title, notes = PAGES[key]
@@ -108,7 +117,9 @@ def build_page(key, inst_path, selftest):
     s.text(title, g(16), g(16), size=3.0, bold=True)
     if drawn:
         DRAWN[key](s, inst_path)
-        y, lx = g(198), g(36)
+        # Keep interface / selftest clear of circuit (dense pages exceed the old g(198) band).
+        y = max(g(198), g(int(round(_sheet_max_y(s) / G)) + 10))
+        lx = g(36)
     else:
         s.text("本页待画：", g(16), g(21), size=1.8, bold=True)
         y = g(24)

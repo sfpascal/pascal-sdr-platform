@@ -19,8 +19,9 @@
 | 01 电源入口 / PD / MCU | **已画**（10-09，拆成 01 / 01b / 01c） | RETRY / FAULT / VCAP / EN 已定（§3.3） |
 | 02 数字电源 | **可画** | `NCV59744` ×6，VBIAS 由 `5V_BIAS` 供（`power-budget` §253–258、`power-sequence` §84–85） |
 | 03 射频 / 时钟电源 | **可画** | 同上；反馈电阻现算 |
-| 04 时钟 | **可画** | `AD9528` OUTn 分配画时定 |
-| 05–14 | **可画** | 无变化 |
+| 04 时钟 | **已画** | OUTn：OUT0=DEV_CLK、OUT5=SYSREF、OUT6=FSYSREF、OUT12=GTH0、OUT13 NC |
+| 05 MPSoC 电源/配置 | **已画** | 单元15+9；TPS3808；MODE QSPI32；TC2050 |
+| 05b–14 | **可画** | 05 已画；其余无变化 |
 
 ## 2. 器件就绪与校验
 

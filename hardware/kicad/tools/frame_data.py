@@ -45,10 +45,10 @@ PAGES = {
     ]),
     "04": ("04_clocks", "04_clocks.kicad_sch", "04 时钟", [
         "ROM1490X OCXO 38.88 MHz → 衰减 → AD9545 XOA",
-        "AD9545：REFA/REFAA ← 铷钟 RB_10M（π 294/17.4/294 → ADT1-1+ → 49.9 Ω → BAT54S 钳位）；REFB ← GNSS_PPS 分压 1.00k/820",
-        "AD9528 + CVHD-950X-122.880 VCXO；OUTn 分配画时定（OUT0–3、OUT12/13 支持 1.25 GHz）",
+        "AD9545 I²C 0x4A（M4↑/M5↓/M6 NC）；OUT0A 30.72 MHz HCSL AC→AD9528 REFA；REFB←GNSS_PPS 1.00k/820",
+        "AD9528 + CVHD-950X-122.880；OUT0=DEV_CLK、OUT5=SYSREF、OUT6=FSYSREF、OUT12=GTH0、OUT13 NC",
         "SPI 电平转换 SN74AXC4T774RSVR ×2 + 74LVC1G125GW（SDO 合并到共享 MISO）",
-        "9FGV0241 + S3225000081040 25 MHz：DIF0 → GTR_REFCLK0，DIF1 → M.2 REFCLK",
+        "9FGV0241 + S3225000081040 25 MHz：DIF0 → GTR0，DIF1 → M.2 REFCLK",
         "VCC1-H3D-33M3333000 → PS_REF_CLK",
     ]),
     "05": ("05_mpsoc_power_cfg", "05_mpsoc_power_cfg.kicad_sch", "05 MPSoC 电源球 / 配置", [

@@ -510,6 +510,15 @@ SIMPLE = [
     ("WSL2726.csv", "WSL2726", "pascal:R_Vishay_WSL2726_Kelvin",
      "WSL2726/wsl2726.pdf", "Vishay Power Metal Strip 3W current sense resistor 6.9x6.6 mm, Kelvin land "
      "(I1/I2 current, S1/S2 sense). 3 mOhm H = 2.79 +-0.2 mm. Dimensions p2", None),
+    ("FX23L-60S.csv", "FX23L-60S-0.5SV", "pascal:Hirose_FX23L-60S-0.5SV",
+     "FX23L/hirose-FX23_FX23L-catalog.pdf",
+     "Hirose FX23L-60S-0.5SV floating B2B receptacle, 60 signal + 4 power + 2 MP. "
+     "CL0573-2303-4-00; pinout connectors-fpc-b2b-fan §2.1",
+     ["Signal 1-60", "Power P1-P4 / MP"]),
+    ("FH26W-33S.csv", "FH26W-33S-0.3SHW",
+     "Connector_FFC-FPC:Hirose_FH26-33S-0.3SHW_2Rows-33Pins-1MP_P0.60mm_Horizontal",
+     "FH26W/hirose-FH26W-33S-0.3SHW-C424654.pdf",
+     "Hirose FH26W-33S-0.3SHW(60) 0.3 mm FPC ZIF, 33P + 2 MP. AMOLED HD191001C33", None),
 ]
 
 
@@ -544,6 +553,8 @@ def all_symbols():
             s["ref"] = "R"
         elif name.startswith(("ROM1490", "CVHD", "VCC1")):
             s["ref"] = "Y"
+        elif name.startswith(("FX23L", "FH26W")):
+            s["ref"] = "J"
         syms.append(s)
     return syms
 
