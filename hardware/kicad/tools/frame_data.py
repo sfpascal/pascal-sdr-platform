@@ -22,13 +22,19 @@ PAGES = {
         "监管 MCU STM32G071EBY6TR（WLCSP-25）+ TC2030 SWD；球位见 supervisor-mcu §3",
         "D0115 APHB1608CGKSURKC 红 / 绿双色灯（LED_Dual_KAKA，阳极 3.3V_ALWAYS，阴极各串电阻到 PA0 / PA2）；PA14 SWCLK 启动后复用 USART2_TX（supervisor-mcu §3.1）",
     ]),
-    "02": ("02_power_digital", "02_power_digital.kicad_sch", "02 数字电源", [
-        "TPS65400QRGZRQ1：SW1 5V_DIG / SW2 1.1V / SW3 1.8V_DIG / SW4 3.3V_DIG，400 kHz",
-        "MPM3860GQW-Z → VCCINT 0.85 V（10.0k / 24.0k）",
-        "TPS82085SILR ×7：VCCINT_VCU / MGTAVCC / MGTAVTT / PS_MGTRAVCC / PSINTFP / PSINTLP / VCCINT_IO+BRAM",
-        "TPS72012 → VCC_PSPLL 1.2 V；TPS22918 → VCCO_HD_3V3；BLM18KG471SN1D → 5V_BIAS",
-        "PG_PU 分压 2.00k / 3.01k；EN / PG 链按 power-sequence §3",
-        "ADS7953-Q1 + REF3425IDBVR 轨监测，通道表 power-architecture §4",
+    "02": ("02_power_digital", "02_power_digital.kicad_sch", "02 数字中间轨 TPS65400", [
+        "TPS65400QRGZRQ1：SW1 5V_DIG / SW2 1.1V / SW3 1.8V_DIG / SW4 3.3V_DIG，400 kHz（ROSC 475 kΩ）",
+        "CE ← SYS_PG；ENSW1 悬空；ENSW3 ← PG#7 ∧ PG#4；ENSW2 / ENSW4 ← 1.8V_DIG 分压",
+        "电感：SW1/SW2 IHLP2525CZER6R8M01 6.8 µH；SW3/SW4 IHLP2525CZER100M01 10 µH",
+        "输出：5V_DIG 3×22 µF 1210 + 10TPB220ML；1.1 V / 1.8V_DIG 各 2×100 µF；3.3V_DIG 2×22 µF",
+        "PG_PU = 5V_DIG × 2.00k / 3.01k ≈ 3.0 V；BLM18KG471SN1D → 5V_BIAS",
+    ]),
+    "02b": ("02b_power_core", "02b_power_core.kicad_sch", "02b 核电 / GTH / 监测", [
+        "MPM3860GQW-Z → VCCINT 0.85 V（10.0k / 24.0k）+ 6TPE220MI",
+        "TPS82085SILR ×7：#6 PSINTLP / #5 PSINTFP / #7 INT_IO+BRAM / #1 VCU / #2 MGTAVCC / #3 MGTAVTT / #4 PS_MGTRAVCC",
+        "TPS72012 → VCC_PSPLL 1.2 V（IN 1.8V_DIG，BIAS 5V_DIG）；TPS22918 → VCCO_HD_3V3（ON ← 1.8V_DIG）",
+        "ADS7953-Q1 + REF3425IDBVR 轨监测，通道表 power-architecture §4；ILM → ch15",
+        "EN / PG 链按 power-sequence §3（PG 上拉到 PG_PU）",
     ]),
     "03": ("03_power_rf_clk", "03_power_rf_clk.kicad_sch", "03 射频 / 时钟电源", [
         "TPS62916QRPYRQ1 → 1P3_RF（1 MHz）+ 9009 子域铁氧体（BLM31KN / FBMJ2125 / BLM18KG）",
@@ -113,7 +119,7 @@ PAGES = {
 
 # key, sheet name, file, page no., title, pages, description
 MODULES = [
-    ("PWR", "M1_POWER", "M1_power.kicad_sch", "M1", "M1 电源 Power", ["01", "01b", "01c", "02", "03"],
+    ("PWR", "M1_POWER", "M1_power.kicad_sch", "M1", "M1 电源 Power", ["01", "01b", "01c", "02", "02b", "03"],
      "VIN 9–15 V（Type-C PD ×2 / Nano-Fit）→ eFuse → 数字 / 射频 / 时钟电源；监管 MCU"),
     ("CLK", "M2_CLOCK", "M2_clock.kicad_sch", "M2", "M2 时钟 Clock", ["04"],
      "OCXO + AD9545 外参考，AD9528 + VCXO 主时钟，9FGV0241 GTR 参考，PS_REF_CLK"),
@@ -152,7 +158,7 @@ BUSES = {
                 "05b": "output", "06": "bidirectional"}),
     "PD_I2C": (["C1_SCL", "C1_SDA", "C2_SCL", "C2_SDA"], {"01": "bidirectional", "01c": "bidirectional"}),
     "EN_SYS_N": (None, {"01b": "input", "01c": "output"}),
-    "ADC_SPI": (["CSN", "SCLK", "SDI", "SDO"], {"02": "bidirectional", "05b": "bidirectional"}),
+    "ADC_SPI": (["CSN", "SCLK", "SDI", "SDO"], {"02b": "bidirectional", "05b": "bidirectional"}),
     "USB_C1": (["DP", "DN", "VBUS", "SSTX1_P", "SSTX1_N", "SSRX1_P", "SSRX1_N",
                 "SSTX2_P", "SSTX2_N", "SSRX2_P", "SSRX2_N", "PLUG_FLIP"],
                {"01": "bidirectional", "06": "bidirectional", "08": "bidirectional"}),
@@ -191,8 +197,9 @@ BUSES = {
     "RGMII": (["RXC", "RX_CTL", "RXD0", "RXD1", "RXD2", "RXD3", "TXC", "TX_CTL", "TXD0", "TXD1", "TXD2", "TXD3",
                "MDC", "MDIO"], {"05b": "bidirectional", "13": "bidirectional"}),
     "GTR3": (["TX_P", "TX_N", "RX_P", "RX_N", "REFCLK_P", "REFCLK_N"], {"08": "bidirectional", "13": "bidirectional"}),
-    "SYS_PG": (None, {"01b": "output", "02": "input", "03": "input", "12": "input"}),
-    "ILM": (None, {"01b": "output", "02": "input"}),
+    "SYS_PG": (None, {"01b": "output", "02": "input", "02b": "input", "03": "input", "12": "input"}),
+    "ILM": (None, {"01b": "output", "02b": "input"}),
+    "PG_CORE": (["ENSW3"], {"02": "input", "02b": "output"}),
 }
 
 # Which members each page actually uses (for the note next to the label); default = all members.

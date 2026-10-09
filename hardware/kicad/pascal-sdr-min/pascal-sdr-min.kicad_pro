@@ -53,6 +53,10 @@
       "02_power_digital"
     ],
     [
+      "4fd1bc07-f12e-56f8-be24-104dfe123b15",
+      "02b_power_core"
+    ],
+    [
       "d5a98ebd-fd8b-5262-a93a-34157196b615",
       "03_power_rf_clk"
     ],

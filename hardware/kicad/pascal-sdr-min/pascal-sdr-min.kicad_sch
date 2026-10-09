@@ -396,7 +396,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "41294fff-4e1d-5d5f-bd1e-64328250ee7f")
 	)
-	(text "ADC_SPI（4 线）：PWR / SOC；页 02、05b"
+	(text "ADC_SPI（4 线）：PWR / SOC；页 02b、05b"
 		(exclude_from_sim no)
 		(at 368.3 297.18 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
@@ -546,7 +546,7 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "a465bef9-432f-5df4-95df-581e7bb206fd")
 	)
-	(text "SYS_PG（单线）：PER / PWR；页 01b、02、03、12"
+	(text "SYS_PG（单线）：PER / PWR；页 01b、02、02b、03、12"
 		(exclude_from_sim no)
 		(at 20.32 322.326 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))

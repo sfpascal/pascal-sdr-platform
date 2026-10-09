@@ -13,7 +13,11 @@ C0805 = "Capacitor_SMD:C_0805_2012Metric"
 C1210 = "Capacitor_SMD:C_1210_3225Metric"
 
 # nets drawn as global power symbols (power:GND / power:VCC with the rail name as value)
-RAILS = {"VIN", "SYS", "3.3V_ALWAYS", "1V8_AON", "1.8V_DIG"}
+RAILS = {
+    "VIN", "SYS", "3.3V_ALWAYS", "1V8_AON",
+    "5V_DIG", "5V_BIAS", "1.1V", "1.8V_DIG", "3.3V_DIG", "VCCO_HD_3V3", "PG_PU",
+    "VCCINT", "VCCINT_VCU", "MGTAVCC", "MGTAVTT", "PS_MGTRAVCC", "VCC_PSINTFP", "VCC_PSINTLP", "VCCINT_IO", "VCC_PSPLL",
+}
 
 
 def g(n):
@@ -55,8 +59,10 @@ def _label_angle(d):
 
 class Page:
     def __init__(self, sheet, inst, rc_start):
+        """rc_start: first R / C sequence number, or (r_start, c_start) when one page family shares a prefix."""
         self.s, self.inst = sheet, inst
-        self.cnt = {"R": rc_start, "C": rc_start}
+        r0, c0 = rc_start if isinstance(rc_start, tuple) else (rc_start, rc_start)
+        self.cnt = {"R": r0, "C": c0}
         self.skip = set()
         self._pwr = 0
 
@@ -90,9 +96,10 @@ class Page:
         return sym
 
     def passive(self, kind, x, y, value, fp, top, bot, ref=None, horiz=False, dnp=False, stub=1, ldir=(1, 0)):
-        """Two-pin R / C. Vertical: pin 1 at top. Horizontal: pin 1 at left. Nets: None = leave open."""
-        ref = ref or self.next_ref(kind)
-        lib = {"R": "Device:R", "C": "Device:C"}[kind]
+        """Two-pin R / C / L / CP (polarised, pin 1 = +). Vertical: pin 1 at top. Horizontal: pin 1 at left.
+        Nets: None = leave open. L needs an explicit ref."""
+        ref = ref or self.next_ref("C" if kind == "CP" else kind)
+        lib = {"R": "Device:R", "C": "Device:C", "L": "Device:L", "CP": "Device:C_Polarized"}[kind]
         if horiz:
             sym = Sym(self, lib, x, y, 90, None, 1)
             self.s.symbol(lib, x, y, ref, value, self.inst, angle=90, footprint=fp, pin_numbers=("1", "2"),
