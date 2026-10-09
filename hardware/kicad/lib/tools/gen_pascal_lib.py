@@ -474,6 +474,8 @@ SIMPLE = [
      "TPS82085/tps82085.pdf", "TI 3A step-down module with inductor, MicroSiP-8 SIL0008C. EP 9 = GND", None),
     ("MPM3860.csv", "MPM3860GQW-Z", "pascal:MPS_MPM3860_QFN-24_4x6mm",
      "MPM3860/MPM3860.pdf", "MPS 6A 16V power module with inductor, QFN-24 4x6. Pins p3-4, land p19", None),
+    ("TPS62913.csv", "TPS62913RPUR", "pascal:TI_RPU0010A_VQFN-HR-10_2x2mm",
+     "TPS62913/tps62913.pdf", "TI 3A low-noise buck with NR/SS, VQFN-HR-10 RPU0010A. Pins p3, land p39, stencil p40", None),
     ("TPS62916.csv", "TPS62916QRPYRQ1", "pascal:TI_RPY0014A_VQFN-HR-14_3x2.5mm",
      "TPS62916-Q1/tps62916-q1.pdf", "TI 3A low-noise buck with NR/SS, VQFN-HR-14 RPY0014A. Pins p3, land p36, stencil p37", None),
     ("TPS259474L.csv", "TPS259474LRPWR", "pascal:TI_RPW0010A_VQFN-HR-10_2x2mm",
@@ -975,6 +977,20 @@ def footprints():
             "TI RPW0010A VQFN-HR 2x2 mm (TPS25947 datasheet p72 outline, p73 land, p74 stencil; vectors via extract_ti_land.py)",
             "VQFN-HR RPW0010A TPS25947")
 
+    # RPU0010A (TPS62913): land p39 — top row pins 10..7, left 1..3, right 6..4; extract_ti_land
+    # vertical-pitch calibrate mis-reads the 1.0 mm row gap as 0.5 mm, so pads are hand-placed from
+    # the land callouts (0.5 mm pitch, side pads 0.65x0.2 / 1.0x0.2, top 0.25x0.55).
+    f = FP("TI_RPU0010A_VQFN-HR-10_2x2mm",
+           "TI RPU0010A VQFN-HR 2x2 mm (TPS62913 datasheet p38 outline, p39 land, p40 stencil)",
+           "VQFN-HR RPU0010A TPS62913", (-1.0, -1.0, 1.0, 1.0))
+    for n, x, y, w, h in (
+            ("1", -0.675, -0.075, 0.65, 0.2), ("2", -0.7, 0.425, 1.0, 0.2), ("3", -0.675, 0.925, 0.65, 0.2),
+            ("4", 0.7, 0.925, 1.0, 0.2), ("5", 0.675, 0.425, 0.65, 0.2), ("6", 0.7, -0.075, 1.0, 0.2),
+            ("7", 0.75, -0.75, 0.25, 0.55), ("8", 0.25, -0.75, 0.25, 0.55),
+            ("9", -0.25, -0.75, 0.25, 0.55), ("10", -0.75, -0.75, 0.25, 0.55)):
+        f.rect(n, x, y, w, h, r=0.05)
+    f.emit()
+
     # HD3SS3212 RKS0020A: p20 outline, p21 land (pads 0.6x0.25, columns (2.3) apart, EP 1x3), p22 stencil
     f = FP("TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm",
            "TI RKS0020A VQFN-20 2.5x4.5 mm, 0.5 mm pitch, EP 1x3 mm (HD3SS3212 datasheet p20 outline, p21 land, p22 stencil: "
@@ -1186,6 +1202,11 @@ def footprints():
             "2.37 centre-to-centre). Pad 1 = start (short) lead under the body stripe: connect the high dv/dt node",
             "inductor Coilcraft XGL4020", (4.0, 4.0), 0.98, 3.4, 1.185, polarity=True,
             model=("Coilcraft_XGL4020.step", (0, 0, 0.1), (-90, 0, 0)))
+    # Würth 74438356022 WE-MAPI 4020 (4.1x4.1x2.1): same land family as XGL4020; pad 1 = SW side
+    two_pad("L_Wurth_WE-MAPI_4020",
+            "Wurth WE-MAPI 4020 4.1x4.1x2.1 mm (74438356022; land approx 1.0x3.4, 2.4 centre-to-centre). "
+            "Pad 1 = start: connect the high dv/dt node",
+            "inductor Wurth WE-MAPI 4020 74438356022", (4.1, 4.1), 1.0, 3.4, 1.2, polarity=True)
     two_pad("L_Murata_DFE322520F",
             "Murata DFE322520F metal power inductor 3.2x2.5x2.0 mm (DFE3225RFD spec p4 land 0.95x2.8, gap 1.8, "
             "outer 3.7; p8 no copper or vias under the coil between the electrodes)",

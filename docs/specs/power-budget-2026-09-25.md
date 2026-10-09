@@ -306,13 +306,36 @@ VIN 9–15 V
 | **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（10.0 k / 24.0 k），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁，BIAS 接 5V_DIG） |
-| `TPS62916QRPYRQ1` | 1 | 1.3 V，**f<sub>SW</sub> = 1 MHz** |
-| `TPS62913RPUR` | **3** | #1 **2.1 V**；#2 **3.6 V**；#3 **3.3 V**（`3V3_SSD`） |
-| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8V_TX、1.8V_BB+IF、1.8V_AD9545（VBIAS ← 3V6_PRE）；3P3V_CLK1、3P3V_VCXO、3P3V_OCXO（VBIAS ← `5V_BIAS` = 5V_DIG 经 `BLM18KG471SN1D`）；QFN20 5×5，NC 脚接 GND |
+| `TPS62916QRPYRQ1` | 1 | **1.315 V**（3.16 k / 4.99 k），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
+| `TPS62913RPUR` | **3** | #1 **2.1 V**（8.06 k / 4.99 k，1 MHz）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；L 统一 `74438356022` |
+| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8 V 三路 12.4 k / 10.0 k；3.3 V 三路 31.6 k / 10.0 k；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
 | **`SGM3833BYTQ16G/TR`**（B 版已定，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） | 1 | VO1 = ELVDD 4.6 V、VO2 = ELVSS，VO3（AVDD）不用；**输入 3.3V_DIG 经 P-FET 负载开关**（VIN 2.9–4.5 V） |
 | ZED-F9P 3.0 V LDO **`LP5907MFX-3.0/NOPB`** | 1（10-07 锁） | 0.25 A，从 3.3V_DIG |
 | RTC 3.0 V LDO **`TPS70930QDBVRQ1`** | 1（10-07 锁） | µA 级 |
 | OCXO → AD9545 XOA 衰减 | 1 组 | 3.3 V CMOS → ≈ 0.8 V p-p，交流耦合，瞬时 ≤ 1.2 V；**实贴，不是 DNP** |
+
+### 7.1 反馈 / 补偿初值（2026-10-09 回填，与原理图 02 / 02b / 03 一致）
+
+公式：`TPS65400` V<sub>REF</sub> = 0.8 V → V<sub>OUT</sub> = 0.8(1+R<sub>top</sub>/R<sub>bot</sub>)；`MPM3860` / `TPS82085` V<sub>FB</sub> = 0.6 V；`TPS62913` / `TPS62916` / `NCV59744` V<sub>FB</sub> = 0.8 V。补偿为手册典型 Type II / 模块内置，首板再调。
+
+| 轨 | 器件 | R<sub>top</sub> | R<sub>bot</sub> | 设定 | 补偿 / 其它 |
+|---|---|---|---|---|---|
+| 5V_DIG | TPS65400 SW1 | 52.3 k | 10.0 k | 4.984 V | Rc 287 k / Cc 1.5 nF / Croll 33 pF；Css 15 nF；L 6.8 µH；f<sub>SW</sub> 400 kHz（ROSC 475 kΩ） |
+| 1.1 V | TPS65400 SW2 | 15.0 k | 40.2 k | 1.099 V | Rc 43.2 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 6.8 µH |
+| 1.8V_DIG | TPS65400 SW3 | 24.9 k | 20.0 k | 1.796 V | Rc 66.5 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 10 µH |
+| 3.3V_DIG | TPS65400 SW4 | 31.6 k | 10.0 k | 3.328 V | Rc 26.1 k / Cc 5.6 nF / Croll 10 pF；Css 15 nF；L 10 µH |
+| VCCINT 0.85 V | MPM3860 | 10.0 k | 24.0 k | 0.850 V | Css 22 nF；内置补偿 |
+| VCC_PSINTLP / FP / IO / PS_MGTRAVCC 0.85 V | TPS82085 | 6.34 k | 100 k | 0.850 V | 模块内置 |
+| VCCINT_VCU / MGTAVCC 0.90 V | TPS82085 | 10.0 k | 80.6 k | 0.900 V | 模块内置 |
+| MGTAVTT 1.20 V | TPS82085 | 10.0 k | 20.0 k | 1.200 V | 模块内置 |
+| 1P3_RF 1.315 V | TPS62916 | 3.16 k | 4.99 k | 1.316 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH |
+| 2V1_PRE | TPS62913 #1 | 8.06 k | 4.99 k | 2.091 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF |
+| 3V6_PRE | TPS62913 #2 | 17.4 k | 4.99 k | 3.589 V | S-CONF→SYS（2.2 MHz）；C<sub>NR/SS</sub> 470 nF |
+| 3V3_SSD | TPS62913 #3 | 15.8 k | 4.99 k | 3.333 V | S-CONF→SYS（2.2 MHz）；C<sub>NR/SS</sub> 470 nF |
+| 1.8V_TX / BB+IF / AD9545 | NCV59744 | 12.4 k | 10.0 k | 1.792 V | Css 10 nF |
+| 3P3V_CLK1 / VCXO / OCXO | NCV59744 | 31.6 k | 10.0 k | 3.328 V | Css 10 nF |
+
+PG_PU 分压（5V_DIG→≈3.0 V）：2.00 k / 3.01 k。EN_CORE：10.0 k / 24.9 k（≈1.43 V）。ENSW2/4：10.0 k / 36.5 k（1.8V_DIG→≈1.41 V）。
 
 ---
 

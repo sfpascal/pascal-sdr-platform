@@ -1,0 +1,12 @@
+number,name,type,side
+1,EN/SYNC,input,L
+6,VIN,power_in,L
+10,S-CONF,passive,L
+8,NR/SS,passive,L
+-,,,L
+4,PGND,power_in,L
+7,PSNS,power_in,L
+2,SW,power_out,R
+3,VO,input,R
+9,FB,input,R
+5,PG,open_collector,R

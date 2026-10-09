@@ -74,8 +74,6 @@ def draw(sheet, inst):
     pg.passive("C", g(96), g(40), "4.7uF/10V", C0603, "VDDA", "GND")
     pg.passive("C", g(84), g(54), "3.3uF/10V", C0603, "3.3V_VDDD", "GND")
     pg.passive("C", g(96), g(54), "100nF/10V", C0402, "3.3V_VDDD", "GND")
-    for _ in range(4):
-        pass
     pg.passive("C", g(84), g(96), "10uF/50V", C1210, "SYS", "GND")
     pg.passive("C", g(96), g(96), "10uF/50V", C1210, "SYS", "GND")
     pg.passive("C", g(84), g(108), "10uF/50V", C1210, "SYS", "GND")

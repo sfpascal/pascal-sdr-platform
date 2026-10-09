@@ -18,7 +18,8 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 
 - **新增 05b 页**：XAZU4EV 的 PL IO 单元（HP 64/65/66、HD 43–46）单独成页。05 页只放电源球和配置，否则一张 A3 放不下。
 - **01 页拆成 01 / 01b / 01c**（10-09 画图时）：两路 TPS25730 + 口级保护已占满一张 A3。01b = `01b_vin_efuse.kicad_sch`，01c = `01c_supervisor_mcu.kicad_sch`。
-- **02 页拆成 02 / 02b**（10-09）：02 = `TPS65400` 四路中间轨；02b = `MPM3860` + `TPS82085` ×7 + `TPS72012` + `TPS22918`（ADS7953 待补）。跨页 `PG_CORE.ENSW3` = PG#7 ∧ PG#4。
+- **02 页拆成 02 / 02b**（10-09）：02 = `TPS65400` 四路中间轨；02b = `MPM3860` + `TPS82085` ×7 + `TPS72012` + `TPS22918` + `ADS7953`/`REF3425`。跨页 `PG_CORE.ENSW3` = PG#7 ∧ PG#4。
+- **03 页**（10-09 起画）：`TPS62916` 1P3_RF + 9009 磁珠；`TPS62913` ×3；`NCV59744` ×6。
 - 页号用字符串：`00`、`M1`–`M6`、`01`–`14`、`01b`、`01c`、`02b`、`05b`。
 - 页图文件名保持不变（`01_power_entry.kicad_sch` …），旧链接不失效。
 
@@ -67,9 +68,9 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 | `RGMII` | 14：`RXC` `RX_CTL` `RXD0`–`RXD3` `TXC` `TX_CTL` `TXD0`–`TXD3` `MDC` `MDIO` | 05b（双向）、13（双向） | M3 / M5 |
 | `GTR3` | 6：`TX_P` `TX_N` `RX_P` `RX_N` `REFCLK_P` `REFCLK_N` | 08（双向）、13（双向） | M3 / M5 |
 | `SYS_PG` | 单网络 | 01b（出）、02（入）、02b（入）、03（入）、12（入） | M1 / M5 |
-| `ILM` | 单网络 | 01b（出）、02b（入，ADS7953 ch15 待画） | M1 |
+| `ILM` | 单网络 | 01b（出）、02b（入，ADS7953 ch15） | M1 |
 | `PG_CORE` | 1：`ENSW3` | 02b（出，PG#7 ∧ PG#4）、02（入 → TPS65400 ENSW3） | M1 |
-| `ADC_SPI` | 4：`CSN` `SCLK` `SDI` `SDO` | 02b（双向，待画）、05b（双向） | M1 / M3 |
+| `ADC_SPI` | 4：`CSN` `SCLK` `SDI` `SDO` | 02b（双向）、05b（双向） | M1 / M3 |
 
 - `SUPV` 不含 `FAN_EN`：10-09 风扇开关 `TPS22918` 的 ON 改接 `SYS_PG`（所以 `SYS_PG` 要到 12 页），PA2 改作状态灯（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §3.1）。
 - `B2B_*` 成员名沿用逐球表里的 `df40_*` 端口编号（连接器已从 DF40 换成 FX23L）。
