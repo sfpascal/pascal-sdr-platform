@@ -36,7 +36,7 @@ MIO_NET = {
     24: "HMI_IO.TEMP_ALERT_N", 25: "HMI_IO.RTC_INT_N",
     26: "PWRCTL.MCU_INT", 27: "PWRCTL.SSD_PWR_EN", 28: "PWRCTL.OCXO_EN",
     29: None,
-    30: "M2.CLKREQ_N", 31: "M2.PERST_N",
+    30: "M2.REFCLK_OE_N", 31: "M2.PERST_N",  # CLKREQ# 只在 M.2 侧上拉 3V3_SSD；MIO30 = 9FGV OE1#
     32: None, 33: None, 34: None, 35: None, 36: None, 37: None,
     38: "USB_PHY_RESET_N",
     39: "SDIO1_SEL", 40: None, 41: None, 42: None,  # DIR NC
@@ -117,14 +117,14 @@ def draw(sheet, inst):
     # keys / alerts
     pg.passive("R", g(208), g(276), "10.0k", R0402, "1.8V_DIG", "HMI_IO.USER_KEY_N")
     pg.passive("C", g(228), g(276), "100nF/10V", C0402, "HMI_IO.USER_KEY_N", "GND")
-    pg.passive("R", g(248), g(276), "10.0k", R0402, "1.8V_DIG", "PWRCTL.PB_INT_N")
     pg.passive("R", g(268), g(276), "10.0k", R0402, "1.8V_DIG", "HMI_IO.TEMP_ALERT_N")
     pg.passive("R", g(288), g(276), "10.0k", R0402, "1.8V_DIG", "HMI_IO.RTC_INT_N")
-    pg.passive("R", g(308), g(276), "10.0k", R0402, "1.8V_DIG", "M2.CLKREQ_N")
+    # QSPI W#/HOLD#（DQ2/DQ3）4.7k 上拉（UG583 p209）；PSHOLD / SSD_PWR_EN / OCXO_EN 下拉在器件页
+    for net, x in (("QSPI_IO2", g(168)), ("QSPI_IO3", g(188)),
+                   ("QSPI_U_IO2", g(208)), ("QSPI_U_IO3", g(228))):
+        pg.passive("R", x, g(296), "4.70k", R0402, "1.8V_DIG", net)
     # FSBL-前保持低
-    for net, x in (("PWRCTL.PSHOLD", g(168)), ("PWRCTL.MCU_INT", g(188)),
-                   ("PWRCTL.SSD_PWR_EN", g(208)), ("PWRCTL.OCXO_EN", g(228)),
-                   ("M2.PERST_N", g(248)), ("USB_PHY_RESET_N", g(268)),
+    for net, x in (("M2.PERST_N", g(248)), ("USB_PHY_RESET_N", g(268)),
                    ("SDIO1_SEL", g(288))):
         pg.passive("R", x, g(296), "4.70k", R0402, net, "GND")
     # SD: bus_pow 上拉（io-audit）；WP 下拉；CD 上拉
@@ -220,7 +220,7 @@ def draw(sheet, inst):
         pg.passive("C", x, g(456), "100nF/10V", C0402, rail, "GND")
         pg.passive("C", x, g(478), bulk, C0402, rail, "GND")
 
-    Y = pg.part("pascal:VCC1-H3D-33M3333000", g(220), g(450), "Y0601", "OT322524MJBA4SL", FP_OSC)
+    Y = pg.part("Oscillator:ASE-xxxMHz", g(220), g(450), "Y0601", "OT322524MJBA4SL 24MHz", FP_OSC)
     pg.pins(Y, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "USB_OSC"},
             n=1, keep=("4", "1", "3"))
     pg.passive("R", g(250), g(440), "22.0", R0402, "USB_OSC", "USB_REFCLK")

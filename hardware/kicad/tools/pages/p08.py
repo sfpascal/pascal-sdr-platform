@@ -3,7 +3,7 @@
 Lane：pascal_pl_pins.csv；HD3SS3212 SEL←PLUG_FLIP（io-audit §3 #5）。
 """
 import symgeom
-from pagekit import C0402, R0402, Page, g
+from pagekit import C0402, C0603, R0402, Page, g
 
 RC_START = (900, 900)
 FP_XAZU = "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD"
@@ -52,7 +52,7 @@ def draw(sheet, inst):
         elif nm in ("MGTAVTT_R", "MGTAVTTRCAL_R"):
             t13[num] = "MGTAVTT"
         elif nm == "MGTVCCAUX_R":
-            t13[num] = "1.8V_DIG"
+            t13[num] = "PS_MGTRAVTT"  # UG583 合并表第 7 组：与 PS_MGTRAVTT 共用磁珠后 1.8 V
         elif nm == "MGTRREF_R":
             t13[num] = "GTH_RREF"
         else:
@@ -174,4 +174,11 @@ def draw(sheet, inst):
             tt[num] = "GND"
     pg.pins(T, tt, n=1, keep=tuple(k for k, v in tt.items() if v))
     pg.text("C2 SS 未用；首板不贴", g(18), g(392), size=1.27)
+
+    pg.decaps(g(14), g(406), g(318), [
+        ("MGTAVCC", "10uF/6.3V", C0603, 1), ("MGTAVCC", "100nF/10V", C0402, 2),
+        ("MGTAVTT", "10uF/6.3V", C0603, 1), ("MGTAVTT", "100nF/10V", C0402, 2),
+        ("PS_MGTRAVCC", "10uF/6.3V", C0603, 1), ("PS_MGTRAVCC", "100nF/10V", C0402, 2),
+        ("PS_MGTRAVTT", "4.7uF/10V", "Capacitor_SMD:C_0603_1608Metric", 1), ("PS_MGTRAVTT", "100nF/10V", C0402, 1),
+    ], "GTH / GTR 电源球旁去耦（UG576 / UG583；MGTVCCAUX 并入 PS_MGTRAVTT）")
     return pg

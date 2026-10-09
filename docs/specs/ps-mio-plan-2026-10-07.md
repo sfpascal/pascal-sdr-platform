@@ -32,17 +32,17 @@
 
 | MIO | 信号 | 方向 | 器件 / 外部电路 | 备注 |
 |---|---|---|---|---|
-| 26 | `MCU_INT` | 入 | 监管 MCU PA8（高有效推挽） | **10-08**；4.7 kΩ 下拉；PMU GPI0，可唤醒 |
+| 26 | `MCU_INT` | 入 | 监管 MCU PA8（**开漏，低有效**） | **10-08**；10 kΩ 上拉到 1.8V_DIG（在 01c 页），无下拉；PMU GPI0，可唤醒 |
 | 27 | `SSD_PWR_EN` | 出 | `TPS62913` #3 EN（3V3_SSD） | **10-08**；4.7 kΩ 下拉 = 默认关，FSBL 判档后拉高 |
 | 28 | `OCXO_EN` | 出 | `NCV59744` 3P3V_OCXO EN | **10-08**；4.7 kΩ 下拉 = 默认关 |
 | 29 | 空 | | | PMU GPI 区，留作扩展 |
-| 30 | `M2_CLKREQ_N` | 入 | M.2 `CLKREQ#` | 10 kΩ 上拉；不用 ASPM L1 时可只留焊盘 |
+| 30 | `M2_REFCLK_OE_N` | 出 | `9FGV0241` OE1#（M.2 参考钟使能，低有效） | **10-10**：10 kΩ 上拉到 1.8V_DIG = 默认停钟；FSBL 在 `SSD_PWR_EN` 后拉低，≥100 µs 后释放 `PERST#`。`CLKREQ#` 不接 MIO，在 M.2 侧 10 kΩ 上拉到 `3V3_SSD` |
 | 31 | `M2_PERST_N` | 出 | M.2 `PERST#` | Vivado `PSU__PCIE__RESET__POLARITY = Active Low`；**外部 4.7 kΩ 下拉**，FSBL 前保持复位；MIO 号同 ZCU102 习惯 |
 | 32–37 | 空 | | | PMU GPO 区，留给 PMU 固件功能（如关机输出） |
 | 38 | `USB_PHY_RESET_N` | 出 | `USB3320C` `RESETB` | 4.7 kΩ 下拉，软件释放；在 Vivado 中设为 `PSU__USB0__RESET__IO` |
 | **39** | `SDIO1_SEL`（1 = 1.8 V） | 出 | `TPS2116` `PR1` | 4.7 kΩ 下拉 = 3.3 V，**已锁** |
 | 40–42 | `SDIO1_DIR_CMD/DAT0/DAT1-3` | — | NC 或 100 kΩ 下拉 | NXS0506 自动方向，不用；槽型须保持 **SD 3.0**（见 §7 注），这三脚由 SD1 占用，不能作 GPIO |
-| **43** | `SDIO1_BUS_POW`（1 = 上电） | 出 | `TPS22918` `ON` | **4.7 kΩ 下拉**（10-07 由 10 kΩ 改，见 §0 第 4 条）+ DNP 上拉，**已锁** |
+| **43** | `SDIO1_BUS_POW`（1 = 上电） | 出 | `TPS22918` `ON` | **10 kΩ 上拉到 1.8V_DIG**（默认卡槽有电）+ DNP 4.7 kΩ 下拉退路（10-09 按原理图同步；§0 第 4 条的下拉方案保留为 DNP） |
 | **44** | `SDIO1_WP` | 入 | 下拉到 GND | 设备树 `disable-wp` |
 | **45** | `SDIO1_CD_N` | 入 | DM3AT 卡检测 DET_A / DET_B | 4.7 kΩ 上拉 1.8 V，插卡 = 0 |
 | **46–49** | `SDIO1_DAT0–3` | 双向 | NXS0506GU A 侧 | |
@@ -88,7 +88,7 @@
 | USB0 ULPI | 12 |
 | UART0 + UART1 | 4 |
 | I2C0（+ I2C1 预留 2） | 2（+2） |
-| GPIO：用户键、`PSHOLD`、`PB_INT_N`、`TEMP_ALERT_N`、`RTC_INT_N`、`CLKREQ#`、`PERST#`、USB PHY 复位、`MCU_INT`、`SSD_PWR_EN`、`OCXO_EN`（10-08 +3） | 11 |
+| GPIO：用户键、`PSHOLD`、`PB_INT_N`、`TEMP_ALERT_N`、`RTC_INT_N`、M.2 参考钟 OE1#（10-10 替 `CLKREQ#`）、`PERST#`、USB PHY 复位、`MCU_INT`、`SSD_PWR_EN`、`OCXO_EN`（10-08 +3） | 11 |
 | **合计** | **55（含预留 57）/ 78**，余 21 |
 
 与 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §3.3 的 ~63 相比减少约 11 根：9009 控制、风扇、显示、AD9545 状态已按 PL 规划移出。
@@ -107,14 +107,14 @@
 | 23 | `PB_INT_N` | 10 kΩ 上拉 | STM6601 `INT`（开漏） | |
 | 24 | `TEMP_ALERT_N` | 10 kΩ 上拉 | TMP1075 ×3 `ALERT` 线与 | |
 | 25 | `RTC_INT_N` | 10 kΩ 上拉 | RV-3028 `INT` | RV-3028 在 3.0 V 域，`INT` 开漏，上拉只接 1.8 V |
-| 26 | `MCU_INT` | **4.7 kΩ 下拉** | 监管 MCU PA8 | 10-08 |
+| 26 | `MCU_INT` | 10 kΩ 上拉到 1.8V_DIG（01c 页） | 监管 MCU PA8 开漏 | 10-08 |
 | 27 / 28 | `SSD_PWR_EN` / `OCXO_EN` | **4.7 kΩ 下拉** ×2 | `TPS62913` #3 EN / `NCV59744` EN | 10-08 |
-| 30 | `M2_CLKREQ_N` | 10 kΩ 上拉 | M.2 `CLKREQ#` | |
+| 30 | `M2_REFCLK_OE_N` | 10 kΩ 上拉到 1.8V_DIG（04 页） | `9FGV0241` OE1# | 10-10 |
 | 31 | `M2_PERST_N` | **4.7 kΩ 下拉** | M.2 `PERST#` | |
 | 38 | `USB_PHY_RESET_N` | **4.7 kΩ 下拉** | `USB3320C` `RESETB` | |
 | 39 | `SDIO1_SEL` | **4.7 kΩ 下拉** | `TPS2116` `PR1` | 低 = 3.3 V |
 | 40–42 | `SDIO1_DIR_*` | 不放（可选 100 kΩ 下拉） | 悬空 | |
-| 43 | `SDIO1_BUS_POW` | **4.7 kΩ 下拉** + DNP 10 kΩ 上拉 | `TPS22918` `ON` | 贴上拉时同时拆下拉 |
+| 43 | `SDIO1_BUS_POW` | **10 kΩ 上拉** + DNP 4.7 kΩ 下拉 | `TPS22918` `ON` | 改默认断电时贴下拉、拆上拉（10-09 同步原理图） |
 | 44 | `SDIO1_WP` | 4.7 kΩ 下拉 | GND | microSD 无 WP |
 | 45 | `SDIO1_CD_N` | 4.7 kΩ 上拉 | DM3AT CD | 插卡 = 0 |
 | 46–51 | `SDIO1_DAT0–3` / `CMD` / `CLK` | 0 Ω 串阻 ×6（预留） | NXS0506 A 侧 | NXS0506 内部已有上拉，不再外加 |

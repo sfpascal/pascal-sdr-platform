@@ -165,7 +165,6 @@ def draw(sheet, inst):
     pg.passive("C", g(70), g(255), "10uF/10V", C0603, "FAN_5V", "GND")
     Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
     pg.pins(Qf, {"1": "SUPV.FAN_PWM", "3": "FAN_PWM_OD", "2": "GND"}, n=1, keep=("1", "3"))
-    pg.passive("R", g(70), g(290), "100k", R0402, "SUPV.FAN_PWM", "GND")
     pg.passive("R", g(90), g(310), "1.00k", R0402, "FAN_TACH_J", "SUPV.FAN_TACH")
     Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "53261-0471", FP_FAN, label_side="t")
     pg.pins(Fan, {"1": "GND", "2": "FAN_5V", "3": "FAN_TACH_J", "4": "FAN_PWM_OD"}, n=1,
@@ -242,4 +241,8 @@ def draw(sheet, inst):
     Bat = pg.part("Device:Battery_Cell", g(140), g(410), "BT1201", "ML414H IV01E", FP_ML414, label_side="t")
     pg.pins(Bat, {"1": "RTC_VBAT", "2": "GND"}, n=1, keep=("1",))
     pg.text("涓流充电由 RV-3028 内部（TCE=1，TCR=3k）；RTC_INT_N 上拉在 06 页", g(18), g(438), size=1.27)
+
+    # SK6805 ×2 VDD + U1202 VCCB: local 5V_DIG decoupling
+    for x in (300, 318, 336):
+        pg.passive("C", g(x), g(448), "100nF/10V", C0402, "5V_DIG", "GND")
     return pg

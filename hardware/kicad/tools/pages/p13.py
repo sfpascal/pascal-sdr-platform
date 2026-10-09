@@ -89,7 +89,7 @@ def m2_table():
         "37": "PCIE.RX1_P", "35": "PCIE.RX1_N",
         "31": "M2_PER1_P", "29": "M2_PER1_N",
         "55": "M2.REFCLK_P", "53": "M2.REFCLK_N",
-        "50": "M2_PERST_3V3", "52": "M2.CLKREQ_N",
+        "50": "M2_PERST_3V3", "52": "M2_CLKREQ_N",
     }
     for num, nm, *_ in __import__("symgeom").pins(U_M2):
         if num not in t:
@@ -110,7 +110,7 @@ def draw(sheet, inst):
     pg.passive("C", g(28), g(40), "10uF/10V", C0402, "3V3_SSD", "GND")
     pg.passive("C", g(44), g(40), "100nF/10V", C0402, "3V3_SSD", "GND")
     pg.passive("R", g(160), g(50), "10.0k", R0402, "M2_PERST_3V3", "GND")
-    pg.text("CLKREQ# 上拉 10k→1.8V_DIG 在 06 页", g(150), g(104), size=1.27)
+    pg.text("CLKREQ# 10k→3V3_SSD，不接 MIO（防倒灌）", g(150), g(104), size=1.27)
     for k, (lane, pol) in enumerate((("0", "P"), ("0", "N"), ("1", "P"), ("1", "N"))):
         pg.passive("C", g(170), g(70 + 7 * k), "220nF/16V", C0402, f"PCIE.TX{lane}_{pol}",
                    f"M2_PER{lane}_{pol}", horiz=True)
@@ -159,4 +159,6 @@ def draw(sheet, inst):
     pg.passive("C", g(310), g(348), "10nF/10V", C0402, "GTR3.REFCLK_P", "GTR3_REFCLK_P_J")
     pg.passive("C", g(340), g(348), "10nF/10V", C0402, "GTR3.REFCLK_N", "GTR3_REFCLK_N_J")
     pg.text("RX AC 在扩展板发送端；P1+P3=SYS / P2=3.3V_DIG / P4=5V_DIG", g(214), g(372), size=1.27)
+
+    pg.passive("R", g(160), g(116), "10.0k", R0402, "3V3_SSD", "M2_CLKREQ_N")
     return pg

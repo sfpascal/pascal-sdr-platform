@@ -188,7 +188,7 @@ BUSES = {
     "HMI_IO": (["LED_DIN", "USER_KEY_N", "RST_KEY_N", "TEMP_ALERT_N", "RTC_INT_N"],
                {"12": "bidirectional", "05b": "bidirectional", "06": "bidirectional", "05": "bidirectional"}),
     "PCIE": (pairs("TX", 2) + pairs("RX", 2), {"08": "bidirectional", "13": "bidirectional"}),
-    "M2": (["PERST_N", "CLKREQ_N", "REFCLK_P", "REFCLK_N"],
+    "M2": (["PERST_N", "REFCLK_P", "REFCLK_N", "REFCLK_OE_N"],
            {"06": "bidirectional", "04": "bidirectional", "13": "bidirectional"}),
     "B2B_HP66": (lpairs(list(range(1, 13)) + [16, 17]), {"05b": "bidirectional", "13": "bidirectional"}),
     "B2B_HD45": (lpairs(range(1, 13)), {"05b": "bidirectional", "13": "bidirectional"}),
@@ -222,6 +222,6 @@ USES = {
     ("HMI_IO", "05b"): ["LED_DIN"],
     ("HMI_IO", "06"): ["USER_KEY_N", "TEMP_ALERT_N", "RTC_INT_N"],
     ("HMI_IO", "05"): ["RST_KEY_N"],
-    ("M2", "06"): ["PERST_N", "CLKREQ_N"],
-    ("M2", "04"): ["REFCLK_P", "REFCLK_N"],
+    ("M2", "06"): ["PERST_N", "REFCLK_OE_N"],
+    ("M2", "04"): ["REFCLK_P", "REFCLK_N", "REFCLK_OE_N"],
 }

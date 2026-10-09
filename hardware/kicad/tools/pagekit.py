@@ -53,7 +53,9 @@ class Sym:
         return round(vx), round(vy)
 
     def bbox(self):
-        pts = [self.p(n) for n in self.pins]
+        pts = [self.p(n) for n in self.pins] or [
+            symgeom.place(px, py, self.x, self.y, self.angle, self.mirror)
+            for u, px, py in symgeom.graphics(self.lib_id) if u in (0, self.unit)] or [(self.x, self.y)]
         xs, ys = [p[0] for p in pts], [p[1] for p in pts]
         return min(xs), min(ys), max(xs), max(ys)
 
@@ -253,3 +255,21 @@ class Page:
     def box(self, x1, y1, x2, y2, title):
         self.s.rect(x1, y1, x2, y2, width=0.15, dash="dash")
         self.s.text(title, x1 + 1.27, y1 + 2.54, size=1.8, bold=True)
+
+    def decaps(self, x1, y1, x2, items, title, dx=14, dy=22):
+        """Boxed grid of rail-to-GND caps; items = [(rail, value, fp, count)]. Each rail starts a new row.
+        Returns the box bottom (mm)."""
+        cols = max(1, int((x2 - x1 - g(20)) // g(dx)) + 1)
+        rows = {}
+        for rail, value, fp, count in items:
+            rows.setdefault(rail, []).extend([(value, fp)] * count)
+        y = y1 + g(16)
+        for rail, caps in rows.items():
+            for i, (value, fp) in enumerate(caps):
+                if i and i % cols == 0:
+                    y += g(dy)
+                self.passive("C", x1 + g(12) + g(dx) * (i % cols), y, value, fp, rail, "GND")
+            y += g(dy)
+        bottom = y - g(dy) + g(14)
+        self.box(x1, y1, x2, bottom, title)
+        return bottom

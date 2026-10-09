@@ -114,3 +114,50 @@
 - 回归：conncheck 3655 引脚 0 问题；selftest 242 网 0 问题；ERC 2 error + 4 warning（已知 pin_to_pin）。
 - 修改文件：`kisch.py`、`gen_frame.py`、`conncheck.py`、`symgeom.py`、`pagekit.py`、`pages/p01 p02 p02b p03 p04 p07 p09 p11 p12 p13 p14.py`、`pascal-sdr-min.kicad_pro`、全部 `.kicad_sch`。
 - 待办：overlap.py 只查文字与文字，文字压图形（箭头、框线）仍需目视；可考虑把 overlap.py 收进 `hardware/kicad/tools/`。未提交。
+
+## 第六轮：全量复审（用户：“重新检查全部原理图是否符合预期设计”）
+
+- 先提交 0fe16f7（审核修复 + 压字清理 + KiCad 10 格式），`.agents/` 与误生成的 `hardware/kicad/tools/--project/` 未提交。
+- 方法：导出网表按页拆“位号.脚 → 网”，分 5 组并行对照规格与手册审核；严重/重要项回网表与手册复核（F9P DS p12 D_SEL、AD9545 DS p38/p50/p151、各网连接）。
+- 结论：引脚/MIO/PL/LPDDR4/电压设定整体符合预期；新发现 2 个 C（F9P D_SEL 接地致 UART 失效；AD9545 XOA 偏置被 330 Ω 拉地）、9 个 M、若干 m，明细见 `.pcba-workflow/circuit-review.md` 第六轮 R01–R20。
+- 需决策：M.2 CLKREQ_N（m2-socket 与 ps-mio-plan 冲突）。
+- 本轮只审未改原理图。
+
+## 第七轮：第六轮 R01–R20 全部修复（用户选择“全部修复”）
+
+- 用户决策：M.2 `CLKREQ#` 按 m2-socket（10-08 更正）——10 kΩ 上拉到 `3V3_SSD`，不接 MIO30；M2 层次总线去掉 `CLKREQ_N`（`frame_data.py`），ps-mio-plan / schematic-hierarchy 同步。
+- 严重项：
+  - 11 页 F9P `D_SEL`（pin 47）改悬空 → 42–45 为 UART1/I2C。
+  - 04 页 AD9545 XOA：OCXO → 1.00 k → 330 Ω 到地 → 100 nF → XOA，恢复内部 0.75 V 自偏置。
+- 重要项：
+  - 09 页：新增 1.3 V 子域去耦框；`VDD_INTERFACE`、CS_ADRV 上拉、U0902 VCC 改 `1.8V_BB+IF`（Ioff 防倒灌）；AUXADC_0–3 接地；删 J1007。
+  - 04 页：`PS_REF_CLK` 加 33 Ω 源端串阻；AD9545 M6 10 k 上拉 → I²C 地址 0x4A。
+  - 05 页：`VCC_PSDDR_PLL`（FB0501 BLM18KG121 + 10 µF ×2）、`VCCADC_1V8`（FB0502 BLM18KG471）独立滤波；PS_SRST_B 4.70 k。
+  - 05/05b/07/08 页：`pagekit.Page.decaps()` 生成成组去耦表（数量为经验初值，待 PDM 复核）；08 页 MGTVCCAUX 并入 `PS_MGTRAVTT`（UG583 合并组 7）；05b 页 ADC_SPI.CSN 10 k 上拉。
+  - 02b 页：ADS7953 +VA/REF 改 `3.3V_ALWAYS`；GPIO0–3 100 k 下拉；PG_VCU 并入 `PG_CORE.ENSW3`。
+  - 06 页：删 MCU_INT / PB_INT_N / SSD_PWR_EN / OCXO_EN 重复上下拉；QSPI IO2/IO3（两片）4.7 k 上拉；MIO30 释放。
+  - 14 页：TP1401–TP1431（27 条电源轨 + 4 GND）；FID1–3（`Fiducial_1mm_Mask2mm`）。
+- 次要项：03 页 NCV59744 3.3 V 三路 30.9 k / 9.88 k → 3.302 V；TPS62913 S-CONF 改 18.2 k（2.2 MHz）/ 22.1 k（1 MHz）到地，开输出放电；12 页删 FAN_PWM 重复下拉、SK6805/U1202 加 5V_DIG 100 nF ×3；06 页 Y0601 符号改 `Oscillator:ASE-xxxMHz`（值 OT322524MJBA4SL 24MHz）。
+- 工具修正：`pagekit.Sym.bbox()` 支持无引脚符号（Fiducial）；`gen_frame._sheet_max_y()` 计入矩形 `start/end`，防止层次接口块压在新加的框上；02b 页 C0332/C0333 上移 4 格避开 +VA 标签。
+- 文档同步：power-budget（S-CONF、NCV 3.3 V 分压）、power-sequence（放电）、ps-mio-plan（MIO26 上拉、MIO30 空闲、MIO43 默认上拉）、supervisor-mcu D1 行、schematic-hierarchy M2 总线、small-parts-lock RX_RF 0.1 Ω DNP 位；`.pcba-workflow/circuit-review.md` R01–R20 状态全部改为 fixed。
+- 回归：conncheck 3918 意图脚，0 缺失 / 0 冲突 / 0 短路 / 0 开路；selftest 241 网 0 问题（少 1 网 = CLKREQ_N 移出总线）；ERC 2 error + 4 warning（与基线一致的 pin_to_pin）；压字扫描 TOTAL 0。
+- 待办 / 开放问题：
+  - 去耦数量需按 Xilinx PDM / AR39033 和 PCB 布局复核。
+  - STM32 PA8 复位时 UCPD 死电池 R<sub>d</sub> 会把开漏低有效的 MCU_INT 拉成有效，固件须先置 `UCPD1_STROBE`，PMU 在 MCU 启动前忽略 GPI0（已写入 supervisor-mcu）。
+  - 屏蔽罩焊盘符号待壳体定稿；ANT_OFF 默认态、FPGA core_clk 选项未动。
+  - 本轮未提交。
+
+## 第八轮：M.2 CLKREQ# 接法评估（用户：“评估M.2 CLKREQ#连接是否合理，是否会导致功能异常”）
+
+- 现状：J1303.52 `M2_CLKREQ_N` 只有 10 kΩ 上拉到 `3V3_SSD`，不接 MIO；`9FGV0241` DIF1 → M.2 REFCLK，OE1# 接 GND、CKPWRGD 上拉 1.8V_DIG → 参考钟随 1.8V_DIG 常开。
+- 依据：M.2 Rev 1.0 §3.1.3.2（p96–98）：CLKREQ# 为卡侧开漏低有效；主机不保证在 CLKREQ# 释放后停钟，模组须容忍常开参考钟；主机上拉 9–60 kΩ（p141，3.3 V 信号）。UG1085：PS PCIe 为 base 2.1 Root Port（Gen2），无 L1 PM Substates；Linux 只有两端都有 L1SS 能力时才启用。
+- 结论：不会导致功能异常。上拉阻值与电平合规；上拉在 SSD 自身电源域内，无倒灌；唯一损失是 L1.1/L1.2 低功耗，而本主机本来就不支持。
+- 发现的偏差：M.2 §3.1.3.2.1 要求设备上电前参考钟处于 parked 状态；现 DIF1 常开，SSD 断电（SSD_PWR_EN 低）时 LP-HCSL 仍驱动进未上电的卡。风险低（约 0.8 V 摆幅），但属规范偏离。可选改法：MIO30（已空出，1.8 V 同域）驱动 9FGV0241 OE1#，10 kΩ 上拉到 1.8V_DIG（默认停钟）；FSBL 顺序 SSD_PWR_EN → OE1# 低 → ≥100 µs → 释放 PERST#。用户选择实施，见下。
+- 顺带：`ps-mio-plan` §3 GPIO 计数行仍列 `CLKREQ#`，待清理。
+- 实施（用户选“做”）：
+  - `frame_data.py`：M2 总线加 `REFCLK_OE_N`（06、04 页使用）。
+  - 06 页：MIO30 → `M2.REFCLK_OE_N`。
+  - 04 页：U0403 pin 19（OE1#）→ `M2.REFCLK_OE_N`；R0496 10.0 k 上拉 1.8V_DIG（默认停钟）；框内注释。
+  - 文档：ps-mio-plan（MIO30 两行 + GPIO 计数）、io-interface-audit #9/#10、m2-socket 文首、power-sequence ⑦（含关 SSD 的逆序）、schematic-hierarchy M2 总线。
+  - 回归：conncheck 3921 意图脚 0 问题；selftest 242 网 0 问题；ERC 2 error + 4 warning（基线）；压字 TOTAL 0；04 页目检通过。
+  - 固件待办：FSBL / psu_init 的 PCIe 复位流程须插入 SSD_PWR_EN → OE1# 低 → 延时 → PERST# 释放；否则 Linux 枚举时链路不起。未提交。

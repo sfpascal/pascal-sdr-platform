@@ -337,9 +337,9 @@
       ],
       "M2": [
         "PERST_N",
-        "CLKREQ_N",
         "REFCLK_P",
-        "REFCLK_N"
+        "REFCLK_N",
+        "REFCLK_OE_N"
       ],
       "PCIE": [
         "TX0_P",

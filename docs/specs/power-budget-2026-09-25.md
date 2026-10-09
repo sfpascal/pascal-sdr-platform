@@ -329,11 +329,11 @@ VIN 9–15 V
 | VCCINT_VCU / MGTAVCC 0.90 V | TPS82085 | 10.0 k | 80.6 k | 0.900 V | 模块内置 |
 | MGTAVTT 1.20 V | TPS82085 | 10.0 k | 20.0 k | 1.200 V | 模块内置 |
 | 1P3_RF 1.315 V | TPS62916 | 3.16 k | 4.99 k | 1.316 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH |
-| 2V1_PRE | TPS62913 #1 | 8.06 k | 4.99 k | 2.091 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF |
-| 3V6_PRE | TPS62913 #2 | 17.4 k | 4.99 k | 3.589 V | S-CONF→SYS（2.2 MHz）；C<sub>NR/SS</sub> 470 nF |
-| 3V3_SSD | TPS62913 #3 | 15.8 k | 4.99 k | 3.333 V | S-CONF→SYS（2.2 MHz）；C<sub>NR/SS</sub> 470 nF |
+| 2V1_PRE | TPS62913 #1 | 8.06 k | 4.99 k | 2.091 V | S-CONF 22.1 k→GND（1 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
+| 3V6_PRE | TPS62913 #2 | 17.4 k | 4.99 k | 3.589 V | S-CONF 18.2 k→GND（2.2 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
+| 3V3_SSD | TPS62913 #3 | 15.8 k | 4.99 k | 3.333 V | S-CONF 18.2 k→GND（2.2 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
 | 1.8V_TX / BB+IF / AD9545 | NCV59744 | 12.4 k | 10.0 k | 1.792 V | Css 10 nF |
-| 3P3V_CLK1 / VCXO / OCXO | NCV59744 | 31.6 k | 10.0 k | 3.328 V | Css 10 nF |
+| 3P3V_CLK1 / VCXO / OCXO | NCV59744 | 30.9 k | 9.88 k | 3.302 V（10-09 由 3.328 V 下调，留 LDO 余量） | Css 10 nF |
 
 PG_PU 分压（5V_DIG→≈3.0 V）：2.00 k / 3.01 k。EN_CORE：10.0 k / 24.9 k（≈1.43 V）。ENSW2/4：10.0 k / 36.5 k（1.8V_DIG→≈1.41 V）。
 

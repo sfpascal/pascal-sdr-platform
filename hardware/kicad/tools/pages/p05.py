@@ -4,7 +4,7 @@ Rails (power-sequence §2): VCCBRAM↔VCCINT_IO；VCCAUX/VCCAUX_IO/VCC_PSAUX/VCC
 VCC_PSINTFP_DDR↔VCC_PSINTFP。POR = TPS3808G01；MODE 默认 QSPI32；TC2050 = JTAG+UART0。
 """
 import symgeom
-from pagekit import C0402, C0603, R0402, Page, g
+from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
 RC_START = (500, 500)
 FP_XAZU = "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD"
@@ -24,7 +24,7 @@ U15_RAIL = {
     "VCCAUX": "1.8V_DIG",
     "VCCAUX_IO": "1.8V_DIG",
     "VCC_PSAUX": "1.8V_DIG",
-    "VCC_PSDDR_PLL": "1.8V_DIG",
+    "VCC_PSDDR_PLL": "VCC_PSDDR_PLL",  # UG583：120 Ω 磁珠 + 10 µF 后接
     "VCC_PSINTFP_DDR": "VCC_PSINTFP",
     "VCC_PSPLL": "VCC_PSPLL",
 }
@@ -41,9 +41,9 @@ def _unit_table(unit, name_map):
 
 def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
-    pg.text("XAZU4EV 单元15 核电/GND + 单元9 bank503。VCCBRAM=VCCINT_IO；AUX/PSAUX/PSDDR_PLL=1.8V_DIG。",
+    pg.text("XAZU4EV 单元15 核电/GND + 单元9 bank503。VCCBRAM=VCCINT_IO；AUX/PSAUX=1.8V_DIG；PSDDR_PLL/ADC 经磁珠。",
             g(16), g(16), size=1.5)
-    pg.text("去耦按 UG583：原理图每轨示意若干 0402；全量在 PCB 扇出。POR=TPS3808；MODE 默认 QSPI32（0010）。",
+    pg.text("去耦见页底清单（UG583 / AR39033 思路初值，PDM 复核）。POR=TPS3808；MODE 默认 QSPI32（0010）。",
             g(16), g(19), size=1.5)
 
     # ---- unit 15 core power ----
@@ -92,8 +92,8 @@ def draw(sheet, inst):
         "PS_PADI": "PS_RTC_XI",
         "PS_PADO": "PS_RTC_XO",
         "VCC_PSBATT": "GND",  # 无纽扣电池：UG1075 tie to GND（RTC 仅在 PS 上电时走时，掉电保持靠 RV-3028）
-        "VCCADC": "1.8V_DIG",
-        "VCC_PSADC": "1.8V_DIG",
+        "VCCADC": "VCCADC_1V8",
+        "VCC_PSADC": "VCCADC_1V8",  # UG583 合并供电须滤波
         "GNDADC": "GND",
         "GND_PSADC": "GND",
         # 热二极管不用 → GND（UG1075）；SYSMON 用片内参考 → VREFP/VREFN/VP/VN 接 GNDADC
@@ -138,7 +138,7 @@ def draw(sheet, inst):
 
     # ---- RST key → PS_SRST_B ----
     pg.box(g(206), g(176), g(318), g(210), "复位键 → PS_SRST_B")
-    pg.passive("R", g(230), g(190), "10.0k", R0402, "1.8V_DIG", "PS_SRST_B")
+    pg.passive("R", g(230), g(190), "4.70k", R0402, "1.8V_DIG", "PS_SRST_B")
     pg.passive("R", g(250), g(190), "100", R0402, "HMI_IO.RST_KEY_N", "PS_SRST_B")
     pg.passive("C", g(270), g(190), "100nF/10V", C0402, "PS_SRST_B", "GND")
     pg.text("按键低有效；与 TC2050 脚10 并联", g(210), g(204), size=1.27)
@@ -151,4 +151,35 @@ def draw(sheet, inst):
         "6": "PS_JTAG_TDO", "7": "UART0.TX", "8": "PS_JTAG_TDI", "9": "UART0.RX", "10": "PS_SRST_B",
     }, n=1, keep=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"))
     pg.text("脚7/9 → 06 页 MIO19/18（层次总线 UART0）", g(210), g(274), size=1.27)
+
+    # ---- 1.8 V 子轨滤波（UG583 p8 / 电源合并表注）----
+    pg.box(g(206), g(292), g(318), g(352), "VCC_PSDDR_PLL / VCCADC 滤波")
+    pg.passive("L", g(220), g(312), "BLM18KG121TN1D", "pascal:L_Murata_BLM18KG_0603", "1.8V_DIG",
+               "VCC_PSDDR_PLL", ref="FB0501")
+    pg.passive("C", g(236), g(312), "10uF/6.3V", C0603, "VCC_PSDDR_PLL", "GND")
+    pg.passive("C", g(250), g(312), "10uF/6.3V", C0402, "VCC_PSDDR_PLL", "GND")
+    pg.flag("VCC_PSDDR_PLL", g(270), g(306))
+    pg.passive("L", g(220), g(336), "BLM18KG471SN1D", "pascal:L_Murata_BLM18KG_0603", "1.8V_DIG",
+               "VCCADC_1V8", ref="FB0502")
+    pg.passive("C", g(236), g(336), "10uF/6.3V", C0603, "VCCADC_1V8", "GND")
+    pg.passive("C", g(250), g(336), "100nF/10V", C0402, "VCCADC_1V8", "GND")
+    pg.flag("VCCADC_1V8", g(270), g(330))
+    pg.text("PSDDR_PLL：0603 磁珠 + 10 µF 0603，球旁 10 µF 0402；planelet ≥2 mm", g(210), g(348), size=1.27)
+
+    # AR39033 / UG583 表 1-9（XCZU4EV-SFVC784，满载假设）；10 µF 0402 放 BGA 正下方背面
+    pg.decaps(g(14), g(292), g(200), [
+        ("VCCINT", "330uF/2.5V", C1210, 1), ("VCCINT", "100uF/6.3V", C0805, 4),
+        ("VCCINT", "47uF/6.3V", C0603, 1), ("VCCINT", "10uF/6.3V", C0402, 1), ("VCCINT", "100nF/10V", C0402, 5),
+        ("VCCINT_IO", "47uF/6.3V", C0603, 1), ("VCCINT_IO", "10uF/6.3V", C0402, 1),
+        ("VCCINT_IO", "100nF/10V", C0402, 2),
+        ("VCC_PSINTFP", "100uF/6.3V", C0805, 2), ("VCC_PSINTFP", "10uF/6.3V", C0402, 2),
+        ("VCC_PSINTFP", "100nF/10V", C0402, 3),
+        ("VCC_PSINTLP", "100uF/6.3V", C0805, 1), ("VCC_PSINTLP", "10uF/6.3V", C0402, 1),
+        ("VCC_PSINTLP", "100nF/10V", C0402, 1),
+        ("VCCINT_VCU", "4.7uF/10V", C0603, 1), ("VCCINT_VCU", "100nF/10V", C0402, 1),
+        ("VCC_PSPLL", "100uF/6.3V", C0805, 1), ("VCC_PSPLL", "10uF/6.3V", C0402, 1),
+        ("VCC_PSPLL", "1uF/10V", C0402, 1),
+        ("1.8V_DIG", "47uF/6.3V", C0603, 1), ("1.8V_DIG", "100uF/6.3V", C0805, 2),
+        ("1.8V_DIG", "10uF/6.3V", C0402, 6), ("1.8V_DIG", "100nF/10V", C0402, 7),
+    ], "核电去耦 AR39033 基线：1.8V_DIG = AUX 47+10、PSAUX 100+10、PSIO0–3 100+4×10（HP bank 见 05b）")
     return pg

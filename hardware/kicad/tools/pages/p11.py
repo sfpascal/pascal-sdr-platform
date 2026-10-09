@@ -38,7 +38,7 @@ def draw(sheet, inst):
         "49": "F9P_RESET_N", "50": "F9P_SAFEBOOT_N",
         "53": "GNSS_TIMEPULSE",
         "5": "ANT_OFF", "6": "ANT_SHORT_N", "4": "ANT_DETECT",
-        "47": "GND",  # D_SEL=0 → UART
+        "47": None,  # D_SEL open → UART1/I2C on 42–45 (D_SEL=0 selects SPI)
     }
     # remaining reserved / unused NC
     for num, nm, *_ in __import__("symgeom").pins("RF_GPS:ZED-F9P"):

@@ -101,7 +101,7 @@ def _sheet_max_y(sheet):
     """Largest Y among placed items (so hierarchical stubs sit below drawn content)."""
     ymax = 0.0
     for item in sheet.items:
-        for m in re.finditer(r"\((?:at|xy) [-\d.]+ ([-\d.]+)", item):
+        for m in re.finditer(r"\((?:at|xy|start|end) [-\d.]+ ([-\d.]+)", item):
             ymax = max(ymax, float(m.group(1)))
     return ymax
 

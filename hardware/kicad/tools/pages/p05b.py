@@ -6,7 +6,7 @@ import csv
 from pathlib import Path
 
 import symgeom
-from pagekit import C0402, R0402, Page, g
+from pagekit import C0402, C0603, C0805, R0402, Page, g
 
 RC_START = (600, 600)
 FP_XAZU = "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD"
@@ -160,4 +160,13 @@ def draw(sheet, inst):
                    ("ADRV_CTL.RX1_EN", g(300)), ("ADRV_CTL.RX2_EN", g(220))):
         pg.passive("R", x, g(352), "10.0k", R0402, net, "GND")
     pg.passive("C", g(310), g(380), "100nF/10V", C0402, "1.8V_DIG", "GND")
+    # PUDC_B high leaves HD pins floating until configured: hold the ADC chip select inactive
+    pg.passive("R", g(280), g(334), "10.0k", R0402, "VCCO_HD_3V3", "ADC_SPI.CSN")
+
+    pg.decaps(g(14), g(400), g(330), [
+        ("1.8V_DIG", "47uF/6.3V", C0603, 1), ("1.8V_DIG", "10uF/6.3V", C0402, 3),
+        ("1.8V_DIG", "100nF/10V", C0402, 6),
+        ("VCCO_HD_3V3", "47uF/10V", C0805, 1), ("VCCO_HD_3V3", "10uF/10V", C0402, 4),
+        ("VCCO_HD_3V3", "100nF/10V", C0402, 4),
+    ], "PL VCCO 去耦 AR39033 基线：HP 64/65/66 47 µF + 每 bank 10 µF 0402；HD 43–46 47 µF + 每 bank 10 µF 0402")
     return pg

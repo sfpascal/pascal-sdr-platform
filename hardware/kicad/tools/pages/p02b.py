@@ -79,14 +79,14 @@ def draw(sheet, inst):
     t82085(pg, "U0207", g(182), g(88), vout="VCCINT_IO", Rtop="6.34k 1%", Rbot="100k 1%",
            en_net="PG_MPM", pg_net="PG_CORE.ENSW3")
     t82085(pg, "U0208", g(252), g(88), vout="VCCINT_VCU", Rtop="10.0k 1%", Rbot="80.6k 1%",
-           en_net="PG_MPM", pg_net="PG_VCU")
+           en_net="PG_MPM", pg_net="PG_CORE.ENSW3")
     t82085(pg, "U0209", g(182), g(128), vout="MGTAVCC", Rtop="10.0k 1%", Rbot="80.6k 1%",
            en_net="PG_MPM", pg_net="PG2")
     t82085(pg, "U0210", g(252), g(128), vout="MGTAVTT", Rtop="10.0k 1%", Rbot="20.0k 1%",
            en_net="PG2", pg_net="PG_MGTAVTT")
     t82085(pg, "U0211", g(182), g(160), vout="PS_MGTRAVCC", Rtop="6.34k 1%", Rbot="100k 1%",
            en_net="PG5", pg_net="PG_CORE.ENSW3")
-    pg.text("PG#7 ∧ PG#4：U0207 / U0211 → PG_CORE.ENSW3", g(236), g(164), size=1.27)
+    pg.text("PG#7 ∧ PG#4 ∧ PG_VCU：U0207 / U0211 / U0208 → PG_CORE.ENSW3", g(226), g(164), size=1.27)
 
     # ---- TPS72012 + TPS22918 ----
     pg.box(g(14), g(121), g(148), g(170), "VCC_PSPLL · VCCO_HD_3V3")
@@ -114,7 +114,7 @@ def draw(sheet, inst):
     R = pg.part("pascal:REF3425IDBVR", g(48), g(198), "U0212", "REF3425IDBVR", REF_FP)
     pg.pins(R, {"4": "REF_IN", "3": "REF_IN", "1": "GND", "2": "GND",
                 "6": "ADC_REFP", "5": "ADC_REFP"}, n=1, keep=("4", "3"))
-    pg.passive("R", g(22), g(190), "10.0", R0402, "3.3V_DIG", "REF_IN")
+    pg.passive("R", g(22), g(190), "10.0", R0402, "3.3V_ALWAYS", "REF_IN")
     pg.flag("REF_IN", g(56), g(212))
     pg.passive("C", g(22), g(210), "1uF/10V", C0402, "REF_IN", "GND")
     pg.passive("C", g(68), g(186), "10uF/6.3V", C0603, "ADC_REFP", "GND")
@@ -124,19 +124,19 @@ def draw(sheet, inst):
     A = pg.part("pascal:ADS7953-Q1", g(130), g(220), "U0213", "ADS7953QDBTRQ1", ADS_FP)
     gnd_keep = ("3", "9", "6", "10", "19", "20", "30", "35")
     pg.pins(A, {
-        "5": "3.3V_DIG", "29": "3.3V_DIG", "36": "VCCO_HD_3V3",
+        "5": "3.3V_ALWAYS", "29": "3.3V_ALWAYS", "36": "VCCO_HD_3V3",
         "4": "ADC_REFP", "3": "GND",
         "7": "ADC_MXO", "8": "ADC_MXO", "9": "GND",
         "31": "ADC_SPI.CSN", "32": "ADC_SPI.SCLK", "33": "ADC_SPI.SDI", "34": "ADC_SPI.SDO",
-        "37": None, "38": None, "1": None, "2": None,
+        "37": "ADC_GPIO0", "38": "ADC_GPIO1", "1": "ADC_GPIO2", "2": "ADC_GPIO3",
         "6": "GND", "10": "GND", "19": "GND", "20": "GND", "30": "GND", "35": "GND",
         "28": "ADC_CH0", "27": "ADC_CH1", "26": "ADC_CH2", "25": "ADC_CH3",
         "24": "ADC_CH4", "23": "ADC_CH5", "22": "ADC_CH6", "21": "ADC_CH7",
         "18": "ADC_CH8", "17": "ADC_CH9", "16": "ADC_CH10", "15": "ADC_CH11",
         "14": "ADC_CH12", "13": "ADC_CH13", "12": "ADC_CH14", "11": "ADC_CH15",
-    }, n=1, keep=("5", "36") + gnd_keep)
-    pg.passive("C", g(96), g(190), "100nF/10V", C0402, "3.3V_DIG", "GND")
-    pg.passive("C", g(108), g(190), "100nF/10V", C0402, "VCCO_HD_3V3", "GND")
+    }, n=1, keep=("5", "36", "37", "38", "1", "2") + gnd_keep)
+    pg.passive("C", g(96), g(186), "100nF/10V", C0402, "3.3V_ALWAYS", "GND")
+    pg.passive("C", g(108), g(186), "100nF/10V", C0402, "VCCO_HD_3V3", "GND")
 
     # one column per channel: Rtop (rail→CH) above, CH cap + Rbot (CH→GND) g(16) below.
     # Vertical passives span g(10) incl. stubs, so stacked parts need > g(10) pitch.
@@ -159,5 +159,8 @@ def draw(sheet, inst):
         if rbot:
             pg.passive("R", x + g(9), y + g(16), rbot, R0402, net, "GND")
 
-    pg.text("ch0=SYS（非 VIN）；直连路 1 kΩ；分压路源阻；每路 100 nF；ch15=ILM+1 nF", g(18), g(262), size=1.27)
+    pg.text("ch0=SYS（非 VIN）；直连路 1 kΩ；分压路源阻；每路 100 nF；ch15=ILM+1 nF；+VA/REF 由 3.3V_ALWAYS 先上电",
+            g(18), g(262), size=1.27)
+    for i in range(4):
+        pg.passive("R", g(22 + 14 * i), g(244), "100k", R0402, f"ADC_GPIO{i}", "GND")
     return pg

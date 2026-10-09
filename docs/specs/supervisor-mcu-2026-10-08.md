@@ -62,7 +62,7 @@ VIN ─ TPS70933 ─ 3.3V_ALWAYS ─ TPS70918 ─ 1V8_AON ─ STM32G071（VDD/VD
 | C3 | PA3 | `VIN_SENSE` | ADC_IN3；VIN 分压，15 V 输入时 ≤ 1.5 V |
 | C4 | PA0 | `MCU_LED_R` | **10-08 由 PC15 移来**（PC14/PC15 不能作电流源）：开漏灌电流，LED 阳极接 3.3V_ALWAYS、阴极经限流电阻接本脚（1.8 V 不够红灯压降）；PA0 为 FT，熄灭时承受 3.3 V 无碍。**10-09** 单色灯改红 / 绿双色共阳灯的红色阴极，见 §3.1 |
 | C5 | VDD/VDDA | 1V8_AON | |
-| D1 | PA8 | `MCU_INT` | 到 PS **MIO26**（PMU GPI0，可唤醒）；**高有效**推挽，外加 4.7 kΩ 下拉。复位时 PA8 可能带 UCPD 死电池 R<sub>d</sub>（5.1 kΩ 下拉），与高有效一致；固件启动先置 `UCPD1_STROBE` |
+| D1 | PA8 | `MCU_INT` | 到 PS **MIO26**（PMU GPI0，可唤醒）；**开漏、低有效**，10 kΩ 上拉到 1.8V_DIG，无下拉（见文首 10-08 更正）。复位时 PA8 可能带 UCPD 死电池 R<sub>d</sub>（5.1 kΩ 下拉），会把线拉成有效低，固件启动后须先置 `UCPD1_STROBE`，PMU 在 MCU 启动前应忽略 GPI0 |
 | D2 | PA7 | `PS_MODE3` | 见 §4 |
 | D3 | PA4 | `PS_MODE2` | TT 脚（≤ 3.6 V），1.8 V 域可用 |
 | D4 | PA1 | `POR_MR_N` | **10-08 改**：开漏，接 `TPS3808G01` 的 `MR`（内部 90 kΩ 上拉到 3.3V_ALWAYS，PA1 为 FT）。拉低即强制 `PS_POR_B`，释放后由监控器再保持 20 ms |

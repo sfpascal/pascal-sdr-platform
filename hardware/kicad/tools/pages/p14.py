@@ -1,6 +1,14 @@
 """Page 14: mechanical — 安装孔、屏蔽罩、测试点、基准点（无电气器件）。"""
 from pagekit import Page, g
 
+TP_RAILS = (
+    "SYS", "5V_DIG", "3.3V_DIG", "1.8V_DIG", "1.1V", "3.3V_ALWAYS", "1V8_AON", "VCCO_HD_3V3",
+    "VCCINT", "VCC_PSINTFP", "VCC_PSINTLP", "VCCINT_IO", "VCCINT_VCU", "VCC_PSPLL",
+    "MGTAVCC", "MGTAVTT", "PS_MGTRAVCC", "3V6_PRE", "2V1_PRE", "1P3_RF",
+    "1.8V_TX", "1.8V_BB+IF", "1.8V_AD9545", "3P3V_CLK1", "3P3V_VCXO", "3P3V_OCXO", "3V3_SSD",
+    "GND", "GND", "GND", "GND",
+)
+
 RC_START = (1500, 1500)
 
 
@@ -14,11 +22,23 @@ def draw(sheet, inst):
                      "MountingHole:MountingHole_2.2mm_M2_Pad_Via")
         pg.conn(mh, "1", "GND")
     pg.text("MH1–4 扩展板四角，MH5 两座之间；定位非对称（偏 3 mm）", g(20), g(100), size=1.27)
-    pg.box(g(14), g(130), g(200), g(220), "基准点 / 测试点")
-    pg.text("Fiducial ×3（对角+中心偏置）；TP 网名随电源/时钟页", g(20), g(160), size=1.5)
-    pg.text("屏蔽罩焊盘：MPSoC / 9009 / AD9528 岛（尺寸壳体定稿后回填）", g(20), g(180), size=1.5)
+    pg.box(g(14), g(130), g(200), g(220), "基准点 / 屏蔽罩")
+    for i in range(3):
+        pg.part("Mechanical:Fiducial", g(36 + i * 34), g(150), f"FID{i + 1}", "Fiducial",
+                "Fiducial:Fiducial_1mm_Mask2mm")
+    pg.text("Fiducial ×3（对角+中心偏置，⌀1 mm / 开窗 2 mm）", g(20), g(170), size=1.5)
+    pg.text("屏蔽罩焊盘：MPSoC / 9009 / AD9528 岛（尺寸壳体定稿后回填）", g(20), g(190), size=1.5)
     pg.box(g(210), g(28), g(330), g(220), "板框 / 壳体接口")
     pg.text("外形：近正方形 95–105 mm", g(220), g(60), size=1.5)
     pg.text("RF 口坐标：待用户（不影响电原理）", g(220), g(90), size=1.5)
     pg.text("FX23L / M.2 / Type-C / SSMP 开孔对齐壳体", g(220), g(120), size=1.5)
+
+    # rail test points (framework §11/§13 bring-up probing); 1 mm pads, bottom side preferred
+    cols = 9
+    rows = (len(TP_RAILS) + cols - 1) // cols
+    pg.box(g(14), g(228), g(330), g(244 + 30 * rows), "电源测试点（上电时序 / 纹波探测）")
+    for i, net in enumerate(TP_RAILS):
+        tp = pg.part("Connector:TestPoint", g(30 + 34 * (i % cols)), g(250 + 30 * (i // cols)),
+                     f"TP{1401 + i}", "TP", "TestPoint:TestPoint_Pad_D1.0mm", label_side="r")
+        pg.conn(tp, "1", net, n=1)
     return pg

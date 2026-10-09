@@ -31,6 +31,7 @@ def draw(sheet, inst):
             "ORX1_IN+": "ORX1_P", "ORX1_IN-": "ORX1_N",
             "ORX2_IN+": "ORX2_P", "ORX2_IN-": "ORX2_N",
             "RBIAS": "ADRV_RBIAS",
+            "AUXADC_0": "GND", "AUXADC_1": "GND", "AUXADC_2": "GND", "AUXADC_3": "GND",  # DS: 不用接地
         }
         t1[num] = m.get(nm)  # 其余 VTUNE / EXT_LO / AUX NC
     pg.pins(U1, t1, n=1, keep=tuple(k for k, v in t1.items() if v))
@@ -77,9 +78,5 @@ def draw(sheet, inst):
         J = pg.part("Connector:Conn_Coaxial", x + g(144), y, f"J100{i}", "GPPO-JHD12", FP_SSMP, dnp=dnp)
         pg.pins(J, {"1": ant, "2": "GND"}, n=1)
 
-    # 7th connector = RB/spare already on 04/11; optional cal port
-    pg.box(g(14), g(160), g(140), g(210), "校准 / 备用 SSMP（可选）")
-    J7 = pg.part("Connector:Conn_Coaxial", g(50), g(185), "J1007", "GPPO-JHD12", FP_SSMP, dnp=True)
-    pg.pins(J7, {"1": None, "2": "GND"}, n=1, keep=("2",))
     pg.text("ORx 巴伦+座 DNP；π 并联位 DNP 待天线频段，串联 0 Ω 实贴", g(18), g(204), size=1.27)
     return pg

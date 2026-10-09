@@ -35,9 +35,10 @@ def draw(sheet, inst):
                 "pascal:OCXO_ROM1490X_14.2x9.2mm")
     pg.pins(Y, {"6": "3P3V_OCXO", "3": "GND", "4": "OCXO_OUT", "5": None, "1": None, "2": None},
             n=1, keep=("6", "4"))
-    pg.passive("C", g(58), g(36), "100nF/50V", C0402, "OCXO_OUT", "OCXO_ATT")
-    pg.passive("R", g(72), g(36), "1.00k 1%", R0402, "OCXO_ATT", "AD9545_XOA")
-    pg.passive("R", g(72), g(48), "330 1%", R0402, "AD9545_XOA", "GND")
+    # XOA self-biases at 0.75 V: attenuate first, then ac-couple straight into the pin
+    pg.passive("C", g(76), g(36), "100nF/50V", C0402, "OCXO_ATT", "AD9545_XOA")
+    pg.passive("R", g(58), g(36), "1.00k 1%", R0402, "OCXO_OUT", "OCXO_ATT")
+    pg.passive("R", g(66), g(48), "330 1%", R0402, "OCXO_ATT", "GND")
     pg.passive("C", g(90), g(36), "10uF/10V", C0603, "3P3V_OCXO", "GND")
     pg.passive("C", g(102), g(36), "100nF/10V", C0402, "3P3V_OCXO", "GND")
 
@@ -45,7 +46,7 @@ def draw(sheet, inst):
     pg.box(g(116), g(22), g(200), g(68), "PS_REF_CLK 33.3333 MHz")
     Yp = pg.part("pascal:VCC1-H3D-33M3333000", g(148), g(42), "Y0404", "VCC1-H3D-33M3333000",
                  "pascal:Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm")
-    pg.pins(Yp, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "REFCLK.PS_REF_CLK"},
+    pg.pins(Yp, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "PS_REF_SRC"},
             n=1, keep=("4", "1", "3"))
     pg.passive("C", g(176), g(36), "100nF/10V", C0402, "1.8V_DIG", "GND")
 
@@ -79,7 +80,7 @@ def draw(sheet, inst):
         "38": "AD9545_REFB", "39": None,
         "42": "AD9545_XOA", "43": "AD9545_XOB",  # 单端驱动：XOB 100 nF 到地
         "48": "AD9545_RESET",
-        "5": None,  # M6 不接（内部 10k 上拉 = 1）
+        "5": "AD9545_M6",  # 10k↑ = 1 → 0x4A
         "2": "I2C0.SCL", "4": "I2C0.SDA",
         "1": "AD9545_M5",  # 100k→GND = 0
         "32": "CLK_CTL.AD9545_M0", "33": "CLK_CTL.AD9545_M1",
@@ -113,7 +114,7 @@ def draw(sheet, inst):
     pg.passive("R", g(182), g(84), "10.0k", R0402, "1.8V_DIG", "AD9545_RESET")
     pg.passive("C", g(182), g(102), "100nF/10V", C0402, "AD9545_XOB", "GND")
     pg.passive("C", g(190), g(120), "100nF/10V", C0402, "1.8V_DIG", "GND")
-    pg.text("M4=4.7k↑ M5=100k↓ M6=NC → 0x4A；VDDIO=1.8V_DIG；RESET 10k↑", g(18), g(154), size=1.27)
+    pg.text("M4=4.7k↑ M5=100k↓ M6=10k↑ → 0x4A；VDDIO=1.8V_DIG；RESET 10k↑", g(18), g(154), size=1.27)
 
     # ---- GNSS_PPS → REFB ----
     pg.box(g(206), g(72), g(310), g(110), "GNSS_PPS → REFB（1.00k/820 → ≈1.49 V）")
@@ -241,7 +242,7 @@ def draw(sheet, inst):
         "22": "9FGV_CKPWRGD", "23": "GND",  # SSC OFF
         "24": "GND", "5": "GND", "6": "GND", "10": "GND", "21": "GND", "25": "GND", "15": "GND",
         "13": "REFCLK.GTR0_P", "14": "REFCLK.GTR0_N", "12": "GND",  # OE0#=GND
-        "17": "M2.REFCLK_P", "18": "M2.REFCLK_N", "19": "GND",  # OE1#=GND
+        "17": "M2.REFCLK_P", "18": "M2.REFCLK_N", "19": "M2.REFCLK_OE_N",  # OE1# ← MIO30
         "4": None,  # SADR/REF 悬空
     }
     pg.pins(U9, t9, n=1, keep=tuple(t9.keys()))
@@ -255,4 +256,9 @@ def draw(sheet, inst):
     pg.passive("C", g(254), g(312), "100nF/10V", C0402, "1.8V_DIG", "GND")
     pg.passive("C", g(266), g(312), "10uF/10V", C0603, "1.8V_DIG", "GND")
     pg.text("晶体负载电容 DNP；PS_MGTREFCLK AC 10 nF 在 08 页", g(210), g(312), size=1.27)
+    pg.text("OE1#←MIO30，10k↑ 默认停钟（M.2 上电前 parked）", g(210), g(250), size=1.27)
+
+    pg.passive("R", g(176), g(54), "33 1%", R0402, "PS_REF_SRC", "REFCLK.PS_REF_CLK")
+    pg.passive("R", g(182), g(138), "10.0k", R0402, "1.8V_DIG", "AD9545_M6")
+    pg.passive("R", g(296), g(256), "10.0k", R0402, "1.8V_DIG", "M2.REFCLK_OE_N")
     return pg

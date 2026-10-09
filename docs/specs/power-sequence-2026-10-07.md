@@ -80,7 +80,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | **PG#7 ∧ PG#4** 线与直接接 ENSW3（10-08 去掉 PG#6，消除死锁） | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
-| ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；之后 M.2 `PERST#` 保持 ≥ 100 ms 再释放 |
+| ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；再拉低 MIO30（`9FGV0241` OE1#，开 M.2 参考钟，10-10），≥100 µs 后且距上电 ≥ 100 ms 释放 M.2 `PERST#`；关 SSD 时先拉 `PERST#`、再停钟、再关电 |
 | ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN（3P3V_VCXO 10-08 移到 ⑩） | **10-08 改**（LDO 换 `NCV59744`）：1.8 V 三路 VBIAS 来自 3V6_PRE；3.3 V 三路 VBIAS 来自 `5V_BIAS`（5V_DIG 经磁珠，① 级即有，早于 3V6_PRE 约 10 ms）。两组 VBIAS 都先于各自 VIN |
 | ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59744` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V，与 `NCV59748` 相同）；4.7 kΩ 下拉 | 5V_BIAS（VBIAS）与 3V6_PRE（VIN）都远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
 | ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
@@ -105,7 +105,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 
 1. 软件先拉低 `RF_EN`：9009 / AD9528 各轨随 1P3 PG 失效一起关断（LDO EN 跟 PG 走）。
 2. Linux 关机流程结束后释放 `PSHOLD` → `STM6601` 拉低 `TPS259474L` EN → SYS 掉电，下游各级随输入塌陷而关闭。
-3. DS925 的逆序掉电只是建议；`TPS82085` / `TPS62913` 均有输出放电，掉电时间短，不另做逆序电路。
+3. DS925 的逆序掉电只是建议；`TPS82085` / `TPS62913` 均有输出放电（TPS62913 由 S-CONF 电阻选择放电开启，10-09 起三路均为 18.2 k / 22.1 k 到地），掉电时间短，不另做逆序电路。
 4. 异常掉电（拔线、eFuse 过流 / OVLO）同第 2 步，属可接受的非受控掉电。
 
 ## 6. 门禁

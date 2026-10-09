@@ -18,13 +18,13 @@ FP_59744 = "pascal:onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm"
 
 def buck62913(pg, ref, x, y, *, title, vout, Rtop, Rbot, sconf, en_net, pg_net, Lref,
               n_cout=2, Cout="22uF/25V"):
-    """TPS62913: S-CONF to GND=1 MHz or VIN=2.2 MHz (Table 7-1).
+    """TPS62913: S-CONF goes to {ref}_SCONF; its resistor to GND is placed by draw() (Table 7-1).
     Columns (grid from x): Cin −34 | IC 0 | L +36 | FB +50 | Cout +64… ; box −40 … +68+12·n."""
     x1, x2 = x - g(40), x + g(68 + 12 * n_cout)
     pg.box(x1, y - g(20), x2, y + g(34), title)
     U = pg.part("pascal:TPS62913RPUR", x, y, ref, "TPS62913RPUR", FP_62913)
     pg.pins(U, {
-        "6": "SYS", "1": en_net, "10": ("GND" if sconf == "GND" else "SYS"),
+        "6": "SYS", "1": en_net, "10": f"{ref}_SCONF",
         "8": f"{ref}_SS", "4": "GND", "7": "GND",
         "2": f"{ref}_SW", "3": vout, "9": f"{ref}_FB", "5": pg_net,
     }, n=1, keep=("6", "1", "10", "3", "4", "7"))
@@ -94,7 +94,7 @@ def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
     pg.text("SYS → 射频 / 时钟。时序：SYS_PG→RC→3V6→PG→2V1；RF_EN→1P3→PG→四颗 LDO；OCXO_EN / SSD_PWR_EN 独立。",
             g(16), g(16), size=1.5)
-    pg.text("VFB 全系 0.8 V。TPS62913 S-CONF：GND=1 MHz，接 SYS=2.2 MHz。NCV59744：1.8 V 三路 VBIAS=3V6；3.3 V 三路 VBIAS=5V_BIAS。",
+    pg.text("VFB 全系 0.8 V。TPS62913 S-CONF：18.2k=2.2 MHz、22.1k=1 MHz（均开输出放电）。NCV59744：1.8 V 三路 VBIAS=3V6；3.3 V 三路 VBIAS=5V_BIAS。",
             g(16), g(19), size=1.5)
 
     # ---- EN RC for 3V6 ----
@@ -147,16 +147,20 @@ def draw(sheet, inst):
 
     ldo59744(pg, "U0308", g(54), yb, title="3P3V_CLK1 → FB0304 → VDDA_3P3",
              vin="3V6_PRE", vbias="5V_BIAS", vout="3P3V_CLK1",
-             Rtop="31.6k 1%", Rbot="10.0k 1%", en_net="PG_1P3", x2=76)
+             Rtop="30.9k 1%", Rbot="9.88k 1%", en_net="PG_1P3", x2=76)
     pg.passive("L", g(54 + 58), yb + g(2), "BLM18KG471", BLM18, "3P3V_CLK1", "VDDA_3P3", ref="FB0304")
     pg.flag("VDDA_3P3", g(54 + 58), yb + g(18))
     ldo59744(pg, "U0309", g(178), yb, title="3P3V_VCXO",
              vin="3V6_PRE", vbias="5V_BIAS", vout="3P3V_VCXO",
-             Rtop="31.6k 1%", Rbot="10.0k 1%", en_net="PG_1P3")
+             Rtop="30.9k 1%", Rbot="9.88k 1%", en_net="PG_1P3")
     ldo59744(pg, "U0310", g(288), yb, title="3P3V_OCXO（OCXO_EN）",
              vin="3V6_PRE", vbias="5V_BIAS", vout="3P3V_OCXO",
-             Rtop="31.6k 1%", Rbot="10.0k 1%", en_net="PWRCTL.OCXO_EN")
+             Rtop="30.9k 1%", Rbot="9.88k 1%", en_net="PWRCTL.OCXO_EN")
     pg.passive("R", g(288 + 52), yb + g(8), "4.7k", R0402, "PWRCTL.OCXO_EN", "GND")
 
     pg.text("NC 脚接 GND；每路 BIAS 就近 1 µF。1P3 PG 同时开 TX / BB+IF / CLK1 / VCXO。", g(16), g(310), size=1.27)
+
+    # S-CONF resistor: same frequency as before, output discharge on (Table 7-1)
+    for ref, x, v in (("U0302", 54, "18.2k 1%"), ("U0303", 190, "22.1k 1%"), ("U0304", 326, "18.2k 1%")):
+        pg.passive("R", g(x - 20), g(94), v, R0402, f"{ref}_SCONF", "GND")
     return pg

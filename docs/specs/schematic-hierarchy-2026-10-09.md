@@ -62,7 +62,7 @@ pascal-sdr-min.kicad_sch        00 总图：6 个模块框 + 模块间总线 + �
 | `IMU` | 6：`CSN` `SCK` `SDI` `SDO` `INT1` `INT2` | 05b（双向）、12（双向） | M3 / M5 |
 | `HMI_IO` | 5：`LED_DIN` `USER_KEY_N` `RST_KEY_N` `TEMP_ALERT_N` `RTC_INT_N` | 12（双向）、05b（双向）、06（双向）、05（双向） | M5 / M3 |
 | `PCIE` | 8：`TX0_P` `TX0_N` `TX1_P` `TX1_N` `RX0_P` `RX0_N` `RX1_P` `RX1_N` | 08（双向）、13（双向） | M3 / M5 |
-| `M2` | 4：`PERST_N` `CLKREQ_N` `REFCLK_P` `REFCLK_N` | 06（双向）、04（双向）、13（双向） | M3 / M2 / M5 |
+| `M2` | 4：`PERST_N` `REFCLK_P` `REFCLK_N` `REFCLK_OE_N`（10-09 去掉 `CLKREQ_N`，改为 13 页本地上拉；10-10 加 `REFCLK_OE_N`：06 页 MIO30 → 04 页 9FGV OE1#） | 06（双向）、04（双向）、13（双向） | M3 / M2 / M5 |
 | `B2B_HP66` | 28：`L1P` `L1N` … `L12N`、`L16P` `L16N` `L17P` `L17N` | 05b（双向）、13（双向） | M3 / M5 |
 | `B2B_HD45` | 24：`L1P` `L1N` … `L12N` | 05b（双向）、13（双向） | M3 / M5 |
 | `B2B_HD46` | 12：`L1P` `L1N` … `L6N` | 05b（双向）、13（双向） | M3 / M5 |
