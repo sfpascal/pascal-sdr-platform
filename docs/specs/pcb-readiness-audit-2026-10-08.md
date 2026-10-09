@@ -17,7 +17,7 @@
 | 符号库 | **齐（10-08 补完）** | 自建 34 个符号（10-08 第二轮 +`REF3425IDBVR`）+ KiCad 官方库；见 §2 |
 | 封装库 | **齐（10-08 补完）** | 自建 22 个封装（MPSoC、LPDDR4、9009、M.2、FX23L、GPPO、Type-C、`NXS0506GU` SOT1161-1、`TUSB1044` RNQ0040A 等） |
 | 锁料核验 | **未过** | `sourcing-lock.csv` 35 行（10-08 晚）：1 `PASS`（`NXS0506GU`）+ 33 `USER_REVIEW` + 1 `BLOCKED`（`AD9545BCPZ` 缺货）；引脚核验 11 / 35；主芯片（MPSoC / 9009 / AD9528 / LPDDR4 等）尚未写入 |
-| **PCB 文件** | **不存在** | 无 `.kicad_pcb`；板框只有"近正方形 95–105 mm"的范围，安装孔 / 连接器绝对坐标未定 |
+| **PCB 文件** | ~~不存在~~ **10-10 已生成** | `pascal-sdr-min.kicad_pcb` 100 × 98 mm 试排起点（全部器件、网络、HDI 规则，DRC 0 错误），坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md) |
 | **壳体** | **空** | `enclosure/` 只有占位文件；射频口坐标（布局的首要输入）未出 |
 
 ## 2. 符号缺口（画原理图前要补）

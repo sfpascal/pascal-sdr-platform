@@ -1,5 +1,7 @@
 # 上电 / 掉电时序（2026-10-07）
 
+> **10-10 按最新手册复核**：DS925 在线版 v1.30（2026-07-09）Table 1 推荐电压、PS/PL 上电顺序与本地 v1.17 一致；新增 §3.3 按 DS925 v1.23 Table 11 核对各轨上升时间（0.2–40 ms）；ENSW3 线与补 PG#1（VCU），与 10-09 原理图一致；`TPS720` BIAS 改记为 `PSPLL_BIAS`。
+
 > **状态：硬件链已定（10-07）；10-08 补：`PS_POR_B` 监控器锁 `TPS3808G01DBVR`，SSD 与 OCXO 改为 MIO 门控（默认关），监管 MCU 在 SYS 之前做功率判档（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)）。** 全部用 EN / PG 硬连线完成，**不依赖 `TPS65400` 的 PMBus 配置**（出厂默认即可用）。器件与编号沿用 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §7；小料见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。
 
 ## 1. 约束来源
@@ -11,9 +13,10 @@
 | DS925 PL | `VCCINT` → `VCCINT_IO` / `VCCBRAM` / `VCCINT_VCU` → `VCCAUX` → `VCCO` |
 | DS925 GTH | `VCCINT` → `MGTAVCC` → `MGTAVTT` |
 | DS925 | PS 与 PL 互相独立；掉电建议逆序（非强制） |
+| DS925 v1.23 Table 11 | 每条 MPSoC 电源 0 → 95 % 上升时间 **0.2–40 ms**（§3.3） |
 | LPDDR4（JESD209-4） | VDD1 1.8 V 先于（或同时）VDD2 1.1 V |
 | ADRV9009 手册 p99 | `VDDD1P3_DIG` 与 `VDDA1P3_*` 先上，再上 `VDDA_3P3`、`VDDA1P8_BB`、`VDDA1P8_TX`、`VDDA1P3_DES/SER`；`VDD_INTERFACE` 任意时刻；电源稳定后再拉 `RESET` |
-| `TPS720` | VIN 不得高于 VBIAS，故 BIAS 接 5V_DIG（`small-parts-lock` §2.1） |
+| `TPS720` | VIN 不得高于 VBIAS：BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J`（D0201）+ 10 µF（10-09 审计），5V_DIG 掉电时 BIAS 由电容托住，晚于 1.8V_DIG（VIN）掉电 |
 | M.2 | `PERST#` 在 3.3 V 稳定后保持 ≥ 100 ms |
 
 ## 2. 关键引脚限制（决定 PG 上拉怎么接）
@@ -49,10 +52,10 @@ VIN(PD 9–15 V)
    PG_MPM ─→ #7 ③ VCCINT_IO+BRAM ; #1 ③ VCCINT_VCU ; #2 ③ MGTAVCC
 ③ PG#5 ──→ #4 ④ VCC_PS_MGTRAVCC
    PG#2 ──→ #3 ④ MGTAVTT
-④ PG#7 ∧ PG#4（线与）→ TPS65400 ENSW3 ──→ ⑤ 1.8V_DIG   （PG#6 单独一根网络，只接 #5 EN）
+④ PG#7 ∧ PG#4 ∧ PG#1（线与，10-09 加 VCU）→ TPS65400 ENSW3 ──→ ⑤ 1.8V_DIG   （PG#6 单独一根网络，只接 #5 EN）
 ⑤ 1.8V_DIG 分压 → ENSW2 ──→ ⑥ 1.1V（LPDDR4 VDD2 + VCCO_PSDDR）
                  → ENSW4 ──→ ⑥ 3.3V_DIG
-⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（bank 44/45）
+⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（HD bank 43–46）
 SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（仅 M.2；microSD 10-08 改由 3.3V_DIG 供）
 ⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
 OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59744 3P3V_OCXO EN（FSBL 判档后才预热）
@@ -77,7 +80,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ③ | INT_IO+BRAM（#7）、VCU（#1）、MGTAVCC（#2） | PG_MPM（`PG_PU` 上拉，≤ 4 V） | VCCINT 先 |
 | ④ | PS_MGTRAVCC（#4） | PG#5 | PSINTFP 先 |
 | ④ | MGTAVTT（#3） | PG#2 | MGTAVCC 先 |
-| ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | **PG#7 ∧ PG#4** 线与直接接 ENSW3（10-08 去掉 PG#6，消除死锁） | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
+| ⑤ | 1.8V_DIG（SW3）：PSAUX、PSADC、VCC_PSPLL（`TPS720` 1.2 V）、VCCO_PSIO、PSDDR_PLL、PS_MGTRAVTT（铁氧体）、VCCAUX、VCCO_HP、LPDDR4 VDD1 | **PG#7 ∧ PG#4 ∧ PG#1** 线与直接接 ENSW3（10-08 去掉 PG#6，消除死锁；10-09 加 PG#1） | PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM/**VCU** 后（DS925 PL 顺序）；PS_MGTRAVTT 在 PS_MGTRAVCC 后 |
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
 | ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；再拉低 MIO30（`9FGV0241` OE1#，开 M.2 参考钟，10-10），≥100 µs 后且距上电 ≥ 100 ms 释放 M.2 `PERST#`；关 SSD 时先拉 `PERST#`、再停钟、再关电 |
@@ -92,6 +95,17 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | `VCC_PSAUX` 与 `VCCO_PSIO` 同在 1.8V_DIG，同时上电 | DS925 允许同电压同源的 VCCAUX 与 VCCO 同时上电；TE0820 同做法 |
 | `VCC_PS_MGTRAVTT` 与 `VCC_PSDDR_PLL` 同时上电 | 两者都在 1.8V_DIG，PS_MGTRAVCC 已先就绪，满足 FPD 内部"RAVCC 先于 RAVTT" |
 | `VCCAUX` 与 `VCCO_HP`（1.8 V）同时上电 | 同上，同电压同源 |
+
+### 3.3 上升时间核对（DS925 v1.23 Table 11：0.2–40 ms，10-10）
+
+| 电源轨 | 稳压器 / 软启动 | 0 → 95 % 估算 | 结论 |
+|---|---|---|---|
+| VCCINT | `MPM3860`，SS 内置 22 nF + 外接 22 nF，I<sub>SS</sub> 4–8 µA，V<sub>REF</sub> 0.6 V | 约 3–7 ms | PASS |
+| PSINTLP / PSINTFP / INT_IO+BRAM / VCU / MGTAVCC / MGTAVTT / PS_MGTRAVCC | `TPS82085` 内置软启动 t<sub>SS</sub> 0.8 ms（到 95 %） | 0.8 ms | PASS |
+| 1.8V_DIG 及其磁珠支路（PSAUX、PSADC、VCCAUX、VCCO_PSIO、VCCO_HP、PSDDR_PLL、PS_MGTRAVTT/MGTVCCAUX、VCCADC） | `TPS65400` SW3，SS 15 nF，I<sub>SS</sub> 4.1–7.3 µA | 约 1.2–2.2 ms | PASS |
+| VCCO_PSDDR（1.1V） | `TPS65400` SW2，同上 | 约 1.2–2.2 ms | PASS |
+| VCC_PSPLL | `TPS72012` 启动 140 µs（C<sub>OUT</sub> 2.2 µF），启动电流限 100 mA + I<sub>LOAD</sub> | 现 C<sub>OUT</sub> 约 113 µF → 约 1.4 ms | PASS；**若删掉 AR39033 加的 100 µF，上升时间回到约 0.14 ms < 0.2 ms**，PDM 复算时此颗不可删 |
+| VCCO_HD_3V3 | `TPS22918`，CT 1000 pF（手册 5 V 时 t<sub>R</sub> 2.54 ms） | 约 2 ms | PASS |
 
 ## 4. 复位与时钟释放（固件侧）
 

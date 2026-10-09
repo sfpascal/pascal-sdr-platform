@@ -6,8 +6,8 @@
 
 | 文档 | 内容 |
 |------|------|
-| [xazu4ev-min-system-feasibility.md](xazu4ev-min-system-feasibility.md) | **冻结**：XAZU4EV + 4 GTH(2TX2RX) + 1×D9WRW + 10 层可行性分析 |
-| [minimum-system-hardware-framework.md](minimum-system-hardware-framework.md) | 最小系统硬件设计框架（原理图分页、电源/时钟/JESD） |
+| [xazu4ev-min-system-feasibility.md](xazu4ev-min-system-feasibility.md) | **冻结；10-10 勘误：GTH 收发各 4 lane**：XAZU4EV + 4 GTH + 1×D9WRW + 10 层可行性分析 |
+| [minimum-system-hardware-framework.md](minimum-system-hardware-framework.md) | 最小系统硬件设计框架（原理图分页、电源/时钟/JESD）；**部分被取代**（分页、电源链、连接器以 `schematic-hierarchy-2026-10-09` 与原理图脚本为准） |
 | [current-bom-min-system-map.md](current-bom-min-system-map.md) | 库存 `current_bom.xlsx` 抽料：采用 / 实验室 / 禁用 / 外购 |
 | [current_bom.xlsx](current_bom.xlsx) | 货架库存原表（非贴片 BOM） |
 | [adrv9009-full-duplex-200mhz-mpsoc.md](adrv9009-full-duplex-200mhz-mpsoc.md) | 满配 200 MHz 双工的 MPSoC / GTH |
@@ -15,8 +15,9 @@
 | [xazu3eg-vs-xazu4ev-sfvc784.md](xazu3eg-vs-xazu4ev-sfvc784.md) | SFVC784 上 3EG/4EV 引脚差；LPDDR4 不能 ×64 |
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
-| [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 15 张页图；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
-| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn（01 页 Option A 控制脚 10-09 已定，01 / 01b / 01c 已画）；BOM 冻结 BLOCKED（`AD9545` 货源、41 项主料未锁）；PCB BLOCKED（RF 口坐标 / 板框 / 天线频段） |
+| [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 18 张页图（01 / 01b / 01c / 02 / 02b / 03 / 04 / 05 / 05b / 06–14，合计 25 个 `.kicad_sch`）；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
+| [board-outline-floorplan-2026-10-10.md](board-outline-floorplan-2026-10-10.md) | **板框（现行）**：试排定框 **100 × 98 mm**；安装孔 / 7+1 GPPO / Type-C / 键 / FPC / FX23L / XAZU / 9009 / M.2 / F9P / TF 坐标；HDI 板级规则与 DRC 例外；DRC 0 错误 |
+| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn（01 页 Option A 控制脚 10-09 已定，01 / 01b / 01c 已画）；BOM 冻结 BLOCKED（41 项主料未锁；`AD9545` 货源 10-10 已解）；PCB：RF 口坐标 / 板框 10-10 已定（100 × 98），剩天线频段 |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | ~~现行~~ **10-09 结论被取代**（缺陷闭合记录仍有效）：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
 | [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
 | [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
@@ -33,7 +34,7 @@
 | [bom-audit-2026-09-23.md](bom-audit-2026-09-23.md) | **BOM 审计**：22 项已锁 MPN、BOM 映射表与定案冲突 7 处、10 个真缺口（含 5V_RF/5V_CLK 两颗 buck 与 122.88 VCXO）、文档矛盾与器件级风险、处置顺序 |
 | [schematic-readiness-2026-09-24.md](schematic-readiness-2026-09-24.md) | **原理图开工就绪度**：器件分档、分页能否开画、**结论 BLOCKED**、最短闭合顺序 |
 | [si-free-tools-2026-09-24.md](si-free-tools-2026-09-24.md) | **免费 SI 工具对照**：PipBERT 眼图、QucsStudio/Qucs-S、FEMM DC-IR、Saturn、Sonnet Lite；对本板能做/不能做 |
-| [rf-clk-buck-vcxo-2026-09-24.md](rf-clk-buck-vcxo-2026-09-24.md) | **5V_RF / 5V_CLK / 1P3_RF / VCXO**：`TPS62913`×2 + `TPS62916-Q1`（可获取）；VCXO 10-06 改 Crystek `CVHD-950X-122.880`（原 A0145 + MABA、VTEM 均取消） |
+| [rf-clk-buck-vcxo-2026-09-24.md](rf-clk-buck-vcxo-2026-09-24.md) | **射频 / 时钟预轨 + 1P3_RF / VCXO**：现行 `TPS62913` ×3（`2V1_PRE` / `3V6_PRE` / `3V3_SSD`）+ `TPS62916-Q1`；文中 5V_RF / 5V_CLK 两轨已废弃；VCXO 10-06 改 Crystek `CVHD-950X-122.880`（原 A0145 + MABA、VTEM 均取消） |
 | [vcxo-taitien-vtem-2026-10-06.md](vcxo-taitien-vtem-2026-10-06.md) | **VCXO 替代评估**：`VTEMALJANF-122.880000` 有条件满足（倍频型，相噪差 A0145 约 18 dB @1 kHz，只作功能备份）；`VTEMDLJANF` 第 5 位 `D` 查不到 → BLOCKED；~~10-06 上午改锁 `VTEMALJANF`~~，**当日下午作废**，改 `CVHD-950X-122.880` |
 | [vcxo-crystek-cdi-2026-10-06.md](vcxo-crystek-cdi-2026-10-06.md) | **122.88 MHz VCXO 选型（CDI 页面 + Crystek）**：CDI 页面无 Crystek；推荐首选 Crystek `CVHD-950X-122.880`（AD9528 手册基准件，相噪优于 A0145，Digi-Key 有现货，CMOS 接法不变，9×14 高 5.3 mm）；备选 Taitien `VLEUWLJTNF-122.880000`（牵引余量待确认）、`CVPD-922X-122.880`（LVPECL）；**10-06 用户改锁 `CVHD-950X-122.880`，库已改** |
 | [boot-mode-bank503-2026-10-06.md](boot-mode-bank503-2026-10-06.md) | **启动模式与 bank 503**：~~拨码 `CVS-04TB`~~ **10-08 改由监管 MCU 控制 `PS_MODE`**（默认电阻 QSPI32）；JTAG / QSPI32 双片支持，SD 须 SD1-LS + SD 3.0 电平转换器（MIO +6），USB0 DFU 附加；并行 NOR 不支持；**bank 503 = 1.8 V**（同 TE0820） |
@@ -43,15 +44,21 @@
 | [passive-cap-policy-2026-10-07.md](passive-cap-policy-2026-10-07.md) | **阻容 / 电容规则**：最小 0402、主电源 1210 MLCC 并联不用电解、核心电源用库存聚合物钽（分配表 + `TPS82085` ≤ 150 µF 约束）；全板未选型 / 未锁定器件复核 |
 | [pl-build-power-2026-10-07.md](pl-build-power-2026-10-07.md) | **PL 验证工程 + 功耗复核**：PS8 + 164 个 PL IO + GEM3 RGMII（PL1 375 MHz）+ GTH ×4 @ 9.8304 G 布线通过（DRC 0、WNS +0.52 ns）；Vivado `report_power` 片上 4.15 / 4.78 W，PSINTFP + DDR 1.97 A → `TPS82085` #5 锁定；VCU 0.30 A、MGTAVTT 0.45 A、PSPLL 0.10 A 上调 |
 | [pl-bank-plan-2026-10-07.md](pl-bank-plan-2026-10-07.md) | **PL bank 电压与引脚规划**：HD 43–46 = 3.3 V（已锁）、HP 64–66 = 1.8 V；bank 65 放 9009/AD9528（照 ADI zcu102）、64 放屏 QSPI/IMU/AD9545、66（含 RGMII）→ J1301、45 + 46 + PS-GTR Lane3 → J1302（10-07 改 2 × FX23L 60 芯，共 78 根 + 1 高速 lane）、44 放风扇/GNSS 状态/ADS7953/PG；`VCCO_HD` 负载开关与配置期安全态 |
-| [unlocked-items-audit-2026-10-07.md](unlocked-items-audit-2026-10-07.md) | **全板未锁定项总表**：P0 设计输入（Vivado 引脚规划 / 上电时序 + POR 监控器 / XPE）、约 20 项无料号小器件、M.2 / 33P / DF40 连接器、订货待确认、8 项用户决策、建议闭合顺序。**10-07 第二轮**：小器件 / 连接器 / 时序闭合，仅 `PS_POR_B` 监控器待议 |
+| [unlocked-items-audit-2026-10-07.md](unlocked-items-audit-2026-10-07.md) | **全板未锁定项总表**：P0 设计输入（Vivado 引脚规划 / 上电时序 + POR 监控器 / XPE）、约 20 项无料号小器件、M.2 / 33P / DF40（后改 FX23L）连接器、订货待确认、8 项用户决策、建议闭合顺序。**10-07 第二轮**：小器件 / 连接器 / 时序闭合；`PS_POR_B` 监控器 10-08 已锁 `TPS3808G01DBVR` |
 | [small-parts-lock-2026-10-07.md](small-parts-lock-2026-10-07.md) | **小器件全部锁定**：01 页改用 `TPS259474L` OVLO / UVLO / ILM（取消比较器与分流放大器）；三颗 LDO；全部电感（`TPS65400` 400 kHz、2V1 预轨 1 MHz）；电平转换 / 缓冲 / MOSFET；晶体与 USB3320 有源晶振；OCXO 衰减与铷钟输入；9009 七子域铁氧体；GNSS 馈电与备份电芯；ESD |
-| [pcb-readiness-audit-2026-10-08.md](pcb-readiness-audit-2026-10-08.md) | **PCB 布线就绪度审计**：结论 BLOCKED（原理图全空、无 PCB 文件、壳体射频口 / 板框未定）；分层状态、符号缺口、`sdr-gates` 逐项、建议顺序 |
+| [pcb-readiness-audit-2026-10-08.md](pcb-readiness-audit-2026-10-08.md) | **PCB 布线就绪度审计**（"原理图全空"一项 **10-09 后已过时**：18 张页图已由脚本生成，见 `schematic-readiness-2026-10-09`）：结论 BLOCKED（当时原理图全空、无 PCB 文件、壳体射频口 / 板框未定）；分层状态、符号缺口、`sdr-gates` 逐项、建议顺序 |
 | [footprint-audit-2026-10-08.md](footprint-audit-2026-10-08.md) | **封装 / 焊盘全量审计**：82 个器件逐项对照外形 / 推荐焊盘 / 钢网页；`TPS82085`、`TPD4E02B04`、DRV0006A 等 FAIL 与全部有手册焊盘的 MINOR 已改为 `pascal:` 封装并同步 sourcing-lock；保留项与未闭合项 |
 | [supervisor-mcu-2026-10-08.md](supervisor-mcu-2026-10-08.md) | **监管 MCU**（10-08 已锁；`PS_POR_B` 监控器 `TPS3808G01DBVR`）：`STM32G071EBY6TR` WLCSP-25 2.3×2.5 mm，1.8 V 常电（`TPS70918DBVR`）；引脚表；PD 预判、`EN_SYS`、`PS_POR_B` 线与、`PS_MODE` 救砖、风扇；TC2030 编程。**10-09**：§3.1 红 / 绿双色状态灯 `APHB1608CGKSURKC`（1.6 × 0.8 mm，PA0 / PA2，风扇 ON 改 `SYS_PG`）+ PA14 启动后复用 `USART2_TX` |
 | [external-mcu-eval-2026-10-08.md](external-mcu-eval-2026-10-08.md) | **外部 MCU 评估**（10-08 改为加 MCU 做监管者）：原建议不加；时序维持 EN/PG 链；`PS_POR_B` 用单路监控器测 1.1 V；PD 判档由 FSBL 读 I²C 合约，SSD / OCXO 改 GPIO 门控（防 18 W 充电器重启循环） |
 | [tps25730-strap-eval-2026-10-07.md](tps25730-strap-eval-2026-10-07.md) | **PD strap 评估**：`TPS25730D` 9–15 V 范围取共同最高功率合约，MPN 不换；ADCIN 1/5/3/1 分压值；VIN + `CAP_MIS` 定档；`TPS25730A` 兼容（27 脚接 GND） |
 | [connectors-fpc-b2b-fan-2026-10-07.md](connectors-fpc-b2b-fan-2026-10-07.md) | **连接器**：屏 33P Hirose `FH26W-33S-0.3SHW(60)`（官方封装）；扩展 B2B 由 DF40 改 Hirose FX23L 浮动 0.5 mm（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，板宽边左右各一：120 信号 + 8 × 3 A 电源触点，12 mm 堆叠，引脚分配，`pascal` 封装）；风扇 4 个 Ø1 mm 测试点 |
-| [power-sequence-2026-10-07.md](power-sequence-2026-10-07.md) | **上电 / 掉电时序**：硬件 EN / PG 链满足 DS925 LPD → FPD、PL、GTH 与 LPDDR4、ADRV9009 顺序；`TPS65400` 不用 PMBus；PG 上拉统一 `PG_PU` 3.0 V（`MPM3860` PG ≤ 4 V、ENSW ≤ VDDD）；`PS_POR_B` 监控器待议 |
+| [power-sequence-2026-10-07.md](power-sequence-2026-10-07.md) | **上电 / 掉电时序**：硬件 EN / PG 链满足 DS925 LPD → FPD、PL、GTH 与 LPDDR4、ADRV9009 顺序；`TPS65400` 不用 PMBus；PG 上拉统一 `PG_PU` 3.0 V（`MPM3860` PG ≤ 4 V、ENSW ≤ VDDD）；`PS_POR_B` 监控器已锁 `TPS3808G01DBVR`（10-08） |
+| [power-tree-and-sequence-2026-10-08.html](power-tree-and-sequence-2026-10-08.html) | **电源路径与上电时序总图（现行，HTML）**：电源树、电源芯片详表、精度对照、上电时序、EN / PG 硬连线链、掉电、PD 档位与可用功能、待首板实测项；10-10 按最新手册与 10-09 审计后原理图更新 |
+| [clock-tree-2026-10-10.html](clock-tree-2026-10-10.html) | **时钟信号树（现行，HTML）**：4 个时钟域、AD9528 / AD9545 / VCXO / OCXO 树、JESD204B 频率规划（DEV_CLK 245.76 MHz、GTH 收发各 4 lane）、信号详表、波形、精度链、起钟顺序、布局约束、待定项 |
+| [mpsoc-decoupling-2026-10-10.md](mpsoc-decoupling-2026-10-10.md) | **MPSoC 去耦核实（10-10）**：按 AR39033 / UG583 满载表逐轨对照原理图网表，全部满足（补 PS_MGTRAVTT 4.7 µF）；`TPS82085` 输出电容超 150 µF 的启动核算；布局距离约束；PDM 复算待完整 HDL + `.kicad_pcb` |
+| [ncv59744-eval-2026-10-08.md](ncv59744-eval-2026-10-08.md) | **已定**：库存 `NCV59744`（QFN20 5×5）替换 `NCV59748` ×6；顺带修正 3.3 V 三路 VBIAS 改接 5V_DIG；符号 / 封装 / 锁料已同步 |
+| [surge-protection-review-2026-10-08.md](surge-protection-review-2026-10-08.md) | **PASS（方案级）**：Type-C / Nano-Fit 入口到 SYS 的过压、热插振铃、反冲、反接与出壳接口 ESD 审查；Nano-Fit 支路后续改 `LTC4368-2` + `LM74700` 方案；待按网表复查 |
+| [vin-protection-stock-eval-2026-10-08.md](vin-protection-stock-eval-2026-10-08.md) | **已定 A**：库存 `LTC4368-2` + `LM74700` + `SQJQ900E` + `WSL2726` 只用于 Nano-Fit 实验室口（替换 `V15P8HM3`，耐压上限 24 V）；`SH8K26GZ0TB` 因 V<sub>GSS</sub> ±12 V 不可用 |
 | [sd-levelshift-gbe-2026-10-06.md](sd-levelshift-gbe-2026-10-06.md) | **TF 卡电平转换 + 扩展板网口路径**：推荐 Nexperia `NXS0506GU`（自动方向、SDR104、内置 ESD/上拉/串阻），VCCB 选择器推荐 `TPS2116DRLR`（PR1 = MIO39 sel）、卡 VDD 开关推荐 `TPS22918DBVR`（ON = MIO43 bus_pow）；SD1-LS 后 MIO ~77/78，网口改 EMIO + PL GMII-to-RGMII（回收 14 根）；**10-06 用户确认锁 `NXS0506GU` + G2** |
 | [mpsoc-te0820-tps82085-2026-09-24.md](mpsoc-te0820-tps82085-2026-09-24.md) | **MPSoC 点负载**：对 TE0820，`TPS82085SILR` ×5（VCU / MGTAVCC / MGTAVTT / PS GTR）；~~核电仍 `LP87524`~~ 10-01 起核电 `MPM3860` + `TPS82085` 共 ×7 |
 | [usb-ulpi-ss-protect-2026-09-24.md](usb-ulpi-ss-protect-2026-09-24.md) | **USB**：`USB3320C` 评估 ULPI；C1 SS = `HD3SS3212` + `TPD4E02B04`（不与 PD 抢 CC） |
@@ -67,6 +74,7 @@
 | [rf-connector-jlink-ssmp-2026-09-25.md](rf-connector-jlink-ssmp-2026-09-25.md) | **板端射频座**：09-25 锁 `JL-SSMP-JHD02B`（10-05 降为第二货源）；否决 SMP `JL-SMP-JHD01B-L` |
 | [rf-connector-gppo-jhd-eval-2026-10-05.md](rf-connector-gppo-jhd-eval-2026-10-05.md) | **板端座三选一 → 已锁 `GPPO-JHD12` ×8**（与 JHD02B 同外形）；封装 `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm` 已建（§6）；更正 JHD02B 为板边开槽式；擒纵与槽壁金属化待确认 |
 | [rf-ssmp-edge-assignment-2026-09-25.md](rf-ssmp-edge-assignment-2026-09-25.md) | **边位冻结**：放弃直拧 SMA；8×SSMP；射频短边 7 口、人机边铷钟 |
+| [rf-edge-sma-square-layout-2026-09-25.md](rf-edge-sma-square-layout-2026-09-25.md) | **已关闭**：板端直拧天线 `2.4-KHD46S` / `2.92-KHD46S` 与近正方形板框评估；09-25 决定放弃直拧 SMA，改 8 × 板边座（现行 `GPPO-JHD12`） |
 | [adrv9009-silk-verify.md](adrv9009-silk-verify.md) | **ADRV9009 库存丝印**：✅ 已确认为 `ADRV9009BBCZ`（2026-09-24） |
 | [jlcpcb-fab-reply-2026-09-23.md](jlcpcb-fab-reply-2026-09-23.md) | **嘉立创答复分析**：一阶 10 片实报 ¥2857、二阶 +¥671；HDI 叠层须改 `JLCH101611Y1-2116` 并重算内层线宽；埋孔 0.15 mm 才够内层扇出；JESD 拉到 ≥3.5 mil；39 Ω 接受 ±5 Ω；**叠孔可做、内层线到孔边 6.7 mil 已确认**；含叠孔剖面图 |
 | [jlcpcb-fab-inquiry-2026-09-22.md](jlcpcb-fab-inquiry-2026-09-22.md) | **向板厂询问的话术 v2**（可直接复制）：6 条确认项 + 每种回答的处置预案；附 v1 完整回填版 |
@@ -78,4 +86,5 @@
 | [ad9528-vs-ad9250.md](ad9528-vs-ad9250.md) | AD9528 与 AD9250 不是同类器件 |
 | [pcb-design-skills-comparison.md](pcb-design-skills-comparison.md) | MakerSkillTree vs Keitark PCBA skills：本仓库采用方式 |
 | [jlcpcb-hdi-prototype-process.md](jlcpcb-hdi-prototype-process.md) | 嘉立创 10 层一阶 HDI 打样 DFM（源：`docs/manuals/嘉立创PCB工艺信息.txt`） |
-| [handheld-terminal-min-system.md](handheld-terminal-min-system.md) | **草案**：手持终端定位、11 项新接口、资源预算、硬件验证点、未决决策 |
+| [system-doc-audit-2026-10-10.md](system-doc-audit-2026-10-10.md) | **系统文档审计（10-10）**：handheld / framework / feasibility 三份系统文档与索引对照原理图脚本，约 180 处过时 / 不一致 / 技术错误逐条列出，供当日修订 |
+| [handheld-terminal-min-system.md](handheld-terminal-min-system.md) | **活规格（总规格）**：手持终端定位、接口、资源预算、硬件验证点、§13 已决表；10-10 按原理图定稿同步修订为 v1 |

@@ -79,7 +79,7 @@
 | 9009 `GPIO_0..18` | 19 | LVCMOS18 | 全接，与 ADI 一致 |
 | **合计** | **45 / 52** | | 余 7（含 VRP） |
 
-- GTH 参考钟（AD9528 HSTL 输出）进 Quad 224 `MGTREFCLK`，不占本 bank；ADI 用两路 `ref_clk`（TX / RX），本板 AD9528 预算只开 1 路给 FPGA，**单路同时喂 TX/RX QPLL 可行**，见 §8 待办。
+- GTH 参考钟（AD9528 OUT12，LVDS 3.5 mA，每腿 10 nF AC 耦合；10-10 更正，原写 HSTL）进 Quad 224 `MGTREFCLK`，不占本 bank；ADI 用两路 `ref_clk`（TX / RX），本板 AD9528 预算只开 1 路给 FPGA，**单路同时喂 TX/RX QPLL 可行**，见 §8 待办。
 - 9009 `GPIO_3P3_0..11` 不接 FPGA（3.3 V 域，留测试焊盘或 NC）。
 
 ### 4.2 Bank 64（HP 1.8 V）— 板载 1.8 V 外设

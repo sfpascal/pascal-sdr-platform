@@ -1,8 +1,12 @@
-# 在 PS8 BD（ps8_bd.tcl）上加 PL 侧：EMIO GPIO、PL 时钟/复位、GEM3 EMIO -> GMII-to-RGMII（PG160）
+# 在 PS8 BD（ps8_bd.tcl）上加 PL 侧：EMIO GPIO、SPI0 EMIO、PL 时钟/复位、GEM3 EMIO -> GMII-to-RGMII（PG160）
+# EMIO GPIO 号与 SPI 片选和 firmware/no-OS-pascal parameters.h 一致（SS0 = AD9528，SS1 = ADRV9009）
 set ps [get_bd_cells ps8]
 set_property -dict [list \
   CONFIG.PSU__GPIO_EMIO__PERIPHERAL__ENABLE {1} \
   CONFIG.PSU__GPIO_EMIO__PERIPHERAL__IO {95} \
+  CONFIG.PSU__SPI0__PERIPHERAL__ENABLE {1} \
+  CONFIG.PSU__SPI0__PERIPHERAL__IO {EMIO} \
+  CONFIG.PSU__SPI0__GRP_SS1__ENABLE {1} \
   CONFIG.PSU__FPGA_PL0_ENABLE {1} \
   CONFIG.PSU__CRL_APB__PL0_REF_CTRL__FREQMHZ {100} \
   CONFIG.PSU__FPGA_PL1_ENABLE {1} \
@@ -53,6 +57,16 @@ create_bd_port -dir O -from 94 -to 0 emio_gpio_t
 connect_bd_net [get_bd_ports emio_gpio_i] [get_bd_pins ps8/emio_gpio_i]
 connect_bd_net [get_bd_pins ps8/emio_gpio_o] [get_bd_ports emio_gpio_o]
 connect_bd_net [get_bd_pins ps8/emio_gpio_t] [get_bd_ports emio_gpio_t]
+foreach {pin dir} {sclk_i I sclk_o O m_i I m_o O s_i I ss_i_n I ss_o_n O ss1_o_n O} {
+  set p [get_bd_pins -quiet ps8/emio_spi0_$pin]
+  if {![llength $p]} { error "PS8 has no emio_spi0_$pin" }
+  create_bd_port -dir $dir spi0_$pin
+  if {$dir eq "I"} {
+    connect_bd_net [get_bd_ports spi0_$pin] $p
+  } else {
+    connect_bd_net $p [get_bd_ports spi0_$pin]
+  }
+}
 create_bd_port -dir O -type clk pl_clk0
 connect_bd_net [get_bd_pins ps8/pl_clk0] [get_bd_ports pl_clk0]
 create_bd_port -dir O -type rst pl_aresetn

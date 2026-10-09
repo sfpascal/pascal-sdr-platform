@@ -46,7 +46,7 @@
 
 | 器件 | 轨 | 最坏 | 依据 |
 |---|---|---|---|
-| **AD9528** | 3.3 V | **≈ 300 mA**：双环核心 21+32+37+71 = 161 mA（Table 2 max）+ 4 路输出（2 HSTL @245.76 ≈ 27 mA、2 LVDS SYSREF ≈ 23 mA）= 100 mA + 10 路未用通道掉电 4 mA×10 | `AD9528.pdf` Table 2/3；典型总功耗 1.68 W 是 14 路全开 |
+| **AD9528** | 3.3 V | **≈ 300 mA**：双环核心 21+32+37+71 = 161 mA（Table 2 max）+ 4 路输出全部 LVDS 3.5 mA（OUT0 / OUT12 @245.76 MHz 各 ≈ 25 mA、OUT5 / OUT6 SYSREF 各 ≈ 23 mA，按 Table 2 122.88 / 409.6 MHz 最大值插值；10-10 更正，原写 HSTL）≈ 100 mA + 10 路未用通道掉电 4 mA×10 | `AD9528.pdf` Table 2/3；典型总功耗 1.68 W 是 14 路全开 |
 | **AD9545** | **VDD 1.8 V** | **430 mA**（All Blocks Running max）；典型配置 355 mA | `ad9545.pdf` Table 3 |
 | | VDDIOA/B 1.8 V | 8 mA | 同上 |
 | **ROM1490X OCXO** | 3.3 V | **预热 1500 mW → 455 mA**；稳态 380 mW → **115 mA** | `OCXO-ROM1490X.pdf` §预热/稳态 |
@@ -90,7 +90,7 @@ D2 = 2 die，×32 两 die 同时工作，按 **2×** 取；本板 −1 档 SFVC7
 | VDD1 1.8 V | IDD4R1 3.4 mA；IDD51 14 mA | **0.03 A** | |
 | **1.1 V 合计（含 VCCO_PSDDR 0.4 A）** | | **≈ 1.2 A** | `TPS65400` SW2 4 A，30 % |
 
-> 仓库原有 `docs/datasheet/MT53D512M32D2DS053AUTD-datasheet.pdf` 是分销商 3 页摘要页，标注「Product Status: Obsolete」。**用户 2026-09-25 确认 `AUT:D` 在产**，以此为准，摘要页的状态不采信。真手册在 `D9WRW/`。
+> 仓库原有 `docs/datasheet/D9WRW/MT53D512M32D2DS053AUTD-datasheet.pdf`（10-10 由 `datasheet/` 根目录移入）是分销商 3 页摘要页，标注「Product Status: Obsolete」。**用户 2026-09-25 确认 `AUT:D` 在产**，以此为准，摘要页的状态不采信。真手册在 `D9WRW/`。
 
 ### 1.5 存储、接口、人机、传感 `[SPEC]` / `[估]`
 
@@ -305,10 +305,10 @@ VIN 9–15 V
 | ~~`LP87524-Q1`~~ | 0 | **2026-10-01 撤**，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md) |
 | **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（10.0 k / 24.0 k），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
-| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁，BIAS 接 5V_DIG） |
+| **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁；BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J` + 10 µF，10-09） |
 | `TPS62916QRPYRQ1` | 1 | **1.315 V**（3.16 k / 4.99 k），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
 | `TPS62913RPUR` | **3** | #1 **2.1 V**（8.06 k / 4.99 k，1 MHz）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；L 统一 `74438356022` |
-| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8 V 三路 12.4 k / 10.0 k；3.3 V 三路 31.6 k / 10.0 k；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
+| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8 V 三路 12.4 k / 10.0 k；3.3 V 三路 ~~31.6 k / 10.0 k~~ **30.9 k / 9.88 k → 3.302 V**（10-09 审计，原值 3.33 V 偏高）；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
 | **`SGM3833BYTQ16G/TR`**（B 版已定，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） | 1 | VO1 = ELVDD 4.6 V、VO2 = ELVSS，VO3（AVDD）不用；**输入 3.3V_DIG 经 P-FET 负载开关**（VIN 2.9–4.5 V） |
 | ZED-F9P 3.0 V LDO **`LP5907MFX-3.0/NOPB`** | 1（10-07 锁） | 0.25 A，从 3.3V_DIG |
 | RTC 3.0 V LDO **`TPS70930QDBVRQ1`** | 1（10-07 锁） | µA 级 |

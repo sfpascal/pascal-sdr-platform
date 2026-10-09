@@ -93,8 +93,8 @@
 <body>
 <header>
   <h1>Pascal SDR 手持终端 — 系统电源路径与上电时序</h1>
-  <p>XAZU4EV-1SFVC784Q + ADRV9009 + AD9528 / AD9545 · USB PD 9–15 V 输入 · 状态：2026-10-08 冻结方案（含 NCV59744 换料、浪涌方案、监管 MCU）；2026-10-09 按已画原理图 01 / 01b / 01c 页复核（页号、eFuse 分压、OUT 侧肖特基）</p>
-  <p>数据源：<code>power-budget-2026-09-25.md</code> · <code>power-sequence-2026-10-07.md</code> · <code>power-architecture-2026-09-22.md</code> · <code>small-parts-lock-2026-10-07.md</code> · <code>supervisor-mcu-2026-10-08.md</code> · 各芯片原厂手册（<code>docs/datasheet/</code>）</p>
+  <p>XAZU4EV-1SFVC784Q + ADRV9009 + AD9528 / AD9545 · USB PD 9–15 V 输入 · 状态：2026-10-08 冻结方案（含 NCV59744 换料、浪涌方案、监管 MCU）；2026-10-09 按已画原理图 01 / 01b / 01c 页复核（页号、eFuse 分压、OUT 侧肖特基）；<b>2026-10-10 按最新手册复核</b>：DS925 在线版 v1.30（2026-07-09）推荐电压与上电顺序不变，新增 DS925 v1.23 Table 11 上升时间核对（§4.2）；TPS65400-Q1 / TPS82085 Rev D / TPS62913 Rev B 均为 TI 官网最新版；同步 10-09 审计后原理图（ENSW3 加 PG#1、PSPLL_BIAS、HD bank 43–46、M.2 REFCLK OE1#、AR39033 去耦）</p>
+  <p>数据源：<code>power-budget-2026-09-25.md</code> · <code>power-sequence-2026-10-07.md</code> · <code>power-architecture-2026-09-22.md</code> · <code>small-parts-lock-2026-10-07.md</code> · <code>supervisor-mcu-2026-10-08.md</code> · <code>mpsoc-decoupling-2026-10-10.md</code> · 各芯片原厂手册（<code>docs/datasheet/</code>）</p>
 </header>
 <main>
 
@@ -164,10 +164,10 @@
         <li><span class="node clk"><span class="chip">BLM18KG471SN1D</span> <span class="rail">5V_BIAS</span> <span class="v">5.0 V</span> <span class="d">3 颗 3.3 V NCV59744 的 VBIAS（每脚 1 µF）</span></span></li>
         <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">FAN_5V</span> <span class="v">5.0 V</span> <span class="d">0.5 A（启动 ≤ 1 A）/ 2 A · 涡轮风扇，ON = SYS_PG（10-09，转速 MCU FAN_PWM）</span></span></li>
         <li><span class="node per"><span class="rail">SK6805 ×2</span> <span class="v">5.0 V</span> <span class="d">0.12 A · 状态灯</span></span></li>
-        <li><span class="node core"><span class="rail">TPS72012 BIAS</span> <span class="d">VCC_PSPLL LDO 的偏置（保证 VIN ≤ VBIAS）</span></span></li>
+        <li><span class="node core"><span class="chip">BAT54J（D0201）</span> <span class="rail">PSPLL_BIAS</span> <span class="v">≈ 4.7 V</span> <span class="d">TPS72012 BIAS；10 µF 托住，掉电晚于 1.8V_DIG，任何时刻 VIN ≤ VBIAS</span></span></li>
         </ul>
       </li>
-      <li><span class="stage">⑤</span> <span class="node dig"><span class="rail">1.8V_DIG</span> <span class="v">1.8 V</span> <span class="d">SW3 · 1.14 A / 2 A（57 %） · VCC_PSAUX/PSADC/PSDDR_PLL、VCCAUX/AUX_IO、VCCO_PSIO（MIO 500–502）、VCCO_HP、MGTVCCAUX（磁珠）、PS_MGTRAVTT（磁珠）、LPDDR4 VDD1、QSPI ×2、USB3320、9FGV0241、屏 IOVCC</span></span>
+      <li><span class="stage">⑤</span> <span class="node dig"><span class="rail">1.8V_DIG</span> <span class="v">1.8 V</span> <span class="d">SW3 · 1.14 A / 2 A（57 %） · VCC_PSAUX/PSADC、VCC_PSDDR_PLL（磁珠）、VCCADC（磁珠）、VCCAUX/AUX_IO、VCCO_PSIO（MIO 500–502）、VCCO_HP、MGTVCCAUX（磁珠）、PS_MGTRAVTT（磁珠）、LPDDR4 VDD1、QSPI ×2、USB3320、9FGV0241、屏 IOVCC</span></span>
         <ul>
         <li><span class="stage">⑤</span> <span class="node core"><span class="chip">TPS72012</span> <span class="rail">VCC_PSPLL</span> <span class="v">1.2 V</span> <span class="d">0.10 A / 350 mA · PS PLL</span></span></li>
         </ul>
@@ -175,7 +175,7 @@
       <li><span class="stage">⑥</span> <span class="node dig"><span class="rail">1.1V</span> <span class="v">1.1 V</span> <span class="d">SW2 · 1.2 A / 4 A（30 %） · LPDDR4 VDD2 + VDDQ、VCCO_PSDDR</span></span></li>
       <li><span class="stage">⑥</span> <span class="node dig"><span class="rail">3.3V_DIG</span> <span class="v">3.3 V</span> <span class="d">SW4 · ≈ 1.06 A / 2 A（含 TF 卡） · USB3320 3.3 V、HD3SS3212、ADS7953、传感器、屏 VCI</span></span>
         <ul>
-        <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">VCCO_HD_3V3</span> <span class="v">3.3 V</span> <span class="d">PL HD bank 44 / 45（ON ← 1.8V_DIG，慢启动）</span></span></li>
+        <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">VCCO_HD_3V3</span> <span class="v">3.3 V</span> <span class="d">PL HD bank 43–46（ON ← 1.8V_DIG，CT 1 nF 慢启动 ≈ 2 ms）</span></span></li>
         <li><span class="node per"><span class="chip">TPS22918</span> <span class="rail">TF_VDD</span> <span class="v">3.3 V</span> <span class="d">≤ 0.4 A · microSD 卡电（ON ← MIO43，默认开）</span></span></li>
         <li><span class="node per"><span class="chip">TPS2116</span> <span class="rail">SD_VCCB</span> <span class="v">3.3 / 1.8 V</span> <span class="d">NXS0506 卡侧电平（MIO39 切换，默认 3.3 V）</span></span></li>
         <li><span class="node per"><span class="chip">LP5907-3.0</span> <span class="rail">GNSS_3V0</span> <span class="v">3.0 V</span> <span class="d">≈ 0.13 A / 250 mA · ZED-F9P</span></span></li>
@@ -186,7 +186,7 @@
       </li>
       </ul>
     </li>
-    <li><span class="stage">⑦</span> <span class="node per"><span class="chip">TPS62913 #3</span> <span class="rail">3V3_SSD</span> <span class="v">3.3 V</span> <span class="d">2.8 A 峰 / 3 A · 2.2 MHz · M.2 2230 NVMe（MIO27 门控，默认关）</span></span></li>
+    <li><span class="stage">⑦</span> <span class="node per"><span class="chip">TPS62913 #3</span> <span class="rail">3V3_SSD</span> <span class="v">3.3 V</span> <span class="d">2.8 A 峰 / 3 A · 2.2 MHz · M.2 2230 NVMe（MIO27 门控，默认关；参考钟 MIO30 → 9FGV0241 OE1#，10 kΩ 上拉默认停钟）</span></span></li>
     <li><span class="stage">⑨</span> <span class="node clk"><span class="chip">TPS62913 #2</span> <span class="rail">3V6_PRE</span> <span class="v">3.6 V</span> <span class="d">≤ 0.86 A / 3 A · 2.2 MHz · 3.3 V LDO 预轨 + 1.8 V LDO 的 VBIAS</span></span>
       <ul>
       <li><span class="stage">⑨'</span> <span class="node clk"><span class="chip">NCV59744</span> <span class="rail">3P3V_OCXO</span> <span class="v">3.3 V</span> <span class="d">0.455 A 预热 / 0.115 A 稳态 · ROM1490X OCXO（MIO28 门控）· VBIAS ← 5V_BIAS</span></span></li>
@@ -257,7 +257,7 @@
 <tr><td>02</td><td class="mono">TPS82085SILR #2</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">MGTAVCC 0.90 V</td><td class="c">0.70 / 3 A</td><td>GTH 收发器模拟</td></tr>
 <tr><td>02</td><td class="mono">TPS82085SILR #3</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">MGTAVTT 1.20 V</td><td class="c">0.45 / 3 A</td><td>GTH 端接</td></tr>
 <tr><td>02</td><td class="mono">TPS82085SILR #4</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">PS_MGTRAVCC 0.85 V</td><td class="c">0.20 / 3 A</td><td>PS-GTR（USB3 / PCIe）</td></tr>
-<tr><td>02</td><td class="mono">TPS72012QDRVRQ1</td><td>双轨低噪 LDO</td><td class="c">IN 1.1–4.5 V；VIN ≤ VBIAS</td><td class="c">IN 1.8V_DIG，BIAS 5V_DIG</td><td class="c mono">VCC_PSPLL 1.2 V</td><td class="c">0.10 A / 350 mA</td><td>±2 %（全条件）</td><td>PS PLL</td></tr>
+<tr><td>02</td><td class="mono">TPS72012QDRVRQ1</td><td>双轨低噪 LDO</td><td class="c">IN 1.1–4.5 V；VIN ≤ VBIAS</td><td class="c">IN 1.8V_DIG，BIAS <code>PSPLL_BIAS</code>（5V_DIG 经 BAT54J + 10 µF）</td><td class="c mono">VCC_PSPLL 1.2 V</td><td class="c">0.10 A / 350 mA</td><td>±2 %（全条件）</td><td>PS PLL；启动 140 µs（2.2 µF），现输出约 113 µF → 约 1.4 ms，满足 DS925 ≥ 0.2 ms</td></tr>
 
 <tr class="grp g-rf"><td colspan="9">射频域（ADRV9009）</td></tr>
 <tr><td>03</td><td class="mono">TPS62916QRPYRQ1</td><td>6 A 低噪 Buck，1 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">1P3_RF 1.315 V</td><td class="c">3.61 / 6 A</td><td>±1 %（全温）</td><td>9009 全部 1.3 V（DIG + ANLG 七子域）</td></tr>
@@ -268,25 +268,25 @@
 <tr class="grp g-clk"><td colspan="9">时钟域</td></tr>
 <tr><td>03</td><td class="mono">TPS62913RPUR #2</td><td>3 A 低噪 Buck，2.2 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">3V6_PRE 3.6 V</td><td class="c">≤ 0.86 / 3 A</td><td>±1 %</td><td>三颗 3.3 V LDO 的 VIN；1.8 V LDO 的 VBIAS</td></tr>
 <tr><td>03</td><td class="mono">NCV59744MNADJTBG</td><td>3 A 双轨 VLDO</td><td class="c">见上</td><td class="c">VIN 2V1_PRE，VBIAS 3V6_PRE</td><td class="c mono">1.8V_AD9545 1.8 V</td><td class="c">0.44 / 3 A</td><td rowspan="4">±1 %（同上条件）</td><td>AD9545 VDD + VDDIOA/B（决定 holdover 相噪）</td></tr>
-<tr><td>03</td><td class="mono">NCV59744MNADJTBG</td><td>3 A 双轨 VLDO</td><td class="c">见上</td><td class="c">VIN 3V6_PRE，VBIAS 5V_BIAS</td><td class="c mono">3P3V_CLK1 3.3 V</td><td class="c">0.31 / 3 A</td><td>AD9528 + 9009 VDDA_3P3</td></tr>
+<tr><td>03</td><td class="mono">NCV59744MNADJTBG</td><td>3 A 双轨 VLDO</td><td class="c">见上</td><td class="c">VIN 3V6_PRE，VBIAS 5V_BIAS；R 30.9 k / 9.88 k → 3.302 V</td><td class="c mono">3P3V_CLK1 3.3 V</td><td class="c">0.31 / 3 A</td><td>AD9528 + 9009 VDDA_3P3</td></tr>
 <tr><td>03</td><td class="mono">NCV59744MNADJTBG</td><td>3 A 双轨 VLDO</td><td class="c">见上</td><td class="c">VIN 3V6_PRE，VBIAS 5V_BIAS</td><td class="c mono">3P3V_VCXO 3.3 V</td><td class="c">≤ 0.025 / 3 A</td><td>VCXO CVHD-950X-122.880</td></tr>
 <tr><td>03</td><td class="mono">NCV59744MNADJTBG</td><td>3 A 双轨 VLDO</td><td class="c">见上</td><td class="c">VIN 3V6_PRE，VBIAS 5V_BIAS</td><td class="c mono">3P3V_OCXO 3.3 V</td><td class="c">0.455（预热）/ 3 A</td><td>OCXO ROM1490X</td></tr>
 
 <tr class="grp g-per"><td colspan="9">存储与外设</td></tr>
 <tr><td>03</td><td class="mono">TPS62913RPUR #3</td><td>3 A Buck，2.2 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">3V3_SSD 3.3 V</td><td class="c">2.8 峰 / 3 A</td><td>±1 %</td><td>M.2 2230 NVMe（PCI-SIG 要求 ±5 %）</td></tr>
-<tr><td>多页</td><td class="mono">TPS22918DBVR ×3</td><td>负载开关（可调上升时间）</td><td class="c">1–5.5 V</td><td class="c">5V_DIG / 3.3V_DIG</td><td class="c">FAN_5V / TF_VDD / VCCO_HD_3V3</td><td class="c">0.5 / 0.4 / &lt; 0.1 A；额定 2 A</td><td>—（开关）</td><td>风扇、microSD 卡电、PL HD bank 44/45</td></tr>
+<tr><td>多页</td><td class="mono">TPS22918DBVR ×3</td><td>负载开关（可调上升时间）</td><td class="c">1–5.5 V</td><td class="c">5V_DIG / 3.3V_DIG</td><td class="c">FAN_5V / TF_VDD / VCCO_HD_3V3</td><td class="c">0.5 / 0.4 / &lt; 0.1 A；额定 2 A</td><td>—（开关）</td><td>风扇、microSD 卡电、PL HD bank 43–46</td></tr>
 <tr><td>06</td><td class="mono">TPS2116DRLR</td><td>二选一电源多路器</td><td class="c">1.6–5.5 V</td><td class="c">3.3V_DIG / 1.8V_DIG</td><td class="c">SD_VCCB 3.3 / 1.8 V</td><td class="c">mA 级</td><td>—（开关）</td><td>NXS0506 卡侧 I/O 电平（UHS-I 切 1.8 V）</td></tr>
 <tr><td>11</td><td class="mono">LP5907MFX-3.0</td><td>超低噪 LDO</td><td class="c">2.2–5.5 V</td><td class="c">3.3V_DIG</td><td class="c mono">GNSS_3V0 3.0 V</td><td class="c">≈ 0.13 / 0.25 A</td><td>±2 %</td><td>ZED-F9P VCC（下限 2.7 V）</td></tr>
 <tr><td>11</td><td class="mono">TPS2552DBVR-1</td><td>限流开关（锁存）</td><td class="c">2.5–6.5 V</td><td class="c">3.3V_DIG</td><td class="c">天线偏置 3.3 V</td><td class="c">限流 110–150 mA</td><td>R<sub>ILIM</sub> 210 kΩ 时 110–150 mA（手册表）</td><td>有源 GNSS 天线；FAULT → F9P ANT_SHORT_N</td></tr>
 <tr><td>12</td><td class="mono">TPS70930QDBVRQ1</td><td>µA 级 LDO</td><td class="c">2.7–30 V</td><td class="c">3.3V_DIG</td><td class="c mono">RTC_3V0 3.0 V</td><td class="c">µA / 150 mA</td><td>±2 %</td><td>RV-3028 RTC、ML414H 涓流充电（不过充）</td></tr>
 <tr><td>12</td><td class="mono">SGM3833BYTQ16G</td><td>AMOLED 正负压（Boost + 反相）</td><td class="c">2.9–4.5 V</td><td class="c">3.3V_DIG（经 SI2301 开关）</td><td class="c">ELVDD +4.6 V / ELVSS −4.9 V</td><td class="c">输入 ≈ 0.25 A</td><td>ELVDD ±1.2 %；ELVSS ±1.5 %</td><td>HD191001C33 1.91" AMOLED（SWIRE 调 ELVSS）</td></tr>
-<tr><td>02</td><td class="mono">REF3425IDBVR</td><td>电压基准</td><td class="c">—</td><td class="c">3.3 V</td><td class="c">2.5 V</td><td class="c">µA</td><td>±0.05 %，6 ppm/°C</td><td>ADS7953 全轨电压监测 ADC 基准</td></tr>
+<tr><td>02</td><td class="mono">REF3425IDBVR</td><td>电压基准</td><td class="c">—</td><td class="c">3.3V_ALWAYS</td><td class="c">2.5 V</td><td class="c">µA</td><td>±0.05 %，6 ppm/°C</td><td>ADS7953 全轨电压监测 ADC 基准（ADS7953 +VA 同接 3.3V_ALWAYS，先于被测轨上电）</td></tr>
 </tbody>
 </table>
 
 <!-- ============================================================ -->
 <h2 id="margin">3. 精度对照：电源精度 vs 负载允许范围</h2>
-<p>负载允许范围取自负载手册（MPSoC 为 DS925 Table 2）。「最坏偏差」= 芯片精度 + 0.1 % 分压电阻误差，未计入动态跌落，动态余量须靠去耦与环路保证。</p>
+<p>负载允许范围取自负载手册（MPSoC 为 DS925 v1.30 Table 1「Recommended Operating Conditions」，2026-10-10 在线核对；本地 v1.17 中为 Table 2，数值相同；本机为 -1 速度等级、Q 温度等级，T<sub>j</sub> −40…125 °C）。去耦按 AR39033 基线补齐，见 <code>mpsoc-decoupling-2026-10-10.md</code>。「最坏偏差」= 芯片精度 + 0.1 % 分压电阻误差，未计入动态跌落，动态余量须靠去耦与环路保证。</p>
 <table>
 <thead><tr><th>电源轨</th><th>标称</th><th>电源芯片精度</th><th>静态最坏</th><th>负载允许范围</th><th>剩余给动态的余量</th><th>结论</th></tr></thead>
 <tbody>
@@ -336,7 +336,7 @@
   <div class="grow"><span class="stage">⑨</span><span class="lbl mono">3V6_PRE（RC 10 ms）</span><div class="track"><div class="bar ramp" style="left:20%;width:3%;background:var(--clk)"></div><div class="bar" style="left:23%;width:77%;background:var(--clk)">3.6 V</div></div></div>
   <div class="grow"><span class="stage">⑨</span><span class="lbl mono">2V1_PRE（3V6 PG）</span><div class="track"><div class="bar ramp" style="left:23%;width:3%;background:var(--clk)"></div><div class="bar" style="left:26%;width:74%;background:var(--clk)">2.1 V</div></div></div>
   <div class="grow"><span class="stage">⑨</span><span class="lbl mono">1.8V_AD9545（2V1 PG）</span><div class="track"><div class="bar ramp" style="left:26%;width:3%;background:var(--clk)"></div><div class="bar" style="left:29%;width:71%;background:var(--clk)">1.8 V</div></div></div>
-  <div class="grow"><span class="stage">⑤</span><span class="lbl mono">1.8V_DIG + VCC_PSPLL（PG#7 ∧ PG#4 → ENSW3）</span><div class="track"><div class="bar ramp" style="left:32%;width:4%;background:var(--dig)"></div><div class="bar" style="left:36%;width:64%;background:var(--dig)">1.8 V / 1.2 V</div></div></div>
+  <div class="grow"><span class="stage">⑤</span><span class="lbl mono">1.8V_DIG + VCC_PSPLL（PG#7 ∧ PG#4 ∧ PG#1 → ENSW3）</span><div class="track"><div class="bar ramp" style="left:32%;width:4%;background:var(--dig)"></div><div class="bar" style="left:36%;width:64%;background:var(--dig)">1.8 V / 1.2 V</div></div></div>
   <div class="grow"><span class="stage">⑥</span><span class="lbl mono">1.1V + 3.3V_DIG（1.8V_DIG 分压 → ENSW2/4）</span><div class="track"><div class="bar ramp" style="left:46%;width:4%;background:var(--dig)"></div><div class="bar" style="left:50%;width:50%;background:var(--dig)">1.1 V / 3.3 V（TF 卡电随之）</div></div></div>
   <div class="grow"><span class="stage">⑥</span><span class="lbl mono">VCCO_HD_3V3（TPS22918 慢启动）</span><div class="track"><div class="bar ramp" style="left:50%;width:6%;background:var(--per)"></div><div class="bar" style="left:56%;width:44%;background:var(--per)">3.3 V</div></div></div>
   <div class="grow"><span class="stage">R</span><span class="lbl mono"><b>PS_POR_B 释放</b>（1.1 V &gt; 0.972 V + 20 ms）</span><div class="track"><div class="bar" style="left:49%;width:40%;background:#999">保持复位 20 ms</div><div class="bar" style="left:89%;width:11%;background:#1d2b3a">释放 ▲</div></div></div>
@@ -344,7 +344,7 @@
 
 <div class="later">
   <div><b>约 0.3–1 s：FSBL</b><br>BootROM 从 QSPI / SD 启动 → FSBL 经 I²C 读 MCU 判档结果。</div>
-  <div><span class="stage">⑦</span> <b>SSD_PWR_EN（MIO27）</b><br>功率档允许才开 3V3_SSD；M.2 PERST# 再保持 ≥ 100 ms。</div>
+  <div><span class="stage">⑦</span> <b>SSD_PWR_EN（MIO27）</b><br>功率档允许才开 3V3_SSD → MIO30 拉低开参考钟 → ≥ 100 µs 且 ≥ 100 ms 后释放 M.2 PERST#。</div>
   <div><span class="stage">⑨'</span> <b>OCXO_EN（MIO28）</b><br>开 3P3V_OCXO，OCXO 预热 455 mA，与射频满发在时间上互斥。</div>
   <div><span class="stage">⑩</span> <b>RF_EN（PL GPIO，软件决定）</b><br>1P3_RF 先上 → 其 PG 同时打开 3P3V_CLK1 / 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF → AD9528 配置锁定 → 9009 RESET 释放 → Talise 初始化。</div>
 </div>
@@ -359,13 +359,27 @@
 <tr><td class="c">③</td><td class="mono">INT_IO+BRAM、VCU、MGTAVCC</td><td>PG_MPM（上拉 PG_PU 3.0 V，低于 MPM3860 PG 4 V 绝对最大）</td><td>DS925：VCCINT → VCCINT_IO / VCCBRAM / VCU；GTH：VCCINT → MGTAVCC</td></tr>
 <tr><td class="c">④</td><td class="mono">PS_MGTRAVCC</td><td>PG#5</td><td>DS925：PSINTFP → PS_MGTRAVCC</td></tr>
 <tr><td class="c">④</td><td class="mono">MGTAVTT</td><td>PG#2</td><td>GTH：MGTAVCC → MGTAVTT</td></tr>
-<tr><td class="c">⑤</td><td class="mono">1.8V_DIG（PSAUX、VCCAUX、VCCO_PSIO、PS_MGTRAVTT、LPDDR4 VDD1…）+ VCC_PSPLL</td><td>PG#7 ∧ PG#4 线与 → ENSW3</td><td>PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM 后；PS_MGTRAVTT 在 RAVCC 后。10-08 去掉 PG#6，消除 ENSW3 死锁</td></tr>
+<tr><td class="c">⑤</td><td class="mono">1.8V_DIG（PSAUX、VCCAUX、VCCO_PSIO、PS_MGTRAVTT、LPDDR4 VDD1…）+ VCC_PSPLL</td><td>PG#7 ∧ PG#4 ∧ PG#1 线与 → ENSW3</td><td>PSAUX 在 PSINTLP 后；VCCAUX 在 INT_IO/BRAM/VCU 后（10-09 加 PG#1）；PS_MGTRAVTT 在 RAVCC 后。10-08 去掉 PG#6，消除 ENSW3 死锁</td></tr>
 <tr><td class="c">⑥</td><td class="mono">1.1V、3.3V_DIG</td><td>1.8V_DIG × 36.5 k / 46.5 k 分压 → ENSW2、ENSW4</td><td>LPDDR4：VDD1（1.8 V）先于 VDD2（1.1 V）；VCCO_PSDDR 在 PSINTFP 后；TF 卡在 BootROM 前有电</td></tr>
 <tr><td class="c">⑥</td><td class="mono">VCCO_HD_3V3</td><td>TPS22918 ON ← 1.8V_DIG，CT 慢启动</td><td>HD bank VCCO 在 VCCAUX 之后</td></tr>
-<tr><td class="c">⑦</td><td class="mono">3V3_SSD</td><td>MIO27（4.7 kΩ 下拉，默认关）</td><td>FSBL 判档后再开，避免小功率适配器在判档前被拖垮</td></tr>
+<tr><td class="c">⑦</td><td class="mono">3V3_SSD</td><td>MIO27（4.7 kΩ 下拉，默认关）</td><td>FSBL 判档后再开，避免小功率适配器在判档前被拖垮；之后拉低 MIO30 开 M.2 参考钟（OE1#），≥ 100 µs 且距上电 ≥ 100 ms 再释放 PERST#；关 SSD 逆序</td></tr>
 <tr><td class="c">⑨</td><td class="mono">3V6_PRE → 2V1_PRE → 1.8V_AD9545</td><td>SYS_PG 经 RC 10 ms；3V6 PG → 2V1 EN；2V1 PG → LDO EN</td><td>NCV59744：VBIAS 先于 VIN（3V6_PRE 先于 2V1_PRE；5V_BIAS 早于 3V6_PRE 约 10 ms）</td></tr>
 <tr><td class="c">⑨'</td><td class="mono">3P3V_OCXO</td><td>MIO28（4.7 kΩ 下拉）</td><td>VBIAS 与 VIN 都远早于 FSBL；预热推迟约 1 s 可接受</td></tr>
 <tr><td class="c">⑩</td><td class="mono">1P3_RF → 3P3V_CLK1 / VCXO / 1.8V_TX / 1.8V_BB+IF</td><td>RF_EN（100 kΩ 下拉）；1P3 PG → 四颗 LDO EN</td><td>ADRV9009 p99：1.3 V 先上，再上 3.3 V 与 1.8 V；VCXO 跟随 1P3，不向未上电的 AD9528 倒灌</td></tr>
+</tbody>
+</table>
+
+
+<h3>4.2 上升时间（DS925 v1.23 Table 11：0 → 95 % 须在 0.2–40 ms）</h3>
+<table>
+<thead><tr><th>电源轨</th><th>稳压器 / 软启动</th><th>估算上升时间</th><th>结论</th></tr></thead>
+<tbody>
+<tr><td class="mono">VCCINT</td><td>MPM3860，SS 内置 22 nF + 外接 22 nF，I<sub>SS</sub> 4–8 µA，V<sub>REF</sub> 0.6 V</td><td class="c">约 3–7 ms</td><td class="ok">PASS</td></tr>
+<tr><td class="mono">PSINTLP / PSINTFP / INT_IO+BRAM / VCU / MGTAVCC / MGTAVTT / PS_MGTRAVCC</td><td>TPS82085 内置软启动，t<sub>SS</sub> 0.8 ms（到 95 %）</td><td class="c">0.8 ms</td><td class="ok">PASS</td></tr>
+<tr><td class="mono">1.8V_DIG 及磁珠支路</td><td>TPS65400 SW3，SS 15 nF，I<sub>SS</sub> 4.1–7.3 µA</td><td class="c">约 1.2–2.2 ms</td><td class="ok">PASS</td></tr>
+<tr><td class="mono">VCCO_PSDDR（1.1V）</td><td>TPS65400 SW2，同上</td><td class="c">约 1.2–2.2 ms</td><td class="ok">PASS</td></tr>
+<tr><td class="mono">VCC_PSPLL</td><td>TPS72012 t<sub>STR</sub> 140 µs（C<sub>OUT</sub> 2.2 µF）；启动电流限 100 mA + I<sub>LOAD</sub></td><td class="c">C<sub>OUT</sub> ≈ 113 µF → 约 1.4 ms</td><td class="tight">PASS，但依赖 AR39033 加的 100 µF；删掉则约 0.14 ms &lt; 0.2 ms</td></tr>
+<tr><td class="mono">VCCO_HD_3V3</td><td>TPS22918，CT 1 nF（5 V 时 t<sub>R</sub> 2.54 ms）</td><td class="c">约 2 ms</td><td class="ok">PASS</td></tr>
 </tbody>
 </table>
 
@@ -383,12 +397,13 @@ TPS259474L PG（PGTH: SYS 523 k / 100 k = 7.48 V）→ SYS_PG（100 kΩ 上拉 3
                          └→ MPM3860 ─────→ ② VCCINT ─────── PG_MPM ─┬→ #7 ③ VCCINT_IO+BRAM
                                                                     ├→ #1 ③ VCCINT_VCU
                                                                     └→ #2 ③ MGTAVCC ── PG#2 ──→ #3 ④ MGTAVTT
-PG#7 ∧ PG#4（线与）─→ TPS65400 ENSW3 ─→ ⑤ 1.8V_DIG ─┬→ TPS72012（EN = BIAS）→ VCC_PSPLL 1.2 V
+PG#7 ∧ PG#4 ∧ PG#1（线与）→ ENSW3 ─→ ⑤ 1.8V_DIG ─┬→ TPS72012（BIAS = PSPLL_BIAS）→ VCC_PSPLL 1.2 V
                                                    ├→ 分压 → ENSW2 ─→ ⑥ 1.1V ── TPS3808 SENSE ─→ +20 ms ─→ PS_POR_B
                                                    ├→ 分压 → ENSW4 ─→ ⑥ 3.3V_DIG ─→ TPS22918（TF_VDD，MIO43 默认开）
                                                    └→ TPS22918 ON ──────────────→ ⑥ VCCO_HD_3V3
 ⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ─→ 2V1_PRE ── PG ─→ NCV59744 → 1.8V_AD9545
 MIO27 SSD_PWR_EN ─→ TPS62913 #3 EN ─→ ⑦ 3V3_SSD
+MIO30 M2_REFCLK_OE_N ─→ 9FGV0241 OE1#（10 kΩ 上拉 1.8V_DIG，默认停钟）
 MIO28 OCXO_EN ───→ NCV59744 EN ────→ ⑨' 3P3V_OCXO
 PL RF_EN ────────→ TPS62916 EN ────→ ⑩ 1P3_RF ── PG ─→ NCV59744 ×4 EN → 3P3V_CLK1 / 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF
 SYS_PG ──────────→ TPS22918 ON ────→ FAN_5V
@@ -429,10 +444,11 @@ SYS_PG ──────────→ TPS22918 ON ────→ FAN_5V
   <li>3.3 V 三路与 1.8 V 三路 NCV59744 满载输出（VIN 压差余量约 250–300 mV）。</li>
   <li>热插拔 VIN 浪涌波形（TVS2200 + MLCC）；Nano-Fit 口 24 V 误接、反接、VIN 节点短路时 LTC4368 / LM74700 动作波形。</li>
   <li>ILM 总电流读数标定；风扇启动电流。</li>
+  <li>MPSoC 各轨上升时间（DS925 0.2–40 ms），重点 VCC_PSPLL（估约 1.4 ms，取决于 100 µF 输出电容）；PSINTFP 上电是否触发 TPS82085 打嗝（输出约 315 µF）。</li>
 </ul>
 
 <footer>
-生成日期 2026-10-08，2026-10-09 复核。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.17 Table 2。
+生成日期 2026-10-08，2026-10-09、2026-10-10 复核。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.30 Table 1（在线）/ v1.17 Table 2、DS925 v1.23 Table 11（上升时间）、MPM3860 p4 / p14（I<sub>SS</sub>）、TPS65400-Q1 p8（I<sub>SS</sub>）、TPS720-Q1 p6（t<sub>STR</sub> 140 µs）、TPS22918 Rev C p6（t<sub>R</sub>）。
 </footer>
 </main>
 </body>

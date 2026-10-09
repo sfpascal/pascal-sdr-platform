@@ -1,6 +1,6 @@
 # 器件 datasheet
 
-按 **器件型号** 分子目录。通用应用笔记留在本层。版权属原厂，仅作设计对照。
+按 **器件型号** 分子目录，本层不放 PDF；不属于单一器件的 ADI 技术文章放 [`ADI-articles/`](ADI-articles/)。版权属原厂，仅作设计对照。
 
 手册随仓入库，`*.pdf` / `*.zip` 走 Git LFS（与 ADRV9009、AD9528 等已有目录一致）。本页同时记录版本与来源，便于换版核对。
 
@@ -27,7 +27,7 @@
 | [ROM1490X/](ROM1490X/) | AD9545 系统时钟 OCXO（Issue D） |
 | [JL-SSMP-JHD02B/](JL-SSMP-JHD02B/) | 板端射频座（第二货源；主料 `GPPO-JHD12`，见 `GPPO-JHD/`） |
 | [JL-SMP-JHD01B-L/](JL-SMP-JHD01B-L/) | 对照用 SMP，本板不装 |
-| [D9WRW/](D9WRW/) | Micron 200b 汽车级 LPDDR4/4X（`MT53D512M32D2DS-053`）完整手册，IDD 表 p.28。根目录旧的 3 页 `MT53D…-datasheet.pdf` 是分销商摘要，勿作依据（其「Obsolete」标注不采信，用户 2026-09-25 确认 `AUT:D` 在产） |
+| [D9WRW/](D9WRW/) | Micron 200b 汽车级 LPDDR4/4X（`MT53D512M32D2DS-053`）完整手册，IDD 表 p.28。同目录 3 页 `MT53D512M32D2DS053AUTD-datasheet.pdf`（10-10 由 `datasheet/` 根目录移入）是分销商摘要，勿作依据（其「Obsolete」标注不采信，用户 2026-09-25 确认 `AUT:D` 在产） |
 | [AD9545/](AD9545/) | 数字 PLL / 授时（OCXO → AD9528 REFA）；核电 **1.8 V** |
 | [LP87524-Q1/](LP87524-Q1/) | ~~MPSoC 核电~~（**2026-10-01 撤**）。留手册 + 五份 OTP 变体 TRM（SNVU606A / 663A / 798 / 912 / 913）作否决证据 |
 | [MPM3860/](MPM3860/) | 6 A 电源模块，`VCCINT` 0.85 V（同 TE0820 U5），2.75–7 V 输入，非车规 |

@@ -25,6 +25,10 @@ def draw(sheet, inst):
             n=1, keep=("1", "3", "5"))
     pg.passive("C", g(70), g(40), "1uF/10V", C0402, "3.3V_DIG", "GND")
     pg.passive("C", g(70), g(60), "1uF/10V", C0402, "GNSS_3V0", "GND")
+    # F9P VCC 33/34 旁；LP5907 总输出电容 ≤ 10 µF
+    pg.passive("C", g(86), g(40), "4.7uF/10V", C0603, "GNSS_3V0", "GND")
+    pg.passive("C", g(86), g(60), "100nF/10V", C0402, "GNSS_3V0", "GND")
+    pg.passive("C", g(100), g(60), "10nF/25V", C0402, "GNSS_3V0", "GND")
     # F9P
     pg.box(g(120), g(24), g(280), g(160), "U1102 ZED-F9P")
     F = pg.part("RF_GPS:ZED-F9P", g(180), g(90), "U1102", "ZED-F9P-15B", FP_F9P)

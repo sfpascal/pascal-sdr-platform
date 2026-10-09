@@ -114,7 +114,7 @@ def load_csv():
 def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
     rows = load_csv()
-    pg.text("PL IO：按 pascal_pl_pins.csv。HP 64/65/66 = 1.8V_DIG；HD 44/45/46 = VCCO_HD_3V3。GTH 在 08 页。",
+    pg.text("PL IO：按 pascal_pl_pins.csv。HP 64/65/66 = 1.8V_DIG；HD 43/44/45/46 = VCCO_HD_3V3。GTH 在 08 页。",
             g(16), g(16), size=1.5)
     pg.text("RF_EN = W12（bank 44）。9009 / AD9528 控制在 bank 65；屏 bank 64；RGMII+B2B bank 66。",
             g(16), g(19), size=1.5)

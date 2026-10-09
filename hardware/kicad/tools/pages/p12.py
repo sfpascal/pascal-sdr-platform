@@ -160,9 +160,14 @@ def draw(sheet, inst):
     # ===== Fan =====
     pg.box(g(14), g(240), g(200), g(330), "风扇 Molex 53261-0471")
     Sw = pg.part("pascal:TPS22918DBVR", g(40), g(265), "U1203", "TPS22918DBVR", FP_22918)
-    pg.pins(Sw, {"1": "5V_DIG", "3": "SYS_PG", "2": "GND", "6": "FAN_5V", "4": None, "5": None},
+    pg.pins(Sw, {"1": "FAN_5V_IN", "3": "SYS_PG", "2": "GND", "6": "FAN_5V", "4": None, "5": None},
             n=1, keep=("1", "3", "6"))
     pg.passive("C", g(70), g(255), "10uF/10V", C0603, "FAN_5V", "GND")
+    pg.passive("C", g(84), g(255), "100nF/10V", C0402, "FAN_5V", "GND")
+    # 风扇电机电流纹波不回灌 5V_DIG（5V_BIAS 经 FB0201 取自同一轨）
+    pg.passive("L", g(20), g(250), "BLM31KN121", "pascal:L_Murata_BLM31KN_1206", "5V_DIG", "FAN_5V_IN", ref="FB1201", horiz=True)
+    pg.passive("C", g(20), g(282), "10uF/10V", C0603, "FAN_5V_IN", "GND")
+    pg.flag("FAN_5V_IN", g(20), g(296))
     Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
     pg.pins(Qf, {"1": "SUPV.FAN_PWM", "3": "FAN_PWM_OD", "2": "GND"}, n=1, keep=("1", "3"))
     pg.passive("R", g(90), g(310), "1.00k", R0402, "FAN_TACH_J", "SUPV.FAN_TACH")
@@ -171,7 +176,7 @@ def draw(sheet, inst):
             keep=("1", "2", "3", "4"))
     pg.diode("Device:D_TVS", g(160), g(310), "D1214", "TPD1E10B06DPYR", FP_ESD, "FAN_TACH_J", "GND")
     pg.diode("Device:D_TVS", g(180), g(310), "D1215", "TPD1E10B06DPYR", FP_ESD, "FAN_PWM_OD", "GND")
-    pg.text("ON=SYS_PG；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c", g(18), g(324), size=1.27)
+    pg.text("ON=SYS_PG；5V_DIG 经 BLM31 隔离；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c", g(18), g(324), size=1.27)
 
     # ===== Sensors I2C0 =====
     pg.box(g(210), g(160), g(400), g(280), "I2C0：TMP1075×3 + SHT40（上拉在 06 页）")

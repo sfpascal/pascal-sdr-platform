@@ -1427,7 +1427,7 @@
 		(effects (font (size 3 3) (bold yes)) (justify left bottom))
 		(uuid "ce1bd6d3-e363-5ffe-909f-fed3d7191ee2")
 	)
-	(text "PL IO：按 pascal_pl_pins.csv。HP 64/65/66 = 1.8V_DIG；HD 44/45/46 = VCCO_HD_3V3。GTH 在 08 页。"
+	(text "PL IO：按 pascal_pl_pins.csv。HP 64/65/66 = 1.8V_DIG；HD 43/44/45/46 = VCCO_HD_3V3。GTH 在 08 页。"
 		(exclude_from_sim no)
 		(at 20.32 20.32 0)
 		(effects (font (size 1.5 1.5)) (justify left bottom))

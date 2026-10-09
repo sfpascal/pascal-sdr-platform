@@ -126,15 +126,17 @@ def draw(sheet, inst):
     pg.box(g(206), g(114), g(310), g(158), "CVHD-950 → AD9528 VCXO_IN（单端）")
     V = pg.part("pascal:CVHD-950X-122.880", g(236), g(136), "Y0402", "CVHD-950X-122.880",
                 "pascal:Oscillator_Crystek_CVHD-950_14.2x9.14mm")
-    pg.pins(V, {"4": "3P3V_VCXO", "1": "VCXO_VT", "2": "GND", "3": "VCXO_OUT"}, n=1, keep=("1", "3"))
+    pg.pins(V, {"4": "VCXO_VDD", "1": "VCXO_VT", "2": "GND", "3": "VCXO_OUT"}, n=1, keep=("1", "3"))
     pg.passive("R", g(268), g(128), "27", R0402, "VCXO_OUT", "VCXO_IN")
     pg.passive("C", g(282), g(128), "100nF/50V", C0402, "VCXO_IN_N", "GND")
     pg.passive("R", g(268), g(144), "0", R0402, "VCXO_VT", "VCXO_VT_EXT", dnp=True)
     Tp = pg.part("Connector:TestPoint", g(282), g(140), "TP0401", "VT_EXT", "TestPoint:TestPoint_Pad_D1.0mm",
                  label_side="r")
     pg.conn(Tp, "1", "VCXO_VT_EXT", n=0)
-    pg.passive("C", g(296), g(128), "10uF/10V", C0603, "3P3V_VCXO", "GND")
-    pg.passive("C", g(296), g(148), "100nF/10V", C0402, "3P3V_VCXO", "GND")
+    pg.passive("L", g(254), g(152), "BLM18KG471", "pascal:L_Murata_BLM18KG_0603", "3P3V_VCXO", "VCXO_VDD", ref="FB0401", horiz=True)
+    pg.passive("C", g(296), g(128), "10uF/10V", C0603, "VCXO_VDD", "GND")
+    pg.flag("VCXO_VDD", g(276), g(156))
+    pg.passive("C", g(296), g(148), "100nF/10V", C0402, "VCXO_VDD", "GND")
 
     # ---- AD9528 unit 1 ----
     pg.box(g(14), g(164), g(162), g(242), "AD9528 控制 / PLL")

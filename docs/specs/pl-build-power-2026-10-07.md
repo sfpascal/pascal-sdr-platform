@@ -3,6 +3,10 @@
 状态：**PL 验证工程实现通过**（布线后 DRC 0、时序全部满足、0 条严重警告）；**`report_power` 已替代 `[XPE]` 估值做首轮复核**，结论：核电方案（`MPM3860` + 7 × `TPS82085`）**不改**，`VCCINT_VCU`、`VCC_PSPLL`、`MGTAVTT` 三条轨的预算上调。
 
 > **10-08 复跑**：风扇 3 脚（bank 44）移到监管 MCU，并补上此前漏更新的 bank 46 端口后重新生成 `pascal_top.v`，用同一脚本复跑：DRC 0、WNS +0.520 ns / WHS +0.012 ns、SSN Passed，片上功耗 4.142 / 4.773 W（典型 / 最大，50 °C），结论不变。
+>
+> **10-10 与固件对齐后复跑两次**（`gen_top.py` / `bd_pl.tcl` 已改，详见 [`firmware/hdl/pl/README.md`](../../firmware/hdl/pl/README.md)）：
+> 1. **GTH 按实际 JESD 配置**：RX 2 lane × 9.8304 Gb/s、TX 4 lane × 4.9152 Gb/s、ORx 2 lane × 4.9152 Gb/s，全部走 QPLL0（VCO 9.8304 GHz）。替代下文 §1 的「4 lane 9.8304 Gb/s」。BUILD_DONE，WNS +0.520 ns；GTH 0.877 → **0.775 W**，片上典型 4.142 → **4.028 W**，最大 4.644 W，Tj 79.7 °C。
+> 2. **EMIO / SPI0 与 no-OS 对齐**：PS SPI0 走 EMIO（SS0 = AD9528、SS1 = ADRV9009），EMIO 32–62 按 ADI ZCU102 约定分配给 9009 GPIO / RESETB / TX/RX_EN / AD9528 RESETB / SYSREF_REQ / STATUS0/1，其余引脚轮流共享剩余 59 位。BUILD_DONE，DRC 0、关键告警 0，WNS +0.520 ns / WHS +0.010 ns；片上 **4.040 / 4.657 W**（典型 / 最大），Tj 79.8 °C。SPI 脚落在 W8 / Y8 / U9 / V9 / U8。报告存 `D:\pascal-build\pl_run1_gth`、`pl_run2_emio`。
 
 器件：`xazu4ev-sfvc784-1Q-q`；Vivado 2025.2；PS8 配置来自 [`firmware/hdl/ps8/`](../../firmware/hdl/ps8/)（LPDDR4-2133 ×32、APU 1.2 GHz、GEM3 走 EMIO、USB3 + PCIe GTR）。
 

@@ -1,0 +1,27 @@
+(version 1)
+
+# 板级默认值见 .kicad_pro（嘉立创 HDI 一阶 JLCH101611Y1-2116 工艺下限）。
+# 下面只给厂家推荐焊盘图本身达不到默认值的封装开口子，不放宽走线规则。
+
+# GPPO-JHD12 板边开槽座：中心针与地脚按设计伸到槽口（槽壁镀覆）
+(rule "GPPO edge notch"
+  (condition "A.memberOfFootprint('J100?') || A.memberOfFootprint('J110?') || B.memberOfFootprint('J100?') || B.memberOfFootprint('J110?')")
+  (constraint edge_clearance (min 0mm))
+  (severity ignore))
+
+# UT12113 沉板 Type-C：壳脚为金属化槽孔（无孔环），信号焊盘离定位 NPTH 0.165 mm
+(rule "Type-C UT12113 land pattern"
+  (condition "A.memberOfFootprint('J010?') && B.memberOfFootprint('J010?')")
+  (constraint annular_width (min 0mm))
+  (constraint hole_clearance (min 0.15mm)))
+(rule "Type-C UT12113 shell slot ring"
+  (condition "A.memberOfFootprint('J010?')")
+  (constraint annular_width (min 0mm)))
+(rule "Type-C UT12113 NPTH as edge"
+  (condition "A.memberOfFootprint('J010?')")
+  (constraint edge_clearance (min 0.15mm)))
+
+# SKRTLAE010 侧按键：定位柱 NPTH 离焊盘 0.099 mm（厂家焊盘图）
+(rule "SKRTLAE010 peg"
+  (condition "A.memberOfFootprint('SW120?') && B.memberOfFootprint('SW120?')")
+  (constraint hole_clearance (min 0.09mm)))

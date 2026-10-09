@@ -91,13 +91,13 @@ PAGES = {
     ]),
     "10": ("10_adrv9009_rf", "10_adrv9009_rf.kicad_sch", "10 ADRV9009 射频", [
         "TCM1-83X+ 巴伦 ×6（TX1/2、RX1/2、ORX1/2），π 匹配位按 DNP 占位",
-        "JL-SSMP-JHD02B 射频座 ×7（短边）；ORx 器件 DNP",
+        "GPPO-JHD12 射频座 ×7（短边；JL-SSMP-JHD02B 同外形二供）；ORx 器件 DNP",
         "天线频段待用户（不影响原理图）",
     ]),
     "11": ("11_gnss", "11_gnss.kicad_sch", "11 GNSS / 铷钟口", [
         "ZED-F9P + LP5907MFX-3.0；天线偏置 / SAW 位；UART1 1.8↔3.0 V 转换（带 Ioff）",
         "SN74LVC2G17DCKR PPS 缓冲（3.3 V）→ GNSS_PPS（HD 44 + AD9545）",
-        "铷钟 10 MHz 输入 JL-SSMP-JHD02B（对边）→ RB_10M（衰减与巴伦在 04 页）",
+        "铷钟 10 MHz 输入 GPPO-JHD12 J1102（对边）→ RB_10M（衰减与巴伦在 04 页）",
     ]),
     "12": ("12_hmi", "12_hmi.kicad_sch", "12 人机 / 传感", [
         "AMOLED FH26W-33S-0.3SHW(60) + SGM3833BYTQ16G（P-FET 负载开关）；QSPI 脚位见 amoled-power-sgm3833 §3.1",

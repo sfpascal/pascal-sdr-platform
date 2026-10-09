@@ -83,11 +83,11 @@ def m2_table():
         "1": "GND", "3": "GND", "9": "GND", "15": "GND", "21": "GND", "27": "GND",
         "33": "GND", "39": "GND", "45": "GND", "51": "GND", "57": "GND",
         "71": "GND", "73": "GND", "75": "GND",
-        # PET = 模块入 ← 主机 RX；PER = 模块出 → 主机 TX（经 220 nF）
+        # M.2 规范以主机为视角：PET = 主机 TX（经 220 nF）→ 模块 RX；PER = 模块 TX → 主机 RX
         "49": "PCIE.RX0_P", "47": "PCIE.RX0_N",
-        "43": "M2_PER0_P", "41": "M2_PER0_N",
+        "43": "M2_PET0_P", "41": "M2_PET0_N",
         "37": "PCIE.RX1_P", "35": "PCIE.RX1_N",
-        "31": "M2_PER1_P", "29": "M2_PER1_N",
+        "31": "M2_PET1_P", "29": "M2_PET1_N",
         "55": "M2.REFCLK_P", "53": "M2.REFCLK_N",
         "50": "M2_PERST_3V3", "52": "M2_CLKREQ_N",
     }
@@ -113,7 +113,7 @@ def draw(sheet, inst):
     pg.text("CLKREQ# 10k→3V3_SSD，不接 MIO（防倒灌）", g(150), g(104), size=1.27)
     for k, (lane, pol) in enumerate((("0", "P"), ("0", "N"), ("1", "P"), ("1", "N"))):
         pg.passive("C", g(170), g(70 + 7 * k), "220nF/16V", C0402, f"PCIE.TX{lane}_{pol}",
-                   f"M2_PER{lane}_{pol}", horiz=True)
+                   f"M2_PET{lane}_{pol}", horiz=True)
     pg.text("主机 TX AC 220 nF（模块 TX 的 AC 在模块上）", g(150), g(100), size=1.27)
 
     # PERST 1.8→3.3

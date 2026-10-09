@@ -4,29 +4,19 @@
 
 EDA：KiCad 10，工程放 `hardware/kicad/`。
 
-**本板冻结基线（2026-09-19，内存于 2026-09-21 改定）**：[`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md) —— **XAZU4EV / 4 GTH(2TX+2RX) / 1×D9WRW / 10 层**。下文分页与电源树仍有效；主控与 GTH 以可行性分析为准。
+> **2026-10-10 按原理图定稿同步**：全文按原理图生成脚本 `hardware/kicad/tools/pages/p*.py`、`frame_data.py`、`hardware/pinout/pascal_pl_pins.csv`、`firmware/hdl/ps8/ps8_config.tcl` 与官方 200 MHz Talise profile 重写（依据 [`system-doc-audit-2026-10-10.md`](system-doc-audit-2026-10-10.md)）。09-16～09-23 的 12 V 桶座、LP87525 / ADP5056 / MAX8902B 电源链、RGMII PHY、SMA、FTSH JTAG、BOOT 拨码、"4 GTH = 2TX+2RX / TX 重打包"等内容已作废，只在相应位置留一行删除线指针。
+>
+> 文档关系：产品总规格为 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md)；原理图分页与模块接口见 [`schematic-hierarchy-2026-10-09.md`](schematic-hierarchy-2026-10-09.md)；时钟见 [`clock-tree-2026-10-10.html`](clock-tree-2026-10-10.html)；电源见 [`power-tree-and-sequence-2026-10-08.html`](power-tree-and-sequence-2026-10-08.html) 与 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md)。本文只保留最小系统的框架与原则，与上述文档冲突时以原理图脚本为准。
 
-> **2026-09-20 草案在审**：产品定位改为手持终端，见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md)。射频链路、内存、JESD lane 表不变。草案未冻结前，两份文档冲突时以草案 §13 的已决/未决表为准，不要按本文直接画板。
->
-> **本文在手持形态下已被取代的部分**（2026-09-23 补全）：
->
-> | 本文内容 | 手持终端定案 |
-> |---|---|
-> | 12 V 桶座入口 | **双 Type-C PD 9–15 V** + Nano-Fit `105314-1204` 测试口（09-21/09-22） |
-> | 电源树（`ADP5056` / `LTM` / `LP87525A-Q1`） | **`TPS65400-Q1` + `MPM3860` + `TPS82085` ×7 + ~~`NCV59748`~~ `NCV59744`（10-08 换库存件）**（[`power-architecture-2026-09-22.md`](power-architecture-2026-09-22.md)；`LP87524-Q1` 于 2026-10-01 撤，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md)） |
-> | **调试网口 / RGMII 千兆 PHY**（§1、§3、§8、§12 各处） | **网口不做**（09-20）。GEM RGMII 只引到扩展 B2B 留后路，**板上不放 PHY、不放磁座**；`BCM5396` 禁用 |
-> | SMA 板端座 | **Gwave `GPPO-JHD12` ×8**（10-05 改锁；09-25 的极连 `JL-SSMP-JHD02B` 同外形，作第二货源），壳体端 SMA；板框近正方形 95–105 mm |
-> | 风扇、板框描述 | 见草案 §4.14 / §14 |
-> | QSPI 单片 | **`RW320` ×2 dual-parallel = 256 MB**，QSPI32，占 13 根 MIO（09-24 改定） |
->
-> 库存抽料以 [`current-bom-min-system-map.md`](current-bom-min-system-map.md)（2026-09-23 按手持架构重写）为准；BOM 缺漏与确认点见 [`bom-audit-2026-09-23.md`](bom-audit-2026-09-23.md)。
+**本板基线**：**XAZU4EV-1SFVC784Q / PL GTH 收发各 4 lane 全接 / 1 × D9WRW LPDDR4 ×32 / 10 层 HDI**。可行性分析见 [`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md)（09-19 冻结，10-10 加更正框）。
 
 对照：
 
-- 可行性（冻结）：[`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md)
+- 可行性（冻结 + 10-10 更正）：[`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md)
 - 数字岛参考：[`te0820-xazu4ev-lpddr4-reference.md`](te0820-xazu4ev-lpddr4-reference.md)
-- 内存：[`mpsoc-memory-selection-2026-09-16.md`](mpsoc-memory-selection-2026-09-16.md)
-- 时钟：[`adrv9009-clock-chip-selection.md`](adrv9009-clock-chip-selection.md)
+- 内存：[`mpsoc-memory-selection-2026-09-16.md`](mpsoc-memory-selection-2026-09-16.md)、[`ddr-tf-headroom-2026-10-07.md`](ddr-tf-headroom-2026-10-07.md)
+- 时钟：[`adrv9009-clock-chip-selection.md`](adrv9009-clock-chip-selection.md)、[`clock-tree-2026-10-10.html`](clock-tree-2026-10-10.html)
+- PL / MIO 分配：[`pl-bank-plan-2026-10-07.md`](pl-bank-plan-2026-10-07.md)、[`ps-mio-plan-2026-10-07.md`](ps-mio-plan-2026-10-07.md)
 - 周边库存：[`current-bom-min-system-map.md`](current-bom-min-system-map.md)（源表 [`current_bom.xlsx`](current_bom.xlsx)）
 - 另一产品线（8 GTH / SFVD784）：[`adrv9009-full-duplex-200mhz-mpsoc.md`](adrv9009-full-duplex-200mhz-mpsoc.md)
 
@@ -36,25 +26,28 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 
 | 子系统 | 最小配置 |
 |--------|----------|
-| 处理 | 1 × `XAZU4EV-SFVC784`，**4 个 PL GTH（2 TX + 2 RX）** |
+| 处理 | 1 × `XAZU4EV-1SFVC784Q`，**PL GTH Quad 224 收发各 4 lane 全接**（gth_rx0–3 ← SERDOUTA–D，gth_tx0–3 → SERDINA–D） |
 | 内存 | PS LPDDR4 ×32 **单 rank**（1 × D9WRW，共 2 GB） |
-| PCB | **10 层**（叠层见可行性分析 §6） |
-| 射频 | 1 × ADRV9009，TX1/TX2、RX1/RX2 出 SMA |
-| 时钟 | AD9528 + 122.88 MHz VCXO（DEV_CLK **245.76 MHz**） |
-| 启动 | QSPI + JTAG + UART |
-| 电源 | 单路 12 V 输入，含独立 `VCCINT_VCU` |
-| 调试网口 | 1 × RGMII 千兆（不走 PS-GTR） |
+| PCB | **10 层 HDI**，叠层 `JLCH101611Y1-2116`（[`stackup-impedance-10l-2026-09-22.md`](stackup-impedance-10l-2026-09-22.md) §6） |
+| 射频 | 1 × ADRV9009，TX1/TX2、RX1/RX2 出 GPPO 板端座；ORX1/ORX2 链路 DNP |
+| 时钟 | OCXO 38.88 MHz → AD9545 → AD9528 + 122.88 MHz VCXO（DEV_CLK **245.76 MHz**） |
+| 启动 | QSPI32（2 × RW320）+ JTAG + UART0 |
+| 电源 | Type-C PD ×2（**9–15 V**）+ Nano-Fit 测试口 → eFuse；含独立 `VCCINT_VCU` |
+| 调试 | TC2050-IDC-NL（PS JTAG + UART0）；~~RGMII 千兆调试网口~~（09-20 取消，板上无 PHY） |
 
 **明确不做（留给下一版）**
 
 - 第二片 9009、HMC7044 多板同步
-- ORx 与 RX **并发** JESD；FDD 外部 DPD（ORx SMA 只打盘，TDD 链路共享可后续做）
 - 片外 PA / LNA / 环行器
-- USB3 / PCIe / DisplayPort（PS-GTR 空着）
+- 板载以太网 PHY / 磁座（GEM3 经 EMIO 出 RGMII 到扩展 B2B J1301，PHY 放扩展板）
 - eMMC、HDMI、用户按键矩阵
 - 结构件量产散热模组（只预留螺柱与导热垫）
 
-8 GTH / SFVD784 满配（含并发 ORx、TX 400 MHz 档）是**另一条产品线**，见 [`adrv9009-full-duplex-200mhz-mpsoc.md`](adrv9009-full-duplex-200mhz-mpsoc.md)。数字岛对照见第 16 节与 TE0820 参考。
+~~ORx 与 RX 并发 JESD 不做~~：官方 profile 为 RX L=2 + ORx L=2 + TX L=4，正好用满 4 RX + 4 TX lane，**ORx 可以与 RX 并发**，是否启用由固件选的 profile 决定。
+
+~~USB3 / PCIe 不做（PS-GTR 空着）~~：PS-GTR 已全部分配——lane0/1 → M.2 PCIe Gen2 ×2，lane2 → USB3（经 `HD3SS3212` 正反插切换），lane3 → 扩展 B2B J1302（`p08.py`）。
+
+8 GTH / SFVD784 满配（含 TX 400 MHz 档）是**另一条产品线**，见 [`adrv9009-full-duplex-200mhz-mpsoc.md`](adrv9009-full-duplex-200mhz-mpsoc.md)。数字岛对照见第 16 节与 TE0820 参考。
 
 ## 2. 冻结器件
 
@@ -63,133 +56,149 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | MPSoC | `XAZU4EV-1SFVC784Q` | 焊盘可预留换 `XAZU5EV-SFVC784`；GTH 仍 4 |
 | DRAM | **1 × `MT53D512M32D2DS-053 AUT:D`（D9WRW）** | PS LPDDR4 **×32 单 rank，共 2 GB**；`:D` 取 1.10 V VDDQ（非 4X）；ZQ0 240 Ω→VDDQ（本料无 ZQ1） |
 | 射频 | `ADRV9009BBCZ` | 196 球 CSP_BGA |
-| 时钟 | `AD9528BCPZ` + 122.88 MHz VCXO | LVDS DEV_CLK / SYSREF |
+| 时钟 | `AD9528BCPZ` + `CVHD-950X-122.880` VCXO；`AD9545` + `ROM1490X` OCXO 38.88 MHz | AD9528 输出全部 LVDS 3.5 mA；AD9545 OUT0A 30.72 MHz → AD9528 REFA |
 | 启动闪存 | **Micron `MT25QU01GBBB8E12-0AUT`（丝印 `RW320`）× 2**，1.8 V，1 Gbit/片 | QSPI **dual-parallel x8 = 256 MB**，**QSPI32**；FSBL 用 `mt25qu01g` |
-| 以太网 PHY | RGMII 千兆 PHY + 带灯磁座 | GEM，不占用 GTH |
+| ~~以太网 PHY~~ | ~~RGMII 千兆 PHY + 带灯磁座~~ | 09-20 取消；板上无 PHY，见 §1 |
 
-ZU4EV **必须**接 `VCCINT_VCU`（即使不用 VCU）。
+`VCCINT_VCU`：UG583（p10）规定它必须独立成轨、不能与其它轨合并；**不用 VCU 时允许接地**以减小漏电。本板选择用 `TPS82085` #1 独立供 **0.90 V**（预算 0.30 A，[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md)），属于设计选择，不是器件强制要求。
 
-9009、AD9528 及电源/接插件/去耦从库存抽，见 [`current-bom-min-system-map.md`](current-bom-min-system-map.md)。MPSoC、LPDDR4、122.88 MHz VCXO、RGMII PHY、板端巴伦仍外购。库存里的 AD936、SI5345、LPDDR2/DDR3、ZU15EG 不进本板。
+库存抽料以 [`current-bom-min-system-map.md`](current-bom-min-system-map.md) 为准；BOM 缺漏与确认点见 [`bom-audit-2026-09-23.md`](bom-audit-2026-09-23.md)。
 
 ## 3. 框图
 
 ```mermaid
 flowchart LR
-  subgraph pwr [12 V 电源树]
-    DC[12 V 输入]
+  subgraph pwr [电源 M1]
+    PD[USB-C PD x2 9-15 V / Nano-Fit]
+    EF[TPS259474L eFuse -> SYS]
+    MCU[STM32G071 监管 MCU]
+    PD --> EF
+    MCU -.EN_SYS_N.-> EF
   end
 
-  subgraph ps [Zynq US+ PS]
+  subgraph ps [XAZU4EV PS]
     MP[XAZU4EV SFVC784]
     DDR[LPDDR4 x32 2GB]
-    QSPI[QSPI]
-    UART[USB-UART]
-    ETH[RGMII PHY]
+    QSPI[QSPI x2 RW320]
+    DBG[TC2050 JTAG + UART0]
+    GTR[PS-GTR: PCIe x2 / USB3 / B2B]
     MP --- DDR
     MP --- QSPI
-    MP --- UART
-    MP --- ETH
+    MP --- DBG
+    MP --- GTR
   end
 
-  subgraph clk [时钟]
+  subgraph clk [时钟 M2]
+    OCXO[OCXO 38.88 MHz]
+    C9545[AD9545]
     VCXO[122.88 MHz VCXO]
     C9528[AD9528]
+    OCXO --> C9545
+    C9545 -->|30.72 MHz REFA| C9528
     VCXO --> C9528
   end
 
-  subgraph rf [射频]
+  subgraph rf [射频 M4]
     T9[ADRV9009]
-    SMA_TX[TX SMA x2]
-    SMA_RX[RX SMA x2]
-    SMA_OR[ORx SMA x2 可空贴]
-    T9 --- SMA_TX
-    T9 --- SMA_RX
-    T9 --- SMA_OR
+    RFC[GPPO TX x2 / RX x2 / ORx x2 DNP]
+    T9 --- RFC
   end
 
-  DC --> MP
-  DC --> C9528
-  DC --> T9
-  C9528 -->|DEV_CLK SYSREF| T9
-  C9528 -->|GTH REF SYSREF| MP
-  MP -->|SPI GPIO RESETB| T9
-  MP -->|SPI| C9528
-  MP -->|4x GTH 2TX+2RX| T9
+  EF --> MP
+  EF --> C9528
+  EF --> T9
+  C9528 -->|OUT0 DEV_CLK / OUT5 SYSREF| T9
+  C9528 -->|OUT12 GTH0 / OUT6 FSYSREF| MP
+  MP -->|PL SPI / RESET_B / EN| T9
+  MP -->|PL SPI 经电平转换| C9528
+  MP -->|GTH 4 TX + 4 RX| T9
 ```
 
 单板两区：数字（MPSoC / DDR / 电源 / 连接器）与射频（9009 / AD9528 / 模拟）。中间禁止分割地平面，用一颗星形连接点加密过孔，不要用磁珠把数字地和射频地割成两块孤岛。
 
-## 4. 时钟树（最小四路）
+## 4. 时钟树
 
-| AD9528 输出 | 负载 | 电平 | 备注 |
-|-------------|------|------|------|
-| OUT_A | 9009 `DEV_CLK` | LVDS | 122.88 或 245.76 MHz |
-| OUT_B | 9009 `SYSREF` | LVDS | N-shot，与 DEV_CLK 同源 |
-| OUT_C | GTH `MGTREFCLK` | LVDS，AC 耦合 | 与 JESD lane 成整数比 |
-| OUT_D | PL `SYSREF` | LVDS | 进 HP bank，JESD204 IP |
+AD9528 只开四路输出，全部 **LVDS 3.5 mA**（HSTL 摆幅超 DS925 MGTREFCLK ≤ 2000 mVppd 与 9009 DEV_CLK 上限，不用）。详表见 [`clock-tree-2026-10-10.html`](clock-tree-2026-10-10.html)。
 
-上电：12 V → 时钟电源 → VCXO 起振 → PS 用 QSPI 启动 → SPI 配 AD9528 锁相 → 再释放 9009 `RESETB`。DEV_CLK 不稳就做 Talise CLKPLL 校准会失败。
+| AD9528 输出 | 网络 | 负载 | 频率 | 耦合 |
+|-------------|------|------|------|------|
+| OUT0 | `DEV_CLK_P/N` | 9009 `REF_CLK_IN±` | **245.76 MHz** | 每腿 100 nF AC + 9009 侧 100 Ω |
+| OUT5 | `SYSREF_P/N` | 9009 `SYSREF_IN±` | LMFC/n（建议 768 kHz 或 N-shot，固件定） | DC，9009 内部端接 |
+| OUT6 | `FSYSREF_P/N` | PL bank 65 L3/L2（GC） | 同 OUT5 | DC，`DIFF_TERM_ADV` 100 Ω |
+| OUT12 | `GTH0_P/N` | `MGTREFCLK0_224`（Y6/Y5） | **245.76 MHz** | 每腿 10 nF AC |
 
-VCXO 贴近 AD9528；四对 LVDS 等长、参考同一地平面，SYSREF 对 DEV_CLK 的 skew 按 UG-1295 / 数据手册窗口设计。
+其余输出（OUT1–4、7–11、13）关闭。~~OUT_A–D、DEV_CLK 122.88 或 245.76 MHz~~（旧编号，作废）。
+
+上电起钟：PG_1P3 → AD9528 / VCXO 上电 → PG_2V1 → AD9545 上电 → PS 由 QSPI 启动 → FSBL 置 `OCXO_EN`（MIO28）→ **OCXO 38.88 MHz 预热** → I²C0 配 **AD9545**（0x4A），OUT0A 输出 **30.72 MHz** → 进 **AD9528 REFA** → SPI 配 AD9528，读 STATUS0 确认双环锁定 → 再释放 9009 `RESET_B`。DEV_CLK 不稳就做 Talise CLKPLL 校准会失败。OCXO 关闭时 AD9528 PLL1 处于 holdover、VCXO 自由运行，可做 JESD 联调，但频率精度只有 ppm 级。
+
+VCXO 贴近 AD9528（≤ 10 mm）。LVDS 分两组匹配：**DEV_CLK 与 SYSREF 到 9009 等长**（≤ 50 mil）；**FSYSREF 与 GTH0 到 PL 匹配**。各对 P/N 长度差 ≤ 5 mil，参考连续 GND。SYSREF 对 DEV_CLK 的 skew 按 UG-1295 / 数据手册窗口设计。
 
 ## 5. JESD / GTH
 
-本板冻结 **4 lane（2 TX + 2 RX）**。官方 200 MHz profile 默认 TX L=4；本板将 TX 重打包为 **L=2 @ ~9.83 Gb/s**，RX 保持 L=2。论证见 [`xazu4ev-min-system-feasibility.md`](xazu4ev-min-system-feasibility.md) §4。
+GTH Quad 224 收发各 4 lane 全部接到 9009（`pascal_pl_pins.csv`），按官方 200 MHz profile `tx_bw200_ir245p76_rx_bw200_or245p76_orx_bw200_or245p76_dc245p76`（`talise_config.c`）不需要重打包：
 
-| 方向 | Lane | 典型线速 |
-|------|------|----------|
-| TX（FPGA → 9009） | **2** | ~9.83 Gb/s |
-| RX | **2** | ~9.83 Gb/s |
-| ORx | **0**（独立） | TDD 与 RX 链路共享；SMA 打盘 |
+| 链路 | Talise 设置 | Lane | 线速 | FPGA 侧 |
+|------|-------------|------|------|---------|
+| RX（9009 → FPGA） | M=4，L=2，F=4，serializer `0x03` | 2 | **9.8304 Gb/s** | RX0/1 |
+| ORx（9009 → FPGA） | M=2，L=2，F=2，serializer `0x0C` | 2 | **4.9152 Gb/s** | RX2/3 |
+| TX（FPGA → 9009） | M=4，L=4，F=2，deserializer `0x0F` | 4 | **4.9152 Gb/s** | TX0–3 |
+
+三条链路 K=32，LMFC 都是 7.68 MHz。GTH QPLL0 由 245.76 MHz × 40 = 9.8304 GHz，RX 用 D=1，TX / ORx 用 D=2。
+
+~~本板冻结 4 lane（2TX+2RX），TX 重打包为 L=2 @ 9.83 Gb/s，ORx 无独立 lane~~（09-19 结论，10-10 作废；见可行性分析顶部更正框）。
 
 - 只用 **PL GTH Quad 224**，PS-GTR 禁止接到 SERDES。
-- 4 对差分走在内层（建议 L3），参考完整地；过孔成对、少换层。
-- 耦合电容靠近接收端；GTH 参考钟走 MGTREFCLK 专用球。
-- `-1` 速度档对 9.83 Gb/s 够用（SFVC784 GTH 上限 12.5 Gb/s）。
-- 固件须改 Talise lane 使能与 ADI HDL 例化数，**板级建链实测**。
+- **8 对** JESD 差分走 L3（参考 L2/L4），netclass `JESD_100` = 3.7 / 10 / 3.7 mil；过孔成对、少换层。
+- TX 方向 AC 电容在 08 页；GTH 参考钟走 MGTREFCLK 专用球。
+- `-1` 速度档对 9.8304 Gb/s 够用（SFVC784 GTH 上限 12.5 Gb/s）。
+- 验证用 HDL `firmware/hdl/pl/build_pl.tcl` 目前按 4 lane @ 9.8304 Gb/s 设 JESD PHY，**须与固件选定的 profile 对齐**（官方 profile 下 TX / ORx 为 4.9152 Gb/s）；ADI HDL 例化数与 Talise lane 使能按 profile 改，**板级建链实测**。
 - 电路对照 ADI ADRV9009-ZU11EG（Rev F 原理图 + HDL），见 [`adrv9009-zu11eg-jesd-reference.md`](adrv9009-zu11eg-jesd-reference.md)。只抄 SERDES/SYSREF/SPI 电气，不抄 `FFVF1517` 球位。
 
 ## 6. 控制与复位
 
-| 信号 | 主人 | 最小要求 |
-|------|------|----------|
-| 9009 SPI（4 线，15-bit 地址） | PS SPI 或 PL AXI SPI | 与 AD9528 **分片选**，可共时钟/数据 |
-| AD9528 SPI 或 I²C | 同上 | 9009 初始化前必须先配完时钟 |
-| `RESETB` | PS MIO GPIO | 开漏或推挽，按数据手册释放顺序 |
-| `TX_ENABLE` / `RX_ENABLE` 等 | MIO 或 EMIO | 至少引出评估板同名关键脚 |
-| GPIO 模拟 3.3 V 组 | 可选 | 最小系统可只打测试点 |
-| 9009 `TEST` / 多片 SYNC | 可空 | 单片不接 |
+全部在 PL bank 65（1.8 V），见 `pascal_pl_pins.csv`。
 
-不要用“直接写 9009 寄存器”代替 Talise API；硬件只要把 SPI/复位/时钟接到能跑 HAL 的程度。
+| 信号 | 主人 | 实现 |
+|------|------|------|
+| 9009 SPI（4 线，15-bit 地址） | PL SPI：`spi_clk` W8、`spi_mosi` Y8、`spi_miso` U9、`spi_csn_adrv9009` V9 | 与 AD9528 共 SCLK / MOSI / MISO，**分片选** |
+| AD9528 SPI | `spi_csn_ad9528` U8 | 9009 初始化前必须先配完时钟。AD9528 为 3.3 V 侧，经 `SN74AXC4T774` ×2（U0410 / U0411）电平转换；SDO 经 `74LVC1G125`（U0412，OE_n = `spi_csn_ad9528`）并入共享 MISO。STATUS0/1 兼 SP0/SP1 strap，3.3 V 侧 10 k 下拉 = SPI 模式 |
+| AD9528 `RESET_B` / `SYSREF_REQ` | V8 / R8 | 经 U0410，下拉，PL 起来前保持复位 |
+| 9009 `RESET_B` | **`adrv9009_reset_b` = T7** | 下拉；DEV_CLK 锁定后释放 |
+| `TX1/2_ENABLE`、`RX1/2_ENABLE`、`GPINT`、GPIO0–18 | PL bank 65 | 使能脚下拉；`RF_EN` 之前 9009 相关输出驱动低或三态 |
+| 9009 `TEST` / 多片 SYNC | — | 单片不接 |
+
+~~AD9528 SPI 或 I²C；`RESETB` 走 PS MIO GPIO~~（旧写法，作废）。
+
+不要用"直接写 9009 寄存器"代替 Talise API；硬件只要把 SPI/复位/时钟接到能跑 HAL 的程度。
 
 ## 7. 电源树
 
-输入：**12 V**（库存 PJ-002 系 DC 座 + 反接保护 + 缓启动）。板上再分数字 / 射频两组转换器，避免开关噪声直接进 9009 模拟脚。核电与多轨 PMIC 用库存，不要把 48 V 砖（BMR/RBQ）画进最小系统。
+现行拓扑以 [`power-tree-and-sequence-2026-10-08.html`](power-tree-and-sequence-2026-10-08.html) 与 [`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) 为准，下图只是摘要。~~12 V DC 座 + LP87525 / LTM / ADP5056 / MAX8902B / LP3981 / TPS3106~~（09-16 旧链，作废）。
 
 ```mermaid
 flowchart TB
-  VIN[12 V DC 座]
-  VIN --> D5[数字：LP87525 或 LTM4630 / TPSM846C23]
-  VIN --> RF5[射频 5 V 隔离]
-  D5 --> PSINT[核电 VCCINT / PSINT]
-  D5 --> AUX[ADP5056：1.8 V AUX IO QSPI]
-  D5 --> MGT[GTH 0.9 / 1.2 / 1.8 后再 LDO]
-  D5 --> LPDDR[1.1 V VDD2/VDDQ + 1.8 V VDD1]
-  D5 --> VCCO[ADP5056 / FAN53541：bank 1.8 / 3.3]
-  RF5 --> LDO13[MAX8902B：1.3 V 9009]
-  RF5 --> LDO18[MAX8902B：1.8 V 9009]
-  RF5 --> C33[LP3981：3.3 V AD9528 / 模拟 GPIO]
-  AUX --> POR[TPS3106 POR_B]
+  VIN[VIN 9-15 V：TPS25730D x2 PD / Nano-Fit] --> EF[TPS259474L eFuse -> SYS]
+  EF --> T654[TPS65400-Q1：5V_DIG / 1.1 V / 1.8V_DIG / 3.3V_DIG]
+  EF --> RF13[TPS62916：1P3_RF -> 9009 七条 1.3 V 子域（铁氧体）]
+  EF --> P21[TPS62913 #1：2V1_PRE]
+  EF --> P36[TPS62913 #2：3V6_PRE]
+  EF --> SSD[TPS62913 #3：3V3_SSD]
+  T654 --> CORE[MPM3860：VCCINT 0.85 V]
+  T654 --> M85[TPS82085 x7：PSINTLP / PSINTFP+DDR / INT_IO+BRAM / VCU 0.90 / MGTAVCC / MGTAVTT / PS_MGTRAVCC]
+  T654 --> PLL[TPS72012：VCC_PSPLL 1.2 V]
+  P21 --> L18[NCV59744 x3：1.8V_TX / 1.8V_BB+IF / 1.8V_AD9545]
+  P36 --> L33[NCV59744 x3：3P3V_CLK1 / 3P3V_VCXO / 3P3V_OCXO]
+  T654 --> POR[TPS3808G01 -> PS_POR_B]
 ```
 
-约束：
+约束（拓扑原则仍有效）：
 
-- 电流、时序、监控抄 UG1085（MPSoC）和 ADRV9009 数据手册，本表只定拓扑。
-- 9009 的 1.3 V / 1.8 V **分轨 LDO**，不要和 MPSoC 核电共用一颗大电流开关电源直接喂模拟脚。
+- 电流、时序、监控抄 UG1085（MPSoC）和 ADRV9009 数据手册；EN / PG 链按 [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)。
+- 9009 的 1.3 V / 1.8 V 与 MPSoC 核电分开，不共用大电流开关电源直接喂模拟脚。
 
-### 7.1 ADRV9009 供电球实测分轨（2026-09-22 补）
+### 7.1 ADRV9009 供电球分轨（2026-09-22 实测，10-10 已闭合）
 
-从 ADI 样板 ADRV9009-W/PCBZ Rev B 的 IPC-356 网表实测（详见 [`adrv9009-w-pcbz-sample-circuit-analysis.md`](adrv9009-w-pcbz-sample-circuit-analysis.md) §10.5）：**196 球里 94 球是电源/地**（AGND 80），而 **1.3 V 在球级就被切成 7 条独立轨**：
+从 ADI 样板 ADRV9009-W/PCBZ Rev B 的 IPC-356 网表实测（详见 [`adrv9009-w-pcbz-sample-circuit-analysis.md`](adrv9009-w-pcbz-sample-circuit-analysis.md) §10.5）：**196 球里 94 球是电源/地**（AGND 80），**1.3 V 在球级切成 7 条独立轨**：
 
 | 轨 | 球数 | 域 |
 |---|---|---|
@@ -204,100 +213,91 @@ flowchart TB
 | `VDDA_3P3` | 1 | 3.3 V 模拟 |
 | `VDD_INTERFACE` | 1 | 1.8 V 数字接口（SPI / JESD 参考） |
 
-**因此上面框图里的「MAX8902B：1.3 V 9009」单条轨不成立**，必须按域拆开。样板的做法是：一颗 buck 出 1.3 V 主轨（`1P3_BUCK_OUT`），再用**铁氧体磁珠**分给各子域（样板用 120 Ω / 470 Ω / 30 Ω 三种），并为 `VDD_INTERFACE` 留了 LDO 后级位（`ADP125`，DNI）。
+**本板实现（`p03.py` / `p09.py`）**：`TPS62916` 出 `1P3_RF`（1 MHz），再经铁氧体（BLM31KN / FBMJ2125 / BLM18KG）分给 7 个 1.3 V 子域；1.8 V 由 `NCV59744` 出 `1.8V_TX` 与 `1.8V_BB+IF`（含 `VDD_INTERFACE`）；`VDDA_3P3` 与 AD9528 共用 `3P3V_CLK1`。~~`[待办]` 核每条子轨电流再定合并 / 独立 LDO~~（已闭合）。去耦按样板配方（每域 0.1 µF 成组 + 1 µF），**本板一律 0402**，见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)。
 
-`[待办]` 按 ADRV9009 数据手册核每条子轨的电流与纹波要求，再决定哪几条可以合并、哪几条必须独立 LDO；去耦按样板配方（每域 0.1 µF 成组 + 1 µF；样板 0.1 µF 用 0201，**本板一律 0402**，见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)）。
-- GTH 的 `MGTAVCC` / `MGTAVTT` / `MGTVCCAUX` 独立滤波。
-- 上电复位：PMIC 或 supervisor 产生 `POR_B`；9009 复位晚于 DEV_CLK 锁定。
-- 预留电流感测电阻或电源测试座，方便第一版量功耗。
+- GTH 的 `MGTAVCC` / `MGTAVTT` 独立模块供电（`TPS82085` #2 / #3）。
+- 上电复位：`TPS3808G01` 监测 1.1 V 产生 `PS_POR_B`；9009 复位晚于 DEV_CLK 锁定。
+- 轨监测：`ADS7953-Q1` + `REF3425`（02b 页），首板量功耗用。
 
-量级（设计余量，不是规格）：数字侧约 10–15 W，射频侧约 5–10 W，适配器按 **30 W** 起步。
+功率（[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §6）：15 V 档全功能稳态 **≈ 33.9 W**，NVMe 峰值 **≈ 40.5 W**（VIN 侧），PD 合约 **15 V / 3 A = 45 W**。~~适配器按 30 W 起步~~（作废）。
 
 ## 8. PS 最小外设
 
 | 外设 | 最小 | 说明 |
 |------|------|------|
-| LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；库存无 LPDDR4，LPDDR2/DDR3 禁用 |
-| QSPI | 必须，**2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）** | 1.8 V，1 Gbit/片，dual-parallel = 256 MB；用户有料 |
-| PS_REF_CLK | 必须 | ~~库存 33.333 MHz VCC1-A3B~~（5 V 料）→ **`VCC1-H3D-33M3333000`**（1.8 V，2026-10-01 改） |
-| JTAG | 必须 | 库存 FTSH-105 + TC2030；或 J-Trace 头 |
-| UART0 | 必须 | 第一版库存 FT232RQ Type-C 模块；板上预留焊盘 |
-| GEM + RGMII PHY | 必须，外购 | 库存无 PHY；BCM5396 不用 |
-| SD | 可选 | 库存矿机 micro SD 座 |
-| BOOT 拨码 | 必须 | ~~库存 4 位 1.27 mm 拨码~~ → ~~Nidec `CVS-04TB`（2026-10-06）~~ **10-08 取消拨码**：`PS_MODE[3:0]` 由 4.7 kΩ 默认 QSPI32，监管 MCU 可覆盖（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §4） |
+| LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；首板固件 **LPDDR4-2133**（`ps8_config.tcl`），PCB 按 DS925 Table 30 上限 **2400 Mb/s** 约束设计 |
+| QSPI | 必须，**2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）** | 1.8 V，1 Gbit/片，dual-parallel = 256 MB |
+| PS_REF_CLK | 必须 | **`VCC1-H3D-33M3333000`**（1.8 V，33.3333 MHz，2026-10-01 改） |
+| JTAG + UART0 | 必须 | **`TC2050-IDC-NL`** 一个口同时带 PS JTAG 与 UART0（05 页）。~~FTSH-105 + TC2030；FT232 模块~~（作废；TC2030 只用于监管 MCU 的 SWD） |
+| ~~GEM + RGMII PHY~~ | ~~必须~~ | 09-20 取消；GEM3 经 EMIO 出 RGMII 到 J1301，PHY 在扩展板 |
+| microSD | 可选 | DM3AT + TPS2116 + TPS22918（SD 3.0） |
+| USB 2.0 | 已做 | `USB3320` ULPI（MIO52–63）；USB3 走 GTR lane2 |
+| 启动模式 | 必须 | `PS_MODE[3:0]` 由 4.7 kΩ 默认 QSPI32，监管 MCU 可覆盖（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §4）。~~BOOT 拨码~~（10-08 取消） |
 
 ## 9. 射频最小模拟
 
-目标：实验室用 SMA 接信号源 / 频谱仪，验证收发与 JESD，不追求整机灵敏度。
+目标：实验室接信号源 / 频谱仪，验证收发与 JESD，不追求整机灵敏度。
 
-- TX1、TX2、RX1、RX2：巴伦 + 一阶匹配 + SMA。第一版 BOM **已锁 `TCM1-83X+`**（与 W/PCBZ 同颗，全频谱），走线对称。ORx 同焊盘可 DNP。
-- ORX1、ORX2：焊盘和 SMA 在板上，器件 DNP。
+- TX1、TX2、RX1、RX2：`TCM1-83X+` 巴伦 + 18 pF 隔直 + π 匹配位 + **GPPO-JHD12** 板端座（极连 `JL-SSMP-JHD02B` 同外形二供），壳体端转 SMA。走线对称。
+- ORX1、ORX2：巴伦与座的焊盘在板上，器件 DNP。
 - 本振全在 9009 片内，板级不另做 RF PLL。
-- 巴伦已按全频段锁 **`TCM1-83X+`**。75 MHz–6 GHz **单副天线 + 一组 π 值**仍做不到最优；匹配按调试频段填 π 位，换频改阻容、不换巴伦。
-- RF 区禁数字开关电源、禁止分割回波地。SMA 外壳就近多过孔接地。
+- 75 MHz–6 GHz **单副天线 + 一组 π 值**做不到最优；匹配按调试频段填 π 位，换频改阻容、不换巴伦。
+- RF 区禁数字开关电源、禁止分割回波地。射频座外壳就近多过孔接地。
 
 ## 10. 连接器与结构预留
 
-| 接口 | 最小 | 库存 |
-|------|------|------|
-| 12 V DC | 必须 | PJ-002 系 |
-| SMA ×4（TX/RX） | 必须 | 板端 SMA 外购；转接头用 C1-0042 |
-| SMA ×2（ORx） | 打盘 | 同上 |
-| 以太网 | 必须 | PHY 外购 |
-| USB-UART | 必须 | FT232 模块 + Type-C 座 |
-| JTAG | 必须 | FTSH-105 |
-| 复位/指示 | 必须 | 轻触开关 + 普通 RGB LED |
-| 风扇 | 两针焊盘 | AAVID 5 V 风扇，经 3.3/5 V 转换 |
-| 屏蔽罩 | 射频区围框焊盘 | — |
+| 接口 | 实现 |
+|------|------|
+| 电源输入 | Type-C ×2（`UT12113-1240H-7H` + `TPS25730D`）+ Nano-Fit `105314` 测试口 |
+| 射频 | GPPO-JHD12（TX ×2、RX ×2 实贴，ORx ×2 DNP）；铷钟 10 MHz 输入在 11 页 |
+| 扩展 B2B | Hirose `FX23L-60S-0.5SV` ×2（J1301：bank 66 + RGMII；J1302：bank 45/46 + GTR3） |
+| M.2 | 2230 M-key，PCIe Gen2 ×2 |
+| 调试 | TC2050-IDC-NL（PS JTAG + UART0）；TC2030（MCU SWD） |
+| 按键 / 指示 | `SKRTLAE010` ×3（电源 / 用户 / 复位）；`SK6805-1515` |
+| 风扇 | Molex `53261-0471`，`TPS22918` 高边 + `Si2302` PWM（监管 MCU 控制） |
+| 屏蔽罩 | 射频区围框焊盘 |
 
-板框先按能装进后续 `enclosure/` 的矩形，四周 3 mm 工艺边和四个安装孔。MPSoC、9009 背面开窗或导热垫到壳体。
+板框近正方形 95–105 mm，见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §14。MPSoC、9009 背面开窗或导热垫到壳体。
 
 ## 11. PCB 工艺（第一版）
 
-| 项 | 建议 |
+| 项 | 现行 |
 |----|------|
 | 层数 | **10 层**（冻结；12 层更稳；**不要** 8 层单板集成） |
-| 打样厂 | 嘉立创 **HDI 盲埋孔板**（不是无阻抗标准板）。勾选原文 [`docs/manuals/嘉立创PCB工艺信息.txt`](../manuals/嘉立创PCB工艺信息.txt)，对照 [`jlcpcb-hdi-prototype-process.md`](jlcpcb-hdi-prototype-process.md) |
-| 阻抗 | 100 Ω 差分（JESD、LVDS、LPDDR4），50 Ω 单端 RF；客户指定叠层，板厂计算回填 |
-| 叠层 | 功能层见可行性 §6.2；打样介质生益 **S1000-2M** TG170，1.6 mm，内外 1 oz |
-| 孔 | **一阶盲孔 + 盘中孔 + 塞树脂**。机械通孔最小 0.25/0.3 mm；激光微孔另查 HDI 表 |
-| 表面 | 沉金 1 µin；绿阻焊白字符 |
-| 板框 | 按能装进 `enclosure/` 的矩形 + 3 mm 工艺边。**不要**用工艺单上的 70 mm × 50 mm 当整机轮廓 |
-| 丝印 | 电源测试点、BOOT 拨码、GTH 通道号与 9009 lane 对照表 |
+| 打样厂 | 嘉立创 **HDI 盲埋孔板**，叠层 **`JLCH101611Y1-2116`**。答复见 [`jlcpcb-fab-reply-2026-09-23.md`](jlcpcb-fab-reply-2026-09-23.md) |
+| 阻抗（stackup §6 netclass） | JESD / LVDS **100 Ω 差分**（L3 3.7/10/3.7）；USB3 **90 Ω**；PCIe **85 Ω**；LPDDR4 **单端 39 Ω / 差分 76 Ω**（L5 与 L8 线宽不同，分层 netclass）；RF **50 Ω 单端**（L1 7.0 mil）。阻抗管控 ±10 % |
+| 孔 | 一阶激光孔 0.125/0.275 mm 叠在 L2–L9 埋孔 0.15/0.30 mm 上；盘中孔 + 塞树脂电镀盖帽 |
+| 表面 | **沉金 2 µin**（2u″，按板厂答复）；绿阻焊白字符 |
+| 板框 | 近正方形 95–105 mm |
+| 丝印 | 电源测试点、GTH 通道号与 9009 lane 对照表。~~BOOT 拨码~~（已取消） |
 
-JESD 与 LPDDR4 禁止跨分割；时钟四对与 SERDES 交叉时垂直换层并补回流过孔。
+JESD 与 LPDDR4 禁止跨分割；时钟差分对与 SERDES 交叉时垂直换层并补回流过孔。
 
 ## 12. KiCad 原理图分页
 
-> **2026-10-01：下表为 09-16 旧电源链（LP87525 / LTM / ADP5056 / MAX8902B / ETH PHY / SMA），已作废。** 现行分页见 [`schematic-readiness-2026-10-01.md`](schematic-readiness-2026-10-01.md) §5。
+工程名：`hardware/kicad/pascal-sdr-min/`。现行为 **6 个模块、18 页**，分页、页内器件与模块间接口以 [`schematic-hierarchy-2026-10-09.md`](schematic-hierarchy-2026-10-09.md) 和 `hardware/kicad/tools/frame_data.py` 为准：
 
-工程名：`hardware/kicad/pascal-sdr-min/`
+| 模块 | 页 |
+|------|----|
+| M1 电源 | 01 Type-C / PD、01b Nano-Fit / eFuse / 常电、01c 监管 MCU、02 TPS65400、02b 核电 / GTH / 监测、03 射频 / 时钟电源 |
+| M2 时钟 | 04 |
+| M3 MPSoC | 05 电源球 / 配置、05b PL IO、06 PS MIO、07 LPDDR4、08 GTH / GTR |
+| M4 射频 | 09 ADRV9009 数字、10 ADRV9009 射频 |
+| M5 外设 | 11 GNSS / 铷钟口、12 人机 / 传感、13 存储 / M.2 / B2B |
+| M6 机械 | 14 |
 
-| 页 | 内容 |
-|----|------|
-| 00 | 框图、版本、BOOT 表、电源树索引 |
-| 01 | 12 V 输入、LP87525 / LTM、ADP5056 |
-| 02 | 射频 MAX8902B / LP3981、TPS3106 时序 |
-| 03 | MPSoC 电源与配置球 |
-| 04 | MPSoC Bank / MIO |
-| 05 | LPDDR4 |
-| 06 | QSPI、UART 焊盘、ETH PHY、FTSH JTAG、拨码 |
-| 07 | GTH Quad 224：4 lane（2TX+2RX）与 JESD（含 AC 电容） |
-| 08 | AD9528（库存）+ **外购** 122.88 MHz VCXO |
-| 09 | ADRV9009 数字（SPI、复位、时钟、SERDES） |
-| 10 | ADRV9009 模拟与 SMA |
-| 11 | 机械孔、屏蔽罩、测试点、散热片轮廓 |
+~~09-16 的 00–11 分页表、指向 schematic-readiness 10-01 §5~~（作废）。
 
 库：MPSoC / 9009 / AD9528 的封装单独放 `hardware/kicad/lib/`，不要用临时画的焊盘直接铺板。
 
 ## 13. 上电与验收顺序
 
-1. 空板：12 V 短路、各 LDO 空载电压与时序。
-2. 只贴电源 + MPSoC + 闪存 + UART：JTAG 认到器件，下载 FSBL，UART 出字。
-3. 贴 LPDDR4：PS 内存测试。
-4. 贴 AD9528 + VCXO：SPI 读 ID，锁 PLL，示波器看四路钟。
-5. 贴 9009（可先不贴 balun）：Talise 初始化、CLKPLL 锁定。
-6. 通 GTH：CPLL/QPLL 锁定，JESD 建链。
+1. 空板：VIN 短路检查；PD 协商 9 / 15 V；eFuse、各 buck / LDO 空载电压与 EN / PG 时序。
+2. 只贴电源 + MPSoC + 闪存：JTAG（TC2050）认到器件，下载 FSBL，UART0 出字。
+3. 贴 LPDDR4：PS 内存测试（2133）。
+4. 贴时钟：OCXO 预热 → AD9545 I²C 读 ID、输出 30.72 MHz → AD9528 SPI 读 ID、双环锁定，示波器看 DEV_CLK / SYSREF / GTH0 / FSYSREF 四路。
+5. 贴 9009（可先不贴巴伦）：Talise 初始化、CLKPLL 锁定。
+6. 通 GTH：QPLL 锁定，JESD 建链（RX / ORx / TX 三条）。
 7. 贴 RF 匹配：单音 TX、RX 环回（电缆或耦合器）。
 
 任一步失败不要跳步贴下一颗贵器件。
@@ -308,27 +308,29 @@ JESD 与 LPDDR4 禁止跨分割；时钟四对与 SERDES 交叉时垂直换层�
 
 | 项 | 约定 |
 |----|------|
-| 9009 SPI | 控制器号、片选、SCLK 上限 |
-| AD9528 | 总线、片选、OUT 号 ↔ 负载表（第 4 节） |
-| GTH quad / lane ↔ 9009 SERDOUT/SERDIN | 必须在 07 页表格化 |
-| `RESETB`、UART、GEM PHY 复位 | MIO 编号 |
-| DEV_CLK 频率 | 与 Talise profile 一致（122.88 或 245.76 MHz） |
+| 9009 / AD9528 SPI | PL bank 65 共享 SPI，片选 `spi_csn_adrv9009` / `spi_csn_ad9528`；SCLK 上限按 AD9528 + AXC 电平转换取 |
+| AD9528 | OUT0 / OUT5 / OUT6 / OUT12 ↔ 负载表（第 4 节）；no-OS `app_clocking.c` 须改输出通道与 `osc_in_cmos_neg_inp_en` |
+| AD9545 | I²C0 地址 0x4A；OCXO_EN = MIO28 |
+| GTH lane ↔ 9009 SERDOUT/SERDIN | RX0–3 ← SERDOUTA–D，TX0–3 → SERDINA–D（08 / 09 页，`pascal_pl_pins.csv`） |
+| `adrv9009_reset_b`、TX/RX_EN、GPINT | PL bank 65（T7 等），见 `pascal_pl_pins.csv`；~~MIO / GEM PHY 复位~~（无 PHY） |
+| UART0 | TC2050 口 |
+| DEV_CLK 频率 | **245.76 MHz**，与 Talise profile `deviceClock_kHz = 245760` 一致 |
 
 裸机路径：`firmware/no-OS` Talise + AD9528 驱动。Linux 后置。
 
 ## 15. 设计输出清单（第一版发板）
 
 - 原理图 PDF + KiCad 工程
-- 第 4、7、14 节三张连接表（时钟、JESD lane、GPIO）
+- 第 4、5、14 节三张连接表（时钟、JESD lane、GPIO）
 - 叠层与阻抗报告
 - BOM（库存料写盒号 C1-xxxx；外购料单独一页）
 - [`current-bom-min-system-map.md`](current-bom-min-system-map.md) 中的外购缺口已买齐
 - 上电时序示波器点位
 - 不发外壳、不发 PA 板
 
-## 16. XAZU4EV SFVC784 实验室板与 TE0820
+## 16. XAZU4EV SFVC784 与 TE0820
 
-减配实验室板（`XAZU4EV-SFVC784`，4 GTH，2TX+2RX）的 **MPSoC 数字岛** 以 Trenz TE0820-05-4DI81MA 公开原理图/装配图为对照，内存仍用本节冻结的 **1 × D9WRW LPDDR4**，不要抄 SoM 的 DDR4 VTT 和 B2B。详见 [`te0820-xazu4ev-lpddr4-reference.md`](te0820-xazu4ev-lpddr4-reference.md)。该板 **不能** 当作 200 MHz 双工产品最小系统。
+本板（`XAZU4EV-SFVC784`，GTH 收发各 4 lane）的 **MPSoC 数字岛** 以 Trenz TE0820-05-4DI81MA 公开原理图/装配图为对照，内存仍用 **1 × D9WRW LPDDR4**，不要抄 SoM 的 DDR4 VTT 和 B2B。详见 [`te0820-xazu4ev-lpddr4-reference.md`](te0820-xazu4ev-lpddr4-reference.md)。
 
 ## 17. ADRV9009-ZU11EG 高速接口对照
 

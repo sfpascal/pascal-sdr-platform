@@ -1,4 +1,4 @@
-# Pascal SDR PL 引脚/功耗验证工程：PS8 + GEM3 RGMII + 全部 PL 引脚 + GTH x4 @ 9.8304 Gb/s
+# Pascal SDR PL 引脚/功耗验证工程：PS8 + GEM3 RGMII + 全部 PL 引脚 + GTH x4（RX 2×9.8304 / ORx 2×4.9152 / TX 4×4.9152 Gb/s）
 # 用法：先 py gen_top.py，再 vivado -mode batch -source build_pl.tcl
 set here [file dirname [file normalize [info script]]]
 set repo [file normalize $here/../../..]
@@ -14,12 +14,18 @@ set_property synth_checkpoint_mode None [get_files ps.bd]
 generate_target all [get_files ps.bd]
 add_files -norecurse [make_wrapper -files [get_files ps.bd] -top]
 
-create_ip -name jesd204_phy -vendor xilinx.com -library ip -module_name jphy
-set_property -dict [list CONFIG.C_LANES {4} CONFIG.GT_Line_Rate {9.8304} CONFIG.GT_REFCLK_FREQ {245.76} \
-  CONFIG.RX_GT_Line_Rate {9.8304} CONFIG.RX_GT_REFCLK_FREQ {245.76} CONFIG.C_PLL_SELECTION {1} CONFIG.RX_PLL_SELECTION {1} \
-  CONFIG.Max_Line_Rate {9.8304} CONFIG.Min_Line_Rate {9.8304} CONFIG.DRPCLK_FREQ {100.0}] [get_ips jphy]
-set_property generate_synth_checkpoint false [get_files jphy.xci]
-generate_target all [get_ips jphy]
+# 与固件 profile 对齐（firmware/no-OS-pascal）：全部链路走 QPLL0（VCO 9.8304 GHz），PLL 选择 1 = QPLL0
+# jphy_rx  = GTH 通道 0/1：RX 9.8304（Rx 帧器 L=2）+ TX 4.9152，SupportLevel 1 自带 GTHE4_COMMON
+# jphy_orx = GTH 通道 2/3：RX 4.9152（ORx 帧器 L=2）+ TX 4.9152，SupportLevel 0 借用 jphy_rx 的 QPLL0
+foreach {n rxrate loc sl} {jphy_rx 9.8304 X0Y4 1 jphy_orx 4.9152 X0Y6 0} {
+  create_ip -name jesd204_phy -vendor xilinx.com -library ip -module_name $n
+  set_property -dict [list CONFIG.C_LANES {2} CONFIG.GT_Location $loc CONFIG.SupportLevel $sl \
+    CONFIG.C_PLL_SELECTION {1} CONFIG.GT_Line_Rate {4.9152} CONFIG.GT_REFCLK_FREQ {245.76} \
+    CONFIG.RX_PLL_SELECTION {1} CONFIG.RX_GT_Line_Rate $rxrate CONFIG.RX_GT_REFCLK_FREQ {245.76} \
+    CONFIG.DRPCLK_FREQ {100.0}] [get_ips $n]
+  set_property generate_synth_checkpoint false [get_files $n.xci]
+  generate_target all [get_ips $n]
+}
 
 add_files -norecurse $here/pascal_top.v
 add_files -fileset constrs_1 -norecurse [list $repo/hardware/pinout/pascal_pl_pins.xdc $here/pascal_gth_timing.xdc]
