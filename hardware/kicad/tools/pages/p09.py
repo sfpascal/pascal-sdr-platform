@@ -18,19 +18,19 @@ PWR = {
     "VDDA1P3_SER": "VDDA1P3_SER",
     "VDDA1P3_RX_RF": "VDDA1P3_RX_RF",
     "VDDA1P3_RF_LO": "VDDA1P3_RF_LO",
-    "VDDA1P3_RF_SYNTH": "VDDA1P3_ANLG",
-    "VDDA1P3_CLOCK_SYNTH": "VDDA1P3_ANLG",
-    "VDDA1P3_AUX_SYNTH": "VDDA1P3_ANLG",
-    "VDDA1P3_RF_VCO_LDO": "VDDA1P3_ANLG",
-    "VDDA1P3_CLOCK_VCO_LDO": "VDDA1P3_ANLG",
-    "VDDA1P3_AUX_VCO_LDO": "VDDA1P3_ANLG",
+    "VDDA1P3_RF_SYNTH": "VDDA1P3_RF_SYNTH",  # 合成器 / VCO 各脚独立 0 Ω 回 ANLG（UG-1295 p115）
+    "VDDA1P3_CLOCK_SYNTH": "VDDA1P3_CLOCK_SYNTH",
+    "VDDA1P3_AUX_SYNTH": "VDDA1P3_AUX_SYNTH",
+    "VDDA1P3_RF_VCO_LDO": "VDDA1P3_RF_VCO_LDO",
+    "VDDA1P3_CLOCK_VCO_LDO": "VDDA1P3_CLOCK_VCO_LDO",
+    "VDDA1P3_AUX_VCO_LDO": "VDDA1P3_AUX_VCO_LDO",
     "VDDA1P1_RF_VCO": "VDDA1P1_RF_VCO",  # 片内 VCO LDO 输出，只挂 1 µF
     "VDDA1P1_CLOCK_VCO": "VDDA1P1_CLOCK_VCO",
     "VDDA1P1_AUX_VCO": "VDDA1P1_AUX_VCO",
     "VDDA1P8_TX": "1.8V_TX",
-    "VDDA1P8_BB": "1.8V_BB+IF",
+    "VDDA1P8_BB": "1.8V_BB",
     "VDDA_3P3": "VDDA_3P3",
-    "VDD_INTERFACE": "1.8V_BB+IF",  # RF_EN 前为 0（io-interface-audit #12）
+    "VDD_INTERFACE": "VDD_INTERFACE",  # 1.8V_BB 经 FB0305；RF_EN 前为 0（io-interface-audit #12）
     "VSSA": "GND",
     "VSSD": "GND",
 }
@@ -128,15 +128,15 @@ def draw(sheet, inst):
         else:
             t3[num] = None  # GPIO_3P3_* NC
     pg.pins(U3, t3, n=1, keep=tuple(t3.keys()))
-    pg.passive("R", g(280), g(50), "10.0k", R0402, "1.8V_BB+IF", "ADRV_SPI.CS_ADRV")
+    pg.passive("R", g(280), g(50), "10.0k", R0402, "VDD_INTERFACE", "ADRV_SPI.CS_ADRV")
     # 与 AD9528 共用 MISO：同 ADRV9009-W/PCBZ，各自经三态缓冲，CS 有效才驱动
     Bf = pg.part("74xGxx:74LVC1G125", g(280), g(118), "U0902", "74LVC1G125GW,125",
                  "pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A", dy=7.62)
     # OE label stands next to the VCC rail name: start it above that text
     pg.conn(Bf, "1", "ADRV_SPI.CS_ADRV", 6)
     pg.pins(Bf, {"2": "ADRV_SDO_1V8", "4": "ADRV_SPI.MISO",
-                 "5": "1.8V_BB+IF", "3": "GND"}, n=1, keep=("2", "4", "5"))
-    pg.passive("C", g(304), g(110), "100nF/10V", C0402, "1.8V_BB+IF", "GND")
+                 "5": "VDD_INTERFACE", "3": "GND"}, n=1, keep=("2", "4", "5"))
+    pg.passive("C", g(304), g(110), "100nF/10V", C0402, "VDD_INTERFACE", "GND")
     pg.text("GPIO_3P3_x 未用：悬空，固件设为输出低（DS 引脚表）", g(172), g(146), size=1.27)
 
     # ---- unit 4 power ----
@@ -150,18 +150,24 @@ def draw(sheet, inst):
     # decoupling sketch
     pg.box(g(210), g(160), g(318), g(280), "去耦示意（0402；PCB 扇出补全）")
     rails = ["VDDD1P3_DIG", "VDDA1P3_BB", "VDDA1P3_SER", "VDDA1P3_DES",
-             "1.8V_TX", "1.8V_BB+IF", "VDDA_3P3", "1.8V_BB+IF"]
+             "1.8V_TX", "1.8V_BB", "VDDA_3P3", "VDD_INTERFACE"]
     for i, rail in enumerate(rails):
         pg.passive("C", g(224 + (i % 4) * 22), g(180 + (i // 4) * 28), "100nF/10V", C0402, rail, "GND")
     pg.passive("C", g(224), g(250), "4.7uF/10V", C0603, "VDDD1P3_DIG", "GND")
-    pg.passive("C", g(250), g(250), "4.7uF/10V", C0603, "1.8V_BB+IF", "GND")
+    pg.passive("C", g(250), g(250), "4.7uF/10V", C0603, "1.8V_BB", "GND")
     for i, vco in enumerate(("VDDA1P1_RF_VCO", "VDDA1P1_CLOCK_VCO", "VDDA1P1_AUX_VCO")):
         pg.passive("C", g(276), g(232 + i * 18), "1uF/10V", C0402, vco, "GND")
 
-    # 1.3 V 子域：每球 100 nF + 每域 1 µF（框架 §7.1）；ANLG 磁珠后加 10 µF
-    pg.box(g(14), g(290), g(318), g(352), "1.3 V 子域去耦（每球 100 nF + 每域 1 µF）")
-    row1 = [("VDDA1P3_ANLG", "100nF/10V", C0402)] * 7 + [
-        ("VDDA1P3_ANLG", "1uF/10V", C0402), ("VDDA1P3_ANLG", "10uF/10V", C0603)]
+    # 1.3 V 子域：每球 100 nF + 每域 1 µF（框架 §7.1）；ANLG 汇流点加 10 µF
+    pg.box(g(14), g(290), g(318), g(378), "1.3 V 子域去耦（每球 100 nF + 每域 1 µF）")
+    row1a = [("VDDA1P3_RF_SYNTH", "100nF/10V", C0402), ("VDDA1P3_RF_SYNTH", "1uF/10V", C0402),
+             ("VDDA1P3_CLOCK_SYNTH", "100nF/10V", C0402), ("VDDA1P3_CLOCK_SYNTH", "1uF/10V", C0402),
+             ("VDDA1P3_AUX_SYNTH", "100nF/10V", C0402), ("VDDA1P3_AUX_SYNTH", "1uF/10V", C0402),
+             ("VDDA1P3_ANLG", "10uF/10V", C0603)]
+    row1b = [("VDDA1P3_RF_VCO_LDO", "100nF/10V", C0402)] * 2 + [
+        ("VDDA1P3_RF_VCO_LDO", "1uF/10V", C0402),
+        ("VDDA1P3_CLOCK_VCO_LDO", "100nF/10V", C0402), ("VDDA1P3_CLOCK_VCO_LDO", "1uF/10V", C0402),
+        ("VDDA1P3_AUX_VCO_LDO", "100nF/10V", C0402), ("VDDA1P3_AUX_VCO_LDO", "1uF/10V", C0402)]
     row2 = [("VDDA1P3_RX_RF", "100nF/10V", C0402), ("VDDA1P3_RX_RF", "1uF/10V", C0402),
             ("VDDA1P3_RX_TX", "100nF/10V", C0402), ("VDDA1P3_RX_TX", "1uF/10V", C0402),
             ("VDDA1P3_RF_LO", "100nF/10V", C0402), ("VDDA1P3_RF_LO", "1uF/10V", C0402),
@@ -169,7 +175,7 @@ def draw(sheet, inst):
             ("VDDA1P3_SER", "100nF/10V", C0402), ("VDDA1P3_SER", "1uF/10V", C0402),
             ("VDDA1P3_DES", "100nF/10V", C0402), ("VDDA1P3_DES", "1uF/10V", C0402),
             ("VDDD1P3_DIG", "100nF/10V", C0402)]
-    for r, row in enumerate((row1, row2)):
+    for r, row in enumerate((row1a, row1b, row2)):
         for i, (rail, v, fp) in enumerate(row):
             pg.passive("C", g(26 + 24 * i), g(312 + 26 * r), v, fp, rail, "GND")
     return pg

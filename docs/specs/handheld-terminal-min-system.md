@@ -14,7 +14,7 @@
 > |---|---|---|
 > | 板框 | **10-10 定：100 × 98 mm**（射频边 100、深 98；试排定框，上限 100 × 100）；两长边无突出件；坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md) | 140 × 68 mm（及 155/145）；~~95–105 mm 范围~~ |
 > | 电源入口 | **双 Type-C PD，协商 9–15 V**，`TPS25730D` ×2（strap ADCIN 1/5/3/1，3 A）；Nano-Fit 实验室口 ≤ 24 V 可反接（`SMAJ24CA` + `LTC4368-2` + `LM74700` + `SQJQ900E`）；汇流后 eFuse `TPS259474L`（UVLO 8.1 V / OVLO 16.4 V / 5.0 A）。开机顺序：PD 协商 → 监管 MCU 判功率 → 放开 `EN_SYS_N` → 按键开机（§4.1 / §4.12） | 12 V 桶座；「strap @12 V 已锁定」；仅 12 V 合约 |
-> | 电源树 | 以 [`power-tree-and-sequence-2026-10-08.html`](power-tree-and-sequence-2026-10-08.html) 为准（§5 摘要）；全功能 **33.9 W @15 V**，NVMe 峰值 **40.5 W** | 12 V / 射频 5 V 组 / 1.3 V LDO |
+> | 电源树 | 以 [`power-tree-and-sequence-2026-10-08.html`](power-tree-and-sequence-2026-10-08.html) 为准（§5 摘要）；全功能 **35.2 W @15 V**，NVMe 峰值 **41.8 W** | 12 V / 射频 5 V 组 / 1.3 V LDO |
 > | 时钟树 | 以 [`clock-tree-2026-10-10.html`](clock-tree-2026-10-10.html) 为准；铷钟 → AD9545 **REFA/REFAA**，GNSS PPS → **REFB**；AD9528 REFB 不留旁路 | 「铷钟接第二参考」；AD9528 REFB 旁路位 |
 > | 监管 MCU | **`STM32G071EBY6TR` + `TPS70918DBVR`（1V8_AON）+ `TPS3808G01DBVR`（PS_POR_B）**：PD 功率判定、`EN_SYS_N`、启动模式、风扇 PWM/TACH、红绿状态灯（[`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md)） | 无 MCU；拨码；风扇走 PL |
 > | 射频座 | **`GPPO-JHD12` ×8**（2026-10-05 改锁，第二货源 `JL-SSMP-JHD02B`；射频短边 7：TX1/2、RX1/2、ORx1/2、GNSS；对边 1：铷钟） | GPPO-JHD1、SMA、MHF4L |
@@ -334,7 +334,7 @@ NVMe **已定要做**（§8），参考钟按 USB + PCIe 双负载选型；若�
 | 保护 | **已锁口级套件**：VBUS `TVS2200DRVR`、CC `TPD2S300YFFR`、D± `TPD2E2U06DRLR`、SS `TPD4E02B04DQAR`（C1）。见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
 | 阻抗 | SS 差分 90 Ω `[目标]`，与 10 层叠层一起算 |
 
-**风险**：全功能 33.9 W @15 V（NVMe 峰值 40.5 W）；只谈到 9 V × 3 A = 27 W 时会欠功率。策略（10-08 定）：**监管 MCU 读 PD 合约判功率，不足则保持 `EN_SYS_N` 拉低、红灯闪**，整机不上电；功率足够才放开 `EN_SYS_N`，再由按键开机（§4.12）。
+**风险**：全功能 35.2 W @15 V（NVMe 峰值 41.8 W）；只谈到 9 V × 3 A = 27 W 时会欠功率。策略（10-08 定）：**监管 MCU 读 PD 合约判功率，不足则保持 `EN_SYS_N` 拉低、红灯闪**，整机不上电；功率足够才放开 `EN_SYS_N`，再由按键开机（§4.12）。
 
 #### PD Sink（**已定**：`TPS25730DREFR` ×2，协商 9–15 V）
 
@@ -1170,7 +1170,7 @@ flowchart TB
 - **GNSS**：`LP5907-3.0` 专用 LDO；天线偏置 `TPS2552-1`；V_BCKP 独立 ML414H（§4.16）。
 - **RTC**：`TPS70930` → `RTC_3V0` + `PCA9306` I²C 桥；电芯只由 RV-3028 涓流充电（§4.13）。
 - `VCCINT_VCU`：UG583 允许不用 VCU 时接地；本板仍由 `TPS82085` #1 独立供 0.90 V，属设计选择。
-- **功耗**：15 V 档全功能稳态 **33.9 W**，NVMe 峰值 **40.5 W**（< 45 W 合约，余约 10 %）；OCXO 预热 +1.3 W 与射频满发在时间上互斥。
+- **功耗**：15 V 档全功能稳态 **35.2 W**，NVMe 峰值 **41.8 W**（< 45 W 合约，余约 7 %）；OCXO 预热 +1.3 W 与射频满发在时间上互斥。
 - 整机电池接口**不做**；实验室用 **Nano-Fit 口**灌电。
 ---
 

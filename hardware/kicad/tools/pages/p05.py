@@ -6,7 +6,7 @@ VCC_PSINTFP_DDR↔VCC_PSINTFP。POR = TPS3808G01；MODE 默认 QSPI32；TC2050 =
 import symgeom
 from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
-RC_START = (500, 500)
+RC_START = (500, 510)  # 04 页电容用到 C0507
 FP_XAZU = "pascal:Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD"
 FP_3808 = "pascal:TI_DBV0006A_SOT-23-6"
 FP_TC = "pascal:Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks"

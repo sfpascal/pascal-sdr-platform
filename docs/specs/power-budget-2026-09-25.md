@@ -258,6 +258,19 @@ VIN 9–15 V
 5V_DIG ─ BLM18KG471SN1D ─ 5V_BIAS（每颗 BIAS 脚就近 1 µF）
 ```
 
+> **10-10 改**（[`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md)，用户选方案 A + 1.8 V 升级）——现行树：
+>
+> ```
+> ├─ TPS62916 @ 1.315 V → 1P3_RF → VDDD1P3_DIG（只剩 9009 数字，最坏 1.54 A）
+> ├─ TPS62913 #4 @ 1.659 V → 1V65_PRE → ADP1763-1.3 → VDDA1P3_ANLG   2.07 A  热 0.70 W
+> ├─ TPS62913 #1 @ 2.515 V → 2V5_PRE（原 2V1_PRE）
+> │     ├ ADM7154-1.8 → 1.8V_TX         0.455 A  热 0.33 W
+> │     ├ ADM7154-1.8 → 1.8V_BB → FB → VDD_INTERFACE  0.08 A  热 0.06 W
+> │     └ NCV59744    → 1.8V_AD9545     0.44 A   热 0.31 W   VBIAS ← 3V6_PRE
+> ```
+>
+> LDO 总热由 ≈ 0.55 W 升到 ≈ 1.6 W（主要是 `ADP1763`），换来模拟 1.3 V 与 1.8 V 的低噪声后级。`TPS62913` 4 颗，`NCV59744` 4 颗。
+
 > **10-08 改**（[`ncv59744-eval-2026-10-08.md`](ncv59744-eval-2026-10-08.md)，用户确认）：6 颗 `NCV59748` 全换库存 `NCV59744MNADJTBG`（3 A，QFN20 5×5）。原"VBIAS 全接 3V6_PRE"对 3.3 V 三路**不成立**：N 沟道调整管要求 V<sub>BIAS</sub> − V<sub>OUT</sub> ≥ VBIAS 压差（`NCV59744` ≤ 1.5 V），3.6 − 3.3 = 0.3 V 不能稳压。现 3.3 V 三路 VBIAS 改 `5V_BIAS`（差 1.7 V），1.8 V 三路保持 `3V6_PRE`（差 1.8 V），都满足 `NCV59744` VIN 压差的规格条件 V<sub>BIAS</sub> − V<sub>OUT</sub> ≥ 1.62 V。
 
 | 项 | 现方案 | 改后 |
@@ -286,7 +299,7 @@ VIN 9–15 V
 | 射频 1.8 V（改后） | 1.3 | |
 | 时钟 3.3 + 1.8 V（改后） | 3.1 | OCXO 稳态；预热期 +1.3 |
 | 入口损耗（eFuse + PD 控制器内置通路 + 分压监测；10-08 撤 `SQJ479` 0.3 W，预算不下调留余量） | 0.5 | |
-| **合计** | **32.8 W 稳态；39.4 W NVMe 峰值** | 旧「5 V → LDO」方案分别 36.9 / 43.5 W。**10-08 风扇 0.3 → 0.5 A 后各 +1.1 W（VIN 侧）：33.9 / 40.5 W** |
+| **合计** | **32.8 W 稳态；39.4 W NVMe 峰值** | 旧「5 V → LDO」方案分别 36.9 / 43.5 W。**10-08 风扇 0.3 → 0.5 A 后各 +1.1 W（VIN 侧）：33.9 / 40.5 W**；**10-10 射频低噪声 LDO 后级（1V65_PRE → ADP1763、2V5_PRE → ADM7154）再各 +1.3 W：35.2 / 41.8 W**（见 `adrv9009-supply-noise-2026-10-10.md`） |
 
 | PD 档 | 合约 | 可开 | 说明 |
 |---|---|---|---|
@@ -307,8 +320,10 @@ VIN 9–15 V
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁；BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J` + 10 µF，10-09） |
 | `TPS62916QRPYRQ1` | 1 | **1.315 V**（3.16 k / 4.99 k），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
-| `TPS62913RPUR` | **3** | #1 **2.1 V**（8.06 k / 4.99 k，1 MHz）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；L 统一 `74438356022` |
-| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | **6** | 1.8 V 三路 12.4 k / 10.0 k；3.3 V 三路 ~~31.6 k / 10.0 k~~ **30.9 k / 9.88 k → 3.302 V**（10-09 审计，原值 3.33 V 偏高）；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
+| `TPS62913RPUR` | **4**（10-10 +1） | #1 ~~2.1 V~~ **2.5 V**（10.7 k / 4.99 k，1 MHz，10-10）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；**#4 1.65 V**（5.36 k / 4.99 k，1 MHz，`1V65_PRE`，10-10）；L 统一 `74438356022` |
+| **`ADP1763ACPZ-1.3-R7`**（10-10 新增） | **1** | 1V65_PRE → VDDA1P3_ANLG，固定 1.3 V；C<sub>SS</sub> 10 nF；见 [`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md) |
+| **`ADM7154ACPZ-1.8-R7`**（10-10 新增） | **2** | 2V5_PRE → 1.8V_TX / 1.8V_BB，固定 1.8 V |
+| **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | ~~6~~ **4**（10-10） | 1.8V_AD9545 12.4 k / 10.0 k；3.3 V 三路 ~~31.6 k / 10.0 k~~ **30.9 k / 9.88 k → 3.302 V**（10-09 审计，原值 3.33 V 偏高）；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
 | **`SGM3833BYTQ16G/TR`**（B 版已定，见 [`amoled-power-sgm3833-2026-09-25.md`](amoled-power-sgm3833-2026-09-25.md)） | 1 | VO1 = ELVDD 4.6 V、VO2 = ELVSS，VO3（AVDD）不用；**输入 3.3V_DIG 经 P-FET 负载开关**（VIN 2.9–4.5 V） |
 | ZED-F9P 3.0 V LDO **`LP5907MFX-3.0/NOPB`** | 1（10-07 锁） | 0.25 A，从 3.3V_DIG |
 | RTC 3.0 V LDO **`TPS70930QDBVRQ1`** | 1（10-07 锁） | µA 级 |
@@ -328,11 +343,14 @@ VIN 9–15 V
 | VCC_PSINTLP / FP / IO / PS_MGTRAVCC 0.85 V | TPS82085 | 6.34 k | 100 k | 0.850 V | 模块内置 |
 | VCCINT_VCU / MGTAVCC 0.90 V | TPS82085 | 10.0 k | 80.6 k | 0.900 V | 模块内置 |
 | MGTAVTT 1.20 V | TPS82085 | 10.0 k | 20.0 k | 1.200 V | 模块内置 |
-| 1P3_RF 1.315 V | TPS62916 | 3.16 k | 4.99 k | 1.316 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH |
-| 2V1_PRE | TPS62913 #1 | 8.06 k | 4.99 k | 2.091 V | S-CONF 22.1 k→GND（1 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
+| 1P3_RF 1.315 V | TPS62916 | 3.21 k | 4.99 k | 1.315 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH（10-10 核原理图：R<sub>top</sub> 为 3.21 k，原表 3.16 k 笔误） |
+| 1V65_PRE | TPS62913 #4 | 5.36 k | 4.99 k | 1.659 V | S-CONF 22.1 k→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；PG 与 TPS62916 线与成 PG_1P3（10-10） |
+| 2V5_PRE | TPS62913 #1 | 10.7 k | 4.99 k | 2.515 V | S-CONF 22.1 k→GND（1 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF（10-10 由 8.06 k / 2.091 V 改） |
 | 3V6_PRE | TPS62913 #2 | 17.4 k | 4.99 k | 3.589 V | S-CONF 18.2 k→GND（2.2 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
 | 3V3_SSD | TPS62913 #3 | 15.8 k | 4.99 k | 3.333 V | S-CONF 18.2 k→GND（2.2 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |
-| 1.8V_TX / BB+IF / AD9545 | NCV59744 | 12.4 k | 10.0 k | 1.792 V | Css 10 nF |
+| 1.8V_AD9545 | NCV59744 | 12.4 k | 10.0 k | 1.792 V | Css 10 nF |
+| VDDA1P3_ANLG | ADP1763-1.3 | — | — | 1.300 V 固定 | C<sub>SS</sub> 10 nF；C<sub>REF</sub> / C<sub>REG</sub> 1 µF；C<sub>IN</sub> / C<sub>OUT</sub> 22 µF |
+| 1.8V_TX / 1.8V_BB | ADM7154-1.8 | — | — | 1.800 V 固定 | C<sub>IN</sub> / C<sub>REG</sub> / C<sub>OUT</sub> 22 µF；C<sub>BYP</sub> / C<sub>REF</sub> 1 µF |
 | 3P3V_CLK1 / VCXO / OCXO | NCV59744 | 30.9 k | 9.88 k | 3.302 V（10-09 由 3.328 V 下调，留 LDO 余量） | Css 10 nF |
 
 PG_PU 分压（5V_DIG→≈3.0 V）：2.00 k / 3.01 k。EN_CORE：10.0 k / 24.9 k（≈1.43 V）。ENSW2/4：10.0 k / 36.5 k（1.8V_DIG→≈1.41 V）。

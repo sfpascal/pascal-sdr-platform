@@ -37,10 +37,12 @@ PAGES = {
         "EN / PG 链按 power-sequence §3（PG 上拉到 PG_PU）",
     ]),
     "03": ("03_power_rf_clk", "03_power_rf_clk.kicad_sch", "03 射频 / 时钟电源", [
-        "TPS62916QRPYRQ1 → 1P3_RF（1 MHz）+ 9009 子域铁氧体（BLM31KN / FBMJ2125 / BLM18KG）",
-        "TPS62913RPUR ×3：2V1_PRE / 3V6_PRE / 3V3_SSD（EN = SSD_PWR_EN）",
-        "NCV59744MNADJTBG ×6：1.8V_TX / 1.8V_BB+IF / 1.8V_AD9545（VBIAS 3V6_PRE）；3P3V_CLK1 / 3P3V_VCXO / 3P3V_OCXO（VBIAS 5V_BIAS）",
-        "RF_EN → TPS62916 EN（100k 下拉）；OCXO_EN → 3P3V_OCXO EN（4.7k 下拉）",
+        "TPS62916QRPYRQ1 → 1P3_RF（1 MHz）→ FB → VDDD1P3_DIG（9009 数字独占）",
+        "TPS62913RPUR ×4：2V5_PRE / 3V6_PRE / 3V3_SSD（EN = SSD_PWR_EN）/ 1V65_PRE（EN = RF_EN）",
+        "ADP1763ACPZ-1.3-R7：1V65_PRE → FB → VDDA1P3_ANLG，再经 0 Ω / FBMJ2125 分 12 个 9009 模拟 1.3 V 子域（合成器 / VCO 各脚独立）",
+        "ADM7154ACPZ-1.8-R7 ×2：1.8V_TX / 1.8V_BB（VIN 2V5_PRE）；1.8V_BB → BLM18KG → VDD_INTERFACE",
+        "NCV59744MNADJTBG ×4：1.8V_AD9545（VBIAS 3V6_PRE）；3P3V_CLK1 / 3P3V_VCXO / 3P3V_OCXO（VBIAS 5V_BIAS）",
+        "RF_EN → TPS62916 + TPS62913#4 EN（100k 下拉）；OCXO_EN → 3P3V_OCXO EN（4.7k 下拉）",
         "21 路反馈电阻画时按手册公式算，回填 power-budget §6",
     ]),
     "04": ("04_clocks", "04_clocks.kicad_sch", "04 时钟", [

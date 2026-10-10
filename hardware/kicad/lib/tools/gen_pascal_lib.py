@@ -432,6 +432,12 @@ SIMPLE = [
     ("NCV59744.csv", "NCV59744MNADJTBG", "pascal:onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm",
      "NCV59744/ncv59744-d.pdf", "onsemi 3A dual-rail VLDO, QFN20 5x5 case 485DB. Pin table p2; EP 21 = GND; "
      "NC may be tied to GND for heat", None),
+    ("ADP1763.csv", "ADP1763ACPZ-1.3-R7", "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm",
+     "ADP1763/adp1763.pdf", "ADI 3A low-VIN (1.10-1.98 V) low-noise LDO, fixed 1.3 V, LFCSP-16 3x3 CP-16-22. Pins p7; "
+     "EP 17 = GND; VADJ open on fixed parts. EP 1.6x1.6 = ADRV9009-ZU11EG SOM BOM land QFN16_3X3_PAD1_6X1_6", None),
+    ("ADM7154.csv", "ADM7154ACPZ-1.8-R7", "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm",
+     "ADM7154/adm7154.pdf", "ADI 600mA ultralow-noise high-PSRR RF LDO, fixed 1.8 V, VIN 2.3-5.5 V, LFCSP-8 3x3 CP-8-21. "
+     "Pins p6; EP 9 = GND; REF_SENSE tied to REF. EP 2.39x1.65 = ADRV9009-ZU11EG carrier IPC-356 land", None),
     ("SGM3833B.csv", "SGM3833BYTQ16G", "pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm",
      "SGM3833/SGM3833A-B.pdf", "SG Micro triple-output AMOLED supply, TQFN-3x3-16L. EP to AGND/PGND1/PGND2", None),
     ("9FGV0241.csv", "9FGV0241AKILFT", "pascal:Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",

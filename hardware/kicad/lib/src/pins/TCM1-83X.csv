@@ -3,5 +3,5 @@ number,name,type,side
 2,PRI,passive,L
 5,SEC_DOT,passive,R
 4,SEC,passive,R
-1,NU,no_connect,R
+1,GND,passive,R
 6,NU,no_connect,R

@@ -1,0 +1,11 @@
+number,name,type,side
+8,VIN,power_in,L
+7,EN,input,L
+-,,,L
+4,GND,power_in,L
+9,GND,power_in,L
+2,VOUT,power_out,R
+1,VREG,passive,R
+3,BYP,passive,R
+6,REF,passive,R
+5,REF_SENSE,input,R

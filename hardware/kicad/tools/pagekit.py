@@ -17,10 +17,12 @@ RAILS = {
     "VIN", "SYS", "3.3V_ALWAYS", "1V8_AON",
     "5V_DIG", "5V_BIAS", "1.1V", "1.8V_DIG", "3.3V_DIG", "VCCO_HD_3V3", "PG_PU",
     "VCCINT", "VCCINT_VCU", "MGTAVCC", "MGTAVTT", "PS_MGTRAVCC", "VCC_PSINTFP", "VCC_PSINTLP", "VCCINT_IO", "VCC_PSPLL",
-    "1P3_RF", "2V1_PRE", "3V6_PRE", "3V3_SSD",
-    "1.8V_TX", "1.8V_BB+IF", "1.8V_AD9545", "3P3V_CLK1", "3P3V_VCXO", "3P3V_OCXO",
+    "1P3_RF", "1V65_PRE", "1V65_LDO", "2V5_PRE", "3V6_PRE", "3V3_SSD",
+    "1.8V_TX", "1.8V_BB", "VDD_INTERFACE", "1.8V_AD9545", "3P3V_CLK1", "3P3V_VCXO", "3P3V_OCXO",
     "VDDD1P3_DIG", "VDDA1P3_ANLG", "VDDA1P3_BB", "VDDA1P3_RX_TX", "VDDA1P3_DES", "VDDA1P3_SER",
     "VDDA1P3_RX_RF", "VDDA1P3_RF_LO", "VDDA_3P3",
+    "VDDA1P3_RF_SYNTH", "VDDA1P3_CLOCK_SYNTH", "VDDA1P3_AUX_SYNTH",
+    "VDDA1P3_RF_VCO_LDO", "VDDA1P3_CLOCK_VCO_LDO", "VDDA1P3_AUX_VCO_LDO",
 }
 
 
@@ -233,15 +235,15 @@ class Page:
         self.s.symbol(lib, x, y, ref, net, self.inst, angle=ang, pin_numbers=("1",), hide_ref=True,
                       ref_at=(x, y, None), val_at=(va[0], va[1], just), power=True)
 
-    def flag(self, net, x, y):
+    def flag(self, net, x, y, wl=12.7):
         """PWR_FLAG on net (for nets fed from connectors / passive power pins)."""
         self._pwr += 1
         self.s.symbol("power:PWR_FLAG", x, y, f"#FLG{self.s.key}_{self._pwr:03d}", "PWR_FLAG", self.inst,
                       pin_numbers=("1",), hide_ref=True, ref_at=(x, y, None), val_at=(x, y - 3.81, None), power=True)
-        # 12.7 mm keeps the PWR_FLAG caption clear of an 11-character rail name
-        self.s.wire([(x, y), (x + 12.7, y)])
+        # 12.7 mm keeps the PWR_FLAG caption clear of an 11-character rail name; longer names need a longer wl
+        self.s.wire([(x, y), (x + wl, y)])
         d = (0, 1) if net == "GND" else (0, -1) if net in RAILS else (1, 0)
-        self.term(net, x + 12.7, y, d)
+        self.term(net, x + wl, y, d)
 
     def wire(self, *pts):
         self.s.wire([(round(a, 4), round(b, 4)) for a, b in pts])

@@ -129,7 +129,7 @@ AD9528 只开四路输出，全部 **LVDS 3.5 mA**（HSTL 摆幅超 DS925 MGTREF
 
 其余输出（OUT1–4、7–11、13）关闭。~~OUT_A–D、DEV_CLK 122.88 或 245.76 MHz~~（旧编号，作废）。
 
-上电起钟：PG_1P3 → AD9528 / VCXO 上电 → PG_2V1 → AD9545 上电 → PS 由 QSPI 启动 → FSBL 置 `OCXO_EN`（MIO28）→ **OCXO 38.88 MHz 预热** → I²C0 配 **AD9545**（0x4A），OUT0A 输出 **30.72 MHz** → 进 **AD9528 REFA** → SPI 配 AD9528，读 STATUS0 确认双环锁定 → 再释放 9009 `RESET_B`。DEV_CLK 不稳就做 Talise CLKPLL 校准会失败。OCXO 关闭时 AD9528 PLL1 处于 holdover、VCXO 自由运行，可做 JESD 联调，但频率精度只有 ppm 级。
+上电起钟：PG_1P3A（10-10，ADP1763 PG）→ AD9528 / VCXO 上电 → PG_2V5 → AD9545 上电 → PS 由 QSPI 启动 → FSBL 置 `OCXO_EN`（MIO28）→ **OCXO 38.88 MHz 预热** → I²C0 配 **AD9545**（0x4A），OUT0A 输出 **30.72 MHz** → 进 **AD9528 REFA** → SPI 配 AD9528，读 STATUS0 确认双环锁定 → 再释放 9009 `RESET_B`。DEV_CLK 不稳就做 Talise CLKPLL 校准会失败。OCXO 关闭时 AD9528 PLL1 处于 holdover、VCXO 自由运行，可做 JESD 联调，但频率精度只有 ppm 级。
 
 VCXO 贴近 AD9528（≤ 10 mm）。LVDS 分两组匹配：**DEV_CLK 与 SYSREF 到 9009 等长**（≤ 50 mil）；**FSYSREF 与 GTH0 到 PL 匹配**。各对 P/N 长度差 ≤ 5 mil，参考连续 GND。SYSREF 对 DEV_CLK 的 skew 按 UG-1295 / 数据手册窗口设计。
 
@@ -179,14 +179,17 @@ GTH Quad 224 收发各 4 lane 全部接到 9009（`pascal_pl_pins.csv`），按�
 flowchart TB
   VIN[VIN 9-15 V：TPS25730D x2 PD / Nano-Fit] --> EF[TPS259474L eFuse -> SYS]
   EF --> T654[TPS65400-Q1：5V_DIG / 1.1 V / 1.8V_DIG / 3.3V_DIG]
-  EF --> RF13[TPS62916：1P3_RF -> 9009 七条 1.3 V 子域（铁氧体）]
-  EF --> P21[TPS62913 #1：2V1_PRE]
+  EF --> RF13[TPS62916：1P3_RF -> VDDD1P3_DIG]
+  EF --> P165[TPS62913 #4：1V65_PRE]
+  P165 --> A13[ADP1763-1.3：VDDA1P3_ANLG -> 12 个模拟 1.3 V 子域]
+  EF --> P21[TPS62913 #1：2V5_PRE]
   EF --> P36[TPS62913 #2：3V6_PRE]
   EF --> SSD[TPS62913 #3：3V3_SSD]
   T654 --> CORE[MPM3860：VCCINT 0.85 V]
   T654 --> M85[TPS82085 x7：PSINTLP / PSINTFP+DDR / INT_IO+BRAM / VCU 0.90 / MGTAVCC / MGTAVTT / PS_MGTRAVCC]
   T654 --> PLL[TPS72012：VCC_PSPLL 1.2 V]
-  P21 --> L18[NCV59744 x3：1.8V_TX / 1.8V_BB+IF / 1.8V_AD9545]
+  P21 --> L18[ADM7154 x2：1.8V_TX / 1.8V_BB -> VDD_INTERFACE]
+  P21 --> L18C[NCV59744：1.8V_AD9545]
   P36 --> L33[NCV59744 x3：3P3V_CLK1 / 3P3V_VCXO / 3P3V_OCXO]
   T654 --> POR[TPS3808G01 -> PS_POR_B]
 ```
@@ -213,13 +216,13 @@ flowchart TB
 | `VDDA_3P3` | 1 | 3.3 V 模拟 |
 | `VDD_INTERFACE` | 1 | 1.8 V 数字接口（SPI / JESD 参考） |
 
-**本板实现（`p03.py` / `p09.py`）**：`TPS62916` 出 `1P3_RF`（1 MHz），再经铁氧体（BLM31KN / FBMJ2125 / BLM18KG）分给 7 个 1.3 V 子域；1.8 V 由 `NCV59744` 出 `1.8V_TX` 与 `1.8V_BB+IF`（含 `VDD_INTERFACE`）；`VDDA_3P3` 与 AD9528 共用 `3P3V_CLK1`。~~`[待办]` 核每条子轨电流再定合并 / 独立 LDO~~（已闭合）。去耦按样板配方（每域 0.1 µF 成组 + 1 µF），**本板一律 0402**，见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)。
+**本板实现（`p03.py` / `p09.py`，10-10 改）**：`TPS62916` 出 `1P3_RF`（1 MHz）经 BLM31KN 只供 `VDDD1P3_DIG`；`TPS62913` #4 出 `1V65_PRE` 经 BLM31KN 进 `ADP1763-1.3` 出 `VDDA1P3_ANLG`，再经 0 Ω / FBMJ2125 分给 BB / RX_TX / DES / SER / RX_RF / RF_LO 与 RF / CLOCK / AUX 的 SYNTH、VCO_LDO 共 12 个模拟子域（合成器 / VCO 各脚独立，UG-1295 p115）；1.8 V 由 `ADM7154-1.8` 出 `1.8V_TX` 与 `1.8V_BB`，`VDD_INTERFACE` 从 `1.8V_BB` 经 BLM18KG 分出；`VDDA_3P3` 与 AD9528 共用 `3P3V_CLK1`。见 [`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md)。~~`[待办]` 核每条子轨电流再定合并 / 独立 LDO~~（已闭合）。去耦按样板配方（每域 0.1 µF 成组 + 1 µF），**本板一律 0402**，见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)。
 
 - GTH 的 `MGTAVCC` / `MGTAVTT` 独立模块供电（`TPS82085` #2 / #3）。
 - 上电复位：`TPS3808G01` 监测 1.1 V 产生 `PS_POR_B`；9009 复位晚于 DEV_CLK 锁定。
 - 轨监测：`ADS7953-Q1` + `REF3425`（02b 页），首板量功耗用。
 
-功率（[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §6）：15 V 档全功能稳态 **≈ 33.9 W**，NVMe 峰值 **≈ 40.5 W**（VIN 侧），PD 合约 **15 V / 3 A = 45 W**。~~适配器按 30 W 起步~~（作废）。
+功率（[`power-budget-2026-09-25.md`](power-budget-2026-09-25.md) §6）：15 V 档全功能稳态 **≈ 35.2 W**，NVMe 峰值 **≈ 41.8 W**（VIN 侧；10-10 射频低噪声 LDO 后级 +1.3 W），PD 合约 **15 V / 3 A = 45 W**。~~适配器按 30 W 起步~~（作废）。
 
 ## 8. PS 最小外设
 

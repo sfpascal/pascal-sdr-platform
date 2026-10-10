@@ -12,7 +12,7 @@ AD9528 SPI via SN74AXC4T774 ×2 + 74LVC1G125 (small-parts-lock §4.1).
 """
 from pagekit import C0402, C0603, R0402, Page, g
 
-RC_START = (460, 450)  # 03 页用到 R0434 / C0449，05 页从 0500 起
+RC_START = (460, 465)  # 03 页用到 R0443 / C0461；05 页电阻从 R0500、电容从 C0510 起
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 FP_AXC = "pascal:TI_RSV0016A_UQFN-16_1.8x2.6mm_P0.4mm"
 FP_1G125 = "pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A"

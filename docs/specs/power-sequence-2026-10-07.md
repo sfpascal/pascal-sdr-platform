@@ -57,12 +57,16 @@ VIN(PD 9–15 V)
                  → ENSW4 ──→ ⑥ 3.3V_DIG
 ⑥ 3.3V_DIG ─ TPS22918（ON ← 1.8V_DIG）→ VCCO_HD_3V3（HD bank 43–46）
 SSD_PWR_EN（MIO27，4.7 kΩ 下拉）→ TPS62913 #3 EN ──→ ⑦ 3V3_SSD（仅 M.2；microSD 10-08 改由 3.3V_DIG 供）
-⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V1_PRE
+⑨ 3V6_PRE PG ─→ TPS62913 #1 EN ──→ 2V5_PRE（10-10 由 2V1 提到 2.5 V）
 OCXO_EN（MIO28，4.7 kΩ 下拉）→ NCV59744 3P3V_OCXO EN（FSBL 判档后才预热）
-   2V1_PRE PG ─→ NCV59744 1.8V_AD9545 EN
-RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
-⑩ 1P3_RF PG ─→ NCV59744 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 3P3V_VCXO / 1.8V_TX / 1.8V_BB+IF EN
+   2V5_PRE PG ─→ NCV59744 1.8V_AD9545 EN
+RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF → VDDD1P3_DIG
+                            → TPS62913 #4 EN ──→ ⑩ 1V65_PRE
+⑩ PG_1P3（两颗 PG 线与）─→ ADP1763-1.3 EN ──→ ⑩' VDDA1P3_ANLG
+⑩' PG_1P3A（ADP1763 PG）─→ ADM7154 1.8V_TX / 1.8V_BB（→ 磁珠 → VDD_INTERFACE）、NCV59744 3P3V_CLK1（AD9528 + 9009 VDDA_3P3）/ 3P3V_VCXO EN
 ```
+
+> **10-10 改**（[`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md)，用户选方案 A）：9009 模拟 1.3 V 加 `ADP1763` 后级，数字 1.3 V 独占 `TPS62916`；1.8V_TX / BB 改 `ADM7154`。DIG 与 1V65 同时起，模拟 1.3 V 在 DIG 之后（DS p99 允许 DIG 先），1.8 / 3.3 V 在模拟 1.3 V 之后。
 
 > **10-08 接口审计更正**（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) P2 / P3 / §3 #8 / §4）：
 > - 原 ENSW3 = PG#6 ∧ PG#7 ∧ PG#4 与“PG#6 → #5 EN”共节点，#5 要等 PG#4、#4 又要等 PG#5 → **死锁**。改为 ENSW3 = PG#7 ∧ PG#4；PG#4 有效已蕴含 #6、#5 均好。
@@ -84,9 +88,9 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 | ⑥ | 1.1 V（SW2）、3.3V_DIG（SW4） | 1.8V_DIG × 36.5 kΩ / (10.0 + 36.5) kΩ 分压（1.8 V 时 1.41 V），同时接 ENSW2、ENSW4 | 1.8V_DIG 达 1.53 V（阈值上限时 1.63 V）后开启；LPDDR4 VDD2 在 VDD1 后；VCCO_PSDDR 在 PSINTFP 后 |
 | ⑥ | VCCO_HD_3V3 | `TPS22918` ON ← 1.8V_DIG，CT 设慢启动 | HD VCCO 在 VCCAUX 后（`pl-bank-plan` §3、§5） |
 | ⑦ | 3V3_SSD | **10-08 改**：`SSD_PWR_EN`（MIO27）直驱 `TPS62913` #3 EN（门限 0.97–1.04 V，MIO V<sub>OH</sub> ≥ 1.26 V）；4.7 kΩ 下拉保证 FSBL 前 ≤ 0.31 V（< 0.87 V 关断门限） | FSBL 读 MCU 档位后再开；再拉低 MIO30（`9FGV0241` OE1#，开 M.2 参考钟，10-10），≥100 µs 后且距上电 ≥ 100 ms 释放 M.2 `PERST#`；关 SSD 时先拉 `PERST#`、再停钟、再关电 |
-| ⑨ | 3V6_PRE → 2V1_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V1 EN（3P3V_VCXO 10-08 移到 ⑩） | **10-08 改**（LDO 换 `NCV59744`）：1.8 V 三路 VBIAS 来自 3V6_PRE；3.3 V 三路 VBIAS 来自 `5V_BIAS`（5V_DIG 经磁珠，① 级即有，早于 3V6_PRE 约 10 ms）。两组 VBIAS 都先于各自 VIN |
+| ⑨ | 3V6_PRE → 2V5_PRE → 时钟 LDO | SYS_PG 经 RC；3V6 PG → 2V5 EN（3P3V_VCXO 10-08 移到 ⑩） | **10-08 改**（LDO 换 `NCV59744`）：1.8V_AD9545 VBIAS 来自 3V6_PRE（10-10 起 1.8V_TX / BB 改 `ADM7154`，无 VBIAS）；3.3 V 三路 VBIAS 来自 `5V_BIAS`（5V_DIG 经磁珠，① 级即有，早于 3V6_PRE 约 10 ms）。两组 VBIAS 都先于各自 VIN |
 | ⑨' | 3P3V_OCXO | **10-08 改**：`OCXO_EN`（MIO28）直驱 `NCV59744` EN（V<sub>IH</sub> ≥ 1.1 V / V<sub>IL</sub> ≤ 0.4 V，与 `NCV59748` 相同）；4.7 kΩ 下拉 | 5V_BIAS（VBIAS）与 3V6_PRE（VIN）都远早于 FSBL，VBIAS 先于 EN 成立；OCXO 预热推迟约 1 s，可接受 |
-| ⑩ | 1P3_RF → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；1P3 PG → 三颗 LDO EN | 9009 的 1.3 V 先于 3.3 / 1.8 V |
+| ⑩ | 1P3_RF（DIG）+ 1V65_PRE → ADP1763 → VDDA1P3_ANLG → 9009 / AD9528 其余轨 | 固件确认 PD 合约后拉 `RF_EN`；PG_1P3 → ADP1763 EN；PG_1P3A → 四颗 LDO EN（10-10） | DIG 先于或同时于模拟 1.3 V；9009 的 1.3 V 先于 3.3 / 1.8 V |
 
 ### 3.2 与 DS925 推荐顺序的小偏差（可接受）
 
@@ -113,7 +117,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF
 1a. **启动时自动上电的负载**：SSD、OCXO 改为 FSBL 判档后再开，避免 18 W 适配器在判档前被约 26 W 的瞬时负载拖垮重启（`external-mcu-eval` §1）。
 2. `9FGV0241`（GTR 参考时钟）须在 FSBL 初始化 PS-GTR 之前稳定输出。
 3. `RF_EN` 之前，PL 驱动 9009 的 SPI、`RESET`、`TX/RX_ENABLE`、`SYSREF`、`SYNC` 必须为低或高阻，避免向未上电的 9009 灌电流（`pl-bank-plan` §5 第 3 条已要求这些脚板上下拉）。
-4. 1P3_RF 及三颗 LDO 稳定 → AD9528 配置并锁定 → 拉低再释放 9009 `RESET` → Talise 初始化。
+4. 1P3_RF、VDDA1P3_ANLG 及四颗 LDO 稳定（`PG_1P3A` 有效）→ AD9528 配置并锁定 → 拉低再释放 9009 `RESET` → Talise 初始化。
 
 ## 5. 掉电
 

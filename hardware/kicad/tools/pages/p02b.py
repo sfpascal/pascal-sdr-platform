@@ -142,7 +142,7 @@ def draw(sheet, inst):
     # Vertical passives span g(10) incl. stubs, so stacked parts need > g(10) pitch.
     chans = (
         ("SYS", "100k 1%", "14.3k 1%"), ("5V_DIG", "15.0k 1%", "10.0k 1%"),
-        ("2V1_PRE", "1.00k", None), ("3V6_PRE", "10.0k 1%", "10.0k 1%"),
+        ("2V5_PRE", "10.0k 1%", "10.0k 1%"), ("3V6_PRE", "10.0k 1%", "10.0k 1%"),
         ("VCCINT", "1.00k", None), ("VCC_PSINTFP", "1.00k", None),
         ("1.1V", "1.00k", None), ("1.8V_DIG", "1.00k", None),
         ("3.3V_DIG", "10.0k 1%", "10.0k 1%"), ("MGTAVCC", "1.00k", None),
