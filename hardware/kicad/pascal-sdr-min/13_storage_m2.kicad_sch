@@ -1076,7 +1076,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at -25.4 -38.1 0)
 					(length 2.54)
 					(name "REFCLKn"
@@ -1112,7 +1112,7 @@
 						)
 					)
 				)
-				(pin output line
+				(pin passive line
 					(at -25.4 -35.56 0)
 					(length 2.54)
 					(name "REFCLKp"

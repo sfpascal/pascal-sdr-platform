@@ -47,11 +47,11 @@ KiCad 10 官方库已有：`TPS25730D`、`STM6601`、`TPS2116DRL`、`STM32G071EB
 
 | 门禁 | 状态 | 说明 |
 |---|---|---|
-| `stackup_10l` | USER_REVIEW | 叠层、netclass 已定；KiCad 板设置还没建；板厂回签前保持 USER_REVIEW |
-| `hdi_bga_fanout` | BLOCKED | 规则与孔径已定，无 PCB 文件 |
-| `lpddr4` | BLOCKED | 规则文档有；无原理图 / PCB；DQMAP 布线后回填 |
-| `jesd_gth` | BLOCKED | lane 映射已定（`pl-bank-plan` §7.1）；原理图 08 页 lane 表未画 |
-| `clock_sysref` | BLOCKED | 方案已定；无原理图 |
+| `stackup_10l` | USER_REVIEW | 文档 + KiCad 已写入（`pcb_rules.py`，10-10）；板厂回签前保持 USER_REVIEW |
+| `hdi_bga_fanout` | USER_REVIEW | PCB 已有、孔径已定；扇出未做 |
+| `lpddr4` | USER_REVIEW | 原理图 / PCB 网络已改 `_P/_N`；L5/L8 netclass 已建；等长与 DQMAP 布线后回填 |
+| `jesd_gth` | USER_REVIEW | lane 与 `JESD_100` 已就绪；未布线 |
+| `clock_sysref` | USER_REVIEW | 方案与 netclass 就绪；未布线 |
 | `rf_match` | BLOCKED | **主射频天线频段 / 型号未定**（`unlocked-items-audit` §5 #2），9009 s1p 未到 |
 | `pdn_sequence` | PASS（文档层） | EN / PG 链、POR、门控已定；原理图实现后复核 |
 | `firmware_pin_contract` | USER_REVIEW | MIO / PL 表已更新；框架 §14 需随 10-08 的 MCU / 风扇变动同步 |

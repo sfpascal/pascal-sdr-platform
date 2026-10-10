@@ -55,6 +55,8 @@
 板级规则（`.kicad_pro`）按嘉立创 HDI 一阶下限设：最小线宽 / 间距 0.089 mm（3.5 mil）、激光孔 0.125 / 0.275 mm、通孔 / 埋孔最小钻 0.15 mm、孔环 0.075 mm、孔到铜 0.17 mm、铜到板边 0.3 mm；Default netclass 0.1 / 0.1 mm，过孔 0.45 / 0.2 mm。
 `pascal-sdr-min.kicad_dru` 只给三种厂家焊盘图开了口子：GPPO 槽口铜到板边、UT12113 Type-C 壳脚槽孔无孔环 / 焊盘离定位孔 0.165 mm、SKRTLAE010 定位柱离焊盘 0.099 mm。
 
+**10-10 续**：`tools/pcb_rules.py` 已把 `JLCH101611Y1-2116` 叠层写入 `.kicad_pcb`，并建立 8 个阻抗 netclass（`RF_50` / `JESD_100` / `USB3_90` / `PCIE_85` / `LPDDR4_{SE,DIFF}_{L5,L8}`）+ 30 条网名匹配；LPDDR4 CK/DQS 网络改为 `_P/_N`（原理图 `p07.py` 与 PCB 同步）。Dk / tanδ 暂用 4.5 / 0.02，板厂回签后改。
+
 ## 5. 复现
 
 ```

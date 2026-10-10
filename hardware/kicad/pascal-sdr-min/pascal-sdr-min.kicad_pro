@@ -247,16 +247,180 @@
     "viewports": []
   },
   "boards": [],
+  "component_class_settings": {
+    "assignments": [],
+    "meta": {
+      "version": 0
+    },
+    "sheet_component_classes": {
+      "enabled": false
+    }
+  },
+  "cvpcb": {
+    "equivalence_files": []
+  },
   "libraries": {
     "pinned_footprint_libs": [],
     "pinned_symbol_libs": []
   },
   "meta": {
     "filename": "pascal-sdr-min.kicad_pro",
-    "version": 1
+    "version": 3
   },
   "net_settings": {
     "classes": [
+      {
+        "bus_width": 12,
+        "clearance": 0.1778,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1778,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "RF_50",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 10,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1778,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.094,
+        "diff_pair_gap": 0.254,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.094,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "JESD_100",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 20,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.094,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1016,
+        "diff_pair_gap": 0.1524,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1016,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "USB3_90",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 30,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1016,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1194,
+        "diff_pair_gap": 0.1524,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1194,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "PCIE_85",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 40,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1194,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.16,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.16,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "LPDDR4_SE_L5",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 50,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.16,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1372,
+        "diff_pair_gap": 0.1524,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1372,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "LPDDR4_DIFF_L5",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 51,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1372,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1778,
+        "diff_pair_gap": 0.25,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1778,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "LPDDR4_SE_L8",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 52,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1778,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.1524,
+        "diff_pair_gap": 0.1524,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1524,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "LPDDR4_DIFF_L8",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 53,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1524,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
       {
         "bus_width": 12,
         "clearance": 0.1,
@@ -282,114 +446,140 @@
     },
     "net_colors": null,
     "netclass_assignments": null,
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "RF_50",
+        "pattern": "*_ANT"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*_ANT_*"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*GNSS_RF*"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*RB_10M*"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*/TX*_M"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*/RX*_M"
+      },
+      {
+        "netclass": "RF_50",
+        "pattern": "*/ORX*_M"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*GTH_RX*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*GTH_TX*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*GTH_REF*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*DEV_CLK*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*SYSREF*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*FMC_CLK*"
+      },
+      {
+        "netclass": "USB3_90",
+        "pattern": "*USB_SS*"
+      },
+      {
+        "netclass": "PCIE_85",
+        "pattern": "*M2.REFCLK*"
+      },
+      {
+        "netclass": "PCIE_85",
+        "pattern": "*M2_PET*"
+      },
+      {
+        "netclass": "PCIE_85",
+        "pattern": "*M2_PER*"
+      },
+      {
+        "netclass": "PCIE_85",
+        "pattern": "*GTR_*"
+      },
+      {
+        "netclass": "PCIE_85",
+        "pattern": "*GTR3*"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L5",
+        "pattern": "*DDR_DQS*_A_P"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L5",
+        "pattern": "*DDR_DQS*_A_N"
+      },
+      {
+        "netclass": "LPDDR4_SE_L5",
+        "pattern": "*DDR_DQ*_A"
+      },
+      {
+        "netclass": "LPDDR4_SE_L5",
+        "pattern": "*DDR_DMI*_A"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L8",
+        "pattern": "*DDR_DQS*_B_P"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L8",
+        "pattern": "*DDR_DQS*_B_N"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L8",
+        "pattern": "*DDR_CK_*_P"
+      },
+      {
+        "netclass": "LPDDR4_DIFF_L8",
+        "pattern": "*DDR_CK_*_N"
+      },
+      {
+        "netclass": "LPDDR4_SE_L8",
+        "pattern": "*DDR_DQ*_B"
+      },
+      {
+        "netclass": "LPDDR4_SE_L8",
+        "pattern": "*DDR_DMI*_B"
+      },
+      {
+        "netclass": "LPDDR4_SE_L8",
+        "pattern": "*DDR_CA*"
+      }
+    ]
   },
   "pcbnew": {
+    "last_paths": {
+      "idf": "",
+      "netlist": "",
+      "plot": "",
+      "specctra_dsn": "",
+      "step": "",
+      "vrml": ""
+    },
     "page_layout_descr_file": ""
   },
-  "sheets": [
-    [
-      "69c972df-5c66-45a5-9c95-f5e6be31673d",
-      "Root"
-    ],
-    [
-      "2ee4f89e-5258-5e3e-94fb-b55a9a1e2104",
-      "M1_POWER"
-    ],
-    [
-      "93665c4e-ac27-589d-8357-89e50a870c6a",
-      "01_power_entry"
-    ],
-    [
-      "b617c427-352f-5a3a-bf0e-ba55ea4028ca",
-      "01b_vin_efuse"
-    ],
-    [
-      "b11c294b-2092-5e67-a056-14a86095f784",
-      "01c_supervisor_mcu"
-    ],
-    [
-      "2baf0e47-4351-5e7a-95ef-724a7b4d0b91",
-      "02_power_digital"
-    ],
-    [
-      "4fd1bc07-f12e-56f8-be24-104dfe123b15",
-      "02b_power_core"
-    ],
-    [
-      "d5a98ebd-fd8b-5262-a93a-34157196b615",
-      "03_power_rf_clk"
-    ],
-    [
-      "4e450f67-2476-5f73-8cce-46d8259d40aa",
-      "M2_CLOCK"
-    ],
-    [
-      "bb747bec-c5c9-5df9-90e1-48f22f76f953",
-      "04_clocks"
-    ],
-    [
-      "27d2a9bc-0dbf-59f2-9bab-1d7f835240f7",
-      "M3_MPSOC"
-    ],
-    [
-      "f0f0483a-c6da-5ce3-8832-682ac7040c70",
-      "05_mpsoc_power_cfg"
-    ],
-    [
-      "d293c10d-b9ff-5531-8bc0-2d80c76ffec8",
-      "05b_mpsoc_pl_io"
-    ],
-    [
-      "942ba4ba-49f7-57be-8728-545c0c9f2d29",
-      "06_ps_mio"
-    ],
-    [
-      "bb42e7fa-a213-58e2-888b-8ae8b233c4b1",
-      "07_lpddr4"
-    ],
-    [
-      "7fd5708e-484d-5dec-8c1a-e98aa25bd54e",
-      "08_gth_gtr"
-    ],
-    [
-      "8fd18ff9-9bff-50c3-bc65-a102ca04225e",
-      "M4_RF"
-    ],
-    [
-      "0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d",
-      "09_adrv9009_digital"
-    ],
-    [
-      "8d49d511-a59c-51de-ba70-fdc14686b772",
-      "10_adrv9009_rf"
-    ],
-    [
-      "7fbe91ec-9973-5027-a607-be811c2222ca",
-      "M5_PERIPH"
-    ],
-    [
-      "661606e9-d5fc-53f9-a257-92190de1e1c2",
-      "11_gnss"
-    ],
-    [
-      "b3286cd2-6366-5ffa-b26a-978b98e80e99",
-      "12_hmi"
-    ],
-    [
-      "0602b359-6496-5c4b-ac77-5517455308ab",
-      "13_storage_m2"
-    ],
-    [
-      "b169473c-6253-5051-8143-0e754bb95ef3",
-      "M6_MECH"
-    ],
-    [
-      "094e90b8-e2b7-58b6-a54d-4b9944136537",
-      "14_mechanical"
-    ]
-  ],
-  "text_variables": {},
   "schematic": {
     "bus_aliases": {
       "ADC_SPI": [
@@ -683,6 +873,124 @@
         "SSRX2_N",
         "PLUG_FLIP"
       ]
-    }
+    },
+    "legacy_lib_dir": "",
+    "legacy_lib_list": [],
+    "top_level_sheets": [
+      {
+        "filename": "pascal-sdr-min.kicad_sch",
+        "name": "pascal-sdr-min",
+        "uuid": "00000000-0000-0000-0000-000000000000"
+      }
+    ]
+  },
+  "sheets": [
+    [
+      "69c972df-5c66-45a5-9c95-f5e6be31673d",
+      "Root"
+    ],
+    [
+      "2ee4f89e-5258-5e3e-94fb-b55a9a1e2104",
+      "M1_POWER"
+    ],
+    [
+      "93665c4e-ac27-589d-8357-89e50a870c6a",
+      "01_power_entry"
+    ],
+    [
+      "b617c427-352f-5a3a-bf0e-ba55ea4028ca",
+      "01b_vin_efuse"
+    ],
+    [
+      "b11c294b-2092-5e67-a056-14a86095f784",
+      "01c_supervisor_mcu"
+    ],
+    [
+      "2baf0e47-4351-5e7a-95ef-724a7b4d0b91",
+      "02_power_digital"
+    ],
+    [
+      "4fd1bc07-f12e-56f8-be24-104dfe123b15",
+      "02b_power_core"
+    ],
+    [
+      "d5a98ebd-fd8b-5262-a93a-34157196b615",
+      "03_power_rf_clk"
+    ],
+    [
+      "4e450f67-2476-5f73-8cce-46d8259d40aa",
+      "M2_CLOCK"
+    ],
+    [
+      "bb747bec-c5c9-5df9-90e1-48f22f76f953",
+      "04_clocks"
+    ],
+    [
+      "27d2a9bc-0dbf-59f2-9bab-1d7f835240f7",
+      "M3_MPSOC"
+    ],
+    [
+      "f0f0483a-c6da-5ce3-8832-682ac7040c70",
+      "05_mpsoc_power_cfg"
+    ],
+    [
+      "d293c10d-b9ff-5531-8bc0-2d80c76ffec8",
+      "05b_mpsoc_pl_io"
+    ],
+    [
+      "942ba4ba-49f7-57be-8728-545c0c9f2d29",
+      "06_ps_mio"
+    ],
+    [
+      "bb42e7fa-a213-58e2-888b-8ae8b233c4b1",
+      "07_lpddr4"
+    ],
+    [
+      "7fd5708e-484d-5dec-8c1a-e98aa25bd54e",
+      "08_gth_gtr"
+    ],
+    [
+      "8fd18ff9-9bff-50c3-bc65-a102ca04225e",
+      "M4_RF"
+    ],
+    [
+      "0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d",
+      "09_adrv9009_digital"
+    ],
+    [
+      "8d49d511-a59c-51de-ba70-fdc14686b772",
+      "10_adrv9009_rf"
+    ],
+    [
+      "7fbe91ec-9973-5027-a607-be811c2222ca",
+      "M5_PERIPH"
+    ],
+    [
+      "661606e9-d5fc-53f9-a257-92190de1e1c2",
+      "11_gnss"
+    ],
+    [
+      "b3286cd2-6366-5ffa-b26a-978b98e80e99",
+      "12_hmi"
+    ],
+    [
+      "0602b359-6496-5c4b-ac77-5517455308ab",
+      "13_storage_m2"
+    ],
+    [
+      "b169473c-6253-5051-8143-0e754bb95ef3",
+      "M6_MECH"
+    ],
+    [
+      "094e90b8-e2b7-58b6-a54d-4b9944136537",
+      "14_mechanical"
+    ]
+  ],
+  "text_variables": {},
+  "tuning_profiles": {
+    "meta": {
+      "version": 0
+    },
+    "tuning_profiles_impedance_geometric": []
   }
 }

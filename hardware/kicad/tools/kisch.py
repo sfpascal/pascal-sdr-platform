@@ -8,6 +8,12 @@ NS = uuid.UUID("6f1c2a52-6a0e-4b7e-9d1a-0b5c1d2e3f40")
 KICAD = os.environ.get("KICAD10_SYMBOL_DIR", r"D:\Program Files\KiCad\10.0\share\kicad\symbols")
 PASCAL_LIB = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "lib", "pascal.kicad_sym")
 
+# 官方符号的引脚电气类型与本板方向不符时，在嵌入副本里改（只改类型，不改脚位 / 图形）。
+# Bus_M.2_Socket_M 按主机侧建模，REFCLK 为 output；本板由 9FGV0241 DIF1 驱动，座子只是转接。
+PIN_RETYPE = {
+    "Connector:Bus_M.2_Socket_M": {"53": "passive", "55": "passive"},
+}
+
 
 def uid(*parts):
     return str(uuid.uuid5(NS, "/".join(str(p) for p in parts)))
@@ -124,7 +130,13 @@ class Sheet:
             return
         lib, name = lib_id.split(":", 1)
         path = PASCAL_LIB if lib == "pascal" else f"{KICAD}\\{lib}.kicad_sym"
-        self.lib_symbols[lib_id] = extract_symbol(path, name, lib)
+        text = extract_symbol(path, name, lib)
+        for num, typ in PIN_RETYPE.get(lib_id, {}).items():
+            text, n = re.subn(r'\(pin \w+ ((?:(?!\(pin ).)*?\(number "%s")' % re.escape(num),
+                              lambda m: "(pin " + typ + " " + m.group(1), text, count=1, flags=re.S)
+            if n != 1:
+                raise RuntimeError(f"{lib_id} pin {num} not found for retype")
+        self.lib_symbols[lib_id] = text
 
     def symbol(self, lib_id, x, y, ref, value, inst_path, unit=1, angle=0, footprint="", fields=None,
                mirror=None, pin_numbers=(), ref_at=None, val_at=None, hide_ref=False, hide_val=False,

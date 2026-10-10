@@ -13,6 +13,11 @@ U_DRAM = "pascal:MT53D512M32D2DS-053"
 R0603 = "Resistor_SMD:R_0603_1608Metric"
 
 
+def _dp(sig, tc, ch):
+    """差分对网络名以 _P / _N 结尾（KiCad 差分对布线器只认 P/N 或 +/-）：CK t/c, A → DDR_CK_A_P / _N。"""
+    return f"DDR_{sig}_{ch}_{'P' if tc in 'tT' else 'N'}"
+
+
 def _soc_ddr_nets():
     """PS_DDR_* name → net for LPDDR4 ×32 1-rank."""
     m = {}
@@ -21,10 +26,10 @@ def _soc_ddr_nets():
         m[f"PS_DDR_A{i}"] = f"DDR_CA{i}_A"
         m[f"PS_DDR_A{i + 10}"] = f"DDR_CA{i}_B"
     # clocks
-    m["PS_DDR_CK0"] = "DDR_CK_T_A"
-    m["PS_DDR_CK_N0"] = "DDR_CK_C_A"
-    m["PS_DDR_CK1"] = "DDR_CK_T_B"
-    m["PS_DDR_CK_N1"] = "DDR_CK_C_B"
+    m["PS_DDR_CK0"] = _dp("CK", "t", "A")
+    m["PS_DDR_CK_N0"] = _dp("CK", "c", "A")
+    m["PS_DDR_CK1"] = _dp("CK", "t", "B")
+    m["PS_DDR_CK_N1"] = _dp("CK", "c", "B")
     m["PS_DDR_CKE0"] = "DDR_CKE0"
     m["PS_DDR_CS_N0"] = "DDR_CS0_N"
     m["PS_DDR_RAM_RST_N"] = "DDR_RESET_N"
@@ -36,10 +41,10 @@ def _soc_ddr_nets():
     for i in range(2):
         m[f"PS_DDR_DM{i}"] = f"DDR_DMI{i}_A"
         m[f"PS_DDR_DM{i + 2}"] = f"DDR_DMI{i}_B"
-        m[f"PS_DDR_DQS_P{i}"] = f"DDR_DQS{i}_T_A"
-        m[f"PS_DDR_DQS_N{i}"] = f"DDR_DQS{i}_C_A"
-        m[f"PS_DDR_DQS_P{i + 2}"] = f"DDR_DQS{i}_T_B"
-        m[f"PS_DDR_DQS_N{i + 2}"] = f"DDR_DQS{i}_C_B"
+        m[f"PS_DDR_DQS_P{i}"] = _dp(f"DQS{i}", "t", "A")
+        m[f"PS_DDR_DQS_N{i}"] = _dp(f"DQS{i}", "c", "A")
+        m[f"PS_DDR_DQS_P{i + 2}"] = _dp(f"DQS{i}", "t", "B")
+        m[f"PS_DDR_DQS_N{i + 2}"] = _dp(f"DQS{i}", "c", "B")
     m["VCCO_PSDDR_504"] = "1.1V"
     # 单 rank 不用 / LPDDR4 不用的脚 → NC
     for nm in (
@@ -104,10 +109,8 @@ def draw(sheet, inst):
             continue
         if nm.startswith("CA") and nm.endswith("_A"):
             ta[num] = "DDR_CA" + nm[2:-2] + "_A"  # CA0_A → DDR_CA0_A
-        elif nm == "CK_t_A":
-            ta[num] = "DDR_CK_T_A"
-        elif nm == "CK_c_A":
-            ta[num] = "DDR_CK_C_A"
+        elif nm in ("CK_t_A", "CK_c_A"):
+            ta[num] = _dp("CK", nm[3], "A")
         elif nm == "CKE0_A":
             ta[num] = "DDR_CKE0"
         elif nm == "CS0_A":
@@ -120,9 +123,8 @@ def draw(sheet, inst):
         elif nm.startswith("DMI") and nm.endswith("_A"):
             ta[num] = "DDR_" + nm
         elif nm.startswith("DQS") and nm.endswith("_A"):
-            # DQS0_t_A → DDR_DQS0_T_A
-            core = nm.replace("_t_A", "_T_A").replace("_c_A", "_C_A")
-            ta[num] = "DDR_" + core
+            # DQS0_t_A → DDR_DQS0_A_P
+            ta[num] = _dp(nm[:4], nm[5], "A")
         else:
             ta[num] = None
     pg.pins(A, ta, n=1, keep=tuple(ta.keys()))
@@ -135,10 +137,8 @@ def draw(sheet, inst):
             continue
         if nm.startswith("CA") and nm.endswith("_B"):
             tb[num] = "DDR_CA" + nm[2:-2] + "_B"
-        elif nm == "CK_t_B":
-            tb[num] = "DDR_CK_T_B"
-        elif nm == "CK_c_B":
-            tb[num] = "DDR_CK_C_B"
+        elif nm in ("CK_t_B", "CK_c_B"):
+            tb[num] = _dp("CK", nm[3], "B")
         elif nm == "CKE0_B":
             tb[num] = "DDR_CKE0"
         elif nm == "CS0_B":
@@ -150,8 +150,7 @@ def draw(sheet, inst):
         elif nm.startswith("DMI") and nm.endswith("_B"):
             tb[num] = "DDR_" + nm
         elif nm.startswith("DQS") and nm.endswith("_B"):
-            core = nm.replace("_t_B", "_T_B").replace("_c_B", "_C_B")
-            tb[num] = "DDR_" + core
+            tb[num] = _dp(nm[:4], nm[5], "B")
         else:
             tb[num] = None
     pg.pins(B, tb, n=1, keep=tuple(tb.keys()))

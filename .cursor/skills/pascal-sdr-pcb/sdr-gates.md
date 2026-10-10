@@ -7,7 +7,7 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 ## `stackup_10l`
 
 - 层数冻结为 10。不要为了报价改成 8 层单板集成。
-- 层功能按可行性 §6.2；打样介质 **生益 S1000-2M / TG170 / 1.6 mm / 内外 1 oz**，见 [`jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md)。
+- 层功能按可行性 §6.2；叠层 **`JLCH101611Y1-2116`**（HDI 一阶，成品 1.55 mm ±10 %，内外 1 oz），逐层厚度见 [`jlcpcb-fab-reply-2026-09-23.md`](../../../docs/specs/jlcpcb-fab-reply-2026-09-23.md) §2.2，工艺见 [`jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md)。KiCad 板文件的叠层与 netclass 由 `hardware/kicad/tools/pcb_rules.py` 写入。
 - 对称叠层；高速邻地；电源用完整平面。L2/L4 在 SoC–DRAM–GTH 区禁止分割。
 - 100 Ω 差分（JESD、LVDS、LPDDR4）与 50 Ω 单端 RF 的线宽/间距来自**该叠层的板厂阻抗表**，不是 KiCad 默认 netclass。
 - 记录叠层代号、介质、铜厚、阻抗 coupon 位置。改铜厚或关阻抗即作废本门。
@@ -38,10 +38,10 @@ Keitark `stage-gates.md` 的通用门禁仍然有效。本板在 `routing` 与 `
 
 ## `jesd_gth`
 
-- 4 lane：TX L=2、RX L=2，约 9.83 Gb/s。ORx 独立 lane = 0（座保留，与 RX 分时共享链路）。
-- `-1` 档 >6.25 Gb/s 必须 **32/40-bit 内部数据路径**，VCCINT 0.85 V（禁 -1LI/0.72 V）；QPLL0 下限 9.8 Gb/s，选 PLL 写入契约（DS925 Table 97）。
-- 差分走内层，参考完整地；过孔成对；AC 电容靠近接收端。
-- 原理图 07 页必须有 GTH lane ↔ 9009 SERDOUT/SERDIN 表。
+- 收发各 4 通道全部接上（2026-10-10 更正）：RX L=2 × 9.8304 Gb/s、TX L=4 × 4.9152 Gb/s、ORx L=2 × 4.9152 Gb/s（ORx 可与 RX 并发）。
+- `-1` 档 >6.25 Gb/s 必须 **32/40-bit 内部数据路径**，VCCINT 0.85 V（禁 -1LI/0.72 V）；三条链路全部 **QPLL0**（VCO 9.8304 GHz；CPLL 跑不到 9.8304 Gb/s），见 `firmware/no-OS-pascal/README.md`。
+- 差分走 L3（`JESD_100` 3.7 / 10 / 3.7 mil），参考 L2 / L4 完整地；过孔成对；AC 电容靠近接收端。
+- 原理图 **08 页**（`08_gth_gtr`）必须有 GTH lane ↔ 9009 SERDOUT/SERDIN 表。
 - 禁止 PS-GTR 代替 GTH。
 
 ## `clock_sysref`

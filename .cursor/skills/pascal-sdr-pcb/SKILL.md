@@ -21,13 +21,14 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 
 | 项 | 值 |
 |----|----|
-| MPSoC | `XAZU4EV-1SFVC784Q`，PL GTH Quad **224**，4 lane（2TX+2RX） |
+| MPSoC | `XAZU4EV-1SFVC784Q`，PL GTH Quad **224**，收发各 4 通道全部接上（2026-10-10 更正，原「4 lane 2TX+2RX」作废） |
+| JESD204B | profile 200 MHz / 245.76 MSPS：RX L=2 × 9.8304 Gb/s、TX L=4 × 4.9152 Gb/s、ORx L=2 × 4.9152 Gb/s，全部 **QPLL0**（VCO 9.8304 GHz）；SYSREF 768 kHz |
 | 内存 | **1 × D9WRW**（`MT53D512M32D2DS-053 AUT:D`）LPDDR4 ×32 单 rank，2 GB（2026-09-21 改定） |
 | 射频 | 1 × ADRV9009BBCZ；TX1/2、RX1/2 接出，**ORx1/2 座保留** |
 | 时钟 | AD9528 + 122.88 MHz VCXO；DEV_CLK **245.76 MHz**；外参考 AD9545 + ROM1490X OCXO 38.88 MHz（CMOS 3.3 V） |
 | 射频座 | **`GPPO-JHD12` ×8**（2026-10-05 改锁；第二货源 `JL-SSMP-JHD02B` 同外形，共用封装 `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm`）：7 个射频短边 + 1 个铷钟对边，板边开槽嵌入，跳线到壳体 SMA；板上不做 SMA |
-| 板框 | **近正方形 95–105 mm**，两长边无突出件（2026-09-25） |
-| PCB | **10 层**一阶 HDI；100 Ω 差分；50 Ω RF；沉金；打样按嘉立创 HDI 工艺单 |
+| 板框 | **100 × 98 mm**（射频边宽 100、深 98；2026-10-10 试排定框，上限 100 × 100），两长边无突出件；坐标见 [`board-outline-floorplan-2026-10-10.md`](../../../docs/specs/board-outline-floorplan-2026-10-10.md) |
+| PCB | **10 层**一阶 HDI，叠层 **`JLCH101611Y1-2116`**（1.55 mm）；激光孔 0.125 / 0.275 mm，埋孔 0.15 / 0.30 mm；netclass 按 [`stackup-impedance-10l`](../../../docs/specs/stackup-impedance-10l-2026-09-22.md) §6.2；沉金 |
 | 输入 | **双 Type-C PD 9–15 V**（无 12 V 桶座、无网口/PHY）；`VCCINT_VCU` 必须接 |
 
 对照板：数字岛看 Trenz TE0820（不要抄 DDR4/B2B）；JESD 看 ADRV9009-ZU11EG（不要抄 FFVF1517 球位或 HMC7044B）。
@@ -50,7 +51,7 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 
 ## 明确禁止
 
-- 用嘉立创 **标准 4–8 层、无 HDI、无盘中孔、无阻抗** 工艺发本板。打样必须对齐 [`jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md)（10 层、一阶盲孔、S1000-2M、1.6 mm、1 oz、沉金、塞树脂）。`$operate-jlcpcb-order` 按该工艺填表，不得用网站默认 4 层覆盖。
+- 用嘉立创 **标准 4–8 层、无 HDI、无盘中孔、无阻抗** 工艺发本板。打样必须对齐 [`jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md)（10 层、一阶盲孔、`JLCH101611Y1-2116` 1.55 mm、1 oz、沉金、塞树脂）。`$operate-jlcpcb-order` 按该工艺填表，不得用网站默认 4 层覆盖。
 - 把工艺单上的 **70 mm × 50 mm** 当成整机板框。那是下单栏，不是最小系统轮廓。
 - 对 JESD lane、LPDDR4、GTH REFCLK、SYSREF、RF 匹配网络跑自动布线并当作完成。
 - 用磁珠把数字地和射频地割成两块孤岛。
