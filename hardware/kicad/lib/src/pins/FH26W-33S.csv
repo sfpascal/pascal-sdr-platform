@@ -32,5 +32,4 @@ number,name,type,side
 31,31,passive,R
 32,32,passive,R
 33,33,passive,R
-MP1,MP1,passive,L
-MP2,MP2,passive,R
+MP,MP,passive,L

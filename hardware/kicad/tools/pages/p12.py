@@ -46,7 +46,7 @@ def fh26_table():
         "29": None,               # VPP
         "30": "ELVDD", "31": "ELVDD",
         "32": "ELVSS", "33": "ELVSS",
-        "MP1": "GND", "MP2": "GND",
+        "MP": "GND",
     }
     return t
 

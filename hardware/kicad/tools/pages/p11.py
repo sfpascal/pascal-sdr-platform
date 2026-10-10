@@ -9,7 +9,7 @@ FP_ML414 = "pascal:Battery_ML414H_IV01E"
 FP_LDO = "Package_TO_SOT_SMD:SOT-23-5"
 FP_1T45 = "Package_TO_SOT_SMD:SOT-23-6"
 FP_2552 = "pascal:TI_DBV0006A_SOT-23-6"
-FP_2G17 = "Package_TO_SOT_SMD:SOT-353_SC-70-5"
+FP_2G17 = "pascal:TI_DCK0006A_SC-70-6"  # DCK = SC-70 6 脚，焊盘按 footprint-audit-2026-10-08
 FP_SSMP = "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 
 

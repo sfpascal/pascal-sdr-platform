@@ -78,10 +78,12 @@ def parse_net(path):
     for b in re.split(r"\n\s*\(comp\s", comp_sec)[1:]:
         g = lambda k, d="": (re.search(r'\(%s "([^"]*)"\)' % k, b) or [None, d])[1]
         sp = re.search(r'\(sheetpath\s*\(names "([^"]*)"\)\s*\(tstamps "([^"]*)"\)', b)
-        ts = re.findall(r'\(tstamps "([^"]*)"\)', b)
+        # 多单元器件为 (tstamps "u1" "u2" …)，KiCad 新建封装取第一个
+        tail = b[sp.end():] if sp else b
+        ts = re.search(r'\(tstamps\s+"([^"]*)"', tail)
         comps.append(dict(ref=g("ref"), val=g("value"), fp=g("footprint"),
                           sheet=(sp.group(1).strip("/").split("/")[-1] if sp else "root"),
-                          path=(sp.group(2) if sp else "/") + (ts[-1] if ts else "")))
+                          path=(sp.group(2) if sp else "/") + (ts.group(1) if ts else "")))
     nets = {}
     for b in re.split(r"\n\s*\(net\s", t.split("(nets", 1)[1])[1:]:
         m = re.search(r'\(name "([^"]*)"\)', b)

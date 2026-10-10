@@ -72,7 +72,7 @@ def j1302_signal_table():
 
 def fx_power_table():
     return {"P1": "SYS", "P3": "SYS", "P2": "3.3V_DIG", "P4": "5V_DIG",
-            "MP1": "GND", "MP2": "GND"}
+            "MP": "GND"}
 
 
 def m2_table():

@@ -143,7 +143,9 @@ class Sheet:
                dnp=False, power=False):
         """ref_at / val_at: (x, y, justify) for the Reference / Value text."""
         self.add_lib_symbol(lib_id)
-        su = self._u("sym", ref, unit)
+        # 符号 UUID 只由页 + 位号 + unit 决定：页内增删导线 / 文字不得改变 PCB 封装的关联
+        self._n += 1
+        su = uid(self.key, "sym", ref, unit)
         mir = f" (mirror {mirror})" if mirror else ""
         ra = ref_at or (x + 2.54, y - 2.54, None)
         va = val_at or (x + 2.54, y + 2.54, None)

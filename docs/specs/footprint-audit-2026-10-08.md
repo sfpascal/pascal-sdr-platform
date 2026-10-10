@@ -83,6 +83,16 @@
 - ~~**Molex `53261-0471` pin 1 方向**~~ → **已闭合**：molex.com 单件图 `532610471_sd.pdf`（532610001-SD E1）第 2 页推荐 PCB 为元件面视图，信号焊盘在固定脚下方、CIRCUIT 1 在右；旋转 180° 即官方封装（信号焊盘在上、pad 1 在左），一致。
 - ~~3 颗新建电感无 3D 模型~~（10-08 已补，见 §2 末"3D 模型"段）。
 
+## 5.1 10-10 原理图侧补正（PCB 依赖检查发现）
+
+审计结论正确，但原理图生成器没跟上，网表与封装对不上：
+
+| 位号 | 问题 | 处理 |
+|---|---|---|
+| U1105 `SN74LVC2G17DCKR` | p11 仍填 5 脚 `SOT-353_SC-70-5`，6 脚 `GNSS_PPS` 无焊盘 | 改 `pascal:TI_DCK0006A_SC-70-6`（§2 审定件） |
+| U0604 `TPS2116DRLR` | p06 填 6 脚 `SOT-563`，7 脚 VOUT / 8 脚 ST 无焊盘；本器件原未列入审计 | 改官方 `SOT-583-8`：tps2116 p3 脚表 + p23 DRL0008A 推荐焊盘 8 × 0.67 × 0.3、节距 0.5、跨距 1.48，与官方件 ±0.74 完全一致 → **PASS** |
+| J1201 / J1301 / J1302 | 符号固定脚 MP1 / MP2，封装两焊盘同号 `MP` → 屏蔽壳 GND 不进网表 | 符号改单脚 `MP`（KiCad 惯例，两焊盘同网），p12 / p13 接 GND |
+
 ## 6. 证据
 
 审计工作区 `D:\pascal-build\fp_audit\`（不入库）：`parts.csv` / `geometry.txt`（82 件清单与几何）、`findings_bga.md`、`findings_qfn.md`、`findings_discrete.md`、`findings_passive_conn.md`、`findings_smallic.md`、各手册页渲染 PNG、`newfp/` 新封装 SVG/PNG、`pads.py`（焊盘坐标导出）。

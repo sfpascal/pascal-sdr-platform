@@ -12,7 +12,7 @@ FP_MT25 = "pascal:Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm"
 FP_USB = "pascal:Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm"
 FP_NXS = "pascal:Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm"
 FP_22918 = "pascal:TI_DBV0006A_SOT-23-6"
-FP_2116 = "Package_TO_SOT_SMD:SOT-563"
+FP_2116 = "Package_TO_SOT_SMD:SOT-583-8"  # DRL = SOT-583 8 脚，与 tps2116 p23 DRL0008A 焊盘一致
 FP_DM3 = "Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5"
 FP_OSC = "pascal:Oscillator_YXC_YSO110TR_3.2x2.5mm"
 FP_ZEN = "Diode_SMD:D_SOD-123"

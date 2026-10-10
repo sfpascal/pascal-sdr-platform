@@ -63,5 +63,4 @@ P1,P1,passive,L,2
 P2,P2,passive,L,2
 P3,P3,passive,R,2
 P4,P4,passive,R,2
-MP1,MP1,passive,L,2
-MP2,MP2,passive,R,2
+MP,MP,passive,L,2
