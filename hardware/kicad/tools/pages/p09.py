@@ -129,6 +129,7 @@ def draw(sheet, inst):
             t3[num] = None  # GPIO_3P3_* NC
     pg.pins(U3, t3, n=1, keep=tuple(t3.keys()))
     pg.passive("R", g(280), g(50), "10.0k", R0402, "VDD_INTERFACE", "ADRV_SPI.CS_ADRV")
+    pg.tp(g(300), g(70), "TP0961", "ADRV_CTL.RESET_B")
     # 与 AD9528 共用 MISO：同 ADRV9009-W/PCBZ，各自经三态缓冲，CS 有效才驱动
     Bf = pg.part("74xGxx:74LVC1G125", g(280), g(118), "U0902", "74LVC1G125GW,125",
                  "pascal:Nexperia_SOT353-1_TSSOP-5_SC-88A", dy=7.62)

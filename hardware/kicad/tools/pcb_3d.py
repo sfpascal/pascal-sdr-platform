@@ -40,7 +40,7 @@ SUBST = {
 }
 
 # 线缆夹具 / 测试点类封装，没有实体
-SKIP = re.compile(r"(TestPoint|MountingHole|Fiducial):|Tag-Connect")
+SKIP = re.compile(r"(TestPoint|MountingHole|Fiducial):|Tag-Connect|TestPoint_Pad")
 
 MODEL_RE = re.compile(r'\(model\s+"([^"]*)"\s*\(offset\s*\(xyz\s+([^)]*)\)\s*\)\s*\(scale\s*\(xyz\s+([^)]*)\)\s*\)\s*'
                       r'\(rotate\s*\(xyz\s+([^)]*)\)\s*\)')

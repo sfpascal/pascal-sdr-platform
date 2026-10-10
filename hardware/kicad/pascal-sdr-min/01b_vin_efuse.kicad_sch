@@ -2038,6 +2038,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 	)
 	(text "01b Nano-Fit / eFuse / 常电 / 开关机"
 		(exclude_from_sim no)
@@ -4059,36 +4182,72 @@
 		(effects (font (size 1.27 1.27)) (justify left bottom))
 		(uuid "6899079d-318c-5eaf-bd74-5b2c01a6a514")
 	)
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 50.8 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "bbf192d2-8f0a-5d10-90fd-54f5677885f4")
+		(property "Reference" "TP0161" (at 52.83 253.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SYS_EN" (at 52.83 254.64 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "pascal:TestPoint_Pad_D0.5mm" (at 50.8 254 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 50.8 254 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "be407cb8-80f3-57e2-a153-31b93f593649"))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/2ee4f89e-5258-5e3e-94fb-b55a9a1e2104/b617c427-352f-5a3a-bf0e-ba55ea4028ca" (reference "TP0161") (unit 1))))
+	)
+	(wire (pts (xy 50.8 254) (xy 50.8 256.54)) (stroke (width 0) (type default)) (uuid "c218a56c-91d0-55b3-8c2f-0eafc55c7752"))
+	(label "SYS_EN" (at 50.8 256.54 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "d4414385-acc8-5041-baee-3c6ef090d2fd"))
+	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 114.3 254 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a971671f-2640-5cef-931f-4aa3d1fa8b6a")
+		(property "Reference" "TP0162" (at 116.33 253.36 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "SYS_PG" (at 116.33 254.64 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "pascal:TestPoint_Pad_D0.5mm" (at 114.3 254 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 114.3 254 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "db2ef345-2c31-5840-8e59-7d3232e52537"))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/2ee4f89e-5258-5e3e-94fb-b55a9a1e2104/b617c427-352f-5a3a-bf0e-ba55ea4028ca" (reference "TP0162") (unit 1))))
+	)
+	(wire (pts (xy 114.3 254) (xy 114.3 256.54)) (stroke (width 0) (type default)) (uuid "c02ec6a2-cb6c-560a-8a2a-0aac455893dc"))
+	(label "SYS_PG" (at 114.3 256.54 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "1824bd2e-d1b5-59d2-ba39-06ae718a1ce9"))
 	(text "层次接口（网络名 = 总线.成员；在本页导线上贴“总线.成员”标签即接入）："
 		(exclude_from_sim no)
-		(at 20.32 247.65 0)
+		(at 20.32 265.43 0)
 		(effects (font (size 1.5 1.5) (bold yes)) (justify left bottom))
-		(uuid "52736201-c293-5809-87b9-788d19a78113")
+		(uuid "43b34c6b-187c-5bb9-b0b0-9445bc6118d3")
 	)
-	(hierarchical_label "PWRCTL{PWRCTL}" (shape bidirectional) (at 45.72 251.46 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "0f646670-0362-5954-8a4b-9bd7cd49afa7"))
-	(bus (pts (xy 45.72 251.46) (xy 53.34 251.46)) (stroke (width 0) (type default)) (uuid "31f21c35-d1ef-5408-bc46-7f8d19e0b783"))
+	(hierarchical_label "PWRCTL{PWRCTL}" (shape bidirectional) (at 45.72 269.24 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "20abaf01-2085-5257-9df3-6c9a2dce5456"))
+	(bus (pts (xy 45.72 269.24) (xy 53.34 269.24)) (stroke (width 0) (type default)) (uuid "5e66f1bf-c291-57cc-9886-c544f37fe179"))
 	(text "PWRCTL.PSHOLD PWRCTL.PB_INT_N"
 		(exclude_from_sim no)
-		(at 55.88 252.095 0)
-		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "6d764b35-3498-5dab-bcde-5aa25a01ef1c")
-	)
-	(hierarchical_label "EN_SYS_N" (shape input) (at 45.72 256.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "481db29f-e77d-5c7a-b1af-87aec9d7d7bb"))
-	(wire (pts (xy 45.72 256.54) (xy 53.34 256.54)) (stroke (width 0) (type default)) (uuid "814ffd45-28bd-577f-b9ac-58312fc8bf02"))
-	(label "EN_SYS_N" (at 53.34 256.54 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bfe5d2cb-467e-5502-accc-b4c2c8052cca"))
-	(hierarchical_label "SUPV{SUPV}" (shape input) (at 45.72 261.62 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "20abaf01-2085-5257-9df3-6c9a2dce5456"))
-	(bus (pts (xy 45.72 261.62) (xy 53.34 261.62)) (stroke (width 0) (type default)) (uuid "5e66f1bf-c291-57cc-9886-c544f37fe179"))
-	(text "SUPV.PWR_KEY"
-		(exclude_from_sim no)
-		(at 55.88 262.255 0)
+		(at 55.88 269.875 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
 		(uuid "74166cd7-95c0-5261-b8c8-3117d44dcff2")
 	)
-	(hierarchical_label "SYS_PG" (shape output) (at 45.72 266.7 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "210587c4-3516-5f60-bf04-9d57a65a45c8"))
-	(wire (pts (xy 45.72 266.7) (xy 53.34 266.7)) (stroke (width 0) (type default)) (uuid "d1df6340-e4d9-5582-bab6-4e0f1d68698c"))
-	(label "SYS_PG" (at 53.34 266.7 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7af1c19-b916-5567-a45c-67517fba02e3"))
-	(hierarchical_label "ILM" (shape output) (at 45.72 271.78 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ec05127f-f83b-5e67-b3f5-3b14cc4f0c98"))
-	(wire (pts (xy 45.72 271.78) (xy 53.34 271.78)) (stroke (width 0) (type default)) (uuid "b36924f2-0373-576b-ba43-9cf46e6bdac0"))
-	(label "ILM" (at 53.34 271.78 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "17cb7327-dfcb-5cb8-a625-af04a6b65daa"))
+	(hierarchical_label "EN_SYS_N" (shape input) (at 45.72 274.32 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "210587c4-3516-5f60-bf04-9d57a65a45c8"))
+	(wire (pts (xy 45.72 274.32) (xy 53.34 274.32)) (stroke (width 0) (type default)) (uuid "d1df6340-e4d9-5582-bab6-4e0f1d68698c"))
+	(label "EN_SYS_N" (at 53.34 274.32 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b7af1c19-b916-5567-a45c-67517fba02e3"))
+	(hierarchical_label "SUPV{SUPV}" (shape input) (at 45.72 279.4 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "ec05127f-f83b-5e67-b3f5-3b14cc4f0c98"))
+	(bus (pts (xy 45.72 279.4) (xy 53.34 279.4)) (stroke (width 0) (type default)) (uuid "577338a7-dfba-518d-9ea2-4f775938a00a"))
+	(text "SUPV.PWR_KEY"
+		(exclude_from_sim no)
+		(at 55.88 280.035 0)
+		(effects (font (size 1.1 1.1)) (justify left bottom))
+		(uuid "9e223e8e-4047-5268-a818-1b418dc7130e")
+	)
+	(hierarchical_label "SYS_PG" (shape output) (at 45.72 284.48 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "af17d88f-ac74-53e4-b0a3-fc729a39b137"))
+	(wire (pts (xy 45.72 284.48) (xy 53.34 284.48)) (stroke (width 0) (type default)) (uuid "4695117b-e95d-5de1-9c64-8b161b694d0a"))
+	(label "SYS_PG" (at 53.34 284.48 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "3d0f0ed5-1a6b-5b51-bfb9-42ca3232020c"))
+	(hierarchical_label "ILM" (shape output) (at 45.72 289.56 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "529cee20-6370-59ef-b4e7-e5c792616394"))
+	(wire (pts (xy 45.72 289.56) (xy 53.34 289.56)) (stroke (width 0) (type default)) (uuid "7560a4f2-b960-58e3-a8ac-de778d887ec7"))
+	(label "ILM" (at 53.34 289.56 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "346c8257-7752-516e-99d6-d8b541618d1f"))
 	(embedded_fonts no)
 )

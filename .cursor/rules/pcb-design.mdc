@@ -19,3 +19,5 @@ globs: hardware/**,docs/specs/**,docs/manuals/**,.pcba-workflow/**,.cursor/skill
 打样 DFM：`docs/specs/jlcpcb-hdi-prototype-process.md`（原文 `docs/manuals/嘉立创PCB工艺信息.txt`）。允许 `$operate-jlcpcb-order` 按该 HDI 工艺单填表；禁止降成无 HDI/无阻抗标准板。70 mm × 50 mm 不是整机板框。
 
 对照：TE0820 只当数字岛参考（内存仍是 LPDDR4）；ADRV9009-ZU11EG 只抄 SERDES/SYSREF/SPI 电气。不要提交 `*-backups/`、`fp-info-cache`、自动保存文件。
+
+位号不印在丝印上。原理图或 PCB 改了位号、器件有无、所在层或坐标后，按 `.cursor/rules/refdes-map.mdc` 运行 `hardware/kicad/tools/silk_map.py`，重出 `assembly/refdes-top.pdf` 与 `assembly/refdes-bottom.pdf`。

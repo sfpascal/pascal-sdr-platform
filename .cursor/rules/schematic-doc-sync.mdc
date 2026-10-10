@@ -29,3 +29,7 @@ alwaysApply: true
 - 用 `rg` 搜改动涉及的位号、网络名、器件型号，确认没有残留旧值。
 - 新增 spec 时同步登记 `docs/specs/README.md` 与 `docs/CATALOG.md`。
 - 文档更新清单写入当次 `docs/sessions/` 会话记录。
+
+## 3. 位号对照图
+
+改了位号、器件有无、所在层或坐标时，按 `.cursor/rules/refdes-map.mdc` 重出 `assembly/refdes-top.pdf` 与 `assembly/refdes-bottom.pdf`。PCB 还没跟上原理图时，先同步 PCB 再出图。

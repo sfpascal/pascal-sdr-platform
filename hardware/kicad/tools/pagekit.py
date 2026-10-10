@@ -11,6 +11,7 @@ C0402 = "Capacitor_SMD:C_0402_1005Metric"
 C0603 = "Capacitor_SMD:C_0603_1608Metric"
 C0805 = "Capacitor_SMD:C_0805_2012Metric"
 C1210 = "Capacitor_SMD:C_1210_3225Metric"
+TP_FP = "pascal:TestPoint_Pad_D0.5mm"
 
 # nets drawn as global power symbols (power:GND / power:VCC with the rail name as value)
 RAILS = {
@@ -234,6 +235,12 @@ class Page:
             va = (_snap(x + d[0] * (5.08 + 0.45 * len(net))), y - 1.0)
         self.s.symbol(lib, x, y, ref, net, self.inst, angle=ang, pin_numbers=("1",), hide_ref=True,
                       ref_at=(x, y, None), val_at=(va[0], va[1], just), power=True)
+
+    def tp(self, x, y, ref, net):
+        """Ø0.50 mm round test point. Value is the net name; the stub carries the label or power symbol."""
+        sym = self.part("Connector:TestPoint", x, y, ref, net, TP_FP, label_side="r")
+        self.conn(sym, "1", net, 1)
+        return sym
 
     def flag(self, net, x, y, wl=12.7):
         """PWR_FLAG on net (for nets fed from connectors / passive power pins)."""

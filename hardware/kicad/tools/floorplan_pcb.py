@@ -529,6 +529,8 @@ def write_board(pl, comps, nets, rf_x, path):
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(c["ref"])
         fp.SetValue(c["val"])
+        # 板上不印位号。定位标记留在丝印，位号在封装的 Fab 层，对照图从那里出。
+        fp.Reference().SetVisible(False)
         fp.SetDNP(c["dnp"])
         try:
             fp.SetPath(pcbnew.KIID_PATH(c["path"]))

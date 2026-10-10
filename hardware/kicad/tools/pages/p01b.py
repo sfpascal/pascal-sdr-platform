@@ -126,4 +126,6 @@ def draw(sheet, inst):
     efuse(pg, g(132))
     always_on(pg, g(132))
     stm6601(pg, g(132))
+    pg.tp(g(40), g(200), "TP0161", "SYS_EN")
+    pg.tp(g(90), g(200), "TP0162", "SYS_PG")
     return pg

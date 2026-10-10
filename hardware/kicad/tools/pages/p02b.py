@@ -90,6 +90,8 @@ def draw(sheet, inst):
     t82085(pg, "U0211", g(182), g(160), vout="PS_MGTRAVCC", Rtop="6.34k 1%", Rbot="100k 1%",
            en_net="PG5", pg_net="PG_CORE.ENSW3")
     pg.text("PG#7 ∧ PG#4 ∧ PG_VCU：U0207 / U0211 / U0208 → PG_CORE.ENSW3", g(226), g(164), size=1.27)
+    pg.tp(g(330), g(48), "TP0261", "PG_MPM")
+    pg.tp(g(330), g(80), "TP0262", "PG_CORE.ENSW3")
 
     # ---- TPS72012 + TPS22918 ----
     pg.box(g(14), g(121), g(148), g(170), "VCC_PSPLL · VCCO_HD_3V3")

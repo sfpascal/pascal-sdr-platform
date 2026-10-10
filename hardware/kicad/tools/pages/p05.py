@@ -139,6 +139,7 @@ def draw(sheet, inst):
     pg.passive("R", g(268), g(140), "10.0k", R0402, "1.8V_DIG", "PS_POR_B")
     pg.passive("C", g(268), g(156), "100nF/10V", C0402, "3.3V_ALWAYS", "GND")
     pg.text("VIT≈0.972 V；CT 悬空≈20 ms；MR←MCU", g(210), g(164), size=1.27)
+    pg.tp(g(300), g(128), "TP0562", "PS_POR_B")
 
     # ---- RST key → PS_SRST_B ----
     pg.box(g(206), g(176), g(318), g(210), "复位键 → PS_SRST_B")
@@ -163,6 +164,7 @@ def draw(sheet, inst):
     pg.passive("C", g(236), g(312), "10uF/6.3V", C0603, "VCC_PSDDR_PLL", "GND")
     pg.passive("C", g(250), g(312), "10uF/6.3V", C0402, "VCC_PSDDR_PLL", "GND")
     pg.flag("VCC_PSDDR_PLL", g(270), g(306))
+    pg.tp(g(300), g(320), "TP0561", "VCC_PSDDR_PLL")
     pg.passive("L", g(220), g(336), "BLM18KG471SN1D", "pascal:L_Murata_BLM18KG_0603", "1.8V_DIG",
                "VCCADC_1V8", ref="FB0502")
     pg.passive("C", g(236), g(336), "10uF/6.3V", C0603, "VCCADC_1V8", "GND")

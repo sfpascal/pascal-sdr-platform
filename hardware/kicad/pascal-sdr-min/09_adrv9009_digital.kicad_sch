@@ -671,6 +671,129 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector:TestPoint"
+			(pin_numbers
+				(hide yes)
+			)
+			(pin_names
+				(offset 0.762)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "TP"
+				(at 0 6.858 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "TestPoint"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 5.08 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "test point"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "test point tp"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Pin* Test*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "TestPoint_0_1"
+				(circle
+					(center 0 3.302)
+					(radius 0.762)
+					(stroke
+						(width 0)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+			)
+			(symbol "TestPoint_1_1"
+				(pin passive line
+					(at 0 0 90)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "74xGxx:74LVC1G125"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -1330,6 +1453,24 @@
 	(wire (pts (xy 355.6 67.31) (xy 355.6 69.85)) (stroke (width 0) (type default)) (uuid "38a96b3a-27a9-5573-881a-c64291d9dde0"))
 	(label "ADRV_SPI.CS_ADRV" (at 355.6 69.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "eb5fda83-771d-56d5-be19-aa4dbcee596f"))
 	(symbol
+		(lib_id "Connector:TestPoint")
+		(at 381 88.9 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "145fa97e-ad20-58c3-a0f4-0d023ebbe506")
+		(property "Reference" "TP0961" (at 383.03 88.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "ADRV_CTL.RESET_B" (at 383.03 89.54 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "pascal:TestPoint_Pad_D0.5mm" (at 381 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Datasheet" "" (at 381 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(pin "1" (uuid "7a981553-b6ca-57ec-831c-daf371c43ba2"))
+		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "TP0961") (unit 1))))
+	)
+	(wire (pts (xy 381 88.9) (xy 381 91.44)) (stroke (width 0) (type default)) (uuid "19c2629d-9c6d-54ec-864e-29a9790338bc"))
+	(label "ADRV_CTL.RESET_B" (at 381 91.44 270) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "6d09c6f7-4099-53d3-85f6-e85761fae13e"))
+	(symbol
 		(lib_id "74xGxx:74LVC1G125")
 		(at 355.6 149.86 0)
 		(unit 1)
@@ -1349,13 +1490,13 @@
 		(pin "5" (uuid "04200f02-b6e4-5db7-8bda-243e4a9ccb8a"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "U0902") (unit 1))))
 	)
-	(wire (pts (xy 355.6 139.7) (xy 355.6 124.46)) (stroke (width 0) (type default)) (uuid "19c2629d-9c6d-54ec-864e-29a9790338bc"))
-	(label "ADRV_SPI.CS_ADRV" (at 355.6 124.46 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "6d09c6f7-4099-53d3-85f6-e85761fae13e"))
-	(wire (pts (xy 340.36 149.86) (xy 337.82 149.86)) (stroke (width 0) (type default)) (uuid "6f8f82e5-44f8-5360-9dda-deec25a61835"))
-	(label "ADRV_SDO_1V8" (at 337.82 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8b8240e2-df3c-5389-993c-59b64c332650"))
-	(wire (pts (xy 368.3 149.86) (xy 370.84 149.86)) (stroke (width 0) (type default)) (uuid "79eb6ca9-4609-58d9-861a-b9bf9c83f3a9"))
-	(label "ADRV_SPI.MISO" (at 370.84 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "ca35d45e-38e4-5dc5-8cda-720a6b3fb8e0"))
-	(wire (pts (xy 350.52 139.7) (xy 350.52 137.16)) (stroke (width 0) (type default)) (uuid "7f1a68c6-56bd-5efc-ad1f-46b3a543a601"))
+	(wire (pts (xy 355.6 139.7) (xy 355.6 124.46)) (stroke (width 0) (type default)) (uuid "7a208d5c-db8f-5723-b1dc-e8d72f7f840d"))
+	(label "ADRV_SPI.CS_ADRV" (at 355.6 124.46 90) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "5579df3a-f3d0-5dbf-a55e-03bb68b3d661"))
+	(wire (pts (xy 340.36 149.86) (xy 337.82 149.86)) (stroke (width 0) (type default)) (uuid "0a643556-210c-556c-9d97-40ab98c55ef8"))
+	(label "ADRV_SDO_1V8" (at 337.82 149.86 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "a52d041a-7050-51d0-8d91-6675917e68c3"))
+	(wire (pts (xy 368.3 149.86) (xy 370.84 149.86)) (stroke (width 0) (type default)) (uuid "b4e0c98b-c7e2-5f5f-b7c5-a9c83c09fb46"))
+	(label "ADRV_SPI.MISO" (at 370.84 149.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "c57b11f0-d5fe-5a07-8341-39ff91b35fe9"))
+	(wire (pts (xy 350.52 139.7) (xy 350.52 137.16)) (stroke (width 0) (type default)) (uuid "13b3f9fb-20c2-58a7-8c7b-9f9a68f3adde"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 350.52 137.16 0)
@@ -1372,7 +1513,7 @@
 		(pin "1" (uuid "d62224a5-1dc1-5f27-955f-87426e466f0d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_002") (unit 1))))
 	)
-	(wire (pts (xy 350.52 160.02) (xy 350.52 162.56)) (stroke (width 0) (type default)) (uuid "23cda840-2983-5714-a466-8be561998fe9"))
+	(wire (pts (xy 350.52 160.02) (xy 350.52 162.56)) (stroke (width 0) (type default)) (uuid "b0ba9980-831f-562b-872a-15dbab7e3344"))
 	(symbol
 		(lib_id "power:GND")
 		(at 350.52 162.56 0)
@@ -1406,7 +1547,7 @@
 		(pin "2" (uuid "e3a7cfda-0e51-5b99-8033-0ab0d37f148f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1002") (unit 1))))
 	)
-	(wire (pts (xy 386.08 135.89) (xy 386.08 133.35)) (stroke (width 0) (type default)) (uuid "b0ba9980-831f-562b-872a-15dbab7e3344"))
+	(wire (pts (xy 386.08 135.89) (xy 386.08 133.35)) (stroke (width 0) (type default)) (uuid "452ae87d-1df3-591d-b808-ad2322b94bb7"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 386.08 133.35 0)
@@ -1423,7 +1564,7 @@
 		(pin "1" (uuid "69dd22f4-76da-55b1-b079-34a40d5ac419"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_004") (unit 1))))
 	)
-	(wire (pts (xy 386.08 143.51) (xy 386.08 146.05)) (stroke (width 0) (type default)) (uuid "aaa544c5-2bf3-5667-b978-6987c728185d"))
+	(wire (pts (xy 386.08 143.51) (xy 386.08 146.05)) (stroke (width 0) (type default)) (uuid "cb5a8a80-11f8-548c-983b-936b536b387b"))
 	(symbol
 		(lib_id "power:GND")
 		(at 386.08 146.05 0)
@@ -1444,14 +1585,14 @@
 		(exclude_from_sim no)
 		(at 218.44 185.42 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))
-		(uuid "374ea915-ee0d-5bb0-80b4-ec13d50cc76e")
+		(uuid "292ad7f1-edab-5804-bf5e-4f5dbebcb416")
 	)
-	(rectangle (start 17.78 203.2) (end 254 355.6) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "99529cdd-66be-509c-a5b6-513ad4010440"))
+	(rectangle (start 17.78 203.2) (end 254 355.6) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "9bd4ccdb-7c75-5dee-b687-b03359f7165c"))
 	(text "U0901 单元4 — 电源 / 地"
 		(exclude_from_sim no)
 		(at 19.05 205.74 0)
 		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
-		(uuid "68655682-b345-5e55-8319-cb85c743b735")
+		(uuid "e763148a-ab7d-5b3a-85c8-719e742ef627")
 	)
 	(symbol
 		(lib_id "pascal:ADRV9009BBCZ")
@@ -1572,7 +1713,7 @@
 		(pin "P10" (uuid "8c17ad0c-6d83-547d-b630-e9cec034657c"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "U0901") (unit 4))))
 	)
-	(wire (pts (xy 91.44 251.46) (xy 88.9 251.46)) (stroke (width 0) (type default)) (uuid "0f8f2039-2663-5e9d-8f0a-8472c2b0a60a"))
+	(wire (pts (xy 91.44 251.46) (xy 88.9 251.46)) (stroke (width 0) (type default)) (uuid "7fc02bae-dd94-5a43-b0c9-a1fd91fc6939"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 251.46 90)
@@ -1589,7 +1730,7 @@
 		(pin "1" (uuid "181017b8-b679-5c4f-852d-861a4208114e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_006") (unit 1))))
 	)
-	(wire (pts (xy 91.44 254) (xy 88.9 254)) (stroke (width 0) (type default)) (uuid "9b977514-e4e1-550f-8a0b-0535c852d737"))
+	(wire (pts (xy 91.44 254) (xy 88.9 254)) (stroke (width 0) (type default)) (uuid "886129ae-db20-51aa-ad80-98fbc869a249"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 254 90)
@@ -1606,7 +1747,7 @@
 		(pin "1" (uuid "ef5ebc29-f9f6-5531-a37e-fd61d26a1e88"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_007") (unit 1))))
 	)
-	(wire (pts (xy 91.44 256.54) (xy 88.9 256.54)) (stroke (width 0) (type default)) (uuid "51041b8c-8e9b-5af0-b6bc-36158d669fc4"))
+	(wire (pts (xy 91.44 256.54) (xy 88.9 256.54)) (stroke (width 0) (type default)) (uuid "b9cefe6b-ef6f-5cef-a51f-803f37198377"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 256.54 90)
@@ -1623,7 +1764,7 @@
 		(pin "1" (uuid "acec2b1e-ac57-596a-833b-7c6f73202a46"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_008") (unit 1))))
 	)
-	(wire (pts (xy 91.44 259.08) (xy 88.9 259.08)) (stroke (width 0) (type default)) (uuid "928e791f-05e1-5ee0-ae0c-bbc22e44fdeb"))
+	(wire (pts (xy 91.44 259.08) (xy 88.9 259.08)) (stroke (width 0) (type default)) (uuid "c39fbaa8-4088-519d-861d-f0facca482da"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 259.08 90)
@@ -1640,7 +1781,7 @@
 		(pin "1" (uuid "6ed0259d-7d9c-5711-9e02-b0bc2d2a3c5c"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_009") (unit 1))))
 	)
-	(wire (pts (xy 91.44 259.08) (xy 88.9 259.08)) (stroke (width 0) (type default)) (uuid "1709e136-04d7-5f0b-9e84-cf60ec45eac2"))
+	(wire (pts (xy 91.44 259.08) (xy 88.9 259.08)) (stroke (width 0) (type default)) (uuid "cafc31cf-4567-51af-aaab-2b0eb953c11b"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 259.08 90)
@@ -1657,7 +1798,7 @@
 		(pin "1" (uuid "7fa157c8-74c4-5fbe-9ce6-5b980f71f407"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_010") (unit 1))))
 	)
-	(wire (pts (xy 91.44 261.62) (xy 88.9 261.62)) (stroke (width 0) (type default)) (uuid "9a38b000-eee6-532e-b431-fb1604f23d4e"))
+	(wire (pts (xy 91.44 261.62) (xy 88.9 261.62)) (stroke (width 0) (type default)) (uuid "3b5e74f1-2cb9-5a17-a5dc-b31ff1dd5b8e"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 261.62 90)
@@ -1674,7 +1815,7 @@
 		(pin "1" (uuid "c34ac999-c10a-58b8-9cb5-25b59b4d2c95"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_011") (unit 1))))
 	)
-	(wire (pts (xy 91.44 264.16) (xy 88.9 264.16)) (stroke (width 0) (type default)) (uuid "3375a5fa-4b91-5a0e-aad1-84209ff57042"))
+	(wire (pts (xy 91.44 264.16) (xy 88.9 264.16)) (stroke (width 0) (type default)) (uuid "d12f8756-5f8d-5be2-89ff-b37c717eb066"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 264.16 90)
@@ -1691,7 +1832,7 @@
 		(pin "1" (uuid "a19d1ab6-9048-5ec9-ab4c-bd1173e68bea"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_012") (unit 1))))
 	)
-	(wire (pts (xy 91.44 266.7) (xy 88.9 266.7)) (stroke (width 0) (type default)) (uuid "db32fe5f-6cbd-5a88-9ed6-1884095fabd5"))
+	(wire (pts (xy 91.44 266.7) (xy 88.9 266.7)) (stroke (width 0) (type default)) (uuid "3d381df0-5224-5cd9-b554-e97830be1856"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 266.7 90)
@@ -1708,7 +1849,7 @@
 		(pin "1" (uuid "1d356575-e1ae-50dd-887a-06a5377a705e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_013") (unit 1))))
 	)
-	(wire (pts (xy 91.44 269.24) (xy 88.9 269.24)) (stroke (width 0) (type default)) (uuid "7e5695cd-55d9-5841-98b7-7037f334810d"))
+	(wire (pts (xy 91.44 269.24) (xy 88.9 269.24)) (stroke (width 0) (type default)) (uuid "e3b44cee-0171-5254-8ffe-27a669e48e0a"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 269.24 90)
@@ -1725,7 +1866,7 @@
 		(pin "1" (uuid "c15d4d3c-49da-5950-a4ee-c003944999f5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_014") (unit 1))))
 	)
-	(wire (pts (xy 91.44 271.78) (xy 88.9 271.78)) (stroke (width 0) (type default)) (uuid "19e36f3f-dfa8-579b-a37a-731fce5064eb"))
+	(wire (pts (xy 91.44 271.78) (xy 88.9 271.78)) (stroke (width 0) (type default)) (uuid "7eb2ff56-e2ff-597f-b0c1-d42cd65c8589"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 271.78 90)
@@ -1742,7 +1883,7 @@
 		(pin "1" (uuid "f8316570-97fa-5350-bd3f-351ff4184404"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_015") (unit 1))))
 	)
-	(wire (pts (xy 91.44 274.32) (xy 88.9 274.32)) (stroke (width 0) (type default)) (uuid "618a9fa8-ad49-55ec-9138-59913df1b2f6"))
+	(wire (pts (xy 91.44 274.32) (xy 88.9 274.32)) (stroke (width 0) (type default)) (uuid "fb21eac3-11c5-5e59-92ad-b3eabb40dde5"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 274.32 90)
@@ -1759,7 +1900,7 @@
 		(pin "1" (uuid "799b0ace-c809-59d6-b869-eeb5701037f9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_016") (unit 1))))
 	)
-	(wire (pts (xy 91.44 276.86) (xy 88.9 276.86)) (stroke (width 0) (type default)) (uuid "08a5dd28-f39a-5228-a616-68466e798c84"))
+	(wire (pts (xy 91.44 276.86) (xy 88.9 276.86)) (stroke (width 0) (type default)) (uuid "a28a3cc4-2899-5e8e-bac0-4e0a82ab7437"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 276.86 90)
@@ -1776,7 +1917,7 @@
 		(pin "1" (uuid "e2d6de24-47d9-5129-9984-abe0d3018eda"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_017") (unit 1))))
 	)
-	(wire (pts (xy 91.44 276.86) (xy 88.9 276.86)) (stroke (width 0) (type default)) (uuid "59685d0a-c58c-50c5-bba3-7ac92da24832"))
+	(wire (pts (xy 91.44 276.86) (xy 88.9 276.86)) (stroke (width 0) (type default)) (uuid "ea810edf-bc95-5a4f-bf47-42e558f27557"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 276.86 90)
@@ -1793,7 +1934,7 @@
 		(pin "1" (uuid "b4714548-b30e-5e7b-b3ab-f376f810b075"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_018") (unit 1))))
 	)
-	(wire (pts (xy 91.44 279.4) (xy 88.9 279.4)) (stroke (width 0) (type default)) (uuid "61f4083e-fccc-5385-96f1-5b45ac477790"))
+	(wire (pts (xy 91.44 279.4) (xy 88.9 279.4)) (stroke (width 0) (type default)) (uuid "a4aecf0f-1007-5d35-a22e-18ae4b46f9f8"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 279.4 90)
@@ -1810,7 +1951,7 @@
 		(pin "1" (uuid "50149dff-df5d-53fa-a484-803189eac58a"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_019") (unit 1))))
 	)
-	(wire (pts (xy 91.44 279.4) (xy 88.9 279.4)) (stroke (width 0) (type default)) (uuid "7fe774a6-9ed8-58cc-a269-037a62431bd0"))
+	(wire (pts (xy 91.44 279.4) (xy 88.9 279.4)) (stroke (width 0) (type default)) (uuid "eb1ea049-953d-5497-87b9-397c570435cf"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 279.4 90)
@@ -1827,7 +1968,7 @@
 		(pin "1" (uuid "6a02f52f-9455-5773-87c0-775623fe733d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_020") (unit 1))))
 	)
-	(wire (pts (xy 91.44 281.94) (xy 88.9 281.94)) (stroke (width 0) (type default)) (uuid "ada487e6-cdb2-5b75-b79e-e35b829a3a2a"))
+	(wire (pts (xy 91.44 281.94) (xy 88.9 281.94)) (stroke (width 0) (type default)) (uuid "ea53a75c-9e44-5770-917d-d9230eec208b"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 281.94 90)
@@ -1844,7 +1985,7 @@
 		(pin "1" (uuid "b11f5737-9114-5b59-9ec0-829d855f11e2"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_021") (unit 1))))
 	)
-	(wire (pts (xy 91.44 281.94) (xy 88.9 281.94)) (stroke (width 0) (type default)) (uuid "78b486ad-d25a-5101-bfb5-224a5f2d6a30"))
+	(wire (pts (xy 91.44 281.94) (xy 88.9 281.94)) (stroke (width 0) (type default)) (uuid "1cebee60-b87c-57da-9b09-0dfe875687aa"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 281.94 90)
@@ -1861,7 +2002,7 @@
 		(pin "1" (uuid "38ccfcbb-9235-504c-a359-25c76eb37432"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_022") (unit 1))))
 	)
-	(wire (pts (xy 91.44 287.02) (xy 88.9 287.02)) (stroke (width 0) (type default)) (uuid "48c3d0f8-b432-58fc-9579-b971890ced27"))
+	(wire (pts (xy 91.44 287.02) (xy 88.9 287.02)) (stroke (width 0) (type default)) (uuid "9c73bb64-728e-5532-9263-4bafca690ba9"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 287.02 90)
@@ -1878,7 +2019,7 @@
 		(pin "1" (uuid "a0cb573d-47fb-564c-8944-42aa6c63959f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_023") (unit 1))))
 	)
-	(wire (pts (xy 91.44 289.56) (xy 88.9 289.56)) (stroke (width 0) (type default)) (uuid "ab12a086-94c4-5fb5-8c47-18ef387df26d"))
+	(wire (pts (xy 91.44 289.56) (xy 88.9 289.56)) (stroke (width 0) (type default)) (uuid "c236ff00-69f9-5d7d-8831-a53f719c57b1"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 289.56 90)
@@ -1895,7 +2036,7 @@
 		(pin "1" (uuid "b853fb94-c43f-58ab-9781-dae3a90ef3cc"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_024") (unit 1))))
 	)
-	(wire (pts (xy 91.44 292.1) (xy 88.9 292.1)) (stroke (width 0) (type default)) (uuid "2bf2b3fb-243b-5543-a694-5c8fb2733227"))
+	(wire (pts (xy 91.44 292.1) (xy 88.9 292.1)) (stroke (width 0) (type default)) (uuid "58acf3a9-1263-54c4-bd97-0cd630593269"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 292.1 90)
@@ -1912,7 +2053,7 @@
 		(pin "1" (uuid "32c7e137-0717-5fa3-938a-c3af80161e32"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_025") (unit 1))))
 	)
-	(wire (pts (xy 91.44 294.64) (xy 88.9 294.64)) (stroke (width 0) (type default)) (uuid "9640b7c6-3936-5f7d-acd9-9f1e09b99527"))
+	(wire (pts (xy 91.44 294.64) (xy 88.9 294.64)) (stroke (width 0) (type default)) (uuid "1d1e1738-e987-5b31-b6c0-ca2ec9bc805e"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 88.9 294.64 90)
@@ -1929,13 +2070,13 @@
 		(pin "1" (uuid "16444e82-71b8-54d6-aab1-94d0d6347b3e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_026") (unit 1))))
 	)
-	(wire (pts (xy 91.44 299.72) (xy 88.9 299.72)) (stroke (width 0) (type default)) (uuid "ef4053b0-a0ef-5363-bcfb-3b2d07e73df0"))
-	(label "VDDA1P1_RF_VCO" (at 88.9 299.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "8a58b31a-a5cf-5f38-8a75-7ffaed4ea922"))
-	(wire (pts (xy 91.44 302.26) (xy 88.9 302.26)) (stroke (width 0) (type default)) (uuid "7beba2a1-42e7-507e-8bc4-aede1b806342"))
-	(label "VDDA1P1_AUX_VCO" (at 88.9 302.26 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "acd70561-e9d8-53b3-970a-a33ecd422170"))
-	(wire (pts (xy 91.44 304.8) (xy 88.9 304.8)) (stroke (width 0) (type default)) (uuid "328b1101-363e-5e68-93a9-4779d4d19528"))
-	(label "VDDA1P1_CLOCK_VCO" (at 88.9 304.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "75ec8382-c52e-557a-885d-eb7c092abdff"))
-	(wire (pts (xy 137.16 251.46) (xy 139.7 251.46)) (stroke (width 0) (type default)) (uuid "b443b4c9-a849-59c9-95d7-ce8c7843c507"))
+	(wire (pts (xy 91.44 299.72) (xy 88.9 299.72)) (stroke (width 0) (type default)) (uuid "3fb29475-6dc7-5f12-8401-55f6a69a2753"))
+	(label "VDDA1P1_RF_VCO" (at 88.9 299.72 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "341440b6-e07f-563c-8780-2fe0d6e80704"))
+	(wire (pts (xy 91.44 302.26) (xy 88.9 302.26)) (stroke (width 0) (type default)) (uuid "d55715b7-ac94-5bd9-91f9-1a9899affd75"))
+	(label "VDDA1P1_AUX_VCO" (at 88.9 302.26 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "0a864c4e-9d08-5bdf-ab2b-45fba0855c64"))
+	(wire (pts (xy 91.44 304.8) (xy 88.9 304.8)) (stroke (width 0) (type default)) (uuid "dd2c8411-8009-53c5-af86-7a53e6653294"))
+	(label "VDDA1P1_CLOCK_VCO" (at 88.9 304.8 180) (effects (font (size 1.27 1.27)) (justify right bottom)) (uuid "bd2db9da-f756-53c3-a0f8-cce4365d468d"))
+	(wire (pts (xy 137.16 251.46) (xy 139.7 251.46)) (stroke (width 0) (type default)) (uuid "5d2b57e5-3550-5f85-bf7a-4aec4d28ca1e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 251.46 90)
@@ -1952,7 +2093,7 @@
 		(pin "1" (uuid "a699d8ad-6700-5ed6-ad7e-b5c59b29075f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_027") (unit 1))))
 	)
-	(wire (pts (xy 137.16 251.46) (xy 139.7 251.46)) (stroke (width 0) (type default)) (uuid "79aedefb-983d-51a5-9948-3651bb02b2db"))
+	(wire (pts (xy 137.16 251.46) (xy 139.7 251.46)) (stroke (width 0) (type default)) (uuid "89c83ccf-ae5f-5b36-85fe-9e3623f3b143"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 251.46 90)
@@ -1969,7 +2110,7 @@
 		(pin "1" (uuid "5e97d0d0-3b4a-54b8-9efc-b2cb89fa5a5e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_028") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "634f3de4-1cd4-5c9c-855f-b5963d3185f4"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "a3b7d9ae-9f20-5e91-97c5-6e7fa151c759"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -1986,7 +2127,7 @@
 		(pin "1" (uuid "682d8980-78e1-5a9a-8004-4233e728fef4"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_029") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "bc15b75d-a7aa-5ac9-8f20-c9d2fe490dbe"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "69f2fa8c-cda5-52f1-8bc0-f70606033ec6"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2003,7 +2144,7 @@
 		(pin "1" (uuid "28d36f2b-dfbe-54c1-8505-97e1dff037b8"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_030") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d6e6a5a2-bc6b-5082-9af3-f4806775bfc4"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "3a16d15f-cc8a-576b-a505-38e1329b01b9"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2020,7 +2161,7 @@
 		(pin "1" (uuid "f60ef8e0-4ba5-5d79-b7de-a6945ea8fdae"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_031") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "835db954-11bd-52f2-a0a2-dd4491fbe527"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "35215831-b065-5f11-9a5c-b0b314d751e4"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2037,7 +2178,7 @@
 		(pin "1" (uuid "3ce3d44f-b353-5292-b793-fa1360646c20"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_032") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "6d2d215b-550f-52c4-98be-d3f31ed98081"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "eb6cdd71-c3d7-55b3-890d-9bafd43c5550"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2054,7 +2195,7 @@
 		(pin "1" (uuid "32f98019-4757-5080-8434-58675cc0ab22"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_033") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "dc176b8a-983c-59bf-8f85-ebc993a0df2f"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "5f435844-5e95-5c0f-a328-f110eacadacc"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2071,7 +2212,7 @@
 		(pin "1" (uuid "6615d6a2-4380-5246-8731-c98a3a7a1d64"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_034") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b2198db0-3a53-5a10-83bc-081a0e90a9a9"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "a0d2ead5-48f9-5a4e-9704-a00bd2866b51"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2088,7 +2229,7 @@
 		(pin "1" (uuid "2aa4d39e-f7ea-57fd-8872-130a26fe04fc"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_035") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0d010017-6ffa-572d-bd9b-742d18b1b74a"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "19ef7551-c85b-5cf4-bd35-dc04ceae8da5"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2105,7 +2246,7 @@
 		(pin "1" (uuid "9fdb7d51-9804-5166-97b9-07792d5e469b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_036") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "e6cf353b-6708-52ce-b221-76b0baee59f9"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0ae9fcba-2cab-591b-a667-3353091d8da5"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2122,7 +2263,7 @@
 		(pin "1" (uuid "d274ade9-066d-5be3-8c6a-3d9fcb39f6a6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_037") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "82493591-76f5-5738-9c0f-0ab7dbd2e290"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "12405647-b4bc-5c8b-a6a4-8d070d23f6fa"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2139,7 +2280,7 @@
 		(pin "1" (uuid "ba29c65a-f7bb-5d6c-a490-d13ab4448bea"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_038") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1cbd4e91-f7fa-5b58-a2da-df0e3e60c437"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "870e5265-8b43-542f-8b8f-9b46f3d7da87"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2156,7 +2297,7 @@
 		(pin "1" (uuid "9163bbd3-a798-5499-9b04-d95d5b5fd9e9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_039") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "eab191f5-d358-5ad9-9e0c-698bdfde1554"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0b769cc9-55c5-5908-a1db-eb5ed49049db"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2173,7 +2314,7 @@
 		(pin "1" (uuid "3bc8b568-1d4c-5cf3-939b-968aeed86b5e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_040") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0782544e-ba2e-5323-b958-1e74e58d54d0"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "c797e71e-12ca-55ce-808f-767fd5c8165b"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2190,7 +2331,7 @@
 		(pin "1" (uuid "2d4c7933-1cad-561c-970c-ba725394fd00"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_041") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "4dc5e6e0-8858-50c8-9892-64bffb9c350d"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "5111ce5b-c8d0-5bf9-bc4b-197abde4579a"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2207,7 +2348,7 @@
 		(pin "1" (uuid "83a7bb54-c475-5bbc-a8e9-646d33ae0f35"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_042") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ce8411b8-3b29-55c6-88f0-095fb0fe0b2c"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b160dfe8-6388-502e-8f40-01a6fd9a6aca"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2224,7 +2365,7 @@
 		(pin "1" (uuid "7e138b62-00c9-500d-a057-c68ac5c942eb"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_043") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "8ea45192-0783-5632-ba57-bbb4bf5b48e3"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "80049a45-f126-5e74-bf14-ea9b9857dbf3"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2241,7 +2382,7 @@
 		(pin "1" (uuid "bfaa089e-0862-5f17-8e0d-969d4c7f95a9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_044") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d8571a25-b18f-5e11-8343-4fc990fe8779"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1391e2f1-9679-5402-b68b-553a78c3008d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2258,7 +2399,7 @@
 		(pin "1" (uuid "dd89172e-d74d-5cc4-a5d9-03a767570b30"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_045") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "fdf62417-9541-560c-822f-a71f6f951d73"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "79773176-ba41-577c-a7c7-ca49f5fd4a53"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2275,7 +2416,7 @@
 		(pin "1" (uuid "81b317f1-0b0c-5c12-aa6c-9100e98d8bb5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_046") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d4f896bf-457a-5430-b0d7-a69617fca521"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "a4610acc-5114-5b69-b77c-668bd4f4632b"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2292,7 +2433,7 @@
 		(pin "1" (uuid "e0f1d988-3007-5579-935b-766ebb894cef"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_047") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "e28e5186-6b28-5514-9a0f-23dffdb4eea3"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "3225d42e-e133-5511-948e-404c19054d60"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2309,7 +2450,7 @@
 		(pin "1" (uuid "53149675-f685-5588-8208-604494688c6d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_048") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "baa19ddf-ae59-5627-8e82-b96c13e19663"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b6a917d9-5764-5758-9864-531b235f5812"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2326,7 +2467,7 @@
 		(pin "1" (uuid "260060d6-6cb5-5121-838b-3430d9de40e3"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_049") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f56f200d-de0c-5fed-89e4-d8cc55646f02"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "6cabf7f1-830d-527f-839a-9c570557621c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2343,7 +2484,7 @@
 		(pin "1" (uuid "d2ac2a20-9c32-53ed-9bfc-2b55734a4b36"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_050") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "748ba47b-beec-5375-a88e-92db74d3b9a9"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "97567c87-d640-50a7-a14a-b26bdd555cf4"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2360,7 +2501,7 @@
 		(pin "1" (uuid "227e260f-b45f-531e-aea3-937817a6aea4"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_051") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "634533a0-ba39-5b03-a1d5-9a4c8a66154c"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "efd18a6b-7c0f-5fc2-b8af-a822eee8c801"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2377,7 +2518,7 @@
 		(pin "1" (uuid "0e3bf657-9bb5-5b08-99ea-096358b8d529"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_052") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "5815ee66-6d12-5dcc-b365-6eef3b1b8439"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "72303188-8696-59a7-8f0d-b5ff17a8f3f0"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2394,7 +2535,7 @@
 		(pin "1" (uuid "c0e94051-7ac0-5fae-ab78-c2788defb991"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_053") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "fb1501d1-1fb5-5aa4-8ab4-1cbf316b447a"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "96e1d329-9a38-553c-ab8c-d0bc1908cd0e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2411,7 +2552,7 @@
 		(pin "1" (uuid "d1dcc8ec-1d35-586b-92d0-68ea0c1b7092"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_054") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "bd9e6640-9959-558a-abb8-3ecd98ecd9af"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "2b9a5a93-9827-51ee-b9ae-70d00f64773c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2428,7 +2569,7 @@
 		(pin "1" (uuid "341b8b35-3711-5836-977a-5e3ce256f218"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_055") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "88c3d3df-5765-537e-848e-1b5455a3d6e6"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f7e3e107-0d50-59bf-975d-9d6179f33158"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2445,7 +2586,7 @@
 		(pin "1" (uuid "09f46d32-feca-5260-92d4-6ea56f844359"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_056") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "bf258e36-e0c5-5c94-9fcc-48b6889cebd4"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d7a026a9-7357-5ef2-acc9-393f47c4d0ec"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2462,7 +2603,7 @@
 		(pin "1" (uuid "7828e409-0a81-523d-a477-70adedfda527"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_057") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "61051f7f-1b62-5c21-9fee-bdfb2b353154"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "6a42d9ad-bf8f-500a-9c4e-aa5b3d0604fb"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2479,7 +2620,7 @@
 		(pin "1" (uuid "7085a897-a362-57d5-ba3c-e9145bdc7185"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_058") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f5507be7-869e-585e-b89e-ae7920ff4e19"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b8120f50-0d8b-5868-9352-20188e89cc18"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2496,7 +2637,7 @@
 		(pin "1" (uuid "752a26c1-6248-5fdc-b3ae-43898be337df"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_059") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b974d2d2-a9d1-56be-9a25-f36c2a165187"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "76fe5297-b67c-59f5-8ea1-9605ca4cca66"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2513,7 +2654,7 @@
 		(pin "1" (uuid "0aa3d293-ca60-5ec6-bd45-8593dd385ced"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_060") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "76b00bc4-63ea-5721-9955-90713a0b85fd"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1da371b8-07ba-5e45-a4b3-87597e0abe12"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2530,7 +2671,7 @@
 		(pin "1" (uuid "8382ff32-912e-5193-8177-2bad595722b5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_061") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f2f9d9c3-34b4-509d-bf22-5c2cbb712b96"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "32961e06-4fac-5385-aa75-5e143af65543"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2547,7 +2688,7 @@
 		(pin "1" (uuid "c6c3833c-362e-5acc-851a-ca594fe169a5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_062") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "fe0fed55-3b7e-512f-9b74-c18da50f5c8e"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0b9b16c2-c58c-5603-8e3a-9afd6d388882"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2564,7 +2705,7 @@
 		(pin "1" (uuid "6348b7a8-6052-5184-a022-1d8db3d49bb1"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_063") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f307d286-1461-5597-8353-9d26fc3c49a8"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "fc781a92-03d2-5983-b5bc-ecdf2e129cf0"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2581,7 +2722,7 @@
 		(pin "1" (uuid "dbba3435-f70a-5c43-848e-822e7a444f9f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_064") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "92d33436-56dd-5c9d-bbe3-04fd9e489a57"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "23eae291-6ac8-535e-a333-b5a95abe7d5c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2598,7 +2739,7 @@
 		(pin "1" (uuid "ba519ac0-9b01-5cb6-b69f-6faab16920bc"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_065") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b852ffc7-defb-5c42-90d6-0105904b5075"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "7aa4afa9-66c3-5f3e-925d-92fe7083516f"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2615,7 +2756,7 @@
 		(pin "1" (uuid "22ea63de-769c-51e6-b3ca-50cfba6422a7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_066") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "5f2ddc22-c712-5192-9602-8c3daac3f805"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1d7b32fb-401c-5b7d-9dcc-956292119d11"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2632,7 +2773,7 @@
 		(pin "1" (uuid "48e90306-fc2e-5bef-baba-becdc1558aca"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_067") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "e9ade053-5a54-5147-98dd-eb56e369f81b"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0c8afca0-d877-5ccc-83f9-04f4a64aef4a"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2649,7 +2790,7 @@
 		(pin "1" (uuid "a72824b1-3ddc-5035-97a0-004af22f71c7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_068") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "076dd3fc-46e0-5594-871c-751fec0ea644"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "db701a4e-6175-567f-8591-ce7dfc6b75dc"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2666,7 +2807,7 @@
 		(pin "1" (uuid "f6e63533-089f-535a-bfb2-a3f75e6f398f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_069") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1c8a70ad-b562-565a-8f8b-c1e57448d138"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "513f7dfa-8a35-55da-96af-c9952ec97f2f"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2683,7 +2824,7 @@
 		(pin "1" (uuid "76c02f33-1c98-5141-bd89-06f97d159013"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_070") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "729f34f2-4276-5eb5-ac5b-c2c3da56d4ea"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "005e5a19-bcb8-51ba-9e63-383bb9227d3e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2700,7 +2841,7 @@
 		(pin "1" (uuid "63cd071b-439e-5033-8c17-1ef96af667ad"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_071") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "64f6c5f9-efb2-5bac-aab1-0c56fc13854e"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ef575ef1-3be7-599c-bab9-7eae33177755"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2717,7 +2858,7 @@
 		(pin "1" (uuid "59f9320a-fb87-5e64-8095-2585727d3556"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_072") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "39858513-c1f9-5784-be7f-ad2c7f14f48f"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d0952221-59af-5627-8c0a-c82cd0be3891"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2734,7 +2875,7 @@
 		(pin "1" (uuid "606bf61e-ad47-5999-92c8-47468e297e10"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_073") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "04efe808-475b-5787-8de0-66f5f207ce8b"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0151582a-2174-534d-baa9-846970e260a3"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2751,7 +2892,7 @@
 		(pin "1" (uuid "ea7a30cd-916e-5fa9-9c49-ee0745161a37"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_074") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "1536d531-5d78-52df-8178-f0dbbfeca47f"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "c187677a-c6f4-5d67-952a-e73aee94f50c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2768,7 +2909,7 @@
 		(pin "1" (uuid "5710ec7f-771b-551c-99d0-d139231394bd"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_075") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "16486036-331f-5fb6-9d20-ea94a386c97c"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f08b95af-2cc4-517b-8db5-88395c3f64a8"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2785,7 +2926,7 @@
 		(pin "1" (uuid "a746088d-b39f-5d7d-94a8-5b4cfbb12d22"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_076") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f78a264e-ba17-514c-ad54-620255d7363f"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "8ae88014-b7bf-567c-ac06-14e048178c7f"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2802,7 +2943,7 @@
 		(pin "1" (uuid "c326ee0b-3e0d-563e-8cb5-5498e5d6cab3"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_077") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "68bf363f-987d-5203-8898-360c90b4c085"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ca8f7548-eb8d-5328-9d21-38d7937da637"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2819,7 +2960,7 @@
 		(pin "1" (uuid "2f2ef364-a5f0-58a7-bbb3-380a2a579080"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_078") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d5eff972-55c6-583f-958a-9b8890869c9a"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "9d533318-d0df-5657-a227-acf6b6795fdf"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2836,7 +2977,7 @@
 		(pin "1" (uuid "cc8c6cb0-8fad-5c9b-ac3a-7fb95b04e7a0"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_079") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0db4187e-4248-5df9-827c-a0225664c960"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "8f681c89-a917-5750-a672-5d8f785cd4a9"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2853,7 +2994,7 @@
 		(pin "1" (uuid "a2f5d771-e78e-5f4b-b766-d77868b925b9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_080") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "96febbac-51eb-58e4-b0c5-70d638cab196"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ae086897-7e19-5d37-8303-24112e99cb3c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2870,7 +3011,7 @@
 		(pin "1" (uuid "c7b37461-8a59-59f7-b514-601519e8f0a5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_081") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "e7f0cca0-343d-59da-be6e-b43da7943e46"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "2059d45b-f842-50a9-85c3-f45c4c4a7f9d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2887,7 +3028,7 @@
 		(pin "1" (uuid "2665d885-36e3-5089-a3c6-a6c9c7708bf0"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_082") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "5b1d02a8-cdc7-5c46-bf3a-bd682bae7187"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "82b0c6ae-2bcb-5788-ab1f-faa0ec1abdcb"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2904,7 +3045,7 @@
 		(pin "1" (uuid "ed4abbda-2425-5e83-b254-5aaed855734b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_083") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f818fb36-d003-53b5-8f9d-fbeddac99030"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "32419768-63b2-5cc5-8972-3fd9e2175797"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2921,7 +3062,7 @@
 		(pin "1" (uuid "caa70e05-c6a6-5075-bd64-8cc77c8b4f03"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_084") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ab817224-3924-52e4-afd2-f6388cc36a54"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "4a632eac-23fe-531e-b366-ddd5aa6a9b0e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2938,7 +3079,7 @@
 		(pin "1" (uuid "a988cc84-4241-5b3d-b427-bcad02e8baf8"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_085") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "33073cbd-13d8-599b-b05c-cac3fa3cbe86"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "cfee0553-a610-5094-bd1c-ecc5b500d721"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2955,7 +3096,7 @@
 		(pin "1" (uuid "cb12c042-a0fc-5b87-9624-ddc0e25e93d6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_086") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "78fa7979-d2be-510a-875e-4136b309ad20"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "247cc691-58a0-547d-8cf4-27b292e852dc"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2972,7 +3113,7 @@
 		(pin "1" (uuid "65c584d0-60b3-5d88-8f17-1cdc7f54aa47"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_087") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d4e17f96-773b-556c-b4b8-6855178e5e9c"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "57bf6353-e726-5708-b140-8e91a6900f36"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -2989,7 +3130,7 @@
 		(pin "1" (uuid "e8cf5b64-0c5e-58ac-b176-8e66857e1e15"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_088") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "6269932c-6cb3-5729-b04e-37360ac16b07"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ad74da5c-700c-5edc-a17e-0ccd609024ca"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3006,7 +3147,7 @@
 		(pin "1" (uuid "98c01cfe-0820-50fa-8eb3-534419f96a6b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_089") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ca7c404b-1b2d-5349-8698-f5a42ff0a8b0"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "8d3af441-4e42-5a37-a529-40da8c7ce6cf"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3023,7 +3164,7 @@
 		(pin "1" (uuid "99eb6994-bf88-5736-b4cb-25501a7f5dff"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_090") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "e1ccbc11-331a-5363-b6aa-9753a8b6b11c"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "3ced387f-c468-50d6-89fd-819ae4e969c0"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3040,7 +3181,7 @@
 		(pin "1" (uuid "cc211297-9318-52c6-b938-fa36dfd1348f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_091") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "0f5b0d59-49b3-5c7f-8101-467d1ea0c3fb"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "cb8c339e-750d-5558-ac6a-dfa047a64527"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3057,7 +3198,7 @@
 		(pin "1" (uuid "d5f0b2f0-9307-5758-9fc6-565f1be3b222"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_092") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "061f229c-a634-5d64-96f4-1ad817a747ec"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "70ea78c4-2e85-53c1-a8a1-eaa194e34d64"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3074,7 +3215,7 @@
 		(pin "1" (uuid "9e90e852-c19b-525a-9582-279ee3ff7d29"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_093") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "a6365789-d222-5a27-af0c-c8668d0edbf9"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "15ca02ff-f9be-5f07-ac7d-6e562d537699"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3091,7 +3232,7 @@
 		(pin "1" (uuid "2ab9c6af-67b2-5f01-9ddd-82c82cb67ddc"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_094") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "43fbafd7-ac28-55fb-b69d-04803a1f0e3e"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ca04ced1-548e-585d-9a66-2a00add4bb38"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3108,7 +3249,7 @@
 		(pin "1" (uuid "a064836c-ec19-50c8-8f8d-7ecdf7918480"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_095") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "7a37a1ac-896d-5b5c-8b33-3d546346895b"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "4623b475-776f-56ad-a50d-d3c272fe22d8"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3125,7 +3266,7 @@
 		(pin "1" (uuid "aea327c0-c416-5a92-9ad8-a3d9a959c387"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_096") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "cf76c529-5ec6-515a-b205-5b226f9da476"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "91d6eb24-cac0-5d67-877c-9ce24fa78b0b"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3142,7 +3283,7 @@
 		(pin "1" (uuid "f285bd1f-edfe-5a17-9315-6e9c6aa77af5"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_097") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "00bdf8a9-e90a-52ef-8772-76775f5f6c4b"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "9be138b7-9ce7-5e13-8d0d-dcc82ffd6bba"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3159,7 +3300,7 @@
 		(pin "1" (uuid "88bca1db-59a0-515b-b225-03011d60d4f6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_098") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "00495efd-a054-5c0d-8bf4-450f447414b1"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "859c70da-9b04-5b14-b5ab-79b7a0df8b7d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3176,7 +3317,7 @@
 		(pin "1" (uuid "9c9a7d3a-b845-515f-a381-7402bd60aa10"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_099") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "95f49f24-fd3c-5a5c-bc90-bdcdadb971c9"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "c7fee1c7-ba68-512d-b690-db9b2cef7da9"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3193,7 +3334,7 @@
 		(pin "1" (uuid "348e3262-7e59-5de1-8a46-3e3b2fce1d86"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_100") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "505c46af-9b5d-563d-b1d8-ad4b192600e6"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "128ab1e1-4599-5c3f-8d45-5e52372ac78b"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3210,7 +3351,7 @@
 		(pin "1" (uuid "c54a8307-641b-538b-aaa2-2c445df9382f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_101") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ad0c291f-62c8-5afd-b7b9-2c19f8a216de"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "b028274f-fcbe-5bee-8a96-4d48eb0872d8"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3227,7 +3368,7 @@
 		(pin "1" (uuid "079b7e9b-5a1e-55fa-9925-370914aa5f85"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_102") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "efe61736-c450-5547-9c2c-df66794e1d21"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "d6856f01-36da-5f57-b9a3-b30c6c6172d9"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3244,7 +3385,7 @@
 		(pin "1" (uuid "48528900-3237-50f4-b168-adc93494997f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_103") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "ab620d37-d925-562d-afc8-6e83853a6cdd"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "de35d19e-2896-51e5-9cef-f904eda4270d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3261,7 +3402,7 @@
 		(pin "1" (uuid "8ad0f70e-cfce-505f-8792-011d7f672819"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_104") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "104e7c2d-d4d2-5c30-afc4-5d7b7ca90c7a"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "f8b309cf-493e-5bd7-ad61-81b6db7d5732"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3278,7 +3419,7 @@
 		(pin "1" (uuid "9bebcc5c-b7a9-5b2c-8401-17d6e570362d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_105") (unit 1))))
 	)
-	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "aff183b9-3d5c-538e-b980-953b2961f4fd"))
+	(wire (pts (xy 137.16 254) (xy 139.7 254)) (stroke (width 0) (type default)) (uuid "cafc7036-ff2c-5407-80b3-c51d1e051284"))
 	(symbol
 		(lib_id "power:GND")
 		(at 139.7 254 90)
@@ -3295,12 +3436,12 @@
 		(pin "1" (uuid "f229bdd9-e9ad-5de9-820b-c0a7e793c3c6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_106") (unit 1))))
 	)
-	(rectangle (start 266.7 203.2) (end 403.86 355.6) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "2cc9849e-9b29-5a5a-856c-569a5df32e46"))
+	(rectangle (start 266.7 203.2) (end 403.86 355.6) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "099d8a75-2859-53e8-bac9-d8fbdd5a8200"))
 	(text "去耦示意（0402；PCB 扇出补全）"
 		(exclude_from_sim no)
 		(at 267.97 205.74 0)
 		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
-		(uuid "8cea5b6c-a2f3-53d8-998f-c217ea58b33f")
+		(uuid "289c80fe-f7a1-5605-9967-71c02eb3b7c3")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3319,7 +3460,7 @@
 		(pin "2" (uuid "34f8475b-f6a6-5f98-80e6-1ad274ec79f6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1003") (unit 1))))
 	)
-	(wire (pts (xy 284.48 224.79) (xy 284.48 222.25)) (stroke (width 0) (type default)) (uuid "0bb0f3da-6e5d-594b-b723-6154910d2dd3"))
+	(wire (pts (xy 284.48 224.79) (xy 284.48 222.25)) (stroke (width 0) (type default)) (uuid "ee44b643-e524-54b5-a83f-59c903f5dffb"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 284.48 222.25 0)
@@ -3336,7 +3477,7 @@
 		(pin "1" (uuid "b9d93f85-6fad-5e99-aa2f-cba435083c07"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_107") (unit 1))))
 	)
-	(wire (pts (xy 284.48 232.41) (xy 284.48 234.95)) (stroke (width 0) (type default)) (uuid "a64f4115-273d-5f2e-90b0-9562f8d3138d"))
+	(wire (pts (xy 284.48 232.41) (xy 284.48 234.95)) (stroke (width 0) (type default)) (uuid "41e0c686-dedd-5930-b21c-ff02a8122d37"))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 234.95 0)
@@ -3370,7 +3511,7 @@
 		(pin "2" (uuid "1aea7318-211d-5461-85c7-c4a3d1b7ece6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1004") (unit 1))))
 	)
-	(wire (pts (xy 312.42 224.79) (xy 312.42 222.25)) (stroke (width 0) (type default)) (uuid "41e0c686-dedd-5930-b21c-ff02a8122d37"))
+	(wire (pts (xy 312.42 224.79) (xy 312.42 222.25)) (stroke (width 0) (type default)) (uuid "52d42a3d-da60-5ff0-88b3-5a151c620671"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 312.42 222.25 0)
@@ -3387,7 +3528,7 @@
 		(pin "1" (uuid "8f2fcce9-5822-5115-a013-b74847d77d38"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_109") (unit 1))))
 	)
-	(wire (pts (xy 312.42 232.41) (xy 312.42 234.95)) (stroke (width 0) (type default)) (uuid "6be38fac-a39e-54bc-a0f2-1ad81e0713a7"))
+	(wire (pts (xy 312.42 232.41) (xy 312.42 234.95)) (stroke (width 0) (type default)) (uuid "ce4ae86e-0b78-5629-a449-e1c59daa76f2"))
 	(symbol
 		(lib_id "power:GND")
 		(at 312.42 234.95 0)
@@ -3421,7 +3562,7 @@
 		(pin "2" (uuid "99a1d255-52e0-578a-a679-81a6dadb716d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1005") (unit 1))))
 	)
-	(wire (pts (xy 340.36 224.79) (xy 340.36 222.25)) (stroke (width 0) (type default)) (uuid "ce4ae86e-0b78-5629-a449-e1c59daa76f2"))
+	(wire (pts (xy 340.36 224.79) (xy 340.36 222.25)) (stroke (width 0) (type default)) (uuid "ea7eb67a-9d35-5e61-8639-1e96e48c1f57"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 340.36 222.25 0)
@@ -3438,7 +3579,7 @@
 		(pin "1" (uuid "55380120-7ea3-5993-966b-17d92f512e24"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_111") (unit 1))))
 	)
-	(wire (pts (xy 340.36 232.41) (xy 340.36 234.95)) (stroke (width 0) (type default)) (uuid "2c175ddd-8ed4-5c96-8515-998ef9a60522"))
+	(wire (pts (xy 340.36 232.41) (xy 340.36 234.95)) (stroke (width 0) (type default)) (uuid "24c41115-a04b-533f-a907-5b0a874ebd02"))
 	(symbol
 		(lib_id "power:GND")
 		(at 340.36 234.95 0)
@@ -3472,7 +3613,7 @@
 		(pin "2" (uuid "643760df-ee68-5149-b1aa-c3759e17d7fe"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1006") (unit 1))))
 	)
-	(wire (pts (xy 368.3 224.79) (xy 368.3 222.25)) (stroke (width 0) (type default)) (uuid "24c41115-a04b-533f-a907-5b0a874ebd02"))
+	(wire (pts (xy 368.3 224.79) (xy 368.3 222.25)) (stroke (width 0) (type default)) (uuid "993dce1c-f0f5-590e-95aa-d49d76738c82"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 368.3 222.25 0)
@@ -3489,7 +3630,7 @@
 		(pin "1" (uuid "7d7326fe-0015-59b3-a400-2857729212cd"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_113") (unit 1))))
 	)
-	(wire (pts (xy 368.3 232.41) (xy 368.3 234.95)) (stroke (width 0) (type default)) (uuid "911c49e7-b2b5-5701-a13d-01185ba85da7"))
+	(wire (pts (xy 368.3 232.41) (xy 368.3 234.95)) (stroke (width 0) (type default)) (uuid "9e169d46-eab7-5707-92ab-8dbb42c3b34c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 368.3 234.95 0)
@@ -3523,7 +3664,7 @@
 		(pin "2" (uuid "360492e1-1e6c-5b19-acdf-fc02fd50f713"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1007") (unit 1))))
 	)
-	(wire (pts (xy 284.48 260.35) (xy 284.48 257.81)) (stroke (width 0) (type default)) (uuid "9e169d46-eab7-5707-92ab-8dbb42c3b34c"))
+	(wire (pts (xy 284.48 260.35) (xy 284.48 257.81)) (stroke (width 0) (type default)) (uuid "ca969d0c-2003-5660-b32c-bc8430fb8025"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 284.48 257.81 0)
@@ -3540,7 +3681,7 @@
 		(pin "1" (uuid "3a68f907-bdee-54af-9d50-4bcd23719a95"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_115") (unit 1))))
 	)
-	(wire (pts (xy 284.48 267.97) (xy 284.48 270.51)) (stroke (width 0) (type default)) (uuid "4c115459-1fb7-56fa-80fe-4626165e8c5e"))
+	(wire (pts (xy 284.48 267.97) (xy 284.48 270.51)) (stroke (width 0) (type default)) (uuid "eaae7743-62ef-5aee-bce4-f971d101d496"))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 270.51 0)
@@ -3574,7 +3715,7 @@
 		(pin "2" (uuid "aabfaac9-62a1-5057-8da2-662c8c0effe4"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1008") (unit 1))))
 	)
-	(wire (pts (xy 312.42 260.35) (xy 312.42 257.81)) (stroke (width 0) (type default)) (uuid "eaae7743-62ef-5aee-bce4-f971d101d496"))
+	(wire (pts (xy 312.42 260.35) (xy 312.42 257.81)) (stroke (width 0) (type default)) (uuid "82eaaa61-4586-58ce-901e-4bb4cd2126cb"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 312.42 257.81 0)
@@ -3591,7 +3732,7 @@
 		(pin "1" (uuid "ec0cc615-fc2e-5619-83b2-93181479745d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_117") (unit 1))))
 	)
-	(wire (pts (xy 312.42 267.97) (xy 312.42 270.51)) (stroke (width 0) (type default)) (uuid "f978b2cd-d94c-557d-b98e-911bf07c8aef"))
+	(wire (pts (xy 312.42 267.97) (xy 312.42 270.51)) (stroke (width 0) (type default)) (uuid "df04a347-62da-5d83-8250-65ac657c2534"))
 	(symbol
 		(lib_id "power:GND")
 		(at 312.42 270.51 0)
@@ -3625,7 +3766,7 @@
 		(pin "2" (uuid "225638c4-74d1-53fb-9cc2-4f49a6b9a248"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1009") (unit 1))))
 	)
-	(wire (pts (xy 340.36 260.35) (xy 340.36 257.81)) (stroke (width 0) (type default)) (uuid "df04a347-62da-5d83-8250-65ac657c2534"))
+	(wire (pts (xy 340.36 260.35) (xy 340.36 257.81)) (stroke (width 0) (type default)) (uuid "601782e5-0139-5cb4-a213-c099b05b0cdc"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 340.36 257.81 0)
@@ -3642,7 +3783,7 @@
 		(pin "1" (uuid "fd3d2ff7-71ee-516d-b305-2796c0eb3a5f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_119") (unit 1))))
 	)
-	(wire (pts (xy 340.36 267.97) (xy 340.36 270.51)) (stroke (width 0) (type default)) (uuid "d3c06789-b926-501a-9cd9-33b145449c94"))
+	(wire (pts (xy 340.36 267.97) (xy 340.36 270.51)) (stroke (width 0) (type default)) (uuid "6413dedb-dc6b-56aa-9181-af9650219cf5"))
 	(symbol
 		(lib_id "power:GND")
 		(at 340.36 270.51 0)
@@ -3676,7 +3817,7 @@
 		(pin "2" (uuid "151fa076-4af8-5f40-bbde-977b1837b0cb"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1010") (unit 1))))
 	)
-	(wire (pts (xy 368.3 260.35) (xy 368.3 257.81)) (stroke (width 0) (type default)) (uuid "6413dedb-dc6b-56aa-9181-af9650219cf5"))
+	(wire (pts (xy 368.3 260.35) (xy 368.3 257.81)) (stroke (width 0) (type default)) (uuid "40bd01a4-ed03-5c1d-be1a-7bd32bd677c9"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 368.3 257.81 0)
@@ -3693,7 +3834,7 @@
 		(pin "1" (uuid "ce579ad3-3c7f-5671-aaab-550a18547e73"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_121") (unit 1))))
 	)
-	(wire (pts (xy 368.3 267.97) (xy 368.3 270.51)) (stroke (width 0) (type default)) (uuid "6447f856-2a02-56f1-9d75-a807272c786c"))
+	(wire (pts (xy 368.3 267.97) (xy 368.3 270.51)) (stroke (width 0) (type default)) (uuid "b9a899c1-d95d-5b5c-91a1-94211d9b42d4"))
 	(symbol
 		(lib_id "power:GND")
 		(at 368.3 270.51 0)
@@ -3727,7 +3868,7 @@
 		(pin "2" (uuid "db473c28-96e7-584f-8ddd-cf03060d3381"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1011") (unit 1))))
 	)
-	(wire (pts (xy 284.48 313.69) (xy 284.48 311.15)) (stroke (width 0) (type default)) (uuid "b9a899c1-d95d-5b5c-91a1-94211d9b42d4"))
+	(wire (pts (xy 284.48 313.69) (xy 284.48 311.15)) (stroke (width 0) (type default)) (uuid "b6274efb-a367-55f3-ba6a-8128be0cba28"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 284.48 311.15 0)
@@ -3744,7 +3885,7 @@
 		(pin "1" (uuid "2443f4d3-649f-58d9-8d8a-c02e2bdb9297"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_123") (unit 1))))
 	)
-	(wire (pts (xy 284.48 321.31) (xy 284.48 323.85)) (stroke (width 0) (type default)) (uuid "a7ea2473-93a3-5822-adcd-ed0954ee0e78"))
+	(wire (pts (xy 284.48 321.31) (xy 284.48 323.85)) (stroke (width 0) (type default)) (uuid "6c0df722-e46f-5869-954f-d5b7e19224df"))
 	(symbol
 		(lib_id "power:GND")
 		(at 284.48 323.85 0)
@@ -3778,7 +3919,7 @@
 		(pin "2" (uuid "4792938c-a129-5778-a878-468cbcb68f44"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1012") (unit 1))))
 	)
-	(wire (pts (xy 317.5 313.69) (xy 317.5 311.15)) (stroke (width 0) (type default)) (uuid "6c0df722-e46f-5869-954f-d5b7e19224df"))
+	(wire (pts (xy 317.5 313.69) (xy 317.5 311.15)) (stroke (width 0) (type default)) (uuid "00008a0c-7f78-5b97-8ca3-a7d6082df7ad"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 317.5 311.15 0)
@@ -3795,7 +3936,7 @@
 		(pin "1" (uuid "a3f04054-4544-5c5c-9706-fec04dffa8fa"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_125") (unit 1))))
 	)
-	(wire (pts (xy 317.5 321.31) (xy 317.5 323.85)) (stroke (width 0) (type default)) (uuid "8f67d4d7-91d2-5c99-b5e4-f8a218170f99"))
+	(wire (pts (xy 317.5 321.31) (xy 317.5 323.85)) (stroke (width 0) (type default)) (uuid "08c31217-fca0-59fe-a8eb-38a02a0869dc"))
 	(symbol
 		(lib_id "power:GND")
 		(at 317.5 323.85 0)
@@ -3829,9 +3970,9 @@
 		(pin "2" (uuid "05984e90-bf7c-563c-a3c7-36798e2fcb07"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1013") (unit 1))))
 	)
-	(wire (pts (xy 350.52 290.83) (xy 350.52 288.29)) (stroke (width 0) (type default)) (uuid "08c31217-fca0-59fe-a8eb-38a02a0869dc"))
-	(label "VDDA1P1_RF_VCO" (at 350.52 288.29 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "b58d8b24-5736-5160-9d7c-0fee8bf4df4c"))
-	(wire (pts (xy 350.52 298.45) (xy 350.52 300.99)) (stroke (width 0) (type default)) (uuid "f2095223-6e8d-5f8f-b951-2779115e8971"))
+	(wire (pts (xy 350.52 290.83) (xy 350.52 288.29)) (stroke (width 0) (type default)) (uuid "e69a4db6-442c-5d10-8209-95971ade1307"))
+	(label "VDDA1P1_RF_VCO" (at 350.52 288.29 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "bc71aa69-7edd-59da-9af9-122c8937b90e"))
+	(wire (pts (xy 350.52 298.45) (xy 350.52 300.99)) (stroke (width 0) (type default)) (uuid "19b7d7c3-cc3f-5468-9a93-63a37e2bc9f2"))
 	(symbol
 		(lib_id "power:GND")
 		(at 350.52 300.99 0)
@@ -3865,9 +4006,9 @@
 		(pin "2" (uuid "b11e4243-5144-597c-8ad2-38085e44af2e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1014") (unit 1))))
 	)
-	(wire (pts (xy 350.52 313.69) (xy 350.52 311.15)) (stroke (width 0) (type default)) (uuid "19b7d7c3-cc3f-5468-9a93-63a37e2bc9f2"))
-	(label "VDDA1P1_CLOCK_VCO" (at 350.52 311.15 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "4de37144-40cb-5adc-8970-2d87ade99f26"))
-	(wire (pts (xy 350.52 321.31) (xy 350.52 323.85)) (stroke (width 0) (type default)) (uuid "36e765e8-2a02-53df-a6ee-d1b6b46a85d8"))
+	(wire (pts (xy 350.52 313.69) (xy 350.52 311.15)) (stroke (width 0) (type default)) (uuid "a35bef36-65ba-5cf4-8b7f-590b0ed685cd"))
+	(label "VDDA1P1_CLOCK_VCO" (at 350.52 311.15 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "19ce381e-e22a-5034-9479-a0b2bab8f13f"))
+	(wire (pts (xy 350.52 321.31) (xy 350.52 323.85)) (stroke (width 0) (type default)) (uuid "1d6aed32-c8c6-50f2-87e8-1ef718dea2a5"))
 	(symbol
 		(lib_id "power:GND")
 		(at 350.52 323.85 0)
@@ -3901,9 +4042,9 @@
 		(pin "2" (uuid "81985ff3-26a7-5694-bf7c-c33637b25d56"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1015") (unit 1))))
 	)
-	(wire (pts (xy 350.52 336.55) (xy 350.52 334.01)) (stroke (width 0) (type default)) (uuid "1d6aed32-c8c6-50f2-87e8-1ef718dea2a5"))
-	(label "VDDA1P1_AUX_VCO" (at 350.52 334.01 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "60e1875d-4e92-5806-9ed3-cc0b52ec5ec1"))
-	(wire (pts (xy 350.52 344.17) (xy 350.52 346.71)) (stroke (width 0) (type default)) (uuid "56a6770e-3eaa-54e5-a054-58a30c198fba"))
+	(wire (pts (xy 350.52 336.55) (xy 350.52 334.01)) (stroke (width 0) (type default)) (uuid "b7920b30-fe29-555a-995e-767fc0b36ee5"))
+	(label "VDDA1P1_AUX_VCO" (at 350.52 334.01 0) (effects (font (size 1.27 1.27)) (justify left bottom)) (uuid "88ee39d1-5ea8-533d-8849-cdb051ca93de"))
+	(wire (pts (xy 350.52 344.17) (xy 350.52 346.71)) (stroke (width 0) (type default)) (uuid "dbe91d8a-83d6-5a98-8ca6-06f7791d27de"))
 	(symbol
 		(lib_id "power:GND")
 		(at 350.52 346.71 0)
@@ -3920,12 +4061,12 @@
 		(pin "1" (uuid "a9048b58-59a6-574e-9f8e-beb941cc1156"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_129") (unit 1))))
 	)
-	(rectangle (start 17.78 368.3) (end 403.86 480.06) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "299adbd6-3258-585b-ac4e-7d37a74c8910"))
+	(rectangle (start 17.78 368.3) (end 403.86 480.06) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "833e9d95-1192-5710-b611-522335866bb6"))
 	(text "1.3 V 子域去耦（每球 100 nF + 每域 1 µF）"
 		(exclude_from_sim no)
 		(at 19.05 370.84 0)
 		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
-		(uuid "9410cbb5-d769-524d-99f4-5d9ccfdd3d89")
+		(uuid "394cb4fa-a030-5390-8489-533877afa07c")
 	)
 	(symbol
 		(lib_id "Device:C")
@@ -3944,7 +4085,7 @@
 		(pin "2" (uuid "31c58350-9ac7-595e-98a6-370c95e48f29"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1016") (unit 1))))
 	)
-	(wire (pts (xy 33.02 392.43) (xy 33.02 389.89)) (stroke (width 0) (type default)) (uuid "e4a96531-808a-5942-ab49-e441215c2253"))
+	(wire (pts (xy 33.02 392.43) (xy 33.02 389.89)) (stroke (width 0) (type default)) (uuid "016443a4-14b0-545c-b9b4-52a69b32de55"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 33.02 389.89 0)
@@ -3961,7 +4102,7 @@
 		(pin "1" (uuid "2752ad46-5e65-55f6-a508-118cd99f91c3"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_130") (unit 1))))
 	)
-	(wire (pts (xy 33.02 400.05) (xy 33.02 402.59)) (stroke (width 0) (type default)) (uuid "0a693e5f-e087-52d7-8e4e-acd0c1ebf6f8"))
+	(wire (pts (xy 33.02 400.05) (xy 33.02 402.59)) (stroke (width 0) (type default)) (uuid "efbc4c9c-1ace-5b76-8ebf-2ca6ef4629ea"))
 	(symbol
 		(lib_id "power:GND")
 		(at 33.02 402.59 0)
@@ -3995,7 +4136,7 @@
 		(pin "2" (uuid "26e4f0e1-7797-55bb-a339-42d3a564d9ea"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1017") (unit 1))))
 	)
-	(wire (pts (xy 63.5 392.43) (xy 63.5 389.89)) (stroke (width 0) (type default)) (uuid "efbc4c9c-1ace-5b76-8ebf-2ca6ef4629ea"))
+	(wire (pts (xy 63.5 392.43) (xy 63.5 389.89)) (stroke (width 0) (type default)) (uuid "dd65c7c6-f360-58b6-90be-1468e6980668"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 63.5 389.89 0)
@@ -4012,7 +4153,7 @@
 		(pin "1" (uuid "a25c2e49-758a-54f7-8369-9bd554e093d1"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_132") (unit 1))))
 	)
-	(wire (pts (xy 63.5 400.05) (xy 63.5 402.59)) (stroke (width 0) (type default)) (uuid "d4dc38f5-7b7a-5146-bfae-559ceb3fb389"))
+	(wire (pts (xy 63.5 400.05) (xy 63.5 402.59)) (stroke (width 0) (type default)) (uuid "8d3e6051-e206-54b0-9520-c272bafce16d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 63.5 402.59 0)
@@ -4046,7 +4187,7 @@
 		(pin "2" (uuid "c8665d98-2b79-508b-ba69-46412b072208"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1018") (unit 1))))
 	)
-	(wire (pts (xy 93.98 392.43) (xy 93.98 389.89)) (stroke (width 0) (type default)) (uuid "8d3e6051-e206-54b0-9520-c272bafce16d"))
+	(wire (pts (xy 93.98 392.43) (xy 93.98 389.89)) (stroke (width 0) (type default)) (uuid "69f54537-d022-5fa3-abab-ffdc01b52740"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 93.98 389.89 0)
@@ -4063,7 +4204,7 @@
 		(pin "1" (uuid "1eed59e1-7e09-588d-ad2f-5e0dbb67e347"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_134") (unit 1))))
 	)
-	(wire (pts (xy 93.98 400.05) (xy 93.98 402.59)) (stroke (width 0) (type default)) (uuid "902247b0-f9d7-5089-bd97-a43494bedd39"))
+	(wire (pts (xy 93.98 400.05) (xy 93.98 402.59)) (stroke (width 0) (type default)) (uuid "71c002d9-2852-590d-8bfe-e4fa9b09e338"))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 402.59 0)
@@ -4097,7 +4238,7 @@
 		(pin "2" (uuid "f06fa3e6-6c91-5a85-bbd1-fc775cc15712"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1019") (unit 1))))
 	)
-	(wire (pts (xy 124.46 392.43) (xy 124.46 389.89)) (stroke (width 0) (type default)) (uuid "71c002d9-2852-590d-8bfe-e4fa9b09e338"))
+	(wire (pts (xy 124.46 392.43) (xy 124.46 389.89)) (stroke (width 0) (type default)) (uuid "11f623f1-34a2-51a4-b283-87fb4d4170be"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 124.46 389.89 0)
@@ -4114,7 +4255,7 @@
 		(pin "1" (uuid "1671a8a8-173f-5c48-9f19-b23814689a2a"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_136") (unit 1))))
 	)
-	(wire (pts (xy 124.46 400.05) (xy 124.46 402.59)) (stroke (width 0) (type default)) (uuid "0945db73-5e53-522a-8c70-0d44786a9018"))
+	(wire (pts (xy 124.46 400.05) (xy 124.46 402.59)) (stroke (width 0) (type default)) (uuid "b13627d1-3e0d-540c-93b4-336ad1d94b0e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 124.46 402.59 0)
@@ -4148,7 +4289,7 @@
 		(pin "2" (uuid "ccdeffcd-1c1f-5918-aee4-42d7cd87ef0b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1020") (unit 1))))
 	)
-	(wire (pts (xy 154.94 392.43) (xy 154.94 389.89)) (stroke (width 0) (type default)) (uuid "b13627d1-3e0d-540c-93b4-336ad1d94b0e"))
+	(wire (pts (xy 154.94 392.43) (xy 154.94 389.89)) (stroke (width 0) (type default)) (uuid "80fe969d-871b-530c-9d21-78d5acb982f8"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 154.94 389.89 0)
@@ -4165,7 +4306,7 @@
 		(pin "1" (uuid "954c4e6b-48a2-545d-851d-031e110f4212"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_138") (unit 1))))
 	)
-	(wire (pts (xy 154.94 400.05) (xy 154.94 402.59)) (stroke (width 0) (type default)) (uuid "8a2b7bea-88de-5523-9860-5fdfbec77cc2"))
+	(wire (pts (xy 154.94 400.05) (xy 154.94 402.59)) (stroke (width 0) (type default)) (uuid "e1bb1804-24a5-54f5-83c2-d75cad7b4432"))
 	(symbol
 		(lib_id "power:GND")
 		(at 154.94 402.59 0)
@@ -4199,7 +4340,7 @@
 		(pin "2" (uuid "fb4a4222-866d-542e-83e8-db2e50c9c665"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1021") (unit 1))))
 	)
-	(wire (pts (xy 185.42 392.43) (xy 185.42 389.89)) (stroke (width 0) (type default)) (uuid "e1bb1804-24a5-54f5-83c2-d75cad7b4432"))
+	(wire (pts (xy 185.42 392.43) (xy 185.42 389.89)) (stroke (width 0) (type default)) (uuid "9763741c-76a3-54fd-a616-3a748c3ebf44"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 185.42 389.89 0)
@@ -4216,7 +4357,7 @@
 		(pin "1" (uuid "204b2b42-9941-55ef-a959-e5caf860e3a9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_140") (unit 1))))
 	)
-	(wire (pts (xy 185.42 400.05) (xy 185.42 402.59)) (stroke (width 0) (type default)) (uuid "2927887b-340a-5b5d-9f63-3bff28f1e2de"))
+	(wire (pts (xy 185.42 400.05) (xy 185.42 402.59)) (stroke (width 0) (type default)) (uuid "71a7f592-3e24-5a2c-8e72-d23ccd02ec02"))
 	(symbol
 		(lib_id "power:GND")
 		(at 185.42 402.59 0)
@@ -4250,7 +4391,7 @@
 		(pin "2" (uuid "d9a0463b-3640-5d2b-9e51-9fe3ceffbe8c"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1022") (unit 1))))
 	)
-	(wire (pts (xy 215.9 392.43) (xy 215.9 389.89)) (stroke (width 0) (type default)) (uuid "71a7f592-3e24-5a2c-8e72-d23ccd02ec02"))
+	(wire (pts (xy 215.9 392.43) (xy 215.9 389.89)) (stroke (width 0) (type default)) (uuid "5af8d6ac-9135-5d44-9601-2b3c3e0c60e3"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 215.9 389.89 0)
@@ -4267,7 +4408,7 @@
 		(pin "1" (uuid "072736e6-63d1-59e1-8a40-e233f30651e9"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_142") (unit 1))))
 	)
-	(wire (pts (xy 215.9 400.05) (xy 215.9 402.59)) (stroke (width 0) (type default)) (uuid "489f11d7-ebc4-5643-adf3-ff032f81266e"))
+	(wire (pts (xy 215.9 400.05) (xy 215.9 402.59)) (stroke (width 0) (type default)) (uuid "eb43a782-0a72-512e-a378-132f9604a033"))
 	(symbol
 		(lib_id "power:GND")
 		(at 215.9 402.59 0)
@@ -4301,7 +4442,7 @@
 		(pin "2" (uuid "9f661c43-3256-5e30-b72d-516c7fd593c8"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1023") (unit 1))))
 	)
-	(wire (pts (xy 33.02 425.45) (xy 33.02 422.91)) (stroke (width 0) (type default)) (uuid "eb43a782-0a72-512e-a378-132f9604a033"))
+	(wire (pts (xy 33.02 425.45) (xy 33.02 422.91)) (stroke (width 0) (type default)) (uuid "ec04e6f2-00c2-53e0-bdde-d9fef1be86b6"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 33.02 422.91 0)
@@ -4318,7 +4459,7 @@
 		(pin "1" (uuid "d3dbc601-f740-50d6-810c-66c7f0076a99"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_144") (unit 1))))
 	)
-	(wire (pts (xy 33.02 433.07) (xy 33.02 435.61)) (stroke (width 0) (type default)) (uuid "d616d22e-c981-5d42-923a-d85067a67d75"))
+	(wire (pts (xy 33.02 433.07) (xy 33.02 435.61)) (stroke (width 0) (type default)) (uuid "63dcb9b4-0f2a-5af5-806d-11e869cb388a"))
 	(symbol
 		(lib_id "power:GND")
 		(at 33.02 435.61 0)
@@ -4352,7 +4493,7 @@
 		(pin "2" (uuid "6f87e7a5-aa4d-5bd7-8145-73414b9a5dff"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1024") (unit 1))))
 	)
-	(wire (pts (xy 63.5 425.45) (xy 63.5 422.91)) (stroke (width 0) (type default)) (uuid "63dcb9b4-0f2a-5af5-806d-11e869cb388a"))
+	(wire (pts (xy 63.5 425.45) (xy 63.5 422.91)) (stroke (width 0) (type default)) (uuid "269f09ef-e54f-53ec-8c72-9e54f96198cc"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 63.5 422.91 0)
@@ -4369,7 +4510,7 @@
 		(pin "1" (uuid "c37b4ee1-dd4d-513a-bcbb-fa3d7dc2d0e8"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_146") (unit 1))))
 	)
-	(wire (pts (xy 63.5 433.07) (xy 63.5 435.61)) (stroke (width 0) (type default)) (uuid "8db86f39-3bbe-5898-bea7-bb8fdb12068f"))
+	(wire (pts (xy 63.5 433.07) (xy 63.5 435.61)) (stroke (width 0) (type default)) (uuid "94262577-276b-5a69-8c9b-8aeec41d624e"))
 	(symbol
 		(lib_id "power:GND")
 		(at 63.5 435.61 0)
@@ -4403,7 +4544,7 @@
 		(pin "2" (uuid "c15c9282-646e-5903-af53-58ca000570e6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1025") (unit 1))))
 	)
-	(wire (pts (xy 93.98 425.45) (xy 93.98 422.91)) (stroke (width 0) (type default)) (uuid "94262577-276b-5a69-8c9b-8aeec41d624e"))
+	(wire (pts (xy 93.98 425.45) (xy 93.98 422.91)) (stroke (width 0) (type default)) (uuid "0deaecc8-e13a-5889-a2de-0bf1b13e1ad7"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 93.98 422.91 0)
@@ -4420,7 +4561,7 @@
 		(pin "1" (uuid "c264db88-10ce-5593-9e00-084ec1354d75"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_148") (unit 1))))
 	)
-	(wire (pts (xy 93.98 433.07) (xy 93.98 435.61)) (stroke (width 0) (type default)) (uuid "fb786afa-3892-56b5-b721-2979cce53f9c"))
+	(wire (pts (xy 93.98 433.07) (xy 93.98 435.61)) (stroke (width 0) (type default)) (uuid "499f6246-1903-58c5-b6e1-25c66c7259f1"))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 435.61 0)
@@ -4454,7 +4595,7 @@
 		(pin "2" (uuid "32d5b934-11c3-5556-a9e0-a014bf925352"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1026") (unit 1))))
 	)
-	(wire (pts (xy 124.46 425.45) (xy 124.46 422.91)) (stroke (width 0) (type default)) (uuid "499f6246-1903-58c5-b6e1-25c66c7259f1"))
+	(wire (pts (xy 124.46 425.45) (xy 124.46 422.91)) (stroke (width 0) (type default)) (uuid "3954d5ed-bc33-586e-b9d6-552c23456c65"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 124.46 422.91 0)
@@ -4471,7 +4612,7 @@
 		(pin "1" (uuid "903e0c16-01cb-5708-a01c-3e40c50be22b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_150") (unit 1))))
 	)
-	(wire (pts (xy 124.46 433.07) (xy 124.46 435.61)) (stroke (width 0) (type default)) (uuid "7e32ec99-629d-5857-a135-d83be3f8c33b"))
+	(wire (pts (xy 124.46 433.07) (xy 124.46 435.61)) (stroke (width 0) (type default)) (uuid "6af99d63-7ec2-5f8b-abe4-7af1bc86dd7c"))
 	(symbol
 		(lib_id "power:GND")
 		(at 124.46 435.61 0)
@@ -4505,7 +4646,7 @@
 		(pin "2" (uuid "957b7f55-6671-50dd-832b-3cb5ad41a2c0"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1027") (unit 1))))
 	)
-	(wire (pts (xy 154.94 425.45) (xy 154.94 422.91)) (stroke (width 0) (type default)) (uuid "6af99d63-7ec2-5f8b-abe4-7af1bc86dd7c"))
+	(wire (pts (xy 154.94 425.45) (xy 154.94 422.91)) (stroke (width 0) (type default)) (uuid "3b5e4908-4f67-509f-9f33-41764e2a0b6b"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 154.94 422.91 0)
@@ -4522,7 +4663,7 @@
 		(pin "1" (uuid "73aa30d2-2c9f-5b86-a445-b5428f59d438"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_152") (unit 1))))
 	)
-	(wire (pts (xy 154.94 433.07) (xy 154.94 435.61)) (stroke (width 0) (type default)) (uuid "6a070a78-9e6a-5341-bad4-3e8b5c092a63"))
+	(wire (pts (xy 154.94 433.07) (xy 154.94 435.61)) (stroke (width 0) (type default)) (uuid "2a893f85-5f8a-581a-89ae-3a4e44a276ba"))
 	(symbol
 		(lib_id "power:GND")
 		(at 154.94 435.61 0)
@@ -4556,7 +4697,7 @@
 		(pin "2" (uuid "ec78d069-ef8f-505c-966b-f1792e2372c7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1028") (unit 1))))
 	)
-	(wire (pts (xy 185.42 425.45) (xy 185.42 422.91)) (stroke (width 0) (type default)) (uuid "2a893f85-5f8a-581a-89ae-3a4e44a276ba"))
+	(wire (pts (xy 185.42 425.45) (xy 185.42 422.91)) (stroke (width 0) (type default)) (uuid "8eb84da6-60bc-56b8-89da-705b54097b31"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 185.42 422.91 0)
@@ -4573,7 +4714,7 @@
 		(pin "1" (uuid "03b15c7d-3c97-5c51-a225-4fe7e60b5fbc"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_154") (unit 1))))
 	)
-	(wire (pts (xy 185.42 433.07) (xy 185.42 435.61)) (stroke (width 0) (type default)) (uuid "a771694a-a905-578c-a827-bdffdca8a065"))
+	(wire (pts (xy 185.42 433.07) (xy 185.42 435.61)) (stroke (width 0) (type default)) (uuid "86be62ff-f6e9-569b-8856-028c5cf77bee"))
 	(symbol
 		(lib_id "power:GND")
 		(at 185.42 435.61 0)
@@ -4607,7 +4748,7 @@
 		(pin "2" (uuid "6e531715-f1e1-5792-9bc2-a0ec2748828f"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1029") (unit 1))))
 	)
-	(wire (pts (xy 215.9 425.45) (xy 215.9 422.91)) (stroke (width 0) (type default)) (uuid "86be62ff-f6e9-569b-8856-028c5cf77bee"))
+	(wire (pts (xy 215.9 425.45) (xy 215.9 422.91)) (stroke (width 0) (type default)) (uuid "d6235ca0-f1dc-5016-a4d9-6ce6178b311c"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 215.9 422.91 0)
@@ -4624,7 +4765,7 @@
 		(pin "1" (uuid "ffa840cc-d9b8-5cb5-accd-4e7ba5ff5013"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_156") (unit 1))))
 	)
-	(wire (pts (xy 215.9 433.07) (xy 215.9 435.61)) (stroke (width 0) (type default)) (uuid "832ee27d-f30f-512d-9fff-5e263351c3e4"))
+	(wire (pts (xy 215.9 433.07) (xy 215.9 435.61)) (stroke (width 0) (type default)) (uuid "e4018709-2340-5d5f-9b22-a46c5ee548aa"))
 	(symbol
 		(lib_id "power:GND")
 		(at 215.9 435.61 0)
@@ -4658,7 +4799,7 @@
 		(pin "2" (uuid "32d4f03b-982f-5e38-838a-499e9456a622"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1030") (unit 1))))
 	)
-	(wire (pts (xy 33.02 458.47) (xy 33.02 455.93)) (stroke (width 0) (type default)) (uuid "e4018709-2340-5d5f-9b22-a46c5ee548aa"))
+	(wire (pts (xy 33.02 458.47) (xy 33.02 455.93)) (stroke (width 0) (type default)) (uuid "79b27a43-d279-50d3-be82-7c98336e194d"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 33.02 455.93 0)
@@ -4675,7 +4816,7 @@
 		(pin "1" (uuid "a51c0e1c-e585-5735-9153-026024c00b0d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_158") (unit 1))))
 	)
-	(wire (pts (xy 33.02 466.09) (xy 33.02 468.63)) (stroke (width 0) (type default)) (uuid "9756006f-c659-5c01-8e30-ffe2845e13ef"))
+	(wire (pts (xy 33.02 466.09) (xy 33.02 468.63)) (stroke (width 0) (type default)) (uuid "95008206-69a4-551e-9e5c-52eba398bbdd"))
 	(symbol
 		(lib_id "power:GND")
 		(at 33.02 468.63 0)
@@ -4709,7 +4850,7 @@
 		(pin "2" (uuid "630e44a9-b81c-5d40-810c-f1d39442ef2d"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1031") (unit 1))))
 	)
-	(wire (pts (xy 63.5 458.47) (xy 63.5 455.93)) (stroke (width 0) (type default)) (uuid "95008206-69a4-551e-9e5c-52eba398bbdd"))
+	(wire (pts (xy 63.5 458.47) (xy 63.5 455.93)) (stroke (width 0) (type default)) (uuid "2132c903-808f-5925-9097-6b3207b67123"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 63.5 455.93 0)
@@ -4726,7 +4867,7 @@
 		(pin "1" (uuid "e33422ac-11a0-5d57-a91e-efe855fe9cf7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_160") (unit 1))))
 	)
-	(wire (pts (xy 63.5 466.09) (xy 63.5 468.63)) (stroke (width 0) (type default)) (uuid "b5ad6441-9e6b-53de-9e1f-24a832abe047"))
+	(wire (pts (xy 63.5 466.09) (xy 63.5 468.63)) (stroke (width 0) (type default)) (uuid "bee574ec-707f-5b34-8706-46b11dd69699"))
 	(symbol
 		(lib_id "power:GND")
 		(at 63.5 468.63 0)
@@ -4760,7 +4901,7 @@
 		(pin "2" (uuid "bbc87135-9cd1-50ae-8c8d-c3123ddbd6a6"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1032") (unit 1))))
 	)
-	(wire (pts (xy 93.98 458.47) (xy 93.98 455.93)) (stroke (width 0) (type default)) (uuid "bee574ec-707f-5b34-8706-46b11dd69699"))
+	(wire (pts (xy 93.98 458.47) (xy 93.98 455.93)) (stroke (width 0) (type default)) (uuid "917832b2-ec88-5af4-a95b-d0daeb816106"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 93.98 455.93 0)
@@ -4777,7 +4918,7 @@
 		(pin "1" (uuid "93fce3b2-dd61-5454-9b65-5cebea39b93a"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_162") (unit 1))))
 	)
-	(wire (pts (xy 93.98 466.09) (xy 93.98 468.63)) (stroke (width 0) (type default)) (uuid "023ee242-d10f-5973-adc8-ab3de7c496ad"))
+	(wire (pts (xy 93.98 466.09) (xy 93.98 468.63)) (stroke (width 0) (type default)) (uuid "31d47fa4-764a-502f-a88a-954340a3de11"))
 	(symbol
 		(lib_id "power:GND")
 		(at 93.98 468.63 0)
@@ -4811,7 +4952,7 @@
 		(pin "2" (uuid "71b58088-ee6a-5fc9-b714-d4672426310b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1033") (unit 1))))
 	)
-	(wire (pts (xy 124.46 458.47) (xy 124.46 455.93)) (stroke (width 0) (type default)) (uuid "31d47fa4-764a-502f-a88a-954340a3de11"))
+	(wire (pts (xy 124.46 458.47) (xy 124.46 455.93)) (stroke (width 0) (type default)) (uuid "e1fe7f92-89a0-562d-9c04-547136f864cd"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 124.46 455.93 0)
@@ -4828,7 +4969,7 @@
 		(pin "1" (uuid "e2db573e-4272-5e1d-a1eb-8433267cba93"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_164") (unit 1))))
 	)
-	(wire (pts (xy 124.46 466.09) (xy 124.46 468.63)) (stroke (width 0) (type default)) (uuid "207fb8ee-3912-5229-8489-7879da1d595d"))
+	(wire (pts (xy 124.46 466.09) (xy 124.46 468.63)) (stroke (width 0) (type default)) (uuid "b5421f36-de84-5ea9-809d-2f62b3dcde45"))
 	(symbol
 		(lib_id "power:GND")
 		(at 124.46 468.63 0)
@@ -4862,7 +5003,7 @@
 		(pin "2" (uuid "848f8d00-42e4-52a2-8604-5f9dec632ea3"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1034") (unit 1))))
 	)
-	(wire (pts (xy 154.94 458.47) (xy 154.94 455.93)) (stroke (width 0) (type default)) (uuid "b5421f36-de84-5ea9-809d-2f62b3dcde45"))
+	(wire (pts (xy 154.94 458.47) (xy 154.94 455.93)) (stroke (width 0) (type default)) (uuid "94d8ad76-9c55-5f1a-bf42-06fcd1bfb498"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 154.94 455.93 0)
@@ -4879,7 +5020,7 @@
 		(pin "1" (uuid "5bf78387-b13e-5c26-8377-e766638a7db7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_166") (unit 1))))
 	)
-	(wire (pts (xy 154.94 466.09) (xy 154.94 468.63)) (stroke (width 0) (type default)) (uuid "8f8f6b35-2951-55b1-8ad3-6c512c890c14"))
+	(wire (pts (xy 154.94 466.09) (xy 154.94 468.63)) (stroke (width 0) (type default)) (uuid "5b9ff31b-c064-5a41-a7b7-b5337f789ce7"))
 	(symbol
 		(lib_id "power:GND")
 		(at 154.94 468.63 0)
@@ -4913,7 +5054,7 @@
 		(pin "2" (uuid "97c39522-88aa-5145-b9fd-4dd89c61b0b4"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1035") (unit 1))))
 	)
-	(wire (pts (xy 185.42 458.47) (xy 185.42 455.93)) (stroke (width 0) (type default)) (uuid "5b9ff31b-c064-5a41-a7b7-b5337f789ce7"))
+	(wire (pts (xy 185.42 458.47) (xy 185.42 455.93)) (stroke (width 0) (type default)) (uuid "618104fc-e975-5c05-89ff-55d8dabf3cfe"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 185.42 455.93 0)
@@ -4930,7 +5071,7 @@
 		(pin "1" (uuid "1658d16b-49a3-5d77-a440-ed24ef0529e7"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_168") (unit 1))))
 	)
-	(wire (pts (xy 185.42 466.09) (xy 185.42 468.63)) (stroke (width 0) (type default)) (uuid "f29aaec7-e200-556c-b8c4-e9e9b6b24d01"))
+	(wire (pts (xy 185.42 466.09) (xy 185.42 468.63)) (stroke (width 0) (type default)) (uuid "719f24d9-e400-5904-b8cb-b4025c1c5b84"))
 	(symbol
 		(lib_id "power:GND")
 		(at 185.42 468.63 0)
@@ -4964,7 +5105,7 @@
 		(pin "2" (uuid "516609b4-b8bc-5980-aab8-ba58ab0de43e"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1036") (unit 1))))
 	)
-	(wire (pts (xy 215.9 458.47) (xy 215.9 455.93)) (stroke (width 0) (type default)) (uuid "719f24d9-e400-5904-b8cb-b4025c1c5b84"))
+	(wire (pts (xy 215.9 458.47) (xy 215.9 455.93)) (stroke (width 0) (type default)) (uuid "7b670442-301e-574d-90f8-6e76add5c686"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 215.9 455.93 0)
@@ -4981,7 +5122,7 @@
 		(pin "1" (uuid "a80f2b66-18e4-5a2d-b4e8-470321eaeb49"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_170") (unit 1))))
 	)
-	(wire (pts (xy 215.9 466.09) (xy 215.9 468.63)) (stroke (width 0) (type default)) (uuid "4b0ec13c-3f2a-5e2d-b73e-33971f996cd5"))
+	(wire (pts (xy 215.9 466.09) (xy 215.9 468.63)) (stroke (width 0) (type default)) (uuid "332700ce-3c66-565c-836b-2a21fabcbb91"))
 	(symbol
 		(lib_id "power:GND")
 		(at 215.9 468.63 0)
@@ -5015,7 +5156,7 @@
 		(pin "2" (uuid "b836c655-b923-598a-9f94-f0cf7ebdc700"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1037") (unit 1))))
 	)
-	(wire (pts (xy 246.38 458.47) (xy 246.38 455.93)) (stroke (width 0) (type default)) (uuid "332700ce-3c66-565c-836b-2a21fabcbb91"))
+	(wire (pts (xy 246.38 458.47) (xy 246.38 455.93)) (stroke (width 0) (type default)) (uuid "c7fc4939-d29a-5e3e-ab78-4ac170694650"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 246.38 455.93 0)
@@ -5032,7 +5173,7 @@
 		(pin "1" (uuid "99817ecc-7099-5990-848e-d4082fe2c3bf"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_172") (unit 1))))
 	)
-	(wire (pts (xy 246.38 466.09) (xy 246.38 468.63)) (stroke (width 0) (type default)) (uuid "6a2821d8-cc41-5d97-8454-7e4e5aafd70d"))
+	(wire (pts (xy 246.38 466.09) (xy 246.38 468.63)) (stroke (width 0) (type default)) (uuid "b21b0094-5441-5add-8305-801c0d62e606"))
 	(symbol
 		(lib_id "power:GND")
 		(at 246.38 468.63 0)
@@ -5066,7 +5207,7 @@
 		(pin "2" (uuid "40c4ccb6-35fe-5364-ac69-d3e11911079b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1038") (unit 1))))
 	)
-	(wire (pts (xy 276.86 458.47) (xy 276.86 455.93)) (stroke (width 0) (type default)) (uuid "b21b0094-5441-5add-8305-801c0d62e606"))
+	(wire (pts (xy 276.86 458.47) (xy 276.86 455.93)) (stroke (width 0) (type default)) (uuid "b991c9b6-baab-5fb0-ba79-d6f65ba368dd"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 276.86 455.93 0)
@@ -5083,7 +5224,7 @@
 		(pin "1" (uuid "d147408d-b33d-5ddf-98e6-2f20ed296f02"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_174") (unit 1))))
 	)
-	(wire (pts (xy 276.86 466.09) (xy 276.86 468.63)) (stroke (width 0) (type default)) (uuid "6e674979-193d-57ba-8810-a1098430a2aa"))
+	(wire (pts (xy 276.86 466.09) (xy 276.86 468.63)) (stroke (width 0) (type default)) (uuid "bb45cae3-300e-5a1f-bd9c-2115f6cb502d"))
 	(symbol
 		(lib_id "power:GND")
 		(at 276.86 468.63 0)
@@ -5117,7 +5258,7 @@
 		(pin "2" (uuid "498f4f99-358b-5ad8-9d9f-1ce0175d8e13"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1039") (unit 1))))
 	)
-	(wire (pts (xy 307.34 458.47) (xy 307.34 455.93)) (stroke (width 0) (type default)) (uuid "bb45cae3-300e-5a1f-bd9c-2115f6cb502d"))
+	(wire (pts (xy 307.34 458.47) (xy 307.34 455.93)) (stroke (width 0) (type default)) (uuid "87662641-be90-57cd-971e-c4da3df1984e"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 307.34 455.93 0)
@@ -5134,7 +5275,7 @@
 		(pin "1" (uuid "9c76f5d8-f854-53e0-b921-8a13d85cf895"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_176") (unit 1))))
 	)
-	(wire (pts (xy 307.34 466.09) (xy 307.34 468.63)) (stroke (width 0) (type default)) (uuid "5c47cad6-6bb0-5bab-93d0-3482c8f347c5"))
+	(wire (pts (xy 307.34 466.09) (xy 307.34 468.63)) (stroke (width 0) (type default)) (uuid "efb6efe5-e264-5a6b-b6b5-9b361ef11208"))
 	(symbol
 		(lib_id "power:GND")
 		(at 307.34 468.63 0)
@@ -5168,7 +5309,7 @@
 		(pin "2" (uuid "c36734ff-0666-5a72-91d2-caef2649b779"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1040") (unit 1))))
 	)
-	(wire (pts (xy 337.82 458.47) (xy 337.82 455.93)) (stroke (width 0) (type default)) (uuid "efb6efe5-e264-5a6b-b6b5-9b361ef11208"))
+	(wire (pts (xy 337.82 458.47) (xy 337.82 455.93)) (stroke (width 0) (type default)) (uuid "912e4f1f-f252-5622-8666-de0fb68d3c02"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 337.82 455.93 0)
@@ -5185,7 +5326,7 @@
 		(pin "1" (uuid "e570f84e-044c-5757-89ed-73b08208777b"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_178") (unit 1))))
 	)
-	(wire (pts (xy 337.82 466.09) (xy 337.82 468.63)) (stroke (width 0) (type default)) (uuid "854af16b-79f0-5ac8-8b22-83ae372c7a84"))
+	(wire (pts (xy 337.82 466.09) (xy 337.82 468.63)) (stroke (width 0) (type default)) (uuid "56b68c5a-be32-5362-a5c6-62f4550547aa"))
 	(symbol
 		(lib_id "power:GND")
 		(at 337.82 468.63 0)
@@ -5219,7 +5360,7 @@
 		(pin "2" (uuid "e56261f7-e309-5e72-bf99-846cb8e0b805"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "C1041") (unit 1))))
 	)
-	(wire (pts (xy 368.3 458.47) (xy 368.3 455.93)) (stroke (width 0) (type default)) (uuid "56b68c5a-be32-5362-a5c6-62f4550547aa"))
+	(wire (pts (xy 368.3 458.47) (xy 368.3 455.93)) (stroke (width 0) (type default)) (uuid "b64ff199-9d87-5a7e-8f07-dce149872d3e"))
 	(symbol
 		(lib_id "power:VCC")
 		(at 368.3 455.93 0)
@@ -5236,7 +5377,7 @@
 		(pin "1" (uuid "d298b5a4-ed50-5849-9feb-4336913090b3"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/8fd18ff9-9bff-50c3-bc65-a102ca04225e/0a65ca3b-6a7c-5c2c-b809-d238cd1cd80d" (reference "#PWRpage-09_180") (unit 1))))
 	)
-	(wire (pts (xy 368.3 466.09) (xy 368.3 468.63)) (stroke (width 0) (type default)) (uuid "f30f2d81-23a5-5a2b-a9be-c758497ca95b"))
+	(wire (pts (xy 368.3 466.09) (xy 368.3 468.63)) (stroke (width 0) (type default)) (uuid "29507894-1344-536b-ac3b-f50b44ce3675"))
 	(symbol
 		(lib_id "power:GND")
 		(at 368.3 468.63 0)
@@ -5257,91 +5398,91 @@
 		(exclude_from_sim no)
 		(at 20.32 488.95 0)
 		(effects (font (size 1.5 1.5) (bold yes)) (justify left bottom))
-		(uuid "d31078c1-6739-5a89-8858-325c7680a4bd")
+		(uuid "e051a54f-8ddd-5a8a-aec5-1318f7c2cc30")
 	)
-	(hierarchical_label "ADRV_SPI{ADRV_SPI}" (shape bidirectional) (at 45.72 492.76 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "5d22e590-805f-5378-bd25-e0a357623cb7"))
-	(bus (pts (xy 45.72 492.76) (xy 53.34 492.76)) (stroke (width 0) (type default)) (uuid "3afbaf27-d5b7-51fc-8420-0396c9e72a82"))
+	(hierarchical_label "ADRV_SPI{ADRV_SPI}" (shape bidirectional) (at 45.72 492.76 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2e906858-e3cd-5d8c-b150-a5d5ccfb6606"))
+	(bus (pts (xy 45.72 492.76) (xy 53.34 492.76)) (stroke (width 0) (type default)) (uuid "6ba79f51-2525-5cf3-a494-198d7a3ba97b"))
 	(text "ADRV_SPI.SCLK ADRV_SPI.MOSI ADRV_SPI.MISO ADRV_SPI.CS_ADRV"
 		(exclude_from_sim no)
 		(at 55.88 493.395 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "e051a54f-8ddd-5a8a-aec5-1318f7c2cc30")
+		(uuid "61213561-c019-5a1a-8afa-3c8e0ff59b83")
 	)
-	(hierarchical_label "DEVCLK{DEVCLK}" (shape input) (at 45.72 497.84 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "2e906858-e3cd-5d8c-b150-a5d5ccfb6606"))
-	(bus (pts (xy 45.72 497.84) (xy 53.34 497.84)) (stroke (width 0) (type default)) (uuid "6ba79f51-2525-5cf3-a494-198d7a3ba97b"))
+	(hierarchical_label "DEVCLK{DEVCLK}" (shape input) (at 45.72 497.84 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "14dcfe7d-d6df-5e64-95b0-6b2eb6da5e3f"))
+	(bus (pts (xy 45.72 497.84) (xy 53.34 497.84)) (stroke (width 0) (type default)) (uuid "13521236-7a9b-5506-9834-e57d45bd2471"))
 	(text "DEVCLK.DEV_CLK_P DEVCLK.DEV_CLK_N DEVCLK.SYSREF_P DEVCLK.SYSREF_N"
 		(exclude_from_sim no)
 		(at 55.88 498.475 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "61213561-c019-5a1a-8afa-3c8e0ff59b83")
+		(uuid "556aaa0e-8400-5b8b-9a6d-81094bf1304c")
 	)
-	(hierarchical_label "JESD{JESD}" (shape bidirectional) (at 45.72 502.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "14dcfe7d-d6df-5e64-95b0-6b2eb6da5e3f"))
-	(bus (pts (xy 45.72 502.92) (xy 53.34 502.92)) (stroke (width 0) (type default)) (uuid "13521236-7a9b-5506-9834-e57d45bd2471"))
+	(hierarchical_label "JESD{JESD}" (shape bidirectional) (at 45.72 502.92 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "dac5aa78-9f25-5b68-be6c-4225486ed5a5"))
+	(bus (pts (xy 45.72 502.92) (xy 53.34 502.92)) (stroke (width 0) (type default)) (uuid "34937163-8923-5122-b243-a1db99945d73"))
 	(text "JESD.TX0_P JESD.TX0_N JESD.TX1_P JESD.TX1_N JESD.TX2_P JESD.TX2_N JESD.TX3_P JESD.TX3_N"
 		(exclude_from_sim no)
 		(at 55.88 503.555 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "556aaa0e-8400-5b8b-9a6d-81094bf1304c")
+		(uuid "252524dd-0102-58b5-ac75-8c330a040e6d")
 	)
 	(text "JESD.RX0_P JESD.RX0_N JESD.RX1_P JESD.RX1_N JESD.RX2_P JESD.RX2_N JESD.RX3_P JESD.RX3_N"
 		(exclude_from_sim no)
 		(at 55.88 505.587 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "a42c1f8b-6daa-56bb-92ac-1bfda8b22dbb")
+		(uuid "cf6c51e7-77e1-55c3-8d14-aa0c09948099")
 	)
-	(hierarchical_label "JSYNC{JSYNC}" (shape bidirectional) (at 45.72 510.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "00b712ba-4769-5e71-aebc-fe7f63596005"))
-	(bus (pts (xy 45.72 510.54) (xy 53.34 510.54)) (stroke (width 0) (type default)) (uuid "467195fc-e62b-5866-91cc-185b654922b2"))
+	(hierarchical_label "JSYNC{JSYNC}" (shape bidirectional) (at 45.72 510.54 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "81a38457-7a36-59a0-94cd-252522cf93bf"))
+	(bus (pts (xy 45.72 510.54) (xy 53.34 510.54)) (stroke (width 0) (type default)) (uuid "dae29b34-d6b9-52cd-a889-32f76fb72a0e"))
 	(text "JSYNC.TX_SYNC_P JSYNC.TX_SYNC_N JSYNC.TX_SYNC1_P JSYNC.TX_SYNC1_N JSYNC.RX_SYNC_P"
 		(exclude_from_sim no)
 		(at 55.88 511.175 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "cf6c51e7-77e1-55c3-8d14-aa0c09948099")
+		(uuid "7ae47ebf-a315-50ea-8db1-f258a6c22193")
 	)
 	(text "JSYNC.RX_SYNC_N JSYNC.ORX_SYNC_P JSYNC.ORX_SYNC_N"
 		(exclude_from_sim no)
 		(at 55.88 513.207 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "bdeb5874-ffff-5bb7-b24f-de2ad4b156c7")
+		(uuid "73015227-fd59-5a33-aaa5-101f8fa99519")
 	)
-	(hierarchical_label "ADRV_CTL{ADRV_CTL}" (shape bidirectional) (at 45.72 518.16 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "92689f83-ed41-569b-90c1-992cadedbdb5"))
-	(bus (pts (xy 45.72 518.16) (xy 53.34 518.16)) (stroke (width 0) (type default)) (uuid "fd3e300c-0bd1-5e95-92e0-21ac70f0b548"))
+	(hierarchical_label "ADRV_CTL{ADRV_CTL}" (shape bidirectional) (at 45.72 518.16 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "eef93525-c390-52d9-8b6b-e13171103421"))
+	(bus (pts (xy 45.72 518.16) (xy 53.34 518.16)) (stroke (width 0) (type default)) (uuid "7c111541-90a8-5dbb-aa5e-508db0558d38"))
 	(text "ADRV_CTL.RESET_B ADRV_CTL.GPINT ADRV_CTL.TEST ADRV_CTL.TX1_EN ADRV_CTL.TX2_EN"
 		(exclude_from_sim no)
 		(at 55.88 518.795 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "73015227-fd59-5a33-aaa5-101f8fa99519")
+		(uuid "7b1ba04d-b184-52b3-8461-afbfdb3c1464")
 	)
 	(text "ADRV_CTL.RX1_EN ADRV_CTL.RX2_EN"
 		(exclude_from_sim no)
 		(at 55.88 520.827 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "e79c2f7d-a16a-5014-af37-1424d9ca8984")
+		(uuid "f9f1524d-3930-530f-890a-58ad9d48bf54")
 	)
-	(hierarchical_label "ADRV_GPIO{ADRV_GPIO}" (shape bidirectional) (at 45.72 525.78 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d27a50cf-7656-5a8b-8ad1-37306d1e950e"))
-	(bus (pts (xy 45.72 525.78) (xy 53.34 525.78)) (stroke (width 0) (type default)) (uuid "9488763a-ba5f-569c-bf65-1559d6701e66"))
+	(hierarchical_label "ADRV_GPIO{ADRV_GPIO}" (shape bidirectional) (at 45.72 525.78 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "be245aa8-a9e0-56cd-b180-6e21a26623cd"))
+	(bus (pts (xy 45.72 525.78) (xy 53.34 525.78)) (stroke (width 0) (type default)) (uuid "42bae7c0-6cd7-5499-87c0-bfda8d8b8b06"))
 	(text "ADRV_GPIO.GPIO00 ADRV_GPIO.GPIO01 ADRV_GPIO.GPIO02 ADRV_GPIO.GPIO03 ADRV_GPIO.GPIO04"
 		(exclude_from_sim no)
 		(at 55.88 526.415 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "f9f1524d-3930-530f-890a-58ad9d48bf54")
+		(uuid "361e824d-c3ed-5165-835e-3738318eb49c")
 	)
 	(text "ADRV_GPIO.GPIO05 ADRV_GPIO.GPIO06 ADRV_GPIO.GPIO07 ADRV_GPIO.GPIO08 ADRV_GPIO.GPIO09"
 		(exclude_from_sim no)
 		(at 55.88 528.447 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "1fc25d3a-de9a-5caf-ad39-741c90c18084")
+		(uuid "2d9e2ce5-3fde-51de-b307-fb1c684de216")
 	)
 	(text "ADRV_GPIO.GPIO10 ADRV_GPIO.GPIO11 ADRV_GPIO.GPIO12 ADRV_GPIO.GPIO13 ADRV_GPIO.GPIO14"
 		(exclude_from_sim no)
 		(at 55.88 530.479 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "4b364f90-fa66-5ead-bf9e-600626c0f7af")
+		(uuid "ed9e4f9f-db4e-508c-8f5e-da8273c72219")
 	)
 	(text "ADRV_GPIO.GPIO15 ADRV_GPIO.GPIO16 ADRV_GPIO.GPIO17 ADRV_GPIO.GPIO18"
 		(exclude_from_sim no)
 		(at 55.88 532.511 0)
 		(effects (font (size 1.1 1.1)) (justify left bottom))
-		(uuid "361e824d-c3ed-5165-835e-3738318eb49c")
+		(uuid "69567379-c825-5ca9-be15-246e09256f9b")
 	)
 	(embedded_fonts no)
 )

@@ -137,6 +137,7 @@ def draw(sheet, inst):
     pg.passive("C", g(132), g(284), "10uF/10V", "Capacitor_SMD:C_0603_1608Metric", "PS_MGTRAVTT", "GND")
     pg.passive("C", g(144), g(284), "100nF/10V", C0402, "PS_MGTRAVTT", "GND")
     pg.flag("PS_MGTRAVTT", g(104), g(294))
+    pg.tp(g(168), g(300), "TP0861", "PS_MGTRAVTT")
     # GTR refclk AC
     pg.box(g(168), g(170), g(318), g(210), "REFCLK0 ← GTR0（10 nF）；USB SS TX AC 100 nF")
     pg.passive("C", g(200), g(190), "10nF/25V", C0402, "REFCLK.GTR0_P", "GTR_REF0_P")

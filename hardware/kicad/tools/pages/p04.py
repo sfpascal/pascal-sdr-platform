@@ -130,9 +130,9 @@ def draw(sheet, inst):
     pg.passive("R", g(268), g(128), "27", R0402, "VCXO_OUT", "VCXO_IN")
     pg.passive("C", g(282), g(128), "100nF/50V", C0402, "VCXO_IN_N", "GND")
     pg.passive("R", g(268), g(144), "0", R0402, "VCXO_VT", "VCXO_VT_EXT", dnp=True)
-    Tp = pg.part("Connector:TestPoint", g(282), g(140), "TP0401", "VT_EXT", "TestPoint:TestPoint_Pad_D1.0mm",
-                 label_side="r")
-    pg.conn(Tp, "1", "VCXO_VT_EXT", n=0)
+    pg.tp(g(282), g(140), "TP0401", "VCXO_VT_EXT")
+    pg.tp(g(196), g(100), "TP0461", "AD9545_RESET")
+    pg.tp(g(250), g(330), "TP0462", "AD9528_RESET_3V3")
     pg.passive("L", g(254), g(152), "BLM18KG471", "pascal:L_Murata_BLM18KG_0603", "3P3V_VCXO", "VCXO_VDD", ref="FB0401", horiz=True)
     pg.passive("C", g(296), g(128), "10uF/10V", C0603, "VCXO_VDD", "GND")
     pg.flag("VCXO_VDD", g(276), g(156))

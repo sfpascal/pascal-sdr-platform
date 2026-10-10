@@ -1516,7 +1516,77 @@ def footprints():
                  "(pad \"\" np_thru_hole oval\n\t\t(at 9.68 0)\n\t\t(size 1.625 1.8)\n\t\t(drill oval 1.625 1.8)"),
                 ("(pad \"\" np_thru_hole circle\n\t\t(at 9.68 2.5)\n\t\t(size 1.7 1.7)\n\t\t(drill 1.7)",
                  "(pad \"\" np_thru_hole circle\n\t\t(at 9.68 2.5)\n\t\t(size 1.625 1.625)\n\t\t(drill 1.625)")])
+    testpoint_pad()
     return rep
+
+
+def testpoint_pad():
+    """Ø0.50 mm round probe pad. Mask opening 0.60 mm. No silk ring, no paste, not in BOM."""
+    name = "TestPoint_Pad_D0.5mm"
+    body = f'''(footprint "{name}"
+	(version 20260206)
+	(generator "pascal_gen")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "SMD circular test point, copper diameter 0.50 mm, mask opening 0.60 mm")
+	(tags "test point SMD pad")
+	(property "Reference" "REF**"
+		(at 0 -1.15 0)
+		(layer "F.SilkS")
+		(uuid "{uuid.uuid5(NS, name + "/ref")}")
+		(effects (font (size 0.6 0.6) (thickness 0.09)))
+	)
+	(property "Value" "{name}"
+		(at 0 1.2 0)
+		(layer "F.Fab")
+		(uuid "{uuid.uuid5(NS, name + "/val")}")
+		(effects (font (size 0.5 0.5) (thickness 0.08)))
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "{uuid.uuid5(NS, name + "/ds")}")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "{uuid.uuid5(NS, name + "/desc")}")
+		(effects (font (size 1.27 1.27) (thickness 0.15)))
+	)
+	(attr exclude_from_pos_files exclude_from_bom)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_circle
+		(center 0 0)
+		(end 0.75 0)
+		(stroke (width 0.05) (type solid))
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "{uuid.uuid5(NS, name + "/crt")}")
+	)
+	(fp_text user "${{REFERENCE}}"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "{uuid.uuid5(NS, name + "/fab")}")
+		(effects (font (size 0.4 0.4) (thickness 0.06)))
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 0.5 0.5)
+		(layers "F.Cu" "F.Mask")
+		(solder_mask_margin 0.05)
+		(uuid "{uuid.uuid5(NS, name + "/pad")}")
+	)
+	(embedded_fonts no)
+)
+'''
+    os.makedirs(FP_OUT, exist_ok=True)
+    with open(os.path.join(FP_OUT, name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(body)
 
 
 def stock_copy(lib, src, dst, note, subs, keepout=None):

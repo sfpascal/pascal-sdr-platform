@@ -65,7 +65,7 @@
 | 未放件 | 0 |
 | KiCad DRC（错误） | **0**（未连线 499 项属正常，未布线） |
 | 原理图一致性 | 44 项「从 BOM 排除」不一致（测试点 / 安装孔 / Fiducial 官方封装自带 exclude-from-BOM，符号没勾），原有问题，待原理图侧补；DNP 属性 10-10 晚起由 `floorplan_pcb.py` 同步 |
-| KiCad DRC（警告） | 丝印压丝印 199、丝印压铜 199、GPPO 自定义焊盘 padstack 32、丝印离边 45：细排时处理 |
+| KiCad DRC（警告） | 2026-10-11 位号退出丝印后：丝印压丝印 39、丝印压铜 11、丝印离边 2、GPPO padstack 32（共 84，0 错误）。位号见 `assembly/refdes-top.pdf`、`assembly/refdes-bottom.pdf` |
 | 3D 模型 | `sourcing_lock.py check3d`：89 种封装全部 verified |
 
 板级规则（`.kicad_pro`）按嘉立创 HDI 一阶下限设：最小线宽 / 间距 0.089 mm（3.5 mil）、激光孔 0.125 / 0.275 mm、通孔 / 埋孔最小钻 0.15 mm、孔环 0.075 mm、孔到铜 0.17 mm、铜到板边 0.3 mm；Default netclass 0.1 / 0.1 mm，过孔 0.45 / 0.2 mm。
@@ -85,6 +85,8 @@
 | 88 × 91 | 8008 | 11.33 | |
 
 各档临界尺寸放不下的大多是 `TP14xx` 测试点（33 个 D1.0 焊盘，已优先背面）。
+
+2026-10-11 起焊盘改为 `pascal:TestPoint_Pad_D0.5mm`（铜皮 Ø0.50 mm，阻焊开口 Ø0.60 mm），全板 73 个。上表是缩板搜索时的 D1.0 结果。
 
 ### 5.1 评估过、没采用的缩板手段（10-11）
 

@@ -1,0 +1,17 @@
+---
+description: 原理图或 PCB 变动后必须重出位号对照图
+alwaysApply: true
+---
+
+# 位号对照图
+
+板上不印位号。定位标记和基准点留在丝印上。位号只出现在这两张图：
+
+- `hardware/kicad/pascal-sdr-min/assembly/refdes-top.pdf`
+- `hardware/kicad/pascal-sdr-min/assembly/refdes-bottom.pdf`（背面，已镜像）
+
+本次会话只要改了原理图或 PCB 上的位号、器件有无、所在层或坐标，收尾前必须重出这两张图。纯文档、且位号和坐标都没变，不用重出。
+
+做法：用 KiCad 10 的 python，在 `hardware/kicad/tools` 下运行 `silk_map.py`。它会隐藏新出现的丝印位号（不改坐标），再按 Fab 层导出上面两个 PDF。不要把位号重新打开到丝印上。
+
+原理图已改但 PCB 还是旧的时，先把 PCB 同步到当前原理图，再出图。会话记录里写「位号对照图已重出」，或者写明本次未改位号和坐标所以未重出。

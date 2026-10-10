@@ -33,12 +33,18 @@ def draw(sheet, inst):
     pg.text("RF 口坐标：待用户（不影响电原理）", g(220), g(90), size=1.5)
     pg.text("FX23L / M.2 / Type-C / SSMP 开孔对齐壳体", g(220), g(120), size=1.5)
 
-    # rail test points (framework §11/§13 bring-up probing); 1 mm pads, bottom side preferred
+    # Ø0.50 mm round pads. Order of TP_RAILS is frozen: TP1401–TP1433 stay on those nets.
+    more = (
+        "VIN", "5V_BIAS", "PG_PU", "VDDD1P3_DIG", "1V65_LDO", "VDDA_3P3", "VDD_INTERFACE",
+        "VDDA1P3_BB", "VDDA1P3_RX_TX", "VDDA1P3_DES", "VDDA1P3_SER", "VDDA1P3_RX_RF", "VDDA1P3_RF_LO",
+        "VDDA1P3_RF_SYNTH", "VDDA1P3_CLOCK_SYNTH", "VDDA1P3_AUX_SYNTH",
+        "VDDA1P3_RF_VCO_LDO", "VDDA1P3_CLOCK_VCO_LDO", "VDDA1P3_AUX_VCO_LDO",
+    )
+    items = [(f"TP{1401 + i}", net) for i, net in enumerate(TP_RAILS)]
+    items += [(f"TP{1434 + i}", net) for i, net in enumerate(more)]
     cols = 9
-    rows = (len(TP_RAILS) + cols - 1) // cols
-    pg.box(g(14), g(228), g(330), g(244 + 30 * rows), "电源测试点（上电时序 / 纹波探测）")
-    for i, net in enumerate(TP_RAILS):
-        tp = pg.part("Connector:TestPoint", g(30 + 34 * (i % cols)), g(250 + 30 * (i // cols)),
-                     f"TP{1401 + i}", "TP", "TestPoint:TestPoint_Pad_D1.0mm", label_side="r")
-        pg.conn(tp, "1", net, n=1)
+    rows = (len(items) + cols - 1) // cols
+    pg.box(g(14), g(228), g(330), g(244 + 30 * rows), "电源测试点（Ø0.50 mm，上电时序 / 纹波探测）")
+    for i, (ref, net) in enumerate(items):
+        pg.tp(g(30 + 34 * (i % cols)), g(250 + 30 * (i // cols)), ref, net)
     return pg

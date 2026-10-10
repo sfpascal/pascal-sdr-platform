@@ -547,7 +547,7 @@ def cmd_check3d(dry):
     _cols, _rows = load()
     wanted = list(on_pcb) + sorted({x.strip() for r in _rows for x in r["footprint"].split(" / ")} - set(on_pcb))
     for fpid in wanted:
-        if fpid in res or ":" not in fpid or re.search(r"(TestPoint|MountingHole|Fiducial):|Tag-Connect", fpid):
+        if fpid in res or ":" not in fpid or re.search(r"(TestPoint|MountingHole|Fiducial):|Tag-Connect|TestPoint_Pad", fpid):
             continue
         lib, name = fpid.split(":", 1)
         d = lib_dirs.get(lib, os.path.join(kfp, lib + ".pretty"))

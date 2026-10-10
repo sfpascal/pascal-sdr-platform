@@ -26,6 +26,7 @@ def draw(sheet, inst):
     pg.passive("C", g(108), g(46), "100nF/10V", C0402, "1V8_AON", "GND")
     pg.passive("C", g(118), g(46), "1uF/10V", C0402, "1V8_AON", "GND")
     pg.passive("C", g(108), g(112), "100nF/10V", C0402, "MCU_NRST", "GND")
+    pg.tp(g(136), g(112), "TP0171", "MCU_NRST")
     pg.text("VDD / VDDA 就近去耦；NRST 100 nF", g(104), g(36), size=1.27)
 
     # ---- pull-ups / pull-downs / dividers

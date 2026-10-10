@@ -222,6 +222,10 @@ def draw(sheet, inst):
     pg.passive("R", g(288 + 52), yb + g(8), "4.7k", R0402, "PWRCTL.OCXO_EN", "GND")
 
     pg.text("NC 脚接 GND；每路 BIAS 就近 1 µF。PG_1P3A（ADP1763 PG）同时开 TX / BB / CLK1 / VCXO。", g(16), g(330), size=1.27)
+    seq = ("EN_3V6", "PG_3V6", "PG_2V5", "PG_1P3", "PG_1P3A",
+           "PWRCTL.RF_EN", "PWRCTL.OCXO_EN", "PWRCTL.SSD_PWR_EN", "PG_SSD")
+    for i, net in enumerate(seq):
+        pg.tp(g(24 + 40 * i), g(348), f"TP036{i + 1}", net)
 
     # S-CONF resistor: same frequency as before, output discharge on (Table 7-1)
     for ref, x, v in (("U0302", 54, "18.2k 1%"), ("U0303", 190, "22.1k 1%"), ("U0304", 326, "18.2k 1%"),
