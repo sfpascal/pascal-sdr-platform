@@ -79,7 +79,7 @@ VIN ─┬─ TPS70933（常电 LDO）                                          
 
 ### S6 SYS 余量（Info）
 
-OVLO 门限 1.20 V（分压 2.49 MΩ / 196 kΩ，1 %）→ 最坏约 16.9 V；`TPS62913` / `TPS62916` 绝对最大 18 V，余量约 1 V。t<sub>OVLO</sub> 1.2 µs 内 SYS 由输出电容托住（5 A × 1.2 µs / 100 µF ≈ 0.06 V），可接受。S1 加 TVS 后，VIN 上限被压在 28 V，OVLO 仍是 SYS 唯一过压屏障，不要省掉。`TPS25947` 手册 p63 另建议 OUT 侧放保护肖特基吸收负向瞬态（下游 Buck 突然断开 / 拔线），画 01 页时一并放（DNP 可选）。**10-09 已放**（01b 页 D0116 `SS34` DNP）。
+OVLO 门限 1.20 V（分压 2.49 MΩ / 196 kΩ，1 %）→ 最坏约 16.9 V；`TPS62913` / `TPS62916` 绝对最大 18 V，余量约 1 V。t<sub>OVLO</sub> 1.2 µs 内 SYS 由输出电容托住（5 A × 1.2 µs / 100 µF ≈ 0.06 V），可接受。S1 加 TVS 后，VIN 上限被压在 28 V，OVLO 仍是 SYS 唯一过压屏障，不要省掉。`TPS25947` 手册 p63 另建议 OUT 侧放保护肖特基吸收负向瞬态（下游 Buck 突然断开 / 拔线），画 01 页时一并放（DNP 可选）。**10-09 已放**（01b 页 D0116 `SS34` DNP）。（10-10 改 Nexperia `PMEG4030ER` SOD-123W，40 V / 3 A，I<sub>FSM</sub> 50 A，见 `compact-parts-eval-2026-10-10.md` §7）
 
 ## 4. 不需要改的
 
@@ -92,11 +92,11 @@ OVLO 门限 1.20 V（分压 2.49 MΩ / 196 kΩ，1 %）→ 最坏约 16.9 V；`T
 | # | 决定 | 料号 / 数量 | 嘉立创 C 号 / 库存（10-08） |
 |---|---|---|---|
 | S1 | VIN 加 TVS + MLCC 储能；**测试口限 ≤ 20 V，放弃 24 V 误接** | `TVS2200DRVR` ×1 + VIN 8 × `GRM32ER71H106KA12L`（~~`EEE-FK1V470P`~~ 当日撤，见 §6） | C523793 / 2 992 |
-| S2 | C1 / C2 VBUS 各加对地肖特基 | MDD `SS34` ×2（40 V / 3 A，I<sub>FSM</sub> 80 A，SMA） | C8678 / 4 280 546（基础库） |
+| S2 | C1 / C2 VBUS 各加对地肖特基 | MDD `SS34` ×2（40 V / 3 A，I<sub>FSM</sub> 80 A，SMA）→ **10-10 改 Nexperia `PMEG4030ER` ×2**（40 V / 3 A，I<sub>FSM</sub> 50 A，SOD-123W） | ~~C8678~~ → C389355 / 11 347 |
 | S3 | 删除 `SQJ479EP` + `BZB84-B16` | 各 −2 | — |
 | S4 | 风扇 `FAN_TACH` / `FAN_PWM` 加 ESD；TF 维持不加（见 S4 更正） | `TPD1E10B06DPYR` +2（共 5） | C48260 |
 
-另：`TPS259474L` OUT 侧按手册 p63 留一颗肖特基位（DNP，同 `SS34`）。
+另：`TPS259474L` OUT 侧按手册 p63 留一颗肖特基位（DNP，同 `SS34`；10-10 起同 `PMEG4030ER`）。
 
 同步文件：`power-architecture` §1.4.2 / §1.4.6 / §2、`port-tvs` §2 / §3.1 / §6 / §7、`small-parts-lock` §0 / §1 / §6.4、`connectors-fpc-b2b-fan` §3.1、`handheld` §4 / 表 29 / 汇流拓扑、`bom-audit`、`current-bom-min-system-map`、`kicad-library-readiness`、`power-budget`、`tps25730-strap-eval`、`footprint-audit`、`.pcba-workflow/sourcing-lock.csv`、`docs/datasheet/SS34/`。
 

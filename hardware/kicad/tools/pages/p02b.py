@@ -7,7 +7,7 @@ PG open-drain pull-ups 47 kΩ → PG_PU; PG#7 ∧ PG#4 → PG_CORE.ENSW3.
 from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
 RC_START = (300, 300)
-C_POSCAP_D = "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+C_POSCAP_B = "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B"
 ADS_FP = "Package_SO:TSSOP-38_4.4x9.7mm_P0.5mm"
 REF_FP = "pascal:TI_DBV0006A_SOT-23-6"
 
@@ -41,7 +41,7 @@ def draw(sheet, inst):
     pg.text("5 V → 1.43 V", g(18), g(48), size=1.27)
 
     # ---- MPM3860 ----
-    pg.box(g(14), g(56), g(152), g(118), "MPM3860 → VCCINT 0.85 V（C0390 = 6TPE220MI）")
+    pg.box(g(14), g(56), g(152), g(118), "MPM3860 → VCCINT 0.85 V（C0390 = 2R5TPE220MLB）")
     M = pg.part("pascal:MPM3860GQW-Z", g(56), g(86), "U0204", "MPM3860GQW-Z",
                 "pascal:MPS_MPM3860_QFN-24_4x6mm")
     pg.pins(M, {
@@ -58,8 +58,8 @@ def draw(sheet, inst):
     pg.passive("C", g(103), g(70), "22uF/10V", C0805, "VCCINT", "GND")
     pg.passive("C", g(114), g(70), "22uF/10V", C0805, "VCCINT", "GND")
     pg.passive("C", g(125), g(70), "22uF/10V", C0805, "VCCINT", "GND")
-    pg.passive("CP", g(108), g(92), "220uF/6.3V", C_POSCAP_D, "VCCINT", "GND", ref="C0390")
-    pg.passive("CP", g(138), g(70), "220uF/6.3V", C_POSCAP_D, "VCCINT", "GND", ref="C0392", dnp=True)
+    pg.passive("CP", g(108), g(92), "220uF/2.5V", C_POSCAP_B, "VCCINT", "GND", ref="C0390")
+    pg.passive("CP", g(138), g(70), "220uF/2.5V", C_POSCAP_B, "VCCINT", "GND", ref="C0392", dnp=True)
     # DS Table 1：R1 = 20 k、CF 39 pF ∥ R1、RT = 0；R2 = 47.5 k → 0.853 V
     # R1 取 BGA 处直流（VCCINT_SNS，05 页 0 Ω 在核心球下并回 VCCINT）；CF 仍接本地 VCCINT，COT 纹波取自模块输出
     pg.passive("R", g(90), g(106), "20.0k 1%", R0402, "VCCINT_SNS", "MPM_FB")
@@ -78,7 +78,7 @@ def draw(sheet, inst):
            en_net="EN_CORE", pg_net="PG6")
     t82085(pg, "U0206", g(252), g(48), vout="VCC_PSINTFP", Rtop="6.34k 1%", Rbot="100k 1%",
            en_net="PG6", pg_net="PG5",
-           poscap=("68uF/4V", "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B", "C0391"))
+           poscap=("68uF/4V", C_POSCAP_B, "C0391"))
     t82085(pg, "U0207", g(182), g(88), vout="VCCINT_IO", Rtop="6.34k 1%", Rbot="100k 1%",
            en_net="PG_MPM", pg_net="PG_CORE.ENSW3")
     t82085(pg, "U0208", g(252), g(88), vout="VCCINT_VCU", Rtop="10.0k 1%", Rbot="80.6k 1%",

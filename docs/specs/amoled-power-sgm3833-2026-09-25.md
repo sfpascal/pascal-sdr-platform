@@ -120,4 +120,4 @@
 1. ~~33P FPC 座间距与型号~~ ✅ 10-07：Hirose **`FH26W-33S-0.3SHW(60)`**（C424654），见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md) §1；接触面 / 翻盖方向画 PCB 时对照 `QT17` Gerber。
 2. ~~QSPI 模式下 4 根数据线对应哪几个 FPC 脚，以及 RM67162 QSPI 最高 SCL~~ ✅ 10-08：D0 = RD_SDI（14）、D1 = DCX_RS（15）、D2 = DB0（18）、D3 = DB1（19）；SCL ≤ 50 MHz（§3.1）。
 3. ~~Q1 / Q2 具体 MPN~~ ✅ 10-07：Q1 **`SI2301CDS-T1-GE3`**，Q2 **`Si2302CDS-T1-GE3`**（VGS(th) 0.40–0.85 V）。
-4. ~~三颗电感~~ ✅ 10-07：L1 / L2 **`DFE322520FD-4R7M=P2`**，L3 **`LQH3NPN100MMEL`**，见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。
+4. ~~三颗电感~~ ✅ 10-07：L1 / L2 **`DFE322520FD-4R7M=P2`**，L3 ~~`LQH3NPN100MMEL`~~ → **`DFE201610E-100M=P2`**（10-10 改小，2.0 × 1.6 mm），见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)。

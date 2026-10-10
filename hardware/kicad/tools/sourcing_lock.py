@@ -235,7 +235,8 @@ POLICY = {
     ("10uF/10V", "0402"): "CL05A106MP8NUB8",
 }
 # 钽电容型号按 passive-cap-policy §3；嘉立创现货够用就贴，不够走库存（current_bom.xlsx C1-0053）
-TANTALUM = {"220uF/6.3V": "6TPE220MI", "68uF/4V": "4TPB68M", "220uF/10V": "10TPB220ML", "22uF/25V": "25TQC22MYFD"}
+TANTALUM = {"220uF/2.5V": "2R5TPE220MLB", "68uF/4V": "4TPB68M", "220uF/6.3V": "T520B227M006ATE025",
+            "22uF/25V": "25TQC22MYFD"}
 # 原理图值与嘉立创型号写法不同：值 → (C 号, 依据)
 ALIAS = {
     "SK6805-1515": ("C2890035", "OPSCO SK6805-EC15 = SK6805 1.5x1.5 mm package"),

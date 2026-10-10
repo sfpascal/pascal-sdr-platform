@@ -44,8 +44,8 @@ def draw(sheet, inst):
 
     # ---- PS_REF ----
     pg.box(g(116), g(22), g(200), g(68), "PS_REF_CLK 33.3333 MHz")
-    Yp = pg.part("pascal:VCC1-H3D-33M3333000", g(148), g(42), "Y0404", "VCC1-H3D-33M3333000",
-                 "pascal:Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm")
+    Yp = pg.part("Oscillator:ASE-xxxMHz", g(148), g(42), "Y0404", "OT201633.3333MJBA4SL",
+                 "pascal:Oscillator_YXC_YSO110TR_2.0x1.6mm")
     pg.pins(Yp, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "PS_REF_SRC"},
             n=1, keep=("4", "1", "3"))
     pg.passive("C", g(176), g(36), "100nF/10V", C0402, "1.8V_DIG", "GND")

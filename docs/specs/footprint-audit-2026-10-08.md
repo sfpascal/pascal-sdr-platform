@@ -59,6 +59,20 @@
 
 3D 模型：上述新封装引用同外形的 KiCad 官方 STEP（`${KICAD10_3DMODEL_DIR}`），原点一致；~~XGL4020 / DFE322520F / LQH3NP 暂无模型~~ → 10-08 补齐：XGL4020 用 Coilcraft 官方 `XGL4020.STEP`（本地 `pascal.3dshapes/Coilcraft_XGL4020.step`，不入库，按 `docs/datasheet/XGL4020/README.md` 下载；Y 轴朝上，封装里 rotate −90 / z +0.1，顶面起始端竖条与 pad 1 同侧已渲染核对）；DFE322520F、LQH3NP 官网产品页（pim.murata.com）不可达、EasyEDA 模型外形不符（高度 1.3 / 1.5 mm 的他家件），改用 `gen_box_step.py` 按手册外形生成长方体模型（3.2 × 2.5 × 2.0、3.0 × 3.0 × 1.4，含端电极）。
 
+### 2.x 10-10 缩小选型新增 / 改用封装（[`compact-parts-eval-2026-10-10.md`](compact-parts-eval-2026-10-10.md)）
+
+| 器件 | 封装 | 依据 | 核对结果 |
+|---|---|---|---|
+| `74438357100`（L0203 / L0204） | 官方 `Inductor_SMD:L_Wuerth_MAPI-4030` + 官方 STEP | Würth DS rev 003.002 p1 推荐焊盘 1 | 0.98 × 3.7，内间距 1.39 / 外沿 3.35 → 中心 ±1.185，与官方件一致；焊盘下不走线不打孔（布局约束） |
+| `DFE322520FD-2R2M=P2`（L0302 / L0303 / L0305） | `pascal:L_Murata_DFE322520F`（已有） | 同 `DFE322520FD-4R7M` 行 | 同系列同外形，沿用 |
+| `DFE201610E-100M=P2`（L1203） | 官方 `Inductor_SMD:L_Murata_DFE201610P` + 官方 STEP | Murata DFE201610E 系列页推荐焊盘 | 1.6 长、外沿 2.0、间隙 0.9 → 0.55 × 1.6 @ ±0.725，与官方件一致 |
+| `BLM18KG121TN1D`（FB1201） | `pascal:L_Murata_BLM18KG_0603`（已有） | 同 `BLM18KG471SN1D` 行 | 同系列，沿用 |
+| `PMEG4030ER`（D0103 / D0104 / D0116） | 官方 `Diode_SMD:Nexperia_CFP3_SOD-123W` + 官方 STEP | Nexperia DS Table 2 | 脚 1 = K（标记条）、脚 2 = A，与 `Device:D_Schottky` 一致 |
+| `T520B227M006ATE025`（C0290）、`2R5TPE220MLB`（C0390 / C0392） | 官方 `Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B`（与 C0391 `4TPB68M` 同） | EIA 3528-21 标准 B 壳 | + = 脚 1；壳高 ≤ 2.1 mm（3528-21），低于 2.7 mm 限高 |
+| `OT201633.3333MJBA4SL`（Y0404） | **新建** `pascal:Oscillator_YXC_YSO110TR_2.0x1.6mm`（3D 用 `gen_box_step.py` 2.0 × 1.6 × 0.9 长方体） | YSO110TR DS p2 2016 推荐焊盘 | 0.9 × 0.8，X 间隙 0.5 / Y 间隙 0.3 → 中心 (±0.7, ±0.55)；脚序同 3225 版（1 OE 左下 / 2 GND / 3 OUT / 4 VDD） |
+
+原 `L_Murata_LQH3NP`、`Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm`、`L_Murata_BLM31KN_1206`（FB1201 位）、`Diode_SMD:D_SMA`（D0103 / D0104 / D0116 位）、`CP_EIA-7343-31_Kemet-D` 在本板上不再使用 / 少用；库内封装保留。
+
 ## 3. PASS（已逐项核对，无需改动）
 
 - **BGA / CSP / 模块**：`XAZU4EV` SFVC784（UG1075 p254、p297–298，784 球双向比对）、`ADRV9009` BC-196-13（p127 + 评估板 U101 焊盘）、`MT53D512M32D2DS` WFBGA-200（p22、p25）、`MT25QU01G` TBGA-24（p9、p12）、`STM32G071EBY6TR` WLCSP-25（p113–114）。

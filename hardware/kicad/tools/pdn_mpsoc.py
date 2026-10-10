@@ -30,8 +30,11 @@ U_ROT = 270
 LPDDR4_DY = 4.0          # LPDDR4 下移，对齐 DDR 球所在的下半区
 PITCH = 0.8
 BODY = 11.6              # BGA 背面保留给去耦的半宽（球阵 ±10.8 + 0.8）
-RF_Y = 130.0 + 0.6       # 射频岛下沿（画布坐标）+ 半墙
-BOARD = (100.0, 100.0, 200.0, 198.0)
+sys.path.insert(0, HERE)
+from floorplan_pcb import M2_STUD, RFD, WALL  # noqa: E402
+
+RF_Y = 0.0               # 射频岛下沿（画布坐标）+ 半墙；main() 按板框取
+BOARD = (0.0, 0.0, 0.0, 0.0)  # 板框（画布坐标）；main() 由 Edge.Cuts 取
 EDGE = 0.5
 
 # 去耦对象：MPSoC 电源轨（按优先级）
@@ -147,6 +150,10 @@ def main():
     pro_bak = PRO + ".pdnbak"
     shutil.copyfile(PRO, pro_bak)
     b = pcbnew.LoadBoard(PCB)
+    global BOARD, RF_Y
+    eb = b.GetBoardEdgesBoundingBox()
+    BOARD = tuple(round(TO(v), 1) for v in (eb.GetLeft(), eb.GetTop(), eb.GetRight(), eb.GetBottom()))
+    RF_Y = BOARD[1] + RFD + WALL / 2
     fps = {f.GetReference(): f for f in b.GetFootprints()}
     sense_refs, sense_added = sync_sense(b, fps)
     u = fps["U0501"]
@@ -227,10 +234,13 @@ def main():
     RING = BODY + 7.0
     ring = []
     for r, f in fps.items():
-        if r in capset or r in movers or not f.IsFlipped():
+        if r in capset or r in movers or r in sense_refs or not f.IsFlipped():
             continue
         if not (r[0] in "RC" or r.startswith("FB")) or len(f.Pads()) > 3 or any(p.HasHole() for p in f.Pads()):
             continue
+        c = crt(f)
+        if (c[2] - c[0]) * (c[3] - c[1]) > 4.5:
+            continue  # 只腾 0603 及以下；1210 等大件腾出后满板难再找整块空位
         p = f.GetPosition()
         if max(abs(TO(p.x) - cx), abs(TO(p.y) - cy)) <= RING and crt(f)[1] >= RF_Y:
             ring.append(r)
@@ -239,7 +249,15 @@ def main():
     occ = Occ()
     j = fps["J1303"]
     jx, jy = TO(j.GetPosition().x), TO(j.GetPosition().y)
-    card = (jx - 11.5, jy - 6.4, jx + 11.5, jy + 28.25 + 3)
+    sx, sy = TO(fps["MH5"].GetPosition().x), TO(fps["MH5"].GetPosition().y)
+    if abs(sx - jx) > abs(sy - jy):     # 横放：卡沿 x
+        d = 1 if sx > jx else -1
+        xs = sorted((jx - d * 6.4, jx + d * (M2_STUD + 3)))
+        card = (xs[0], jy - 11.5, xs[1], jy + 11.5)
+    else:
+        d = 1 if sy > jy else -1
+        ys = sorted((jy - d * 6.4, jy + d * (M2_STUD + 3)))
+        card = (jx - 11.5, ys[0], jx + 11.5, ys[1])
     for r, f in fps.items():
         if r in capset or r in movers or r in ring or r == "U0501":
             continue
@@ -355,27 +373,52 @@ def main():
     # ---------------- 2) 大电容 / 放不下的 0402 / 移出的器件：BGA 外圈找空位
     forbid_region = region
 
-    def legal(rect, f):
+    # 正面占位（背面放不下时退到正面）：正面件 courtyard + 背面件的穿板焊盘
+    front = Occ()
+    for r, f in fps.items():
+        if r in capset or r in movers or r in ring:
+            continue
+        if not f.IsFlipped():
+            front.add(crt(f))
+        else:
+            for p in f.Pads():
+                if p.HasHole():
+                    bb = p.GetBoundingBox()
+                    front.add((TO(bb.GetX()) - 0.2, TO(bb.GetY()) - 0.2, TO(bb.GetRight()) + 0.2, TO(bb.GetBottom()) + 0.2))
+
+    def legal(rect, f, back=True):
         if rect[0] < BOARD[0] + EDGE or rect[1] < BOARD[1] + EDGE or rect[2] > BOARD[2] - EDGE or rect[3] > BOARD[3] - EDGE:
             return False
         if rect[1] < RF_Y or hit(rect, forbid_region):
             return False
+        if not back:
+            return front.free(rect)
         if hit(rect, card) and max(rect[2] - rect[0], rect[3] - rect[1]) > 2.2:
             return False
         return occ.free(rect)
 
+    on_front = []
+
     def place_near(f, tx, ty, rmax=26.0, step=0.25):
         state = (f.GetPosition(), f.GetOrientationDegrees(), f.IsFlipped())
-        if not _place_near(f, tx, ty, rmax, step):
-            if f.IsFlipped() != state[2]:
-                flip(f)
-            f.SetOrientationDegrees(state[1])
-            f.SetPosition(state[0])
-            return False
-        return True
+        # 先背面、再正面；都满时半径加倍（大容量去耦距 BGA 1–4 in 即可）
+        for rm in (rmax, 2 * rmax):
+            if _place_near(f, tx, ty, rm, step):
+                return True
+            if _place_near(f, tx, ty, rm, step, back=False):
+                on_front.append(f.GetReference())
+                return True
+        if f.IsFlipped() != state[2]:
+            flip(f)
+        f.SetOrientationDegrees(state[1])
+        f.SetPosition(state[0])
+        return False
 
-    def _place_near(f, tx, ty, rmax, step):
-        to_back(f)
+    def _place_near(f, tx, ty, rmax, step, back=True):
+        if back:
+            to_back(f)
+        elif f.IsFlipped():
+            flip(f)
         offs = {}
         for rot in (0, 90):
             f.SetOrientationDegrees(rot)
@@ -390,10 +433,10 @@ def main():
             x, y = tx + dx, ty + dy
             for rot, o in offs.items():
                 rect = (x + o[0], y + o[1], x + o[2], y + o[3])
-                if legal(rect, f):
+                if legal(rect, f, back):
                     f.SetOrientationDegrees(rot)
                     f.SetPosition(pcbnew.VECTOR2I_MM(x, y))
-                    occ.add(rect)
+                    (occ if back else front).add(rect)
                     return True
         return False
 
@@ -570,6 +613,8 @@ def main():
         print(f"  {rail:14s} 球下 {n:2d} / 共 {tot:2d}  可用球对 {len(segs[rail])}")
     if spill:
         print("0402 未进球下：", " ".join(r for r, _ in spill))
+    if on_front:
+        print("背面无位、改放正面：", " ".join(on_front))
     if failed:
         print("未找到空位：", " ".join(failed))
         sys.exit(1)

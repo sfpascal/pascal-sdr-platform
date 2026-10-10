@@ -52,7 +52,7 @@
 | **ROM1490X OCXO** | 3.3 V | **预热 1500 mW → 455 mA**；稳态 380 mW → **115 mA** | `OCXO-ROM1490X.pdf` §预热/稳态 |
 | **VCXO Crystek `CVHD-950X-122.880`**（CMOS，2026-10-06 改锁） | 3.3 V | **15 mA typ / ≤ 25 mA**（CVHD-950 Rev Z）；原 A0145 估 ≈ 90 mA、VTEM ≤ 40 mA 均作废 | `3P3V_VCXO` 预算可按 25 mA 下调 |
 | **9FGV0241**（PS-GTR 100 MHz ×2） | 1.8 V | **≈ 60 mA `[估]`** | `9fgv0241.pdf`（文本层未抽到数值，画板前补核） |
-| PS_REF_CLK 33.3333 MHz（`VCC1-H3D-33M3333000`，2026-10-01 由 5 V 库存件 A3B 改） | 1.8 V | **≤ 15 mA**（20–70 MHz） | `VCC1-DS20007124.pdf` 1.8 V 电气表 |
+| PS_REF_CLK 33.3333 MHz（~~`VCC1-H3D-33M3333000`~~ **10-10 改 YXC `OT201633.3333MJBA4SL`** 2016） | 1.8 V | ~~≤ 15 mA~~ **≤ 4 mA**（1–40 MHz，2016） | YSO110TR DS p1 消耗电流表（`docs/datasheet/OT322524MJBA4SL/`） |
 
 ### 1.3 MPSoC `XAZU4EV-1SFVC784Q`（`docs/datasheet/MPSOC/ds925-zynq-ultrascale-plus.pdf`）
 
@@ -320,7 +320,7 @@ VIN 9–15 V
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁；BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J` + 10 µF，10-09） |
 | `TPS62916QRPYRQ1` | 1 | **1.310 V**（1.37 k / 2.15 k，10-10 改），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
-| `TPS62913RPUR` | **4**（10-10 +1） | #1 ~~2.1 V~~ **2.5 V**（10.7 k / 4.99 k，1 MHz，10-10）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；**#4 1.65 V**（5.36 k / 4.99 k，1 MHz，`1V65_PRE`，10-10）；L 统一 `74438356022` |
+| `TPS62913RPUR` | **4**（10-10 +1） | #1 ~~2.1 V~~ **2.5 V**（10.7 k / 4.99 k，1 MHz，10-10）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；**#4 1.65 V**（5.36 k / 4.99 k，1 MHz，`1V65_PRE`，10-10）；L ~~统一 `74438356022`~~ 10-10 起 #1 / #2 / #4 `DFE322520FD-2R2M=P2`、#3 保留 `74438356022` |
 | **`ADP1763ACPZ-1.3-R7`**（10-10 新增） | **1** | 1V65_PRE → VDDA1P3_ANLG，固定 1.3 V；C<sub>SS</sub> 10 nF；见 [`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md) |
 | **`ADM7154ACPZ-1.8-R7`**（10-10 新增） | **2** | 2V5_PRE → 1.8V_TX / 1.8V_BB，固定 1.8 V |
 | **`NCV59744MNADJTBG`**（10-08 由 `NCV59748` 改，库存客供） | ~~6~~ **4**（10-10） | 1.8V_AD9545 12.4 k / 10.0 k；3.3 V 三路 ~~31.6 k / 10.0 k~~ **30.9 k / 9.88 k → 3.302 V**（10-09 审计，原值 3.33 V 偏高）；VBIAS：1.8 V←`3V6_PRE`，3.3 V←`5V_BIAS`；QFN20 5×5，NC→GND |
@@ -335,7 +335,7 @@ VIN 9–15 V
 
 | 轨 | 器件 | R<sub>top</sub> | R<sub>bot</sub> | 设定 | 补偿 / 其它 |
 |---|---|---|---|---|---|
-| 5V_DIG | TPS65400 SW1 | 52.3 k | 10.0 k | 4.984 V | Rc 287 k / Cc 1.5 nF / Croll 33 pF；Css 15 nF；L 6.8 µH；f<sub>SW</sub> 400 kHz（ROSC 475 kΩ） |
+| 5V_DIG | TPS65400 SW1 | 52.3 k | 10.0 k | 4.984 V | Rc 287 k / Cc 1.5 nF / Croll ~~33 pF~~ **18 pF**（10-10：C0290 改 `T520B227M006ATE025`，ESR 40 → 25 mΩ，Table 3 重算）；Css 15 nF；L 6.8 µH；f<sub>SW</sub> 400 kHz（ROSC 475 kΩ） |
 | 1.1 V | TPS65400 SW2 | 15.0 k | 40.2 k | 1.099 V | Rc 43.2 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 6.8 µH |
 | 1.8V_DIG | TPS65400 SW3 | 24.9 k | 20.0 k | 1.796 V | Rc 66.5 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 10 µH |
 | 3.3V_DIG | TPS65400 SW4 | 31.6 k | 10.0 k | 3.328 V | Rc 26.1 k / Cc 5.6 nF / Croll 10 pF；Css 15 nF；L 10 µH |

@@ -11,7 +11,7 @@ ROOT_UUID = "69c972df-5c66-45a5-9c95-f5e6be31673d"
 PAGES = {
     "01": ("01_power_entry", "01_power_entry.kicad_sch", "01 Type-C / PD / 口级 ESD", [
         "Type-C ×2 FIT UT12113-1240H-7H + TPS25730D ×2（PD 9–15 V）+ TPD2S300 / TPD2E2U06 口级 ESD",
-        "C1 SS 口 ESD TPD4E02B04；SS34 ×2；VIN 节点 TVS2200 + 8 × GRM32ER71H106KA12L",
+        "C1 SS 口 ESD TPD4E02B04；PMEG4030ER ×2；VIN 节点 TVS2200 + 8 × GRM32ER71H106KA12L",
     ]),
     "01b": ("01b_vin_efuse", "01b_vin_efuse.kicad_sch", "01b Nano-Fit / eFuse / 常电 / 开关机", [
         "Nano-Fit 105314 测试口 Option A：LTC4368IMS-2 + LM74700QDBVRQ1 + SQJQ900E + WSL2726 + SMAJ24CA + BZT52C15",
@@ -25,12 +25,12 @@ PAGES = {
     "02": ("02_power_digital", "02_power_digital.kicad_sch", "02 数字中间轨 TPS65400", [
         "TPS65400QRGZRQ1：SW1 5V_DIG / SW2 1.1V / SW3 1.8V_DIG / SW4 3.3V_DIG，400 kHz（ROSC 475 kΩ）",
         "CE ← SYS_PG；ENSW1 悬空；ENSW3 ← PG#7 ∧ PG#4；ENSW2 / ENSW4 ← 1.8V_DIG 分压",
-        "电感：SW1/SW2 IHLP2525CZER6R8M01 6.8 µH；SW3/SW4 IHLP2525CZER100M01 10 µH",
-        "输出：5V_DIG 3×22 µF 1210 + 10TPB220ML；1.1 V / 1.8V_DIG 各 2×100 µF；3.3V_DIG 2×22 µF",
+        "电感：SW1/SW2 IHLP2525CZER6R8M01 6.8 µH；SW3/SW4 74438357100 10 µH",
+        "输出：5V_DIG 3×22 µF 1210 + T520B227M006ATE025；1.1 V / 1.8V_DIG 各 2×100 µF；3.3V_DIG 2×22 µF",
         "PG_PU = 5V_DIG × 2.00k / 3.01k ≈ 3.0 V；BLM18KG471SN1D → 5V_BIAS",
     ]),
     "02b": ("02b_power_core", "02b_power_core.kicad_sch", "02b 核电 / GTH / 监测", [
-        "MPM3860GQW-Z → VCCINT 0.85 V（10.0k / 24.0k）+ 6TPE220MI",
+        "MPM3860GQW-Z → VCCINT 0.85 V（10.0k / 24.0k）+ 2R5TPE220MLB",
         "TPS82085SILR ×7：#6 PSINTLP / #5 PSINTFP / #7 INT_IO+BRAM / #1 VCU / #2 MGTAVCC / #3 MGTAVTT / #4 PS_MGTRAVCC",
         "TPS72012 → VCC_PSPLL 1.2 V（IN 1.8V_DIG，BIAS 5V_DIG）；TPS22918 → VCCO_HD_3V3（ON ← 1.8V_DIG）",
         "ADS7953-Q1 + REF3425IDBVR 轨监测，通道表 power-architecture §4；ILM → ch15",
@@ -51,7 +51,7 @@ PAGES = {
         "AD9528 + CVHD-950X-122.880；OUT0=DEV_CLK、OUT5=SYSREF、OUT6=FSYSREF、OUT12=GTH0、OUT13 NC",
         "SPI 电平转换 SN74AXC4T774RSVR ×2 + 74LVC1G125GW（SDO 合并到共享 MISO）",
         "9FGV0241 + S3225000081040 25 MHz：DIF0 → GTR0，DIF1 → M.2 REFCLK",
-        "VCC1-H3D-33M3333000 → PS_REF_CLK",
+        "OT201633.3333MJBA4SL（2016）→ PS_REF_CLK",
     ]),
     "05": ("05_mpsoc_power_cfg", "05_mpsoc_power_cfg.kicad_sch", "05 MPSoC 电源球 / 配置", [
         "XAZU4EV 单元 15（核心电源 / GND）、单元 9（bank 503 配置）",

@@ -93,7 +93,7 @@
 <body>
 <header>
   <h1>Pascal SDR 手持终端 — 系统电源路径与上电时序</h1>
-  <p>XAZU4EV-1SFVC784Q + ADRV9009 + AD9528 / AD9545 · USB PD 9–15 V 输入 · 状态：2026-10-08 冻结方案（含 NCV59744 换料、浪涌方案、监管 MCU）；2026-10-09 按已画原理图 01 / 01b / 01c 页复核（页号、eFuse 分压、OUT 侧肖特基）；<b>2026-10-10 按最新手册复核</b>：DS925 在线版 v1.30（2026-07-09）推荐电压与上电顺序不变，新增 DS925 v1.23 Table 11 上升时间核对（§4.2）；TPS65400-Q1 / TPS82085 Rev D / TPS62913 Rev B 均为 TI 官网最新版；同步 10-09 审计后原理图（ENSW3 加 PG#1、PSPLL_BIAS、HD bank 43–46、M.2 REFCLK OE1#、AR39033 去耦）；<b>2026-10-10 射频电源低噪声整改</b>：9009 模拟 1.3 V 加 ADP1763 后级（TPS62913 #4 → 1V65_PRE），数字 1.3 V 独占 TPS62916；1.8V_TX / 1.8V_BB 改 ADM7154，预轨 2V1 → 2V5；VDD_INTERFACE 经磁珠分出；合成器 / VCO 各脚独立 0 Ω（<code>adrv9009-supply-noise-2026-10-10.md</code>）</p>
+  <p>XAZU4EV-1SFVC784Q + ADRV9009 + AD9528 / AD9545 · USB PD 9–15 V 输入 · 状态：2026-10-08 冻结方案（含 NCV59744 换料、浪涌方案、监管 MCU）；2026-10-09 按已画原理图 01 / 01b / 01c 页复核（页号、eFuse 分压、OUT 侧肖特基）；<b>2026-10-10 按最新手册复核</b>：DS925 在线版 v1.30（2026-07-09）推荐电压与上电顺序不变，新增 DS925 v1.23 Table 11 上升时间核对（§4.2）；TPS65400-Q1 / TPS82085 Rev D / TPS62913 Rev B 均为 TI 官网最新版；同步 10-09 审计后原理图（ENSW3 加 PG#1、PSPLL_BIAS、HD bank 43–46、M.2 REFCLK OE1#、AR39033 去耦）；<b>2026-10-10 射频电源低噪声整改</b>：9009 模拟 1.3 V 加 ADP1763 后级（TPS62913 #4 → 1V65_PRE），数字 1.3 V 独占 TPS62916；1.8V_TX / 1.8V_BB 改 ADM7154，预轨 2V1 → 2V5；VDD_INTERFACE 经磁珠分出；合成器 / VCO 各脚独立 0 Ω（<code>adrv9009-supply-noise-2026-10-10.md</code>）；<b>2026-10-10 缩小选型</b>：VBUS / OUT 侧肖特基 SS34 → PMEG4030ER，电感 / 钽电容换小封装（轨、电压、电流、时序不变，<code>compact-parts-eval-2026-10-10.md</code>）</p>
   <p>数据源：<code>power-budget-2026-09-25.md</code> · <code>power-sequence-2026-10-07.md</code> · <code>power-architecture-2026-09-22.md</code> · <code>small-parts-lock-2026-10-07.md</code> · <code>supervisor-mcu-2026-10-08.md</code> · <code>mpsoc-decoupling-2026-10-10.md</code> · <code>adrv9009-supply-noise-2026-10-10.md</code> · 各芯片原厂手册（<code>docs/datasheet/</code>）</p>
 </header>
 <main>
@@ -127,7 +127,7 @@
 <p>每个方框：<b>芯片</b> · <b>输出网络</b> · <b>电压</b> · 最坏负载 / 芯片额定 · 主要用电对象。圆圈数字为上电级次。</p>
 
 <ul class="tree">
-<li><span class="node in"><span class="chip">C1 / C2 Type-C</span> VBUS 5 V → 协商 9 / 12 / 15 V <span class="d">每口：TVS2200 ∥ SS34 对地钳位</span></span>
+<li><span class="node in"><span class="chip">C1 / C2 Type-C</span> VBUS 5 V → 协商 9 / 12 / 15 V <span class="d">每口：TVS2200 ∥ PMEG4030ER 对地钳位</span></span>
   <ul>
   <li><span class="node in"><span class="chip">TPS25730D ×2</span> PD Sink 控制器 + 内置 PPHV 通路（OVP + 反向电流保护 RCP，7 A） <span class="d">两口「电压高者胜」理想二极管 OR；strap Min 9 V / Max 15 V / 3 A</span></span></li>
   </ul>
@@ -238,12 +238,12 @@
 <tr class="grp g-in"><td colspan="9">输入与保护</td></tr>
 <tr><td>01</td><td class="mono">TPS25730DREFR ×2</td><td>USB PD Sink 协商 + 内置高压通路</td><td class="c">VBUS ≤ 28 V（绝对最大）</td><td class="c">VBUS 5–15 V</td><td class="c">VIN 9–15 V</td><td class="c">3 A / 7 A</td><td>— （strap 定档）</td><td>两个 Type-C 口；OVP + RCP 实现两口理想二极管 OR</td></tr>
 <tr><td>01</td><td class="mono">TVS2200DRVR ×3</td><td>浪涌钳位</td><td class="c">V<sub>BR</sub> ≥ 24.6 V</td><td class="c">VBUS / VIN</td><td class="c">钳 &lt; 28 V</td><td class="c">—</td><td>—</td><td>两口 VBUS + VIN 节点</td></tr>
-<tr><td>01</td><td class="mono">SS34 ×2</td><td>VBUS 负向钳位</td><td class="c">V<sub>RRM</sub> 40 V</td><td class="c">VBUS</td><td class="c">—</td><td class="c">I<sub>FSM</sub> 80 A</td><td>—</td><td>两口 VBUS 对地</td></tr>
+<tr><td>01</td><td class="mono">PMEG4030ER ×2</td><td>VBUS 负向钳位</td><td class="c">V<sub>RRM</sub> 40 V</td><td class="c">VBUS</td><td class="c">—</td><td class="c">I<sub>FSM</sub> 50 A（SOD-123W，10-10 由 SS34 SMA 改）</td><td>—</td><td>两口 VBUS 对地</td></tr>
 <tr><td>01b</td><td class="mono">SMAJ24CA</td><td>Nano-Fit 入口钳位（双向）</td><td class="c">V<sub>RWM</sub> 24 V</td><td class="c">12 V</td><td class="c">钳 38.9 V @ 10.3 A</td><td class="c">400 W</td><td>V<sub>BR</sub> 26.7–29.5 V</td><td>Nano-Fit 105314 入口，Q1 之前</td></tr>
 <tr><td>01b</td><td class="mono">LTC4368-2</td><td>过压 / 欠压 / 短路断路控制器（驱动 Q1）</td><td class="c">2.5–60 V；保护 −40…+100 V</td><td class="c">12 V</td><td class="c">GATE（VOUT + 10.8 V）</td><td class="c">断路 13–20 A</td><td>UV / OV 门限 0.5 V ±1.5 %；正向 50 mV（40–60）</td><td>UV 7.99 V / OV 18.1 V；上电去抖 32 ms</td></tr>
 <tr><td>01b</td><td class="mono">LM74700QDBVRQ1</td><td>理想二极管控制器（驱动 Q2）</td><td class="c">3.2–65 V；ANODE −65 V</td><td class="c">12 V</td><td class="c">GATE（电荷泵 ≤ 13.9 V）</td><td class="c">—</td><td>正向调节 20 mV</td><td>防反接；与 Type-C 无缝 OR</td></tr>
 <tr><td>01b</td><td class="mono">SQJQ900E + WSL2726</td><td>Q1 / Q2 背靠背 + 3 mΩ 采样</td><td class="c">V<sub>DS</sub> 40 V；V<sub>GS</sub> ±20 V</td><td class="c">12 V</td><td class="c">VIN</td><td class="c">3 A / 100 A</td><td>3.9 mΩ @ 10 V；采样 1 %</td><td>3 A 时合计 ≈ 0.16 W；Q1 G–S 并 BZT52C15</td></tr>
-<tr><td>01b</td><td class="mono">TPS259474LRPWR</td><td>eFuse：UVLO / OVLO / 限流 / 电流监测 / 开关机</td><td class="c">2.7–23 V</td><td class="c">VIN 9–15 V</td><td class="c">SYS = VIN</td><td class="c">≤ 3 A / I<sub>LIM</sub> 5.0 A</td><td>I<sub>LIM</sub> ±10 %；ILM 监测 ±6 %；门限 1.20 V</td><td>全部开关机后才上电的负载；UVLO 8.1 V（1.00 MΩ / 174 kΩ）、OVLO 16.4 V（2.49 MΩ / 196 kΩ）；dVdt 3.3 nF（0.6 V/ms）、ITIMER 2.2 nF；OUT 侧 SS34 肖特基 DNP + 1 µF（手册 p63）</td></tr>
+<tr><td>01b</td><td class="mono">TPS259474LRPWR</td><td>eFuse：UVLO / OVLO / 限流 / 电流监测 / 开关机</td><td class="c">2.7–23 V</td><td class="c">VIN 9–15 V</td><td class="c">SYS = VIN</td><td class="c">≤ 3 A / I<sub>LIM</sub> 5.0 A</td><td>I<sub>LIM</sub> ±10 %；ILM 监测 ±6 %；门限 1.20 V</td><td>全部开关机后才上电的负载；UVLO 8.1 V（1.00 MΩ / 174 kΩ）、OVLO 16.4 V（2.49 MΩ / 196 kΩ）；dVdt 3.3 nF（0.6 V/ms）、ITIMER 2.2 nF；OUT 侧 PMEG4030ER 肖特基 DNP + 1 µF（手册 p63）</td></tr>
 
 <tr class="grp g-aon"><td colspan="9">常电域</td></tr>
 <tr><td>01b</td><td class="mono">TPS70933DBVR</td><td>常电 LDO，Iq 1 µA</td><td class="c">2.7–30 V</td><td class="c">VIN</td><td class="c mono">3.3V_ALWAYS 3.3 V</td><td class="c">数 mA / 150 mA</td><td>±1 %（V<sub>OUT</sub> ≥ 3.3 V）</td><td>STM6601、TPS25730 VIN_3V3、TPS3808 VDD、TPS70918</td></tr>

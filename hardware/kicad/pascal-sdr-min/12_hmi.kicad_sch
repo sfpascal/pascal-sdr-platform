@@ -4311,7 +4311,7 @@
 		(uuid "c18fcc5a-fe5f-5f4d-a2a6-d7daf8813405")
 		(property "Reference" "L1203" (at 190.5 99.06 90) (effects (font (size 1.27 1.27)) (justify bottom)))
 		(property "Value" "10uH" (at 190.5 104.14 90) (effects (font (size 1.27 1.27)) (justify top)))
-		(property "Footprint" "pascal:L_Murata_LQH3NP" (at 190.5 101.6 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "Inductor_SMD:L_Murata_DFE201610P" (at 190.5 101.6 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 190.5 101.6 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "a9cb530a-2431-5fd5-a1bb-d1f31ffa02ec"))
 		(pin "2" (uuid "57039c52-67b3-5c35-83d3-07aec4e9122a"))
@@ -6185,8 +6185,8 @@
 		(dnp no)
 		(uuid "e7aa4cbe-1cec-5a96-843a-e4913f69340b")
 		(property "Reference" "FB1201" (at 25.4 314.96 90) (effects (font (size 1.27 1.27)) (justify bottom)))
-		(property "Value" "BLM31KN121" (at 25.4 320.04 90) (effects (font (size 1.27 1.27)) (justify top)))
-		(property "Footprint" "pascal:L_Murata_BLM31KN_1206" (at 25.4 317.5 90) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Value" "BLM18KG121TN1D" (at 25.4 320.04 90) (effects (font (size 1.27 1.27)) (justify top)))
+		(property "Footprint" "pascal:L_Murata_BLM18KG_0603" (at 25.4 317.5 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 25.4 317.5 90) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "d515af12-c82e-5f31-9e6f-d2a6eecccc95"))
 		(pin "2" (uuid "eaf11401-5078-5068-9a8d-382a68bdaa77"))
@@ -6440,7 +6440,7 @@
 		(pin "1" (uuid "51d944f7-7fef-5386-803d-8ffdc22fdcd2"))
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/7fbe91ec-9973-5027-a607-be811c2222ca/b3286cd2-6366-5ffa-b26a-978b98e80e99" (reference "#PWRpage-12_064") (unit 1))))
 	)
-	(text "ON=SYS_PG；5V_DIG 经 BLM31 隔离；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c"
+	(text "ON=SYS_PG；5V_DIG 经 BLM18KG121 隔离；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c"
 		(exclude_from_sim no)
 		(at 22.86 411.48 0)
 		(effects (font (size 1.27 1.27)) (justify left bottom))

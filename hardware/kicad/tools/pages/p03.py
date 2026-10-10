@@ -10,6 +10,7 @@ from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 RC_START = (400, 400)
 L_XGL = "pascal:L_Coilcraft_XGL4020"
 L_MAPI = "pascal:L_Wurth_WE-MAPI_4020"
+L_DFE = "pascal:L_Murata_DFE322520F"
 BLM31 = "pascal:L_Murata_BLM31KN_1206"
 BLM18 = "pascal:L_Murata_BLM18KG_0603"
 FBMJ = "pascal:L_TaiyoYuden_FBMJ2125_0805"
@@ -21,7 +22,7 @@ FP_7154 = "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm"
 
 
 def buck62913(pg, ref, x, y, *, title, vout, Rtop, Rbot, sconf, en_net, pg_net, Lref,
-              n_cout=2, Cout="22uF/25V", pg_pu=True):
+              n_cout=2, Cout="22uF/25V", pg_pu=True, Lfp=L_DFE):
     """TPS62913: S-CONF goes to {ref}_SCONF; its resistor to GND is placed by draw() (Table 7-1).
     Columns (grid from x): Cin −34 | IC 0 | L +36 | FB +50 | Cout +64… ; box −40 … +68+12·n."""
     x1, x2 = x - g(40), x + g(68 + 12 * n_cout)
@@ -34,7 +35,7 @@ def buck62913(pg, ref, x, y, *, title, vout, Rtop, Rbot, sconf, en_net, pg_net, 
     }, n=1, keep=("6", "1", "10", "3", "4", "7"))
     pg.passive("C", x - g(34), y - g(4), "10uF/50V", C1210, "SYS", "GND")
     pg.passive("C", x - g(34), y + g(22), "10uF/50V", C1210, "SYS", "GND")
-    pg.passive("L", x + g(36), y - g(6), "2.2uH", L_MAPI, f"{ref}_SW", vout, ref=Lref, horiz=True)
+    pg.passive("L", x + g(36), y - g(6), "2.2uH", Lfp, f"{ref}_SW", vout, ref=Lref, horiz=True)
     pg.passive("R", x + g(50), y - g(4), Rtop, R0402, vout, f"{ref}_FB")
     pg.passive("R", x + g(50), y + g(8), Rbot, R0402, f"{ref}_FB", "GND")
     pg.passive("C", x + g(24), y + g(14), "470nF/10V", C0402, f"{ref}_SS", "GND")
@@ -156,7 +157,7 @@ def draw(sheet, inst):
     buck62913(pg, "U0304", g(326), g(68), title="TPS62913 #3 → 3V3_SSD（2.2 MHz，SSD_PWR_EN）",
               vout="3V3_SSD", Rtop="15.8k 1%", Rbot="4.99k 1%", sconf="VIN",
               en_net="PWRCTL.SSD_PWR_EN", pg_net="PG_SSD", Lref="L0304",
-              Cout="22uF/25V", n_cout=4)
+              Cout="22uF/25V", n_cout=4, Lfp=L_MAPI)  # 峰值 3.29 A × 1.2 超 DFE322520F 余量，保留 4020
     pg.passive("R", g(326 + 8), g(68 + 18), "4.7k", R0402, "PWRCTL.SSD_PWR_EN", "GND", ldir=(-1, 0))
 
     # ---- TPS62916 → 9009 数字 1.3 V ----

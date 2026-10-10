@@ -17,7 +17,7 @@ FP_FAN = "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal
 FP_LED = "pascal:LED_SK6805-1515_1.5x1.5mm"
 FP_KEY = "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
 FP_L47 = "pascal:L_Murata_DFE322520F"
-FP_L10 = "pascal:L_Murata_LQH3NP"
+FP_L10 = "Inductor_SMD:L_Murata_DFE201610P"
 FP_SOT23 = "Package_TO_SOT_SMD:SOT-23"
 FP_ESD = "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"  # TPD1E10B06DPYR X1SON-2
 FP_ML414 = "pascal:Battery_ML414H_IV01E"
@@ -165,7 +165,7 @@ def draw(sheet, inst):
     pg.passive("C", g(70), g(255), "10uF/10V", C0603, "FAN_5V", "GND")
     pg.passive("C", g(84), g(255), "100nF/10V", C0402, "FAN_5V", "GND")
     # 风扇电机电流纹波不回灌 5V_DIG（5V_BIAS 经 FB0201 取自同一轨）
-    pg.passive("L", g(20), g(250), "BLM31KN121", "pascal:L_Murata_BLM31KN_1206", "5V_DIG", "FAN_5V_IN", ref="FB1201", horiz=True)
+    pg.passive("L", g(20), g(250), "BLM18KG121TN1D", "pascal:L_Murata_BLM18KG_0603", "5V_DIG", "FAN_5V_IN", ref="FB1201", horiz=True)
     pg.passive("C", g(20), g(282), "10uF/10V", C0603, "FAN_5V_IN", "GND")
     pg.flag("FAN_5V_IN", g(20), g(296))
     Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
@@ -176,7 +176,7 @@ def draw(sheet, inst):
             keep=("1", "2", "3", "4"))
     pg.diode("Device:D_TVS", g(160), g(310), "D1214", "TPD1E10B06DPYR", FP_ESD, "FAN_TACH_J", "GND")
     pg.diode("Device:D_TVS", g(180), g(310), "D1215", "TPD1E10B06DPYR", FP_ESD, "FAN_PWM_OD", "GND")
-    pg.text("ON=SYS_PG；5V_DIG 经 BLM31 隔离；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c", g(18), g(324), size=1.27)
+    pg.text("ON=SYS_PG；5V_DIG 经 BLM18KG121 隔离；PWM 开漏；TACH 上拉 10k→1V8_AON 在 01c", g(18), g(324), size=1.27)
 
     # ===== Sensors I2C0 =====
     pg.box(g(210), g(160), g(400), g(280), "I2C0：TMP1075×3 + SHT40（上拉在 06 页）")

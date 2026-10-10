@@ -53,13 +53,36 @@ HDI_RULES = {
 }
 HDI_DEFAULT_CLASS = {"clearance": 0.1, "track_width": 0.1, "via_diameter": 0.45, "via_drill": 0.2,
                      "microvia_diameter": 0.275, "microvia_drill": 0.125}
-BOT_MAX_AREA = 12.0
-BOT_MAX_DIM = 4.6
+BOT_MAX_AREA = 20.0      # 背面小件 courtyard 上限：SOT-23-6 / MicroSiP / QFN-3x3 / MSOP-10 级
+BOT_MAX_DIM = 5.2        # 1210（courtyard 4.68）、钽 B 壳可下背面；4030 电感（22 mm²）不下
+BOT_RC_AREA = 20.0       # 数字 / 电源页阻容、磁珠背面面积上限
+BOT_RC_PEN = 0.5         # 上述阻容放背面的距离罚分 mm（其余小件 3.0）
+# 背面中等件：非射频页的低矮 IC / 小功率电感（WQFN / QFN-5x5 / TSSOP / TBGA-24 / 4030），正面挤不下时下背面
+BOT_MID = re.compile(r"^(U|L)\d")
+BOT_MID_AREA = 85.0
+BOT_MID_DIM = 10.5
+BOT_MID_EXCL = {"U0204", "U0203", "U0501", "U0701"}   # 发热功率级 / 主芯片留正面
+BOT_MID_PEN = 0.5
+
+
+def is_mid(ref, sheet, fp):
+    return (BOT_MID.match(ref) is not None and sheet not in RF_SHEETS and ref not in BOT_MID_EXCL
+            and ":L_Vishay_IHLP" not in fp)
+THRU_CLR = 0.2           # 穿板焊盘在另一面的让位
+M2_STUD = 28.25          # M.2 2230 螺柱距座原点
+BGA_BACK = 11.6          # XAZU 背面去耦区半宽（= pdn_mpsoc.BODY）；试排时整块空着，去耦全按投影外留位，
+                         # pdn_mpsoc.py 再把能进球下的 0402 挪进去（腾出的外圈位给移出件）
 ORIGIN = (100.0, 100.0)  # 板左上角在 KiCad 画布上的位置
 
 RF_SHEETS = {"10_adrv9009_rf", "09_adrv9009_digital", "03_power_rf_clk", "04_clocks", "11_gnss"}
+RF_ONLY = {"10_adrv9009_rf"}     # 只许在射频岛内
+RF_ANCHOR_DY = float(os.environ.get("PASCAL_RF_ANCHOR_DY", "2"))  # 射频电源 / 时钟页锚点相对岛界（负 = 岛内）
 TOP_ONLY = re.compile(r"^(J|SW|D12|BT|Y04|T)")
-BOT_FIXED = {"J1303", "U1102", "J0601", "BT1101", "BT1201"}
+BOT_FIXED = {"J1303", "U1102", "J0601", "J1301", "J1302", "BT1101", "BT1201"}
+
+
+def is_rc(ref, sheet):
+    return re.match(r"^(R|C|FB)\d", ref) is not None and sheet not in RF_SHEETS
 
 
 # ---------------------------------------------------------------- netlist
@@ -82,6 +105,7 @@ def parse_net(path):
         tail = b[sp.end():] if sp else b
         ts = re.search(r'\(tstamps\s+"([^"]*)"', tail)
         comps.append(dict(ref=g("ref"), val=g("value"), fp=g("footprint"),
+                          dnp=re.search(r'\(property\s*\(name "dnp"\)', b) is not None,
                           sheet=(sp.group(1).strip("/").split("/")[-1] if sp else "root"),
                           path=(sp.group(2) if sp else "/") + (ts.group(1) if ts else "")))
     nets = {}
@@ -180,6 +204,33 @@ def thru_box(fpid, rot, back):
     return (-b[2], b[1], -b[0], b[3])
 
 
+_tpads = {}
+
+
+def thru_rects(fpid, rot, back):
+    """另一面要让出的块列表（相对封装原点）：安装孔 / TC2050 夹子区取整体，其余逐个穿板焊盘外扩 THRU_CLR。"""
+    if fpid.startswith("MountingHole") or "TC2050" in fpid:
+        return [thru_box(fpid, rot, back)]
+    k = (fpid, rot)
+    if k not in _tpads:
+        tmp = pcbnew.BOARD()
+        fp = load_fp(fpid)
+        tmp.Add(fp)
+        fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+        fp.SetOrientationDegrees(rot)
+        out = []
+        for p in fp.Pads():
+            if _is_thru(p):
+                bb = p.GetBoundingBox()
+                out.append((pcbnew.ToMM(bb.GetLeft()) - THRU_CLR, pcbnew.ToMM(bb.GetTop()) - THRU_CLR,
+                            pcbnew.ToMM(bb.GetRight()) + THRU_CLR, pcbnew.ToMM(bb.GetBottom()) + THRU_CLR))
+        tmp.Remove(fp)
+        _tpads[k] = out
+    if not back:
+        return _tpads[k]
+    return [(-b[2], b[1], -b[0], b[3]) for b in _tpads[k]]
+
+
 def both_courtyards(fpid):
     """TC2050 夹子之类：正 / 背 courtyard 外包（正面、0°）。"""
     fp = load_fp(fpid)
@@ -218,8 +269,9 @@ def free_mask(occ, hh, ww):
 
 # ---------------------------------------------------------------- placer
 class Placer:
-    def __init__(self, W, H, comps, nets):
+    def __init__(self, W, H, comps, nets, m2="h"):
         self.W, self.H = W, H
+        self.m2 = m2
         self.comps = {c["ref"]: c for c in comps}
         self.nets = nets
         self.pin_nets = {}
@@ -231,7 +283,11 @@ class Placer:
         self.side = {False: Side(W, H), True: Side(W, H)}
         self.zone = {False: Side(W, H), True: Side(W, H)}   # 非射频件禁区
         self.card = Side(W, H)                              # M.2 卡下方（背面只许低矮小件）
+        self.island = Side(W, H)                            # 射频岛外（RF_ONLY 页禁入）
+        self.island.block(0, RFD - WALL / 2, W, H)
+        self.bga = Side(W, H)                               # XAZU 背面投影（只许 MPSoC 去耦）
         self.pos = {}
+        self.skel_failed = []
         for s in (False, True):
             o = self.side[s]
             o.block(-1, -1, W + 1, EDGE)
@@ -246,8 +302,7 @@ class Placer:
         x0, y0, w, h = geom(c["fp"], rot, back)
         if keep:
             self.side[back].block(x + x0 - clr, y + y0 - clr, x + x0 + w + clr, y + y0 + h + clr)
-            tb = thru_box(c["fp"], rot, back)
-            if tb:
+            for tb in thru_rects(c["fp"], rot, back):
                 self.side[not back].block(x + tb[0], y + tb[1], x + tb[2], y + tb[3])
         self.pos[ref] = (float(x), float(y), int(rot), bool(back))
 
@@ -263,23 +318,30 @@ class Placer:
         s = sum(p[2] for p in pts)
         return (sum(p[0] * p[2] for p in pts) / s, sum(p[1] * p[2] for p in pts) / s)
 
-    def auto(self, ref, ax, ay, sides=(False, True), bot_pen=3.0, top_pen=0.0):
+    def auto(self, ref, ax, ay, sides=(False, True), bot_pen=3.0, top_pen=0.0, avoid_card=False, rots=(0, 90)):
         c = self.comps[ref]
         rf = c["sheet"] in RF_SHEETS
-        clr = RF_CLR if c["sheet"] in ("10_adrv9009_rf",) else 0.0
+        clr = RF_CLR if c["sheet"] in RF_ONLY else 0.0
+        area, dim = (BOT_RC_AREA if is_rc(ref, c["sheet"]) else BOT_MAX_AREA), BOT_MAX_DIM
+        if is_mid(ref, c["sheet"], c["fp"]):
+            area, dim = BOT_MID_AREA, BOT_MID_DIM
         best = None
         for back in sides:
-            for rot in (0, 90):
+            for rot in rots:
                 x0, y0, w, h = geom(c["fp"], rot, back)
-                if back and (w * h > BOT_MAX_AREA or max(w, h) > BOT_MAX_DIM) and ref not in BOT_FIXED:
+                if back and (w * h > area or max(w, h) > dim) and ref not in BOT_FIXED:
                     continue
                 occ = self.side[back].occ
-                if thru_box(c["fp"], rot, back):
+                if thru_rects(c["fp"], rot, back):
                     occ = occ | self.side[not back].occ
                 if not rf:
                     occ = occ | self.zone[back].occ
-                if back and max(w, h) > 2.2:
+                if c["sheet"] in RF_ONLY:
+                    occ = occ | self.island.occ
+                if (back and max(w, h) > 2.2) or avoid_card:
                     occ = occ | self.card.occ
+                if back:
+                    occ = occ | self.bga.occ
                 ww, hh = int(math.ceil((w + 2 * clr) / G)), int(math.ceil((h + 2 * clr) / G))
                 m = free_mask(occ, hh, ww)
                 if m is None or not m.any():
@@ -317,37 +379,55 @@ class Placer:
         xz, yz = W * 0.5, RFD + 3 + 12.6
         # 270°：GTH 224（1–4 列）朝上对 9009，bank 504 DDR 朝左下对 LPDDR4，PS-GTR 朝右下对 M.2（0° 时恰好相反）
         self.put("U0501", xz, yz, 270)
-        self.put("U0701", xz - 12.6 - 1.2 - 6.1, yz, 0, False)
-        # FX23L 沿两长边
+        # BGA 背面投影留给 MPSoC 球下去耦（pdn_mpsoc.py 按球对放）
+        self.bga.block(xz - BGA_BACK, yz - BGA_BACK, xz + BGA_BACK, yz + BGA_BACK)
+        # LPDDR4 下移对齐 DDR 球所在的下半区（pdn_mpsoc.LPDDR4_DY）
+        self.put("U0701", xz - 12.6 - 1.2 - 6.1, yz + 4.0, 0, False)
+        # FX23L 放背面、沿两长边（只有四角定位柱穿板，正面逐柱让位）
         ym = (RFD + H - 14) / 2 + 2
-        self.put("J1301", 6.5, ym, 90)
-        self.put("J1302", W - 6.5, ym, 90)
-        # 背面 M.2：座紧贴 XAZU 投影下沿（不压 BGA 背面去耦 / 扇出），卡朝人机边，螺柱 (0, +28.25)
-        ys = yz + 12.55 + 6.36 + 0.3
-        self.put("J1303", xz, ys, 0, True)
-        self.card.block(xz - 11.5, ys - 6.4, xz + 11.5, ys + 28.25 + 3)
-        self.put("MH5", xz, ys + 28.25)
+        self.put("J1301", 6.5, ym, 90, True)
+        self.put("J1302", W - 6.5, ym, 90, True)
+        if self.m2 == "v":
+            # 背面 M.2 竖放：座紧贴 XAZU 投影下沿（不压 BGA 背面去耦 / 扇出），卡朝人机边，螺柱 (0, +28.25)
+            ys = yz + 12.55 + 6.36 + 0.3
+            self.put("J1303", xz, ys, 0, True)
+            self.card.block(xz - 11.5, ys - 6.4, xz + 11.5, ys + M2_STUD + 3)
+            self.put("MH5", xz, ys + M2_STUD)
+        else:
+            # 背面 M.2 横放（90°，卡朝 -x）：座在 XAZU 投影右下（靠 PS-GTR），卡压 BGA 背面投影下半
+            # （卡下只许 ≤ 2.2 mm 件，0402 / 0603 去耦不受影响）；螺柱焊盘离 BGA courtyard 0.3 mm
+            jy = yz + 12.55 + 0.3 + 2.5
+            jx = xz + 12.55 + 0.3 - geom(self.comps["J1303"]["fp"], 90, True)[0]
+            self.put("J1303", jx, jy, 90, True)
+            self.card.block(jx - M2_STUD - 3, jy - 11.5, jx + 6.4, jy + 11.5)
+            self.put("MH5", jx - M2_STUD, jy)
         # 人机短边（y = H）：Type-C ×2、Nano-Fit | M.2 螺柱 | 键 ×3、FPC、铷钟 GPPO
         # Type-C 口沿齐板边，但壳脚 / 焊盘铜离板边 >= 0.3 mm
         yc = min(H - 2.29, H - 0.3 - padbox(self.comps["J0101"]["fp"], 180)[3])
         self.put("J0101", 12.0, yc, 180)
         self.put("J0102", 25.0, yc, 180)
         self.put("J0103", 36.0, H - 13.43, 270)
+        # 右段从板角往左排：铷钟 GPPO → FPC → 键 ×3（板宽收窄时键跟着 FPC 左移，键距 6.0 不变）
+        xr = W - 9.0
+        self.put("J1102", xr, H, 180, False, 0.3)
+        gr = geom(self.comps["J1102"]["fp"], 180, False)
+        gj = geom(self.comps["J1201"]["fp"], 90, False)
+        xj = min(W - 18.2, xr + gr[0] - 0.3 - 0.5 - (gj[0] + gj[2]))
+        self.put("J1201", xj, H - 3.2, 90)
+        gs = geom(self.comps["SW1201"]["fp"], 180, False)
+        xs3 = min(xz + 20.0, xj + gj[0] - 0.5 - (gs[0] + gs[2]))
         for i, r in enumerate(("SW1201", "SW1202", "SW1203")):
-            self.put(r, xz + 8.0 + i * 6.0, H - 2.35, 180)
-        self.put("J1201", W - 18.2, H - 3.2, 90)
-        self.put("J1102", W - 9.0, H, 180, False, 0.3)
-        # 背面：F9P 在 GNSS 角（避开 MH1 与 9009 投影）、TF / TC2050 靠人机边
-        self.put("U1102", 14.5, 17.5, 0, True)
-        # TF 让开 J1301 穿板脚（定位柱 / 背面焊盘）
-        fx = thru_box(self.comps["J1301"]["fp"], 90, False)
-        tf = geom(self.comps["J0601"]["fp"], 0, True)
-        y_tf = H - 25.0
-        hit_y = (y_tf + tf[1] < ym + fx[3]) and (ym + fx[1] < y_tf + tf[1] + tf[3])
-        x_tf = max(13.5, 6.5 + fx[2] + 0.3 - tf[0]) if hit_y else 13.5
-        self.put("J0601", x_tf, y_tf, 0, True)
-        # TC2050-NL：正面贴片焊盘 + 背面夹子区，两面都占
-        self.put("J0501", W - 24.0, H - 26.0, 0, False)
+            self.put(r, xs3 - (2 - i) * 6.0, H - 2.35, 180)
+        # 背面：F9P 在 GNSS 角（避开 MH1 与 9009 投影），上沿让开 GPPO 地脚
+        yg = max(t[3] for t in thru_rects(self.comps["J1101"]["fp"], 0, False))
+        gf = geom(self.comps["U1102"]["fp"], 0, True)
+        self.put("U1102", 14.5, max(17.5, yg + 0.1 - gf[1]), 0, True)
+        # TF 背面、PS MIO 一侧，自动避开 FX23L / M.2 卡 / F9P
+        if not self.auto("J0601", xz - 20.0, H - 12.0, sides=(True,)):
+            self.skel_failed.append("J0601")
+        # TC2050-NL：正面贴片焊盘 + 背面夹子区，两面都占，夹子不能伸进 M.2 卡下
+        if not self.auto("J0501", W - 24.0, H - 26.0, sides=(False,), avoid_card=True, rots=(0,)):
+            self.skel_failed.append("J0501")
         return {"rf_x": self.rf_x}
 
     def fixed_overlaps(self):
@@ -358,16 +438,15 @@ class Placer:
         for r, (x, y, rot, back) in self.pos.items():
             fp = self.comps[r]["fp"]
             x0, y0, w, h = geom(fp, rot, back)
-            tb = thru_box(fp, rot, back)
-            boxes.append((r, back, (x + x0, y + y0, x + x0 + w, y + y0 + h),
-                          tb and (x + tb[0], y + tb[1], x + tb[2], y + tb[3])))
+            tbs = [(x + t[0], y + t[1], x + t[2], y + t[3]) for t in thru_rects(fp, rot, back)]
+            boxes.append((r, back, (x + x0, y + y0, x + x0 + w, y + y0 + h), tbs))
         out = []
         for i, a in enumerate(boxes):
             for b in boxes[i + 1:]:
                 if a[1] == b[1]:
                     bad = hit(a[2], b[2])
                 else:
-                    bad = hit(a[3], b[2]) or hit(b[3], a[2])
+                    bad = any(hit(t, b[2]) for t in a[3]) or any(hit(t, a[2]) for t in b[3])
                 if bad:
                     out.append((a[0], b[0]))
         return out
@@ -379,7 +458,7 @@ class Placer:
         u = self.pos["U0501"]
         sheet_anchor = {
             "10_adrv9009_rf": (W * 0.56, RFD * 0.4), "09_adrv9009_digital": self.pos["U0901"][:2],
-            "03_power_rf_clk": (W * 0.86, RFD + 2), "04_clocks": (W * 0.24, RFD + 2),
+            "03_power_rf_clk": (W * 0.86, RFD + RF_ANCHOR_DY), "04_clocks": (W * 0.24, RFD + RF_ANCHOR_DY),
             "05_mpsoc_power_cfg": u[:2], "05b_mpsoc_pl_io": u[:2], "07_lpddr4": self.pos["U0701"][:2],
             "08_gth_gtr": (u[0] + 15, u[1] + 6), "06_ps_mio": (u[0] - 14, u[1] + 14),
             "02_power_digital": (W * 0.84, RFD + 34), "02b_power_core": (W * 0.82, RFD + 18),
@@ -391,7 +470,7 @@ class Placer:
                "07_lpddr4", "05b_mpsoc_pl_io", "08_gth_gtr", "02b_power_core", "02_power_digital", "06_ps_mio",
                "11_gnss", "13_storage_m2", "01_power_entry", "01b_vin_efuse", "01c_supervisor_mcu", "12_hmi",
                "14_mechanical", "root"]
-        failed = []
+        failed = list(self.skel_failed)
         # 全局 Fiducial 先占三个角（非对称），否则会被小件挤掉
         for r, a in (("FID1", (6.0, H / 2)), ("FID2", (W - 8.0, RFD + 2.0)), ("FID3", (W / 2 - 8.0, H - 6.0))):
             if r in self.comps and not self.auto(r, *a, sides=(False,)):
@@ -409,6 +488,10 @@ class Placer:
                 ok = self.auto(r, ax, ay, bot_pen=0.0, top_pen=2.0)
             elif r.startswith("TP"):
                 ok = self.auto(r, ax, ay, bot_pen=0.0, top_pen=4.0)
+            elif is_rc(r, c["sheet"]):
+                ok = self.auto(r, ax, ay, bot_pen=BOT_RC_PEN)
+            elif is_mid(r, c["sheet"], c["fp"]):
+                ok = self.auto(r, ax, ay, bot_pen=BOT_MID_PEN)
             else:
                 ok = self.auto(r, ax, ay, sides=(False,) if TOP_ONLY.match(r) else (False, True))
             if not ok:
@@ -446,6 +529,7 @@ def write_board(pl, comps, nets, rf_x, path):
         fp.SetFPID(pcbnew.LIB_ID(lib, name))
         fp.SetReference(c["ref"])
         fp.SetValue(c["val"])
+        fp.SetDNP(c["dnp"])
         try:
             fp.SetPath(pcbnew.KIID_PATH(c["path"]))
         except Exception:
@@ -503,8 +587,8 @@ def write_board(pl, comps, nets, rf_x, path):
 
 
 # ---------------------------------------------------------------- main
-def try_size(W, H, comps, nets):
-    pl = Placer(W, H, comps, nets)
+def try_size(W, H, comps, nets, m2="h"):
+    pl = Placer(W, H, comps, nets, m2)
     failed = pl.run()
     return pl, failed
 
@@ -512,30 +596,52 @@ def try_size(W, H, comps, nets):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--size", help="固定板框 WxH（mm），不搜索")
+    ap.add_argument("--m2", choices=("h", "v"), default="h", help="背面 M.2 横放（默认）/ 竖放")
+    ap.add_argument("--min-w", type=int, default=70, help="搜索时射频短边最小宽度")
+    ap.add_argument("--max", type=int, default=100, help="搜索上限（宽、深）")
+    ap.add_argument("--widths", help="只搜这些宽度（逗号分隔），各自二分最小深度")
+    ap.add_argument("--reuse-net", action="store_true", help="直接用上次导出的网表（并行搜索时用）")
     ap.add_argument("--write", action="store_true")
     a = ap.parse_args()
-    comps, nets = parse_net(export_netlist())
+    net = os.path.join(BUILD, "pascal.net")
+    comps, nets = parse_net(net if a.reuse_net and os.path.exists(net) else export_netlist())
     print(f"components {len(comps)}  nets {len(nets)}")
     if a.size:
         W, H = map(float, a.size.lower().split("x"))
-        pl, failed = try_size(W, H, comps, nets)
+        pl, failed = try_size(W, H, comps, nets, a.m2)
         best = (W, H, pl, failed)
     else:
+        cache = {}
+
+        def ok(W, H):
+            if (W, H) not in cache:
+                pl, failed = try_size(W, H, comps, nets, a.m2)
+                cache[(W, H)] = (pl, failed)
+                print(f"  {W}x{H}: unplaced {len(failed)} {failed[:6]}  fixed overlaps {pl.overlaps[:4]}  "
+                      f"util top {pl.util()['top']:.3f} bottom {pl.util()['bottom']:.3f}", flush=True)
+            pl, failed = cache[(W, H)]
+            return not failed and not pl.overlaps
+
         best = None
-        for S in (100, 98, 96, 94, 92, 90, 88):
-            pl, failed = try_size(S, S, comps, nets)
-            print(f"  {S}x{S}: unplaced {len(failed)} {failed[:8]}  fixed overlaps {pl.overlaps}  util {pl.util()}")
-            if failed or pl.overlaps:
-                break
-            best = (S, S, pl, failed)
+        widths = [int(v) for v in a.widths.split(",")] if a.widths else range(a.max, a.min_w - 1, -2)
+        for W in widths:
+            if not ok(W, a.max):
+                if best and not a.widths:
+                    break
+                continue
+            lo, hi = 60, a.max          # hi 可行；二分最小可行深度（贪心不严格单调，近似）
+            while hi - lo > 1:
+                mid = (lo + hi) // 2
+                if ok(W, mid):
+                    hi = mid
+                else:
+                    lo = mid
+            if best is None or W * hi < best[0] * best[1]:
+                best = (W, hi)
         if best is None:
-            sys.exit("104 mm 也放不下")
-        S = best[0]
-        for W, H in ((S, S - 2), (S - 2, S), (S, S - 1), (S - 1, S)):
-            pl, failed = try_size(W, H, comps, nets)
-            print(f"  {W}x{H}: unplaced {len(failed)}  fixed overlaps {pl.overlaps}")
-            if not failed and not pl.overlaps and W * H < best[0] * best[1]:
-                best = (W, H, pl, failed)
+            sys.exit(f"{a.max} mm 也放不下")
+        W, H = best
+        best = (W, H) + cache[(W, H)]
     W, H, pl, failed = best
     rep = {"W": W, "H": H, "unplaced": failed, "fixed_overlaps": pl.overlaps, "util": pl.util(), "rf_x": pl.rf_x,
            "fixed": {r: pl.pos[r] for r in ("MH1", "MH2", "MH3", "MH4", "MH5", "J1101", "J1003", "J1004", "J1005",

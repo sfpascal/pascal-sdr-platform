@@ -82,7 +82,7 @@ def efuse(pg, Y):
     pg.passive("R", xs[1], Y + g(22), "665R 1%", R0402, "ILM", "GND")
     pg.passive("C", xs[2], Y + g(22), "2.2nF/16V", C0402, "EFUSE_ITIMER", "GND")
     pg.passive("C", xs[4], Y - g(2), "100nF/50V", C0603, "VIN", "GND")
-    pg.diode("Device:D_Schottky", xs[3], Y + g(22), "D0116", "SS34", "Diode_SMD:D_SMA", "SYS", "GND", dnp=True)
+    pg.diode("Device:D_Schottky", xs[3], Y + g(22), "D0116", "PMEG4030ER", "Diode_SMD:Nexperia_CFP3_SOD-123W", "SYS", "GND", dnp=True)
     pg.passive("C", xs[4], Y + g(22), "1uF/50V", C0805, "SYS", "GND")
     pg.passive("CP", xs[3], Y - g(2), "22uF/25V", "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D",
                "SYS", "GND", dnp=True)

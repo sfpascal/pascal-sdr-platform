@@ -63,10 +63,11 @@ enclosure/README.md
 | 文档                                                                                 | 状态        | 一句话                                          |
 | ---------------------------------------------------------------------------------- | --------- | -------------------------------------------- |
 | [handheld-terminal-min-system.md](specs/handheld-terminal-min-system.md)           | **活规格（总规格）**   | 手持终端：资源、接口、布局岛、§11 待选、**§13 已决**；10-10 按原理图定稿同步修订为 v1 |
-| [board-outline-floorplan-2026-10-10.md](specs/board-outline-floorplan-2026-10-10.md) | **板框（现行）** | 试排定框 100 × 98 mm，固定件坐标、HDI 规则、DRC 0 错误 |
+| [board-outline-floorplan-2026-10-10.md](specs/board-outline-floorplan-2026-10-10.md) | **板框（现行）** | 10-11 缩板 82 × 96 mm（~~100 × 98~~、~~86 × 93~~）：FX23L ×2 / M.2 横放 / TF 在背面，阻容优先背面；固定件坐标、HDI 规则、DRC 0 错误 |
+| [compact-parts-eval-2026-10-10.md](specs/compact-parts-eval-2026-10-10.md) | 评估 + 落地（10-10） | 电感 / 磁珠 / 钽 / XO / 巴伦 / LDO 等大件按功率与功能条件取最小封装，A / B / 保持三档；已落地 A 档全部 + C0290（约省 250 mm²） |
 | [system-doc-audit-2026-10-10.md](specs/system-doc-audit-2026-10-10.md)             | 审计（10-10） | 三份系统文档 + 索引对照原理图脚本，约 180 处过时 / 不一致 / 技术错误清单 |
 | [schematic-hierarchy-2026-10-09.md](specs/schematic-hierarchy-2026-10-09.md)       | **现行**   | 总图 → M1–M6 → 18 张页图；跨页总线、命名规则、生成 / 自检工具 |
-| [schematic-readiness-2026-10-09.md](specs/schematic-readiness-2026-10-09.md)       | **就绪度（现行）** | 01–14 页无开画卡点；锁料引脚核验 49 / 49；BOM 冻结 BLOCKED（41 项主料未锁；`AD9545` 货源 10-10 已解）；PCB：RF 口坐标 / 板框 10-10 已定（100 × 98），剩天线频段 |
+| [schematic-readiness-2026-10-09.md](specs/schematic-readiness-2026-10-09.md)       | **就绪度（现行）** | 01–14 页无开画卡点；锁料引脚核验 49 / 49；BOM 冻结 BLOCKED（41 项主料未锁；`AD9545` 货源 10-10 已解）；PCB：RF 口坐标 / 板框 10-10 已定（10-11 缩为 82 × 96），剩天线频段 |
 | [minimum-system-hardware-framework.md](specs/minimum-system-hardware-framework.md) | 基线 / 部分取代 | 最小板上电+JESD 框架、原理图分页草案、9009 七子轨               |
 | [xazu4ev-min-system-feasibility.md](specs/xazu4ev-min-system-feasibility.md)       | 冻结；10-10 勘误：GTH 收发各 4 lane | `XAZU4EV-1SFVC784Q` + 4 GTH + 1×D9WRW + 10 层 |
 | [adrv9009-full-duplex-200mhz-mpsoc.md](specs/adrv9009-full-duplex-200mhz-mpsoc.md) | 冻结        | 200 MHz 双工对 GTH/MPSoC 的约束                    |

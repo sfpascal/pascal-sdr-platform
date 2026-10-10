@@ -24,7 +24,7 @@
 | 并行 NOR | — | **MPSoC 不支持** | Zynq UltraScale+ 没有并行 NOR 启动；“NOR 启动”即 QSPI NOR |
 | PJTAG0 / PJTAG1 | 1000 / 1001 | 不用 | 占 MIO26–29 / MIO12–15，与 QSPI 冲突或无必要 |
 
-3. **bank 503 推荐 1.8 V**，与 TE0820 相同，与 `VCC_PSAUX` 及三个 MIO bank 共用 1.8 V 轨。理由与对比见 §4。现有 `PS_REF_CLK` 振荡器 `VCC1-H3D-33M3333000`（1.8 V）不用换。
+3. **bank 503 推荐 1.8 V**，与 TE0820 相同，与 `VCC_PSAUX` 及三个 MIO bank 共用 1.8 V 轨。理由与对比见 §4。现有 `PS_REF_CLK` 振荡器 `VCC1-H3D-33M3333000`（1.8 V）不用换。（10-10 Y0404 改 YXC `OT201633.3333MJBA4SL`，1.8–3.3 V 宽压，bank 503 电压不再约束该料。）
 
 ## 1. CVS-04TB 关键参数（Nidec CVS 目录 p1–p4）
 

@@ -16,8 +16,8 @@
 | [te0820-xazu4ev-lpddr4-reference.md](te0820-xazu4ev-lpddr4-reference.md) | 以 TE0820-05-4DI81MA 为 XAZU4EV 数字岛参考，DDR4 换成 1×D9WRW |
 | [design-review-2026-09-22.md](design-review-2026-09-22.md) | **整体设计评审 + 当日处置**：A 级矛盾（PD 峰值/12 V 档/雷电口 15 W/NOR 容量）、B 级风险、C 级缺口与决策顺序 |
 | [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 18 张页图（01 / 01b / 01c / 02 / 02b / 03 / 04 / 05 / 05b / 06–14，合计 25 个 `.kicad_sch`）；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
-| [board-outline-floorplan-2026-10-10.md](board-outline-floorplan-2026-10-10.md) | **板框（现行）**：试排定框 **100 × 98 mm**；安装孔 / 7+1 GPPO / Type-C / 键 / FPC / FX23L / XAZU / 9009 / M.2 / F9P / TF 坐标；HDI 板级规则与 DRC 例外；DRC 0 错误 |
-| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn（01 页 Option A 控制脚 10-09 已定，01 / 01b / 01c 已画）；BOM 冻结 BLOCKED（41 项主料未锁；`AD9545` 货源 10-10 已解）；PCB：RF 口坐标 / 板框 10-10 已定（100 × 98），剩天线频段 |
+| [board-outline-floorplan-2026-10-10.md](board-outline-floorplan-2026-10-10.md) | **板框（现行）**：10-11 缩板 **82 × 96 mm**（~~100 × 98~~、~~86 × 93~~，−19.7 %）；中尺寸 IC / 电感也可下背面；FX23L ×2、M.2（横放）、TF、F9P 在背面，阻容优先背面；安装孔 / 7+1 GPPO / Type-C / 键 / FPC / FX23L / XAZU / 9009 / M.2 / F9P / TF 坐标；HDI 板级规则与 DRC 例外；DRC 0 错误 |
+| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画复查（现行）**：01–14 页无开画卡点；锁料表引脚核验回填 49 / 49；边画边定 = 21 路反馈电阻、`AD9528` OUTn（01 页 Option A 控制脚 10-09 已定，01 / 01b / 01c 已画）；BOM 冻结 BLOCKED（41 项主料未锁；`AD9545` 货源 10-10 已解）；PCB：RF 口坐标 / 板框 10-10 已定（10-11 缩为 82 × 96），剩天线频段 |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | ~~现行~~ **10-09 结论被取代**（缺陷闭合记录仍有效）：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
 | [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
 | [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
@@ -87,5 +87,6 @@
 | [ad9528-vs-ad9250.md](ad9528-vs-ad9250.md) | AD9528 与 AD9250 不是同类器件 |
 | [pcb-design-skills-comparison.md](pcb-design-skills-comparison.md) | MakerSkillTree vs Keitark PCBA skills：本仓库采用方式 |
 | [jlcpcb-hdi-prototype-process.md](jlcpcb-hdi-prototype-process.md) | 嘉立创 10 层一阶 HDI 打样 DFM（源：`docs/manuals/嘉立创PCB工艺信息.txt`） |
+| [compact-parts-eval-2026-10-10.md](compact-parts-eval-2026-10-10.md) | **电感与大体积器件缩小评估（10-10，已落地 A 档全部 + C0290）**：A 档直接可换（SW3/4 电感、3 颗 TPS62913 电感改 DFE322520FD、L1203、FB1201、VCCINT 钽改 B 壳、PS_REF_CLK 改 2016、SS34 改 SOD-123W）；B 档只做 5V 钽（SW1 C<sub>Roll</sub> 33 → 18 pF），ADS7953 QFN / TC1-1T+ 巴伦 / TPS7A94 不做；保持项理由；§12 落地记录 |
 | [system-doc-audit-2026-10-10.md](system-doc-audit-2026-10-10.md) | **系统文档审计（10-10）**：handheld / framework / feasibility 三份系统文档与索引对照原理图脚本，约 180 处过时 / 不一致 / 技术错误逐条列出，供当日修订 |
 | [handheld-terminal-min-system.md](handheld-terminal-min-system.md) | **活规格（总规格）**：手持终端定位、接口、资源预算、硬件验证点、§13 已决表；10-10 按原理图定稿同步修订为 v1 |

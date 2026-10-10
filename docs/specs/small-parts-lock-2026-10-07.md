@@ -1,6 +1,8 @@
 # 电源与小器件选型锁定（2026-10-07）
 
 > **状态：已锁（10-07）**，`PS_POR_B` 监控器除外（用户：留空后续讨论）。本页闭合 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md) §2 的全部小器件。库存为 2026-10-07 嘉立创元件库 API 实查；"C 号"为嘉立创 / LCSC 编号。连接器另见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)，时序见 [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)。
+>
+> **10-10 缩小选型（用户确认 A 档全做 + C0290）**：L0203 / L0204 → `74438357100`；L0302 / L0303 / L0305 → `DFE322520FD-2R2M=P2`；L1203 → `DFE201610E-100M=P2`；FB1201 → `BLM18KG121TN1D`；D0103 / D0104 / D0116 → `PMEG4030ER`；C0390 / C0392 → `2R5TPE220MLB`、C0290 → `T520B227M006ATE025`（钽见 [`passive-cap-policy`](passive-cap-policy-2026-10-07.md) §3）；Y0404 → `OT201633.3333MJBA4SL`。依据见 [`compact-parts-eval-2026-10-10.md`](compact-parts-eval-2026-10-10.md)，下文相关行已改。
 
 ## 0. 汇总
 
@@ -24,7 +26,7 @@
 | 03 | 9009 `VDDA_3P3` 磁珠 + `5V_BIAS` 磁珠（10-08，3.3 V LDO 的 VBIAS） | Murata **`BLM18KG471SN1D`**（470 Ω，0603） | C413961 / 43 422 | **2**（10-08 由 1 改 2） |
 | 03 | 射频 / 时钟 LDO（10-08 换） | onsemi **`NCV59744MNADJTBG`**（3 A，QFN20 5×5），替 `NCV59748` | C603974 / 20 → **库存客供** | 6 |
 | 多页 | 按键 + 风扇线 ESD | TI **`TPD1E10B06DPYR`** | C48260 / 299 655 | **5**（电源 / 用户 / 复位键 + `FAN_TACH` / `FAN_PWM`；10-08 由 3 改 5） |
-| 01 | Type-C VBUS 对地肖特基（10-08） | MDD **`SS34`**（40 V / 3 A，SMA） | C8678 / 4 280 546（基础库） | 2 |
+| 01 | Type-C VBUS 对地肖特基（10-08；**10-10 改小**） | ~~MDD `SS34`（SMA，C8678）~~ → Nexperia **`PMEG4030ER,115`**（40 V / 3 A，V<sub>F</sub> 0.54 V @ 3 A，I<sub>FSM</sub> 50 A，SOD-123W） | C389355 / 11 347 | 2（+ D0116 DNP 位同料） |
 | 01 | VIN 节点 TVS（10-08） | TI **`TVS2200DRVR`**（与口级同料） | C523793 / 2 992 | 1（口级另 2） |
 | 01 | Nano-Fit 入口 TVS（10-08，替 `V15P8HM3` 方案 A） | Littelfuse **`SMAJ24CA`**（双向，V<sub>RWM</sub> 24 V，V<sub>C</sub> 38.9 V，SMA） | C148223 / 10 216 | 1 |
 | 01 | Nano-Fit 保护 Q1 G–S 钳位（10-08） | Diodes **`BZT52C15-7-F`**（V<sub>Z</sub> 13.8–15.6 V，SOD-123） | C177014 / 33 098 | 1 |
@@ -37,7 +39,7 @@
 | 02 | `ADS7953` 外部 2.5 V 基准（10-08） | TI **`REF3425IDBVR`**（±0.05 %，6 ppm/°C，SOT-23-6） | C187836 / 25 608 | 1 |
 | 01 / 02b / 11 | UVLO 线与、`TPS72012` BIAS 保持（D0201，10-09）、F9P 备份电芯充电 | Nexperia **`BAT54J,115`** | C130415 / 10 131 | 3 |
 
-电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34,SMAJ24CA,BZT52C15,LTC4368,LM74700-Q1,SQJQ900E,WSL2726}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
+电感另见 §3。手册已入库：`docs/datasheet/{TPS72012,LP5907,PCA9306,SN74LVC1T45,SN74LVC2G17,TPS2552,Si2302CDS,SI2301CDS,TPD1E10B06,PESD5V0F1BL,SS34,PMEG4030ER,SMAJ24CA,BZT52C15,LTC4368,LM74700-Q1,SQJQ900E,WSL2726}/`；`TPS70930` 与 `TPS70933` 同一份 TPS709 手册（`docs/datasheet/TPS70933/`）。
 
 ---
 
@@ -63,6 +65,7 @@
 - C1 / C2 VBUS 各加 `SS34`（阴极 VBUS），手册 `docs/datasheet/SS34/`：V<sub>RRM</sub> 40 V、I<sub>FSM</sub> 80 A、V<sub>F</sub> 0.55 V @ 3 A、I<sub>R</sub> ≤ 0.5 mA @ 40 V / 25 °C。
 - 撤每口 `SQJ479EP` + `BZB84-B16`（各 −2）。
 - `TPS259474L` OUT 侧按手册 p63 留一颗保护肖特基位（DNP），型号画 01 页时与 `SS34` 同料。**10-09 已画**：01b 页 D0116 `SS34`（DNP）+ OUT 1 µF / 50 V 0805 + IN 100 nF / 50 V 0603。
+- **10-10 改小**：D0103 / D0104 / D0116 统一换 Nexperia `PMEG4030ER`（SOD-123W，`docs/datasheet/PMEG4030ER/`）：V<sub>R</sub> 40 V、3 A、V<sub>F</sub> 0.54 V @ 3 A、I<sub>FSM</sub> 50 A（原 80 A）；`TPS25730` §8.5 对该肖特基无参数要求。见 [`compact-parts-eval-2026-10-10.md`](compact-parts-eval-2026-10-10.md) §7。
 
 ---
 
@@ -100,19 +103,21 @@
 |---|---|---|---|---|---|
 | SW1 | 5.0 V / 2.3 A（风扇起转） | **Vishay `IHLP2525CZER6R8M01` 6.8 µH**（C506575，2 990；**另有用户库存 ×50**） | 1.25 A | 2.93 A | 4.5 A / 8 A / 54 mΩ |
 | SW2 | 1.1 V / 1.2 A | 同上 | 0.38 A | 1.39 A | 同上 |
-| SW3 | 1.8 V / 1.14 A | **Vishay `IHLP2525CZER100M01` 10 µH**（C540965，13 354） | 0.40 A | 1.34 A | 3 A / 7 A / 102 mΩ |
+| SW3 | 1.8 V / 1.14 A | ~~Vishay `IHLP2525CZER100M01`~~ → **Würth `74438357100` 10 µH**（WE-MAPI 4030，4.1 × 4.1 × 3.1 mm，C2651175；**10-10 改小**） | 0.40 A | 1.34 A | 3.05 A / 3.0 A（10 %）· 5.95 A（30 %）/ 110 mΩ max |
 | SW4 | 3.3 V / 0.66 A | 同上 | 0.65 A | 0.99 A | 同上 |
 
-限流（PMBus 可选，默认值不改也不会损坏电感，I<sub>sat</sub> ≥ 7 A）：SW1 4 A、SW2 3 A、SW3 / SW4 2 A。
+限流（PMBus 可选，默认值不改也不会损坏电感，I<sub>sat</sub> ≥ 7 A）：SW1 4 A、SW2 3 A、SW3 / SW4 2 A。**10-10 复核**：PMBus 不接时为出厂默认限流 SW1 / SW2 6 A、SW3 / SW4 3 A（精度 +25 %，手册 p7 / p21），SW3 / SW4 最坏 3.75 A；`74438357100` I<sub>sat</sub>（30 %）5.95 A > 3.75 A，10 % 跌落点 3.0 A 高于工作峰值 1.34 A。SW1 / SW2 仍须 I<sub>sat</sub> ≥ 7.5 A，保留 IHLP2525。见 [`compact-parts-eval-2026-10-10.md`](compact-parts-eval-2026-10-10.md) §2.1 / §2.5。
 
-### 3.2 `TPS62913` ×3 — 统一 **2.2 µH Würth `74438356022`**（C5521727，1 989；TI 手册 Table 8-4 推荐件，4.1×4.1×2.1 mm，I<sub>sat</sub> 6.2 A / 35 mΩ）
+### 3.2 `TPS62913` ×4 — 2.2 µH：#3（L0304）**Würth `74438356022`**（C5521727；TI 手册 Table 8-4 推荐件，4.1×4.1×2.1 mm，I<sub>sat</sub> 6.2 A / 35 mΩ）；#1 / #2 / #4（L0303 / L0302 / L0305）**10-10 改 Murata `DFE322520FD-2R2M=P2`**（C2045365；同表推荐件，3.2×2.5×2.0 mm，I<sub>sat</sub> 5 A（30 %）/ 46 mΩ）
+
+10-10 改小依据（[`compact-parts-eval-2026-10-10.md`](compact-parts-eval-2026-10-10.md) §2.2）：手册要求 I<sub>sat</sub> ≥ 工作峰值 × 1.2；#2 1.15 A、#1 ≈ 1.5 A、#4 2.4 A（× 1.2 = 2.9 A）均 < 5 A。#3 峰值 3.29 A × 1.2 = 3.95 A，余量不够，保留 4020。
 
 | # | 输出 | f<sub>SW</sub> | 依据（手册 p24–p25） |
 |---|---|---|---|
 | 1 | 2V1_PRE（≈ 1.0 A；**10-10 改 2V5_PRE**，2.5 V 时 t<sub>ON</sub> 仍 < 70 ns @ 2.2 MHz，保持 1 MHz） | **1 MHz** | 2.2 MHz 时 t<sub>ON</sub> = 2.1 / (15.75 × 0.95) / 2.2 MHz = 64 ns < 70 ns，必须 1 MHz；D<sub>max</sub> = 2.1 / (8.55 × 0.9) = 27 % < 45 %，V<sub>OUT</sub> > 2 V → 手册允许"2.2 µH，降额输出"——负载 1 A ≪ 3 A，取 2.2 µH 与另两颗同料 |
 | 2 | 3V6_PRE（≤ 0.86 A） | **2.2 MHz** | t<sub>ON</sub> = 115 ns ≥ 70 ns；2.2 MHz 只许 2.2 µH；低噪优先（时钟 LDO 预轨） |
 | 3 | 3V3_SSD（3 A 峰） | **2.2 MHz** | t<sub>ON</sub> = 100 ns；ΔI = 0.58 A，峰值 3.29 A，+20 % = 3.95 A < 6.2 A |
-| 4 | 1V65_PRE（≈ 2.1 A，**10-10 新增**，喂 `ADP1763`） | **1 MHz** | 15.75 V 输入时 2.2 MHz 的 t<sub>ON</sub> ≈ 50 ns < 70 ns，必须 1 MHz；1 MHz 时 ΔI ≈ 0.67 A，峰值 2.4 A < 6.2 A；同料 2.2 µH |
+| 4 | 1V65_PRE（≈ 2.1 A，**10-10 新增**，喂 `ADP1763`） | **1 MHz** | 15.75 V 输入时 2.2 MHz 的 t<sub>ON</sub> ≈ 50 ns < 70 ns，必须 1 MHz；1 MHz 时 ΔI ≈ 0.67 A，峰值 2.4 A × 1.2 = 2.9 A < 5 A（`DFE322520FD-2R2M=P2`，10-10） |
 
 ### 3.3 `TPS62916` — **1 µH Coilcraft `XGL4020-102MEC`**（C5357696，1 841；手册 Table 7-4 推荐件，I<sub>sat</sub> 8.8 A / 8.2 mΩ）
 
@@ -124,7 +129,7 @@
 |---|---|---|---|
 | L1（SW1，ELVDD boost） | 4.7 µH | **Murata `DFE322520FD-4R7M=P2`**（C2045343，1 481；I<sub>sat</sub> 3.4 A / 98 mΩ） | SW1 谷值限流 max 1.4 A |
 | L2（SW2，ELVSS 反相） | 4.7 µH | 同上 | SW2 峰值限流 max 2.1 A < 3.4 A |
-| L3（SW3，VO3 / AVDD） | 10 µH | **Murata `LQH3NPN100MMEL`**（C703779，4 810；I<sub>sat</sub> 0.81 A） | SW3 限流 max 0.5 A；VO3 不用但按 QT18 参考保留 |
+| L3（SW3，VO3 / AVDD） | 10 µH | ~~Murata `LQH3NPN100MMEL`~~ → **Murata `DFE201610E-100M=P2`**（C426327；2.0 × 1.6 × 1.0 mm，I<sub>sat</sub> 1.0 A / I<sub>temp</sub> 0.65 A / 780 mΩ；**10-10 改小**，`docs/datasheet/DFE201610E/`） | SW3 限流 max 0.5 A；VO3 不用但按 QT18 参考保留 |
 
 ---
 

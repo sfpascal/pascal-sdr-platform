@@ -171,12 +171,12 @@ USB 2.0 侧另需一个 D+/D− 的 2:1 模拟开关（成本低，速率无压�
 ## 2. 保护前端（按指定器件）
 
 > **已定（2026-09-24）：双口保护前端各 ×2**（与 §1.4.2 拓扑一致）；Nano-Fit 仍用 `V15P8HM3` ×1（10-08 换，见下）。  
-> **10-08 改**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：撤每口 `SQJ479EP` + `BZB84-B16`（与 `TPS25730D` 内置通路重叠）；每口 VBUS 加 `SS34` 对地肖特基（`TPS25730` §8.5）；VIN 节点加 `TVS2200DRVR`，VIN MLCC 定为 8 × `GRM32ER71H106KA12L`（~~`EEE-FK1V470P` 铝电解~~ 当日撤：违反 `passive-cap-policy` 不用电解与 2.7 mm 限高）；测试口规格改 **≤ 20 V，不支持 24 V 误接**。  
+> **10-08 改**（[`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)，用户确认）：撤每口 `SQJ479EP` + `BZB84-B16`（与 `TPS25730D` 内置通路重叠）；每口 VBUS 加 `SS34` 对地肖特基（10-10 改 Nexperia `PMEG4030ER` SOD-123W，40 V / 3 A，I<sub>FSM</sub> 50 A，见 `compact-parts-eval-2026-10-10.md` §7）（`TPS25730` §8.5）；VIN 节点加 `TVS2200DRVR`，VIN MLCC 定为 8 × `GRM32ER71H106KA12L`（~~`EEE-FK1V470P` 铝电解~~ 当日撤：违反 `passive-cap-policy` 不用电解与 2.7 mm 限高）；测试口规格改 **≤ 20 V，不支持 24 V 误接**。  
 > **10-08 再改**（[`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md) 方案 A，用户确认）：Nano-Fit 支路 `V15P8HM3` 换为 `SMAJ24CA` + `LTC4368-2`（Q1 断路）+ `LM74700`（Q2 理想二极管）+ `SQJQ900E` 背靠背 + `WSL2726` 3 mΩ；测试口放宽到 **≤ 24 V 直流，可反接**；损耗约 1.2 W → 0.16 W。
 
 ```
-C1 ─[TVS2200 ∥ SS34]─[TPS25730D]─┐
-C2 ─[TVS2200 ∥ SS34]─[TPS25730D]─┼─► VIN ─┬─ TVS2200 ∥ 8 × 10 µF/50 V 1210 ─► [TPS259474L：OVLO / UVLO / ILM] ─► SYS ─► 各域
+C1 ─[TVS2200 ∥ PMEG4030ER]─[TPS25730D]─┐
+C2 ─[TVS2200 ∥ PMEG4030ER]─[TPS25730D]─┼─► VIN ─┬─ TVS2200 ∥ 8 × 10 µF/50 V 1210 ─► [TPS259474L：OVLO / UVLO / ILM] ─► SYS ─► 各域
 Nano-Fit 12V ─[SMAJ24CA]─Q1─Q2─[WSL2726]─┘                                 ▲ EN ← STM6601CM2D
               Q1 = SQJQ900E-A ← LTC4368-2（UV 7.99 V / OV 18.1 V / 13–20 A 断路），G–S 并 BZT52C15
               Q2 = SQJQ900E-B ← LM74700（理想二极管，与 Type-C 无缝 OR）
@@ -190,7 +190,7 @@ Nano-Fit 12V ─[SMAJ24CA]─Q1─Q2─[WSL2726]─┘                          
 | ~~**SQJ479EP**~~ | ~~×2~~ → **0** | P-ch −80 V / −32 A | **10-08 撤**：放在 PPHV 之后双向导通，既不挡反灌也不加浪涌能力，与 `TPS25730D` 内置 OVP / RCP 重叠；省每路约 0.3 W | — |
 | ~~**BZB84-B16**~~ | ~~×2~~ → **0** | 双齐纳 16 V | **10-08 撤**（随 SQJ） | — |
 | **口级 TVS** | **×2 套** | `TVS2200DRVR` + `TPD2S300YFFR` + `TPD2E2U06DRLR` | 每口 VBUS / CC / D±；SBU 1 MΩ 下拉 | 见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
-| **SS34**（MDD，C8678） | **×2**（10-08 加） | 肖特基 40 V / 3 A，I<sub>FSM</sub> 80 A，SMA | 每口 VBUS → GND，吸收拔线时电缆电感的负向尖峰（`TPS25730` §8.5，VBUS 绝对最小 −0.3 V） | 紧贴座子，与 `TVS2200` 并排 |
+| ~~SS34（MDD，C8678）~~ **`PMEG4030ER`**（Nexperia，C389355，10-10 改） | **×2**（10-08 加） | 肖特基 40 V / 3 A，I<sub>FSM</sub> 50 A，SOD-123W | 每口 VBUS → GND，吸收拔线时电缆电感的负向尖峰（`TPS25730` §8.5，VBUS 绝对最小 −0.3 V） | 紧贴座子，与 `TVS2200` 并排 |
 | ~~**V15P8HM3**~~ | ~~×1~~ → **0** | TMBS 肖特基，80 V / 15 A | **10-08 撤**：换为下面 5 行的测试口保护 | 原 3 A 下约 1.2 W |
 | **`SMAJ24CA`**（Littelfuse，C148223） | **×1**（10-08 加） | 双向 TVS，V<sub>RWM</sub> 24 V，V<sub>C</sub> 38.9 V @ 10.3 A，400 W，SMA | Nano-Fit 入口钳位（Q1 之前） | 双向：反接不导通 |
 | **`LTC4368IMS-2`**（库存，工业级，LTGTJ） | **×1**（10-08 加） | 2.5–60 V，保护 −40…+100 V；UV / OV 0.5 V ±1.5 %；正向 50 mV / 反向 −3 mV 断路 | 驱动 Q1：UV 7.99 V、OV 18.1 V、`WSL2726` 3 mΩ 上 13–20 A 断路 | 上电去抖 32 ms |

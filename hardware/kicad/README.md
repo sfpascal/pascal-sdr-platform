@@ -32,7 +32,7 @@ XAZU4EV 数字岛可对照 Trenz TE0820，但 LPDDR4 页必须新画，见 [`doc
 - `lib/tools/gen_box_step.py`：没有厂家 / KiCad 3D 模型的封装，按外形图用长方体拼 STEP，输出到 `lib/pascal.3dshapes/`（目前只有 `Nexperia_SOT1161-1_XQFN-16`）。有官方模型的封装直接引用 `${KICAD10_3DMODEL_DIR}`。
 - 器件清单、依据页码、未解决项见 [`docs/specs/kicad-library-readiness-2026-10-01.md`](../../docs/specs/kicad-library-readiness-2026-10-01.md) §8。
 
-PCB：`pascal-sdr-min.kicad_pcb`（10-10 生成，**100 × 98 mm**，10 层 1.55 mm）由 `tools/floorplan_pcb.py` 按真实封装试排得到，只是布局起点。必须用 KiCad 自带 Python 跑（`"D:\Program Files\KiCad\10.0\bin\python.exe"`）；不带参数 = 搜最小板框，`--size WxH --write` = 重建 PCB（会覆盖手工细排，细排开始后别再用）。写板时只改 `.kicad_pro` 的 `board` / `net_settings`（HDI 规则），其余字段原样还原。厂家焊盘图的 DRC 例外在 `pascal-sdr-min.kicad_dru`。坐标与规则见 [`docs/specs/board-outline-floorplan-2026-10-10.md`](../../docs/specs/board-outline-floorplan-2026-10-10.md)。
+PCB：`pascal-sdr-min.kicad_pcb`（10-11 重建，**82 × 96 mm**，10 层 1.55 mm）由 `tools/floorplan_pcb.py` 按真实封装试排得到，只是布局起点。必须用 KiCad 自带 Python 跑（`"D:\Program Files\KiCad\10.0\bin\python.exe"`）；不带参数 = 搜最小板框（`--widths` 指定宽度、各自二分深度），`--size WxH --write` = 重建 PCB（会覆盖手工细排，细排开始后别再用），之后依次跑 `pcb_rules.py`、`pdn_mpsoc.py`、`pcb_3d.py`。写板时只改 `.kicad_pro` 的 `board` / `net_settings`（HDI 规则），其余字段原样还原。厂家焊盘图的 DRC 例外在 `pascal-sdr-min.kicad_dru`。坐标与规则见 [`docs/specs/board-outline-floorplan-2026-10-10.md`](../../docs/specs/board-outline-floorplan-2026-10-10.md)。
 
 叠层与阻抗 netclass：`tools/pcb_rules.py`（同上用 KiCad python 跑）。写入 `JLCH101611Y1-2116` 叠层、8 个阻抗类 + 网名匹配，并把 PCB 上旧的 LPDDR4 `_T_/_C_` 差分网改成 `_P/_N`。`--write` 重建 PCB 后要重跑本脚本。
 

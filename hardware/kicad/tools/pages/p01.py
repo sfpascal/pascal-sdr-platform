@@ -37,7 +37,7 @@ def port(pg, n, Y):
                 "pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm", label_side="r", tx=g(7))
     pg.conn(D, "4", vbus, ldir=(1, 0))
     pg.conn(D, "1", "GND")
-    pg.diode("Device:D_Schottky", g(98), yv, f"D010{n + 2}", "SS34", "Diode_SMD:D_SMA", vbus, "GND")
+    pg.diode("Device:D_Schottky", g(98), yv, f"D010{n + 2}", "PMEG4030ER", "Diode_SMD:Nexperia_CFP3_SOD-123W", vbus, "GND")
     pg.passive("R", g(110), yv, "1M", R0402, f"{c}_SBU1", "GND")
     pg.passive("R", g(122), yv, "1M", R0402, f"{c}_SBU2", "GND")
     pg.flag(vbus, g(124), yv - g(8))

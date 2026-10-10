@@ -12,7 +12,7 @@
 >
 > | 项 | 现行值 | 已作废的旧值 |
 > |---|---|---|
-> | 板框 | **10-10 定：100 × 98 mm**（射频边 100、深 98；试排定框，上限 100 × 100）；两长边无突出件；坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md) | 140 × 68 mm（及 155/145）；~~95–105 mm 范围~~ |
+> | 板框 | **10-11 定：82 × 96 mm**（射频边 82、深 96；FX23L ×2 与 M.2 横放在背面，阻容优先背面）；两长边无突出件；坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md) | 140 × 68 mm（及 155/145）；~~95–105 mm 范围~~；~~100 × 98 mm~~；~~86 × 93 mm~~ |
 > | 电源入口 | **双 Type-C PD，协商 9–15 V**，`TPS25730D` ×2（strap ADCIN 1/5/3/1，3 A）；Nano-Fit 实验室口 ≤ 24 V 可反接（`SMAJ24CA` + `LTC4368-2` + `LM74700` + `SQJQ900E`）；汇流后 eFuse `TPS259474L`（UVLO 8.1 V / OVLO 16.4 V / 5.0 A）。开机顺序：PD 协商 → 监管 MCU 判功率 → 放开 `EN_SYS_N` → 按键开机（§4.1 / §4.12） | 12 V 桶座；「strap @12 V 已锁定」；仅 12 V 合约 |
 > | 电源树 | 以 [`power-tree-and-sequence-2026-10-08.html`](power-tree-and-sequence-2026-10-08.html) 为准（§5 摘要）；全功能 **35.2 W @15 V**，NVMe 峰值 **41.8 W** | 12 V / 射频 5 V 组 / 1.3 V LDO |
 > | 时钟树 | 以 [`clock-tree-2026-10-10.html`](clock-tree-2026-10-10.html) 为准；铷钟 → AD9545 **REFA/REFAA**，GNSS PPS → **REFB**；AD9528 REFB 不留旁路 | 「铷钟接第二参考」；AD9528 REFB 旁路位 |
@@ -29,7 +29,7 @@
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
 > | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV` ×2（宽边左右各一），扩展板 `FX23L-60P-0.5SV12` ×2（12 mm），共 120 信号 + 8 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。旧文档 / 旧网名中的 "DF40" 均指此座 | Hirose DF40 |
 > | 屏 FPC 座 | **Hirose `FH26W-33S-0.3SHW(60)`**（2026-10-07） | 型号未锁 |
-> | 风扇 | **10-08/10-10**：4 线 PicoBlade 1.25 mm，板端 `Molex 53261-0471`，5 V / 0.5 A；MCU PA6 PWM（~25 kHz）→ `Si2302` 开漏，TACH → PA15；`5V_DIG` → `BLM31KN121SN1L` → `TPS22918`（ON = `SYS_PG`）→ `FAN_5V`；本体（50×50×3 mm 涡轮扇 + CNC 铝散热器）归结构（§4.14） | PL HD44 控制、低边开关、JST GH、库存 AAVID |
+> | 风扇 | **10-08/10-10**：4 线 PicoBlade 1.25 mm，板端 `Molex 53261-0471`，5 V / 0.5 A；MCU PA6 PWM（~25 kHz）→ `Si2302` 开漏，TACH → PA15；`5V_DIG` → `BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） → `TPS22918`（ON = `SYS_PG`）→ `FAN_5V`；本体（50×50×3 mm 涡轮扇 + CNC 铝散热器）归结构（§4.14） | PL HD44 控制、低边开关、JST GH、库存 AAVID |
 > | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器 **`TPS3808G01DBVR`**（监测 1.1 V，MR ← MCU `POR_MR_N`） | 各节"未选型"字样；TPS3106 |
 > | 屏蔽罩 / 导热垫 / 散热片 | 本轮不考虑（2026-10-07 用户） | — |
 
@@ -76,7 +76,7 @@
 
 工艺单上的 70 mm × 50 mm 不是整机板框（见 [`jlcpcb-hdi-prototype-process.md`](jlcpcb-hdi-prototype-process.md)）。TE0820 数字岛单独就是 40×50 mm，本板还要加 9009 射频区、电源、射频座、USB-C、TF、M.2 2230、GNSS、AD9545。
 
-`[目标]` 主板 **近正方形，约 95–105 mm 边**（约 9,500 mm²），10 层。布局对标 ADI **ADRV9009-W/PCBZ** / **ADRV9009-ZU11EG RF-SOM**：**射频岛留白分腔，数字岛高度集成**（§14）。Type-C / 灯 / 开关 / 屏 FPC 在正面；M.2 / F9P 在背面。**10-10 按全部 1052 个器件真实封装试排定框 100 × 98 mm**，固定件坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)。
+`[目标]` 主板 **近正方形，约 95–105 mm 边**（约 9,500 mm²），10 层。布局对标 ADI **ADRV9009-W/PCBZ** / **ADRV9009-ZU11EG RF-SOM**：**射频岛留白分腔，数字岛高度集成**（§14）。Type-C / 灯 / 开关 / 屏 FPC 在正面；M.2 / F9P / TF / FX23L ×2 在背面。**10-10 晚按全部 1084 个器件真实封装试排定框，10-11 缩到 82 × 96 mm**（~~100 × 98~~、~~86 × 93~~），固定件坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)。
 
 > 尺寸史：155→145（双面压缩）→ 140 × 68（09-21 八次，ADI 双岛）→ **09-25 改近正方形**（68 mm 短边排不下 7 × 射频座）。
 散热：**风道强制对流为主**（2026-09-20 定，为保射频质量放弃金属中框传导）。MPSoC 与 9009 各自局部散热片 → 风道 → 风扇排出。详见 §4.14 的风道设计。
@@ -261,7 +261,7 @@
 | PCIe（NVMe） | 100 MHz 差分，需符合 PCIe 抖动规范 | 本节选型 |
 | USB0 SuperSpeed | **100 MHz**（DS925 允许 26/52/100；与 PCIe 共用） | 本节选型 |
 | USB 2.0 ULPI PHY | 24 MHz | PHY 自带晶振，不占本节 |
-| `PS_REF_CLK` | 33.333 MHz 单端 | ~~库存 VCC1-A3B~~（5 V 料，不能用）→ **`VCC1-H3D-33M3333000`**（1.8 V，bank 503 = 1.8 V 前提；2026-10-01 改，见 `kicad-library-readiness-2026-10-01.md` §8.3）。与 GTR 无关 |
+| `PS_REF_CLK` | 33.333 MHz 单端 | ~~库存 VCC1-A3B~~（5 V 料，不能用）→ ~~`VCC1-H3D-33M3333000`~~ → **YXC `OT201633.3333MJBA4SL`**（2016，10-10 改，`compact-parts-eval-2026-10-10.md` §6）（1.8 V，bank 503 = 1.8 V 前提；2026-10-01 改，见 `kicad-library-readiness-2026-10-01.md` §8.3）。与 GTR 无关 |
 
 **不要**为了省一颗料把 PS-GTR 参考钟接到 AD9528 输出：会把数字开关噪声引回射频时钟树，也会让 JESD 的 SYSREF 对齐被 USB/PCIe 的时钟管理（SSC、省电状态）干扰。这两套时钟在原理图上必须分页、在布局上必须分区。
 
@@ -694,7 +694,7 @@ PS RTC **不作为时间基准**，Linux 以外置 RTC 为 `rtc0`，开机读一
 
 | 项 | 现行 |
 |----|------|
-| 供电 | `5V_DIG` → **`BLM31KN121SN1L`** 磁珠 → `FAN_5V_IN`（10 µF）→ **`TPS22918DBVR`** 高边开关（U1203，**ON = `SYS_PG`**）→ `FAN_5V`（10 µF + 100 nF）。风扇电流不回灌数字 5 V 轨，也不与射频 LDO 共源 |
+| 供电 | `5V_DIG` → **`BLM18KG121TN1D`** 磁珠（10-10 由 1206 BLM31KN121 改 0603，风扇约 0.19 A） → `FAN_5V_IN`（10 µF）→ **`TPS22918DBVR`** 高边开关（U1203，**ON = `SYS_PG`**）→ `FAN_5V`（10 µF + 100 nF）。风扇电流不回灌数字 5 V 轨，也不与射频 LDO 共源 |
 | PWM | 监管 MCU **PA6（TIM3_CH1）~25 kHz** → `Si2302CDS`（Q1203）开漏 → 连接器脚 4；MCU 高阻 = MOSFET 关 = 风扇全速（失效安全） |
 | TACH | 连接器脚 3 → 1.00 kΩ 串阻 → MCU **PA15**（TIM2_CH1 输入捕获），10 kΩ 上拉到 **1V8_AON**；若风扇内部有 5 V 上拉，PA15 为 FT 不损坏，首板测量灌电流 |
 | 停转 | MCU **不能单独断风扇电源**（ON 接 `SYS_PG`）；停转靠 PWM 0 %。0 % 是否真停取决于风扇型号，选型时确认 |
@@ -745,7 +745,7 @@ flowchart LR
 
 - 122.88 MHz **VCXO 有微音效应**（microphonics），风扇振动会调制它的相位噪声，而这颗 VCXO 是 AD9528 → 9009 DEV_CLK/SYSREF → 整条 JESD 与射频链路的相位基准。
 - 风扇转子的换向噪声还会从电源和辐射两条路径耦合进射频区。
-- 要求：风扇**机械上与主板去耦**（壳体软胶垫，不要直接拧在 PCB 上）；VCXO / OCXO 远离风扇；风扇供电经 `BLM31KN121SN1L` 磁珠 + 前后电容单独滤波，**不与射频 LDO 共源**；风扇走线不穿射频区。
+- 要求：风扇**机械上与主板去耦**（壳体软胶垫，不要直接拧在 PCB 上）；VCXO / OCXO 远离风扇；风扇供电经 `BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） 磁珠 + 前后电容单独滤波，**不与射频 LDO 共源**；风扇走线不穿射频区。
 - §7 阶段 5 增加「风扇开/关两态测相位噪声与杂散」，这是本项变更引入的主要验证点。
 
 #### 连接器（防误插）
@@ -1152,7 +1152,7 @@ flowchart TB
   SYS --> B3[TPS62913 #3 → 3V3_SSD<br/>EN ← MIO27]
   SYS --> RF13[TPS62916 → 1P3_RF 1.310 V<br/>磁珠分 9009 1.3 V 子域]
   P4 -->|5V_DIG| POL[MPM3860 VCCINT<br/>TPS82085 ×7]
-  P4 -->|5V_DIG| FAN[BLM31KN121 → TPS22918 → FAN_5V]
+  P4 -->|5V_DIG| FAN[BLM18KG121 → TPS22918 → FAN_5V]
   P4 -->|3.3V_DIG| SCR[SGM3833B ELVDD/ELVSS<br/>屏 VCI 3.3 V]
   P4 -->|3.3V_DIG| GN[LP5907-3.0 → GNSS_3V0]
   P4 -->|3.3V_DIG| ANT[TPS2552-1 → 天线偏置]
@@ -1712,7 +1712,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 18b | **温湿度传感器** | **已选：`SHT40-AD1F-R2`**（Sensirion 3.000.820，含聚酰亚胺膜，0x44，DFN-4 1.5×1.5，1.08–3.6 V）；放进风口（§7 / [`sensor-selection-2026-09-23.md`](sensor-selection-2026-09-23.md)） |
 | 19 | **风扇（4 pin，PWM + TACH）** | 本体归 `enclosure/`：参考 50×50×3 mm 涡轮扇 5 V / 0.5 A（§4.14） |
 | 20 | **风扇 4 pin 连接器** | **已锁 Molex `53261-0471`**（PicoBlade 1.25 mm，J1202）。~~JST GH / SH~~ |
-| 21 | 风扇驱动 | **已锁**：MCU PA6 → `Si2302CDS`（Q1203）开漏 PWM；TACH 1 kΩ → PA15；`BLM31KN121SN1L` + `TPS22918DBVR`（U1203，ON = `SYS_PG`）；`TPD1E10B06` ×2。~~PL HD44 直连~~ |
+| 21 | 风扇驱动 | **已锁**：MCU PA6 → `Si2302CDS`（Q1203）开漏 PWM；TACH 1 kΩ → PA15；`BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） + `TPS22918DBVR`（U1203，ON = `SYS_PG`）；`TPD1E10B06` ×2。~~PL HD44 直连~~ |
 | 22 | GTR 参考时钟源 | **已锁：`9FGV0241AKILFT`** + 晶体 **`S3225000081040`**（Y0403）；DIF0 → RefClk0（PCIe+USB3），DIF1 → M.2 |
 | 23 | **外接天线（主射频 + GNSS）** | 主用频段天线 + 多频测量型 GNSS 天线。**板上无净空区**；壳体转接口位置仍是布局硬约束（§9.1） |
 | 24 | 巴伦 ×4（+ORx 2） | **已锁：`TCM1-83X+` ×6 焊盘**（TX/RX 实贴，ORx 可 DNP）。PL-395；π 匹配仍待 s1p |
@@ -1723,7 +1723,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 30 | **监管 MCU** | **已锁（10-08）：`STM32G071EBY6TR`** + `TPS70918DBVR`（1V8_AON）+ `TPS3808G01DBVR`（PS_POR_B）；红绿灯 `APHB1608CGKSURKC` |
 | 31 | **LPDDR4** | **已锁：`MT53D512M32D2DS-053 AUT:D`（D9WRW）×1**（U0701） |
 | 32 | **AMOLED 屏电源 / FPC** | **已锁**：`SGM3833B` + `FH26W-33S-0.3SHW(60)`（#12） |
-| 29 | **口级 TVS（Type-C ×2）** | **已锁：** VBUS `TVS2200DRVR` ×2、CC `TPD2S300YFFR` ×2、D± `TPD2E2U06DRLR` ×2 焊盘（C1 贴）、SS 仍 `TPD4E02B04` ×1；**10-08 加** VBUS 对地 `SS34` ×2、VIN 节点 `TVS2200DRVR` ×1 + 8 × 1210 MLCC（~~测试口限 ≤ 20 V~~，同日 Nano-Fit 改 `LTC4368-2` + `LM74700` 保护后放宽到 ≤ 24 V，见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md)），见 [`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)。按键/TF/RF 座另表，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
+| 29 | **口级 TVS（Type-C ×2）** | **已锁：** VBUS `TVS2200DRVR` ×2、CC `TPD2S300YFFR` ×2、D± `TPD2E2U06DRLR` ×2 焊盘（C1 贴）、SS 仍 `TPD4E02B04` ×1；**10-08 加** VBUS 对地 `SS34` ×2（10-10 改 `PMEG4030ER` SOD-123W）、VIN 节点 `TVS2200DRVR` ×1 + 8 × 1210 MLCC（~~测试口限 ≤ 20 V~~，同日 Nano-Fit 改 `LTC4368-2` + `LM74700` 保护后放宽到 ≤ 24 V，见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md)），见 [`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)。按键/TF/RF 座另表，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
 
 库存（`current-bom-min-system-map.md`）里除 **AAVID 5 V 风扇（C1-0072，仅作早期热验证参考）** 与 10-08 评估过的 VIN 保护料（`LM74700` / `SQJQ900E` / `LTC4368` / `WSL2726`）外基本没有，其余全部外购。库存的 DC 桶座与板端 SMA 在手持形态下不再使用。
 
@@ -1762,7 +1762,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 9. ~~**OCXO 订货码确认**~~：**电气/脚位/6.5 mm 已锁**（2026-09-24）。剩向 Rakon 要**工厂订货号**与量产状态（手册无构造表）。
 10. ~~**AD9545 库存 / 货期 BLOCKED**~~ → **已解（10-10）**：手上有存量，首版用存货。
 11. ~~**AD9545 REFA / REFB 优先级**~~ → **已定（10-10）**：有铷钟用铷钟、无铷钟用 PPS，自动可回切（§4.16.2）。
-12. ~~**板框精确外形与坐标**~~ → **已定（10-10）：100 × 98 mm**，安装孔与全部边缘座坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)；剩圆角 / 卡扣等 `enclosure/` 2D 草图回填。
+12. ~~**板框精确外形与坐标**~~ → **已定（10-11）：82 × 96 mm**（~~100 × 98~~、~~86 × 93~~），安装孔与全部边缘座坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)；剩圆角 / 卡扣等 `enclosure/` 2D 草图回填。
 
 ### 已决（不再讨论）
 
@@ -1772,7 +1772,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | **启动模式** | **MCU 控制 `PS_MODE[3:0]`**，电阻默认 QSPI32；取消 `CVS-04TB` 拨码 | 2026-10-08 |
 | **扩展 B2B** | **`FX23L-60S-0.5SV` ×2**（J1301 bank 66 42 脚；J1302 bank 45 24 + bank 46 12 + GTR3）。~~DF40~~ | 2026-10-07 |
 | **M.2 卡座 / SSD** | **TE `1-2199230-5`**（第二货源 Foxconn `AS0BC21-S40BM-7H`）；SSD **Kingston NV3 2230** | 2026-10-07 |
-| **风扇接口** | **Molex `53261-0471`**；MCU PA6 PWM / PA15 TACH；`TPS22918` 高边（ON = `SYS_PG`）+ `BLM31KN121SN1L` | 2026-10-08 / 10-10 |
+| **风扇接口** | **Molex `53261-0471`**；MCU PA6 PWM / PA15 TACH；`TPS22918` 高边（ON = `SYS_PG`）+ `BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） | 2026-10-08 / 10-10 |
 | **VIN 保护** | PD ×2（RCP）+ Nano-Fit ≤ 24 V（`SMAJ24CA` + `LTC4368-2` + `LM74700` + `SQJQ900E`）→ eFuse `TPS259474L`（8.1 / 16.4 V / 5.0 A） | 2026-10-08 |
 | **GTR lane / 参考钟** | lane0/1 PCIe ×2、lane2 USB3、lane3 → J1302；`9FGV0241` DIF0 共用 RefClk0（`OE0#` 接地）、DIF1 → M.2（`OE1#` = MIO30）；晶体 `S3225000081040` | 2026-10-07 / 10-09 |
 | **GNSS 周边** | `LP5907-3.0`、`LVC1T45` ×2、`LVC2G17` 扇出、`TPS2552-1` 偏置（`VCC_RF` 悬空）、ML414H 备份 | 2026-10-08 |
@@ -1813,7 +1813,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 板载网口 | **不做**。数据与控制统一走 USB-C 3.x；GEM RGMII 引到扩展 B2B 留后路 | 2026-09-20 |
 | NVMe | **做**：PCIe Gen2 **×2**；**M.2 2230 M-key 卡座，可插拔**。×4 禁止。不做 1620 贴片 | 2026-09-20 |
 | **PS-GTR 优先级** | **Type-C USB3 Gen1 全速优先**；剩余给 NVMe ×2；第 4 lane 不接盘 | 2026-09-20 |
-| **主板目标尺寸** | **100 × 98 mm**（10-10 试排定框，上限 100 × 100）。两长边无突出座；射频 7 口与人机分列对边。~~140 × 68~~ 短边排不下 7×SSMP | 2026-09-21 矩形 / 09-25 改方 / **10-10 定框** |
+| **主板目标尺寸** | **82 × 96 mm**（10-11 缩板；~~100 × 98~~、~~86 × 93~~）。FX23L ×2、M.2（横放）、TF、F9P 在背面；两长边无突出座；射频 7 口与人机分列对边。~~140 × 68~~ 短边排不下 7×SSMP | 2026-09-21 矩形 / 09-25 改方 / 10-10 定框 / 10-10 晚缩板 / **10-11 再缩** |
 | **AMOLED 机械** | **面板不占主板**；面板 **33P FPC** 直连主板正面，贴合透明外壳；`SGM3833B` 在主板 | 2026-09-20，2026-09-25 改 33P |
 | **布局分层** | **RF 岛留白**（对标 ADRV9009-W/PCBZ）；**DIG 岛高密度**（对标 RF-SOM）。正面：Type-C/灯/开关/FPC；背面：M.2/F9P | 2026-09-21 |
 | 时钟架构 | **GNSS + AD9545 + AD9528 两级**。AD9545 直接吃 1 PPS；输出 ~~10 MHz~~ **30.72 MHz**（10-06 改）→ AD9528 REFA | 2026-09-20 |
@@ -1878,7 +1878,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 
 > ~~A 140 × 68 / B 138 × 70 / C 145 × 68 / D 135 × 65~~ **作废（2026-09-25）**。
 
-现行：**100 × 98 mm**（10-10 试排定框）；外框与安装孔坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)。
+现行：**82 × 96 mm**（10-11 缩板；~~100 × 98~~、~~86 × 93~~）；外框与安装孔坐标见 [`board-outline-floorplan-2026-10-10.md`](board-outline-floorplan-2026-10-10.md)。
 
 ### 14.6 摆动因素
 
@@ -1948,7 +1948,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 19 | **不做加密启动** | §2.3 / §4.13 | **已定**。`VCC_PSBATT` 接 GND |
 | 20 | 改**风道散热**，优先保射频 | §1.2 / §4.14 / §9.1 | **已定**。代价是热容变小、依赖风扇，热节流升级为安全相关项 |
 | 21 | 屏蔽罩按 **TX / RX 分腔** | §9.4 | **已定**。避开腔体谐振；罩盖兼任 9009 散热面 |
-| 22 | 给出完整评估后的板子实际大小 | §14 | **100 × 98 mm**（10-10 试排定框；~~140 × 68~~）；ADI 双岛（RF 留白 + DIG 高密） |
+| 22 | 给出完整评估后的板子实际大小 | §14 | **82 × 96 mm**（10-11 缩板；~~100 × 98~~、~~86 × 93~~、~~140 × 68~~）；ADI 双岛（RF 留白 + DIG 高密） |
 | 23 | 取消网口，改 **Type-C 3.x 传数据** | §2.3 / §3.3 / §10 | **已定**。GEM RGMII 引到扩展 B2B 留后路 |
 | 24 | NVMe 评估（后续需本地落盘） | §8 / §3.1 / §14 | **Gen2 ×2 + M.2 2230 卡座（可插拔）** |
 | 25 | Wi-Fi 模块 | §4.15 / §9.2 | **已定不做**。改 USB-C + 上位机；消除 Wi-Fi TX→SDR RX 共存风险，释放 8 根 MIO |

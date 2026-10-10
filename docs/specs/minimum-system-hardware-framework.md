@@ -230,7 +230,7 @@ flowchart TB
 |------|------|------|
 | LPDDR4 | 必须，外购 **1 × D9WRW** | ×32 单 rank 2 GB；首板固件 **LPDDR4-2133**（`ps8_config.tcl`），PCB 按 DS925 Table 30 上限 **2400 Mb/s** 约束设计 |
 | QSPI | 必须，**2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）** | 1.8 V，1 Gbit/片，dual-parallel = 256 MB |
-| PS_REF_CLK | 必须 | **`VCC1-H3D-33M3333000`**（1.8 V，33.3333 MHz，2026-10-01 改） |
+| PS_REF_CLK | 必须 | ~~`VCC1-H3D-33M3333000`~~ → **YXC `OT201633.3333MJBA4SL`**（1.8 V，33.3333 MHz，2016；10-10 改，`compact-parts-eval-2026-10-10.md` §6） |
 | JTAG + UART0 | 必须 | **`TC2050-IDC-NL`** 一个口同时带 PS JTAG 与 UART0（05 页）。~~FTSH-105 + TC2030；FT232 模块~~（作废；TC2030 只用于监管 MCU 的 SWD） |
 | ~~GEM + RGMII PHY~~ | ~~必须~~ | 09-20 取消；GEM3 经 EMIO 出 RGMII 到 J1301，PHY 在扩展板 |
 | microSD | 可选 | DM3AT + TPS2116 + TPS22918（SD 3.0） |

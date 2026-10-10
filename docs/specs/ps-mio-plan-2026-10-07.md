@@ -65,7 +65,7 @@
 | `PS_POR_B` | **10-08 锁 `TPS3808G01DBVR`**（测 1.1 V，MR 接监管 MCU），**10 kΩ** 上拉 1.8 V；**不挂按键** | [`supervisor-mcu-2026-10-08.md`](supervisor-mcu-2026-10-08.md) §5.1 |
 | `PS_PROG_B` / `PS_INIT_B` | 4.7 kΩ 上拉 1.8 V | TE0820 同 |
 | `PS_DONE` / `PS_ERROR_OUT` / `PS_ERROR_STATUS` | 经 MOSFET 驱动状态 LED | TE0820 同 |
-| `PS_REF_CLK` | `VCC1-H3D-33M3333000`（1.8 V）经 33 Ω | 已锁 |
+| `PS_REF_CLK` | ~~`VCC1-H3D-33M3333000`~~ **`OT201633.3333MJBA4SL`**（1.8 V，10-10 改）经 33 Ω | 已锁 |
 | `PS_JTAG_*` | **TC2050**（与 UART0 合一，VREF = 1.8 V，脚位见 `handheld-terminal-min-system` §4.7）；10-07 取消 FTSH-105 | |
 | `PS_PADI/PADO` | 32.768 kHz（若用 PS RTC）或悬空 | 板上已有 RV-3028 |
 

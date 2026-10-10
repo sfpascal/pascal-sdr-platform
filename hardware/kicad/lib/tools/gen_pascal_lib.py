@@ -1491,6 +1491,14 @@ def footprints():
     f.model = (STOCK3D + "Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
+    f = FP("Oscillator_YXC_YSO110TR_2.0x1.6mm",
+           "YXC YSO110TR 2016 oscillator (OT322524MJBA4SL datasheet p2 recommended land: 0.9x0.8, gaps 0.5 / 0.3; "
+           "body 2.0x1.6x0.9 max). 1 OE, 2 GND, 3 OUT, 4 VDD (p2)",
+           "oscillator 2016 YXC OT2016", (-1.0, -0.8, 1.0, 0.8), pin1="bl")
+    for n, x, y in (("1", -0.7, 0.55), ("2", 0.7, 0.55), ("3", 0.7, -0.55), ("4", -0.7, -0.55)):
+        f.rect(n, x, y, 0.9, 0.8, r=0.05)
+    f.emit()
+
     stock_copy("Connector", "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip",
                "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks",
                "TC2050-IDC-NL-FP note 1: no tracks or vias between the contact rows",

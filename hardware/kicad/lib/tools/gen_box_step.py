@@ -85,6 +85,7 @@ BOXES = {
     "pascal:Oscillator_Crystek_CVHD-950_14.2x9.14mm": (14.2, 9.14, 5.3, "Crystek CVHD-950 DS"),
     "pascal:Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm": (7.0, 5.0, 1.9, "Microchip VCC1 DS"),
     "pascal:Oscillator_YXC_YSO110TR_3.2x2.5mm": (3.2, 2.5, 1.2, "OT322524MJBA4SL DS p3"),
+    "pascal:Oscillator_YXC_YSO110TR_2.0x1.6mm": (2.0, 1.6, 0.9, "OT322524MJBA4SL DS p2"),
     # body drawn on F.Fab as 3.0 x 5.6 from y -1.4 (past the board edge) to 4.2; 3.0 tall, centred in the notch
     "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm": ((-1.5, -1.4), (1.5, 4.2), 1.67, "GPPO-JHD12 F.Fab body", -1.33),
     "pascal:R_Vishay_WSL2726_Kelvin": (6.9, 6.6, 2.99, "Vishay WSL2726 DS, 3 mOhm 2.79+0.2"),

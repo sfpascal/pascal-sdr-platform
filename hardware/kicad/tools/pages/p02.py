@@ -8,13 +8,14 @@ from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
 RC_START = (200, 200)
 L_IHLP = "Inductor_SMD:L_Vishay_IHLP-2525"
-C_POSCAP = "Capacitor_Tantalum_SMD:CP_EIA-7343-31_Kemet-D"
+L_MAPI4030 = "Inductor_SMD:L_Wuerth_MAPI-4030"
+C_TANT_B = "Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B"
 FP_65400 = "pascal:TI_RGZ0048B_VQFN-48-1EP_7x7mm_P0.5mm_EP4.1x4.1mm"
 BLM18 = "pascal:L_Murata_BLM18KG_0603"
 
 
 def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lval,
-            Rtop, Rbot, Rc, Cc, Croll, out, Cout, n_cout, poscap=False, extra_sw=()):
+            Rtop, Rbot, Rc, Cc, Croll, out, Cout, n_cout, Lfp=L_IHLP, poscap=False, extra_sw=()):
     """One TPS65400 switcher unit + L / boot / FB / Type II / SS / Cout."""
     pg.box(g(112), Y - g(18), g(320), Y + g(20), title)
     S = pg.part("pascal:TPS65400QRGZRQ1", g(140), Y, "U0203", "TPS65400QRGZRQ1",
@@ -29,7 +30,7 @@ def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lv
         tbl["8"] = "GND"
     pg.pins(S, tbl, n=1)
 
-    pg.passive("L", g(180), Y - g(6), Lval, L_IHLP, f"SW{unit - 1}", out, ref=Lref, horiz=True)
+    pg.passive("L", g(180), Y - g(6), Lval, Lfp, f"SW{unit - 1}", out, ref=Lref, horiz=True)
     pg.passive("C", g(166), Y + g(8), "100nF/25V", C0402, f"CB{unit - 1}", f"SW{unit - 1}")
     pg.passive("R", g(204), Y - g(8), Rtop, R0402, out, f"FB{unit - 1}")
     pg.passive("R", g(204), Y + g(4), Rbot, R0402, f"FB{unit - 1}", "GND")
@@ -45,8 +46,8 @@ def channel(pg, unit, Y, *, title, sw, pvin, en_net, cb, vfb, comp, ss, Lref, Lv
     for k in range(n_cout):
         pg.passive("C", g(264 + 14 * k), Y - g(6), Cout, C1210, out, "GND")
     if poscap:
-        pg.passive("CP", g(306), Y - g(6), "220uF/10V", C_POSCAP, out, "GND", ref="C0290")
-        pg.text("10TPB220ML", g(302), Y + g(6), size=1.27)
+        pg.passive("CP", g(306), Y - g(6), "220uF/6.3V", C_TANT_B, out, "GND", ref="C0290")
+        pg.text("T520B227M006ATE025", g(300), Y + g(6), size=1.27)
     # SW is power_out but behind the inductor; flag the filtered rail for ERC
     pg.flag(out, g(296), Y + g(14))
 
@@ -101,10 +102,11 @@ def draw(sheet, inst):
     pg.text("1.8V→1.41V（ENSW VIH 1.20V）", g(16), g(198), size=1.27)
 
     # ---- four bucks ----
+    # SW1 按 Table 3 取 Co = C0290 220 µF：Croll = Resr·Co/Rc，Resr 为 C0290 的 25 mΩ（换钽电容须重算）
     channel(pg, 2, g(42), title="SW1 → 5V_DIG（2.3 A）",
             sw="2", pvin="5", en_net=("48", None), cb="1", vfb="47", comp="46", ss="45",
             Lref="L0201", Lval="6.8uH", Rtop="52.3k 1%", Rbot="10.0k 1%",
-            Rc="287k", Cc="1.5nF", Croll="33pF", out="5V_DIG", Cout="22uF/25V", n_cout=3,
+            Rc="287k", Cc="1.5nF", Croll="18pF", out="5V_DIG", Cout="22uF/25V", n_cout=3,
             poscap=True, extra_sw=("3", "4"))
     channel(pg, 3, g(84), title="SW2 → 1.1V（1.2 A）",
             sw="9", pvin="6", en_net=("13", "1V8_ENSW"), cb="12", vfb="14", comp="15", ss="16",
@@ -114,9 +116,9 @@ def draw(sheet, inst):
     channel(pg, 4, g(126), title="SW3 → 1.8V_DIG（1.14 A）",
             sw="29", pvin="30", en_net=("27", "PG_CORE.ENSW3"), cb="28", vfb="26", comp="25", ss="24",
             Lref="L0203", Lval="10uH", Rtop="24.9k 1%", Rbot="20.0k 1%",
-            Rc="66.5k", Cc="3.3nF", Croll="22pF", out="1.8V_DIG", Cout="100uF/6.3V", n_cout=2)
+            Rc="66.5k", Cc="3.3nF", Croll="22pF", out="1.8V_DIG", Cout="100uF/6.3V", n_cout=2, Lfp=L_MAPI4030)
     channel(pg, 5, g(168), title="SW4 → 3.3V_DIG（1.06 A）",
             sw="32", pvin="31", en_net=("34", "1V8_ENSW"), cb="33", vfb="35", comp="36", ss="37",
             Lref="L0204", Lval="10uH", Rtop="31.6k 1%", Rbot="10.0k 1%",
-            Rc="26.1k", Cc="5.6nF", Croll="10pF", out="3.3V_DIG", Cout="22uF/25V", n_cout=2)
+            Rc="26.1k", Cc="5.6nF", Croll="10pF", out="3.3V_DIG", Cout="22uF/25V", n_cout=2, Lfp=L_MAPI4030)
     return pg

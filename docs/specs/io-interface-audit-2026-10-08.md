@@ -100,7 +100,7 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 - `AD9528`：REFB 旁路不贴时两脚各 0.1 µF 到地（不悬空）；SYSREF_IN（70/71）不用，同样处理；REF_SEL 10 kΩ 到地（选 REFA）。
 - `AD9528` → 9009 `SYSREF_IN±` / `REF_CLK_IN±`：DC 耦合 LVDS（共模 0.955–1.545 V 在 9009 825–1675 mV 范围内），**不加外部 100 Ω**（9009 内部已有终端，外加成双终端）。
 - `9FGV0241`：OE0# / OE1# 接 GND；vSADR/REF1.8 与 SMBus 脚按手册默认（REF 输出 25 MHz 不用则悬空）；`PS_MGTREFCLK` AC 电容 **10 nF**（DS925 Table 57）。
-- `VCC1-H3D`：E/D 接 VDD（同 1.8V_DIG，同时上电，满足“E/D 不得先于 VDD”）。
+- `VCC1-H3D`：E/D 接 VDD（同 1.8V_DIG，同时上电，满足“E/D 不得先于 VDD”）。**10-10** Y0404 改 YXC `OT201633.3333MJBA4SL`：OE（脚 1）同样接 1.8V_DIG，OE 高 ≥ 70 % VDD 使能。
 - VCXO `CVHD-950X`（3P3V_VCXO，3V6 PG 后即上电）→ `AD9528` VCXO_IN（3P3V_CLK1，`RF_EN` 后才上电）：`RF_EN` 之前 3.3 V CMOS 一直经 VCXO_IN ESD 倒灌未上电的 AD9528 → **3P3V_VCXO EN 改跟 1P3_RF PG**，与 3P3V_CLK1 同时上电（VCXO 无预热要求，只服务 AD9528）。
 - JESD SERDES AC 电容 0.01 µF（ADI 样板）；GTH TX 摆幅寄存器限制在 9009 接收 ≤ 750 mV。
 
@@ -118,7 +118,7 @@ VCC = 3.3V_ALWAYS（`TPS70933` ±1 %，3.267–3.333 V）**可能低于 V<sub>TH
 |---|---|---|
 | ~~屏接口 QSPI 还是 4 线 SPI~~ | ✅ 10-08 闭合 | QSPI：D0 = RD_SDI、D1 = DCX_RS、D2 = DB0、D3 = DB1（`amoled-power-sgm3833` §3.1）；4 线 SPI 回退只改 IM 电阻。原“QSPI 时 DCX 接 VSSI”作废——QSPI 下 DCX_RS 就是 D1 |
 | HP 64 → RM67162：V<sub>IH</sub> 0.8 × VDDI = 1.44 V vs LVCMOS18 V<sub>OH</sub> 保证值 1.35 V（8 mA 负载） | 实际 CMOS 负载 µA 级，V<sub>OH</sub> ≈ VCCO | 驱动强度设 4 mA；首板量 |
-| `VCC1-H3D` 边沿：手册 ≤ 4 ns（15 pF），DS925 PS_REF_CLK ≤ 2.22 ns（20–80 %） | 实际负载 < 5 pF | 首板量 20–80 % 边沿；不达标换更快的 1.8 V 33.333 MHz 晶振 |
+| `VCC1-H3D` 边沿（10-10 改 `OT201633.3333MJBA4SL`，YSO110TR 同为 ≤ 4 ns）：手册 ≤ 4 ns（15 pF），DS925 PS_REF_CLK ≤ 2.22 ns（20–80 %） | 实际负载 < 5 pF | 首板量 20–80 % 边沿；不达标换更快的 1.8 V 33.333 MHz 晶振 |
 | FPGA LVDS → 9009 SYNCIN：最坏共模下低端 0.773 V < 0.825 V | ADI 参考设计同样直连 | 首板量；必要时 SYNC 改 AC 耦合 |
 | `OT322524MJBA4SL`、`LIS2MDL`、ZED-F9P-15B 手册未入库 | 下载 | 入库后复核输出电平 / TIMEPULSE2 |
 

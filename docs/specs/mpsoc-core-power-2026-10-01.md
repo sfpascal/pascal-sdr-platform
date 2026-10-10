@@ -68,4 +68,4 @@ DS925 / UG583 要求：PS 低功耗域（`VCC_PSINTLP`）→ PS 全功耗域（`
 
 1. 跑 **XPE**（`xazu4ev-sfvc784-1Q-q`）复核 VCCINT 与 PSINTFP；PSINTFP 若 > 2.7 A，#5 改为第二颗 `MPM3860`。
 2. 写 `power-sequence-2026-xx.md`（EN / PG 链 + POR 监控器选型）。
-3. `MPM3860` 输入 / 输出电容按手册（输入 2 × 22 µF、输出 4 × 22 µF 典型）与 PS / PL 去耦一起算。**10-07 定**：VCCINT 输出加库存 `6TPE220MI` ×1（+1 DNP），PSINTFP（`TPS82085` #5）加 `4TPB68M` ×1（`TPS82085` 输出总电容须 ≤ 150 µF）；输入用 1210 `GRM32ER71E226KE15L`。见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)。
+3. `MPM3860` 输入 / 输出电容按手册（输入 2 × 22 µF、输出 4 × 22 µF 典型）与 PS / PL 去耦一起算。**10-07 定**：VCCINT 输出加库存 `6TPE220MI` ×1（+1 DNP）（**10-10 改** B 壳 `2R5TPE220MLB`，嘉立创贴，见 `passive-cap-policy` §3），PSINTFP（`TPS82085` #5）加 `4TPB68M` ×1（`TPS82085` 输出总电容须 ≤ 150 µF）；输入用 1210 `GRM32ER71E226KE15L`。见 [`passive-cap-policy-2026-10-07.md`](passive-cap-policy-2026-10-07.md)。
