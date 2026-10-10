@@ -3072,7 +3072,7 @@
 		(uuid "46b124ce-a038-5357-a69a-5ddc31866d45")
 		(property "Reference" "U1301" (at 309.88 48.26 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "SN74LVC1T45DBVR" (at 320.04 83.82 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_TO_SOT_SMD:SOT-23-6" (at 317.5 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:TI_DBV0006A_SOT-23-6" (at 317.5 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 317.5 69.85 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "79e30d85-f522-537b-8280-c004c2299309"))
 		(pin "2" (uuid "21b41963-4d8b-5ee4-a1ee-f9d017dd8808"))

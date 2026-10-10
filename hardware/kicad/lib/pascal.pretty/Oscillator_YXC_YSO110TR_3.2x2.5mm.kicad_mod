@@ -35,5 +35,5 @@
 	(pad "3" smd roundrect (at 1.05 -0.95) (size 1.3 1.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.0417) (uuid "88a691bf-60e2-5034-b2ed-c1bbe4b0803e"))
 	(pad "4" smd roundrect (at -1.05 -0.95) (size 1.3 1.2) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.0417) (uuid "013d64cd-4650-5096-a284-3c1e1df2a0f0"))
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Oscillator.3dshapes/Oscillator_SMD_Abracon_ASE-4Pin_3.2x2.5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Oscillator_YXC_YSO110TR_3.2x2.5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

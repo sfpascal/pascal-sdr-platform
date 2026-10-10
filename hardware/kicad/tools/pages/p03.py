@@ -48,7 +48,7 @@ def buck62913(pg, ref, x, y, *, title, vout, Rtop, Rbot, sconf, en_net, pg_net, 
 
 def buck62916(pg, x, y):
     """Columns: Cin −34 | IC 0 | BOOT +26 | L +40 | FB +54 | Cout +68…+104; box −40 … +116."""
-    pg.box(x - g(40), y - g(22), x + g(124), y + g(34), "TPS62916 → 1P3_RF 1.315 V（1 MHz，RF_EN）")
+    pg.box(x - g(40), y - g(22), x + g(124), y + g(34), "TPS62916 → 1P3_RF 1.310 V（1 MHz，RF_EN）")
     U = pg.part("pascal:TPS62916QRPYRQ1", x, y, "U0301", "TPS62916QRPYRQ1", FP_62916)
     pg.pins(U, {
         "8": "SYS", "12": "SYS", "7": "PWRCTL.RF_EN", "6": "GND",  # S-CONF=GND → 1 MHz
@@ -60,8 +60,9 @@ def buck62916(pg, x, y):
     pg.passive("C", x - g(34), y + g(20), "10uF/50V", C1210, "SYS", "GND")
     pg.passive("L", x + g(40), y - g(8), "1uH", L_XGL, "U0301_SW", "1P3_RF", ref="L0301", horiz=True)
     pg.passive("C", x + g(26), y + g(10), "100nF/25V", C0402, "U0301_BOOT", "U0301_SW")
-    pg.passive("R", x + g(54), y - g(6), "3.21k 1%", R0402, "1P3_RF", "U0301_FB")  # 1.315 V
-    pg.passive("R", x + g(54), y + g(6), "4.99k 1%", R0402, "U0301_FB", "GND")
+    # E96 且 R2 ≤ 5 kΩ（手册 p.21）→ 1.310 V
+    pg.passive("R", x + g(54), y - g(6), "1.37k 1%", R0402, "1P3_RF", "U0301_FB")
+    pg.passive("R", x + g(54), y + g(6), "2.15k 1%", R0402, "U0301_FB", "GND")
     pg.passive("C", x + g(40), y + g(16), "470nF/10V", C0402, "U0301_SS", "GND")
     for k in range(4):
         # TPS62916 COUT 有效值需 80–400 µF（含直流偏压降额）

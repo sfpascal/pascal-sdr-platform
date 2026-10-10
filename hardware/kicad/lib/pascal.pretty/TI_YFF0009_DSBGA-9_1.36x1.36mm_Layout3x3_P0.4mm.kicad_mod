@@ -49,4 +49,5 @@
 	(pad "C3" smd circle (at 0.4 0.4) (size 0.23 0.23) (property pad_prop_bga) (layers "F.Cu" "F.Mask") (solder_mask_margin 0.025) (uuid "1d2aba6b-1766-59c9-8121-17f216d1264b"))
 	(pad "" smd roundrect (at 0.4 0.4) (size 0.25 0.25) (layers "F.Paste") (roundrect_rratio 0.2) (uuid "f22796ae-301b-58da-b5ca-f563bf539edb"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/TI_YFF0009_DSBGA-9_1.36x1.36mm_Layout3x3_P0.4mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

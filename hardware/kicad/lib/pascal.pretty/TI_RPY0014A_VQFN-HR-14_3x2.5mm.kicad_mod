@@ -60,4 +60,5 @@
 	(pad "" smd custom (at 1.2384 0.8994) (size 0.1 0.1) (layers "F.Paste") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy -0.463 0.5529) (xy -0.463 -0.2977) (xy 0.4629 -0.2977) (xy 0.4629 0.0519) (xy -0.1123 0.0519) (xy -0.1123 0.5529)) (width 0) (fill yes))) (uuid "6657d601-9ba0-5831-a98d-487858cfc494"))
 	(pad "" smd custom (at -1.3893 1.049) (size 0.1 0.1) (layers "F.Paste") (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy 0.313 -0.1729) (xy -0.313 -0.1729) (xy -0.313 0.0527) (xy 0.0874 0.0527) (xy 0.0874 0.4033) (xy 0.313 0.4033)) (width 0) (fill yes))) (uuid "e09c8875-6e02-534b-be16-99aa1378cac8"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/TI_RPY0014A_VQFN-HR-14_3x2.5mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

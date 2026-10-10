@@ -35,4 +35,5 @@
 	(pad "2" smd rect (at 2.465 -0.89) (size 2.69 5.71) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "4b14ab33-bc20-52f2-8fc3-7ade798dc445"))
 	(pad "4" smd rect (at 2.465 3.3) (size 0.89 0.89) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "7549958a-5569-56e4-bb37-738d026c4905"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/R_Vishay_WSL2726_Kelvin.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

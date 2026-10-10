@@ -202,7 +202,7 @@
         <ul><li><span class="node rf"><span class="chip">BLM18KG471SN1D（FB0305）</span> → <span class="rail">VDD_INTERFACE</span> <span class="d">8 mA · 9009 CMOS / LVDS 接口、SPI 片选上拉、74LVC1G125</span></span></li></ul></li>
       </ul>
     </li>
-    <li><span class="stage">⑩</span> <span class="node rf"><span class="chip">TPS62916-Q1</span> <span class="rail">1P3_RF</span> <span class="v">1.315 V</span> <span class="d">1.54 A / 6 A · 1 MHz · RF_EN（PL GPIO）门控 · 10-10 起只带 9009 数字</span></span>
+    <li><span class="stage">⑩</span> <span class="node rf"><span class="chip">TPS62916-Q1</span> <span class="rail">1P3_RF</span> <span class="v">1.310 V</span> <span class="d">1.54 A / 6 A · 1 MHz · RF_EN（PL GPIO）门控 · 10-10 起只带 9009 数字</span></span>
       <ul>
       <li><span class="node rf"><span class="chip">BLM31KN121SN1L（FB0301）</span> → <span class="rail">VDDD1P3_DIG</span> <span class="d">1.54 A</span></span></li>
       </ul>
@@ -266,7 +266,7 @@
 <tr><td>02</td><td class="mono">TPS72012QDRVRQ1</td><td>双轨低噪 LDO</td><td class="c">IN 1.1–4.5 V；VIN ≤ VBIAS</td><td class="c">IN 1.8V_DIG，BIAS <code>PSPLL_BIAS</code>（5V_DIG 经 BAT54J + 10 µF）</td><td class="c mono">VCC_PSPLL 1.2 V</td><td class="c">0.10 A / 350 mA</td><td>±2 %（全条件）</td><td>PS PLL；启动 140 µs（2.2 µF），现输出约 113 µF → 约 1.4 ms，满足 DS925 ≥ 0.2 ms</td></tr>
 
 <tr class="grp g-rf"><td colspan="9">射频域（ADRV9009）</td></tr>
-<tr><td>03</td><td class="mono">TPS62916QRPYRQ1</td><td>6 A 低噪 Buck，1 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">1P3_RF 1.315 V</td><td class="c">1.54 / 6 A</td><td>±1 %（全温）</td><td>9009 数字 VDDD1P3_DIG（10-10 起模拟改走 ADP1763）</td></tr>
+<tr><td>03</td><td class="mono">TPS62916QRPYRQ1</td><td>6 A 低噪 Buck，1 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">1P3_RF 1.310 V</td><td class="c">1.54 / 6 A</td><td>±1 %（全温）</td><td>9009 数字 VDDD1P3_DIG（10-10 起模拟改走 ADP1763）</td></tr>
 <tr><td>03</td><td class="mono">TPS62913RPUR #4</td><td>3 A 低噪 Buck，1 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">1V65_PRE 1.659 V</td><td class="c">2.07 / 3 A</td><td>±1 %（≤ 125 °C）</td><td>ADP1763 的 VIN（10-10 新增）</td></tr>
 <tr><td>03</td><td class="mono">ADP1763ACPZ-1.3-R7</td><td>3 A 低压输入超低噪 LDO</td><td class="c">1.10–1.98 V</td><td class="c">1V65_PRE（经 FB0302）</td><td class="c mono">VDDA1P3_ANLG 1.30 V</td><td class="c">2.07 / 3 A</td><td>±1.5 %（全条件）；2 µVrms；PSRR 59 / 43 / 37 dB @ 10 k / 100 k / 1 MHz</td><td>9009 全部模拟 1.3 V（12 子域）</td></tr>
 <tr><td>03</td><td class="mono">TPS62913RPUR #1</td><td>3 A 低噪 Buck，1 MHz</td><td class="c">3–17 V</td><td class="c">SYS</td><td class="c mono">2V5_PRE 2.515 V</td><td class="c">≈ 1.0 / 3 A</td><td>±1 %（≤ 125 °C）</td><td>三颗 1.8 V LDO 的 VIN（10-10 由 2.1 V 改）</td></tr>
@@ -308,7 +308,7 @@
 <tr><td class="mono">1.8V_DIG（VCCAUX 等）</td><td class="c">1.800 V</td><td>±1 %</td><td class="c">1.780–1.820</td><td class="c">1.746–1.854（VCCAUX 最严）</td><td class="c">约 ±34 mV</td><td class="ok">充裕</td></tr>
 <tr><td class="mono">1.1V（VCCO_PSDDR / VDD2）</td><td class="c">1.100 V</td><td>±1 %</td><td class="c">1.088–1.112</td><td class="c">1.06–1.17（LPDDR4 +70 / −40 mV）</td><td class="c">下 −28 mV / 上 +58 mV</td><td class="ok">满足</td></tr>
 <tr><td class="mono">3.3V_DIG（HD VCCO）</td><td class="c">3.300 V</td><td>±1 %</td><td class="c">3.264–3.336</td><td class="c">3.135–3.399（+3 / −5 %）</td><td class="c">约 ±63 mV</td><td class="ok">充裕</td></tr>
-<tr><td class="mono">1P3_RF → VDDD1P3_DIG</td><td class="c">1.315 V</td><td>±1 %</td><td class="c">1.300–1.330</td><td class="c">1.267–1.33（9009 Table 2）</td><td class="c">下限 −33 mV（含磁珠 14 mV + 走线 5 mV 后约 −14 mV）；上限 0</td><td class="tight">设定值已居中偏上以抵消磁珠压降；上沿无余量，按 1.315 V 实测校准</td></tr>
+<tr><td class="mono">1P3_RF → VDDD1P3_DIG</td><td class="c">1.310 V</td><td>±1 %</td><td class="c">1.297–1.323</td><td class="c">1.267–1.33（9009 Table 2）</td><td class="c">下限 +30 mV（扣磁珠 14 mV + 走线 5 mV 后约 +11 mV）；上限 +7 mV</td><td class="tight">10-10 反馈由 3.21 k / 4.99 k（E192，嘉立创无料）改 E96 1.37 k / 2.15 k（R2 ≤ 5 kΩ，手册 p21），1.3098 V；首板实测校准</td></tr>
 <tr><td class="mono">VDDA1P3_ANLG</td><td class="c">1.300 V</td><td>±1.5 %（ADP1763）</td><td class="c">1.281–1.320</td><td class="c">1.267–1.33（9009 Table 2）</td><td class="c">下 −14 mV / 上 +10 mV（0 Ω 分支压降可忽略）</td><td class="ok">满足；LDO 在磁珠之后，不受 buck 与磁珠压降影响</td></tr>
 <tr><td class="mono">1.8V_TX / 1.8V_BB</td><td class="c">1.800 V</td><td>−2 / +1.5 %（ADM7154）</td><td class="c">1.764–1.827</td><td class="c">1.71–1.89</td><td class="c">下 −54 mV / 上 +63 mV</td><td class="ok">充裕</td></tr>
 <tr><td class="mono">1.8V_AD9545</td><td class="c">1.800 V</td><td>±1 %（NCV59744）</td><td class="c">1.780–1.820</td><td class="c">1.71–1.89</td><td class="c">约 ±70 mV</td><td class="ok">充裕</td></tr>

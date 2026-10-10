@@ -11,6 +11,7 @@
 | [AD9250/](AD9250/) | 双通道 14-bit ADC（不是时钟芯片，仅作对照） |
 | [MPSOC/](MPSOC/) | Zynq UltraScale+ 平台级手册，见下表 |
 | [RV-3028-C7/](RV-3028-C7/) | 外置 I²C RTC；本板 `TA-QC` |
+| [ABS07/](ABS07/) | PS RTC 32.768 kHz 晶体 Y0501（3.2 × 1.5，p4 推荐焊盘） |
 | [ML414H/](ML414H/) | RTC 备份电芯（可回流 LMR） |
 | [STM6601/](STM6601/) | 开关机控制器 |
 | [TPS25947/](TPS25947/) | SYS 高侧 eFuse |

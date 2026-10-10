@@ -55,4 +55,5 @@
 	(pad "11" smd rect (at 1.125 3.05) (size 0.15 0.15) (layers "F.Cu") (uuid "842d4171-c69c-5158-932b-03069da26f29"))
 	(pad "12" smd rect (at 2.15 2.15) (size 0.15 0.15) (layers "F.Cu") (uuid "d4092026-f921-5731-b91d-2163ecee04cb"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/MPS_MPM3860_QFN-24_4x6mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

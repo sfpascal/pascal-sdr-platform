@@ -99,7 +99,7 @@ Nano-Fit 105314 ─┬─ SMAJ24CA 双向 TVS + 1 µF/50 V
 | `Device:D_Zener` | `Diode_SMD:D_SOD-123` | `BZT52C15-7-F` |
 | `Device:D_TVS` | `Diode_SMD:D_SMA` | `SMAJ24CA` |
 
-Vishay 的 PowerPAK / WSL2726 STEP 有授权限制，未入库；这两个封装暂不挂 3D 模型。
+Vishay 的 PowerPAK / WSL2726 STEP 有授权限制，未入库；10-10 起这两个封装挂 `gen_box_step.py` 按手册生成的外形盒（8.1 × 8.0 × 1.9、6.9 × 6.6 × 2.99）。
 
 **规格变化**：Nano-Fit 测试口从「≤ 20 V」放宽到「≤ 24 V 直流、可反接到 −20 V（Type-C 在线）/ −24 V（不在线）」。
 

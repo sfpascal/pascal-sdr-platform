@@ -45,4 +45,5 @@
 	(pad "" smd roundrect (at 2.675 -2.455) (size 1.25 1.65) (layers "F.Paste") (roundrect_rratio 0.04) (uuid "e3b4b6a5-50a9-5443-86fb-3fc88b38c367"))
 	(pad "" smd roundrect (at 2.675 -0.555) (size 1.25 1.65) (layers "F.Paste") (roundrect_rratio 0.04) (uuid "112f2286-e34d-5a2f-b4b6-bf09232d7973"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Vishay_PowerPAK_8x8L_Dual.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -30,7 +30,7 @@
 - **符号**：BOM 全部有符号（项目库 + KiCad 官方）。Option A 新增 4 个项目库符号（`LTC4368IMS-2`、`LM74700QDBVRQ1`、`SQJQ900E` 双单元、`WSL2726`），引脚对手册核过。
 - **封装**：锁料表里写的封装全部能在 `pascal.pretty` 或 KiCad 官方库找到。两处要注意：
   - `DM3AT-SF-PEJM5`（TF 卡座）的官方符号没有默认封装，放置时手动指定 `Connector_Card:microSD_HC_Hirose_DM3AT-SF-PEJM5`。
-  - `Vishay_PowerPAK_8x8L_Dual`、`R_Vishay_WSL2726_Kelvin` 没挂 3D 模型（Vishay STEP 有授权限制，未入库）。不影响原理图；做 3D 装配检查时用外形盒替代。
+  - ~~`Vishay_PowerPAK_8x8L_Dual`、`R_Vishay_WSL2726_Kelvin` 没挂 3D 模型~~ → 10-10 已挂 `gen_box_step.py` 外形盒（Vishay STEP 有授权限制，仍不入库），见 footprint-audit §5.1。
 - `AD9545` 封装 `QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm` 与 CP-48-13 一致。
 
 ### 2.2 锁料表引脚核验回填

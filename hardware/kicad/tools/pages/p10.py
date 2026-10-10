@@ -42,7 +42,7 @@ def draw(sheet, inst):
     pg.box(g(14), g(216), g(140), g(284), "TX 偏置 1.8V_TX — 43 nH 扼流 ×4（照 ADI EVB）")
     for k, (tag, pol) in enumerate((("TX1", "P"), ("TX1", "N"), ("TX2", "P"), ("TX2", "N"))):
         x = g(30 + 28 * k)
-        pg.passive("L", x, g(234), "43nH LQW18AN43NJ00D", "Inductor_SMD:L_0603_1608Metric",
+        pg.passive("L", x, g(234), "43nH LQW18AN43NG00D", "Inductor_SMD:L_0603_1608Metric",
                    "1.8V_TX", f"{tag}_{pol}", ref=f"L100{k + 1}")
         pg.passive("C", x, g(258), "100nF/6.3V", C0402, "1.8V_TX", "GND")
     pg.text("馈电端 100 nF 贴电感 1.8 V 端；1.8V_TX 两路各自分区铺铜（DS Fig 442）", g(18), g(278), size=1.27)

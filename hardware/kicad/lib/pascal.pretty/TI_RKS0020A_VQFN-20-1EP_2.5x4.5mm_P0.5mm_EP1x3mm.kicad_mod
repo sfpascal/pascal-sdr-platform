@@ -54,4 +54,5 @@
 	(pad "" smd roundrect (at 0 -0.76) (size 0.95 1.31) (layers "F.Paste") (roundrect_rratio 0.0526) (uuid "c52957e8-a5c1-50a3-8223-ba7958be792a"))
 	(pad "" smd roundrect (at 0 0.76) (size 0.95 1.31) (layers "F.Paste") (roundrect_rratio 0.0526) (uuid "d1d8d17c-1031-59f5-a6c4-378c7bc9c809"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/TI_RKS0020A_VQFN-20-1EP_2.5x4.5mm_P0.5mm_EP1x3mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

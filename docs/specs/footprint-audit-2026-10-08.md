@@ -92,6 +92,22 @@
 | U1105 `SN74LVC2G17DCKR` | p11 仍填 5 脚 `SOT-353_SC-70-5`，6 脚 `GNSS_PPS` 无焊盘 | 改 `pascal:TI_DCK0006A_SC-70-6`（§2 审定件） |
 | U0604 `TPS2116DRLR` | p06 填 6 脚 `SOT-563`，7 脚 VOUT / 8 脚 ST 无焊盘；本器件原未列入审计 | 改官方 `SOT-583-8`：tps2116 p3 脚表 + p23 DRL0008A 推荐焊盘 8 × 0.67 × 0.3、节距 0.5、跨距 1.48，与官方件 ±0.74 完全一致 → **PASS** |
 | J1201 / J1301 / J1302 | 符号固定脚 MP1 / MP2，封装两焊盘同号 `MP` → 屏蔽壳 GND 不进网表 | 符号改单脚 `MP`（KiCad 惯例，两焊盘同网），p12 / p13 接 GND |
+| Y0501 `ABS07-32.768KHZ-T` | p05 填 `Crystal_SMD_2012`（2.0 × 1.2），器件实为 3.2 × 1.5 × 0.9；本器件原未列入审计 | ABS07 手册 p4 推荐焊盘 2 × 1.1 × 1.9、内间距 1.4（中心 ±1.25）；官方 `Crystal_SMD_3215` 为 1.0 × 1.8（MINOR）→ 新建 `pascal:Crystal_Abracon_ABS07_3.2x1.5mm` 按手册，3D 借官方 3215 模型 |
+| U1101 / U1209 `LP5907` / `TPS70930`；U1103 / U1104 / U1202 / U1301 `SN74LVC1T45`；U1210 `PCA9306` | p11 / p12 / p13 仍用官方 `SOT-23-5` / `SOT-23-6` / `VSSOP-8_2.3x2mm`，未切到 §2 审定件 | 改 `pascal:TI_DBV0005A_SOT-23-5` / `TI_DBV0006A_SOT-23-6` / `TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm`（锁料表一直写的就是这三个） |
+
+3D 模型（10-10 补齐）：板上 39 种封装原先缺模型（官方 kicad-packages3D 里也没有这些文件）。处理：
+
+- 有同体官方模型的直接借用：AD9545 `QFN-48 EP5.6` → `QFN-48 EP5.15`；TPS25730 `REF0038A` → `Texas_RNQ0040A`（6 × 4）；TMP1075 `DSG0008A_ThermalVias` → `WSON-8 2x2 EP0.9x1.6`；9FGV0241 `NLG24P1` → `Texas_RGE0024H`（4 × 4）；SN74AXC4T774 `RSV0016A` → `Nexperia_SOT1161-1` 长方体。
+- 其余 34 种由 `gen_box_step.py` `BOXES` 生成单体长方体：X / Y / 最大高度取手册，方向与中心取封装 F.Fab 外框（有 `fp_rect` 取最大矩形）。GPPO-JHD12 按 F.Fab 本体 3.0 × 5.6、板面下 1.33 / 上 1.67（嵌在板边槽里）。
+- 库封装：`gen_pascal_lib.py` 遇到本机不存在的官方模型，回落到 `pascal.3dshapes/<封装名>.step`。
+- PCB 实例：`hardware/kicad/tools/pcb_3d.py` 按 FPID 改写（PCB 里每个封装自带模型字段，改库不会自动同步）；GUI"从原理图更新 PCB"之后再跑一次。
+- 长方体只用于整机干涉 / 高度检查，不代表外形细节；锁料表 `model_3d_status` 逐行核对另做。
+
+10-10 晚补充（锁料表逐行核对）：
+
+- `sourcing_lock.py check3d`：按 KiCad 变换（先 X 后 Y 后 Z，角度取反）把模型包围盒投到板面，与 F.Fab 本体 IoU ≥ 0.6，或模型盖住本体且不出 courtyard，判通过。PCB + 锁料表涉及的 93 种封装 92 种通过；剩 Y0501 是 PCB 里旧的 `Crystal_SMD_2012`，GUI"从原理图更新 PCB"后消失。
+- `TI_DCU0008A`（PCA9306）F.Fab 原先 X / Y 写反，按 pca9306 p31 改为本体 2.3（X）× 2.0（沿脚排，Y），已改 `gen_pascal_lib.py` 重生成库。
+- 新增 `ADP1763ACPZ-1.3-R7`：官方 `VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm` 对 CP-16-22（DS Rev E p21）核过，PASS。`ADM7154ACPZ-1.8-R7`：官方 `DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm` 对手册封装图核过，PASS（与 ZU11EG 载板 IPC-356 焊盘一致）。两者官方 3D 文件名在本机缺失，`pcb_3d.py` `SUBST` 分别借 `WQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm` / `DFN-8-1EP_3x3mm_P0.5mm_EP1.66x2.38mm` 同体模型。
 
 ## 6. 证据
 

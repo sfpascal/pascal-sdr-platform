@@ -4,7 +4,7 @@ from pagekit import C0402, R0402, Page, g
 RC_START = (1400, 1400)
 FP_M2 = "pascal:TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm"
 FP_FX = "pascal:Hirose_FX23L-60S-0.5SV"
-FP_1T45 = "Package_TO_SOT_SMD:SOT-23-6"
+FP_1T45 = "pascal:TI_DBV0006A_SOT-23-6"
 U_FX = "pascal:FX23L-60S-0.5SV"
 U_M2 = "Connector:Bus_M.2_Socket_M"
 

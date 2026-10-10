@@ -231,4 +231,5 @@
 	(pad "AB11" smd circle (at 3.6 6.825) (size 0.35 0.35) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (uuid "6a33416c-5b69-5e33-b464-51ecc240db03"))
 	(pad "AB12" smd circle (at 4.4 6.825) (size 0.35 0.35) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (uuid "aedece61-5f99-5786-813f-460ac049c3ab"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Micron_WFBGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_Pad0.35mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

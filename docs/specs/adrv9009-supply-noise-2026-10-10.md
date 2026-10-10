@@ -20,7 +20,7 @@
 ## 2. 新电源树（03 页）
 
 ```
-SYS ─┬─ TPS62916（U0301，1 MHz，RF_EN）→ 1P3_RF 1.315 V → FB0301 BLM31KN121 → VDDD1P3_DIG（9009 数字独占）
+SYS ─┬─ TPS62916（U0301，1 MHz，RF_EN）→ 1P3_RF 1.310 V → FB0301 BLM31KN121 → VDDD1P3_DIG（9009 数字独占）
      ├─ TPS62913 #4（U0311，1 MHz，RF_EN）→ 1V65_PRE 1.659 V（5.36k / 4.99k）
      │     └ FB0302 BLM31KN121 → 1V65_LDO → ADP1763-1.3（U0312，EN←PG_1P3）→ VDDA1P3_ANLG
      │           ├ 0 Ω ×3 → VDDA1P3_BB / RX_TX / DES
@@ -74,7 +74,7 @@ SYS ─┬─ TPS62916（U0301，1 MHz，RF_EN）→ 1P3_RF 1.315 V → FB0301 B
 
 ## 7. 未决
 
-- `ADP1763` EP 焊盘 1.6 × 1.6 取自 SOM BOM 焊盘名，ADI CP-16-22 封装图下载失败，**下单前须对图核**（`USER_REVIEW`）。
+- ~~`ADP1763` EP 焊盘 1.6 × 1.6 取自 SOM BOM 焊盘名，ADI CP-16-22 封装图下载失败，下单前须对图核~~ → 10-10 晚已按 DS Rev E p21 CP-16-22 核过，PASS（[`footprint-audit`](footprint-audit-2026-10-08.md) §5.1 末）。
 - JLC 两颗 ADI LDO 库存偏少，下单前复查或客供。
 - 首板测 LO 杂散（±1 MHz 及谐波）与 `VDDA1P3_ANLG` 纹波；`FB0302` + 22 µF 谐振若明显，再加 RC 阻尼。
 - `ADP1763` 0.7 W：布局时 EP 下打满过孔连内层地，远离 9009 / AD9528 热敏区。

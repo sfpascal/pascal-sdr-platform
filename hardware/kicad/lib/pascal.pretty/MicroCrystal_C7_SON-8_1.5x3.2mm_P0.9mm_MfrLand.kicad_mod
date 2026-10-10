@@ -39,5 +39,5 @@
 	(pad "4" smd roundrect (at -0.6 1.35) (size 0.8 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1) (uuid "46270969-06d7-5394-a048-32372211ba59"))
 	(pad "5" smd roundrect (at 0.6 1.35) (size 0.8 0.5) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.1) (uuid "846d7845-c7fc-5028-b10e-8787e54693ac"))
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

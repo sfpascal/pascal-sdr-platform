@@ -261,7 +261,7 @@ VIN 9–15 V
 > **10-10 改**（[`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md)，用户选方案 A + 1.8 V 升级）——现行树：
 >
 > ```
-> ├─ TPS62916 @ 1.315 V → 1P3_RF → VDDD1P3_DIG（只剩 9009 数字，最坏 1.54 A）
+> ├─ TPS62916 @ 1.310 V → 1P3_RF → VDDD1P3_DIG（只剩 9009 数字，最坏 1.54 A）
 > ├─ TPS62913 #4 @ 1.659 V → 1V65_PRE → ADP1763-1.3 → VDDA1P3_ANLG   2.07 A  热 0.70 W
 > ├─ TPS62913 #1 @ 2.515 V → 2V5_PRE（原 2V1_PRE）
 > │     ├ ADM7154-1.8 → 1.8V_TX         0.455 A  热 0.33 W
@@ -319,7 +319,7 @@ VIN 9–15 V
 | **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（20.0 k / 47.5 k，BGA 处远端采样），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁；BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J` + 10 µF，10-09） |
-| `TPS62916QRPYRQ1` | 1 | **1.315 V**（3.16 k / 4.99 k），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
+| `TPS62916QRPYRQ1` | 1 | **1.310 V**（1.37 k / 2.15 k，10-10 改），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
 | `TPS62913RPUR` | **4**（10-10 +1） | #1 ~~2.1 V~~ **2.5 V**（10.7 k / 4.99 k，1 MHz，10-10）；#2 **3.6 V**（17.4 k / 4.99 k，2.2 MHz）；#3 **3.3 V**（15.8 k / 4.99 k，`3V3_SSD`，2.2 MHz）；**#4 1.65 V**（5.36 k / 4.99 k，1 MHz，`1V65_PRE`，10-10）；L 统一 `74438356022` |
 | **`ADP1763ACPZ-1.3-R7`**（10-10 新增） | **1** | 1V65_PRE → VDDA1P3_ANLG，固定 1.3 V；C<sub>SS</sub> 10 nF；见 [`adrv9009-supply-noise-2026-10-10.md`](adrv9009-supply-noise-2026-10-10.md) |
 | **`ADM7154ACPZ-1.8-R7`**（10-10 新增） | **2** | 2V5_PRE → 1.8V_TX / 1.8V_BB，固定 1.8 V |
@@ -343,7 +343,7 @@ VIN 9–15 V
 | VCC_PSINTLP / FP / IO / PS_MGTRAVCC 0.85 V | TPS82085 | 6.34 k | 100 k | 0.850 V | 模块内置 |
 | VCCINT_VCU / MGTAVCC 0.90 V | TPS82085 | 10.0 k | 80.6 k | 0.900 V | 模块内置 |
 | MGTAVTT 1.20 V | TPS82085 | 10.0 k | 20.0 k | 1.200 V | 模块内置 |
-| 1P3_RF 1.315 V | TPS62916 | 3.21 k | 4.99 k | 1.315 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH（10-10 核原理图：R<sub>top</sub> 为 3.21 k，原表 3.16 k 笔误） |
+| 1P3_RF 1.310 V | TPS62916 | 1.37 k | 2.15 k | 1.3098 V | S-CONF→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；L 1 µH（10-10 晚：原 3.21 k / 4.99 k 为 E192 值、嘉立创无料，改 E96 且 R2 ≤ 5 kΩ（手册 p21）；±1 % 后上沿余量 0 → 7 mV，扣磁珠 + 走线后下沿仍余 11 mV） |
 | 1V65_PRE | TPS62913 #4 | 5.36 k | 4.99 k | 1.659 V | S-CONF 22.1 k→GND（1 MHz）；C<sub>NR/SS</sub> 470 nF；PG 与 TPS62916 线与成 PG_1P3（10-10） |
 | 2V5_PRE | TPS62913 #1 | 10.7 k | 4.99 k | 2.515 V | S-CONF 22.1 k→GND（1 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF（10-10 由 8.06 k / 2.091 V 改） |
 | 3V6_PRE | TPS62913 #2 | 17.4 k | 4.99 k | 3.589 V | S-CONF 18.2 k→GND（2.2 MHz，开输出放电，10-09）；C<sub>NR/SS</sub> 470 nF |

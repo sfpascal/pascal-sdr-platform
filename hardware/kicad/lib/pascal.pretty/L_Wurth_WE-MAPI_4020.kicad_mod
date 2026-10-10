@@ -34,4 +34,5 @@
 	(pad "1" smd rect (at -1.2 0) (size 1 3.4) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "506ad19c-fdc5-5362-9e55-c8ade6664d1d"))
 	(pad "2" smd rect (at 1.2 0) (size 1 3.4) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "41c17eb9-0917-5d3d-b412-739b45880580"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/L_Wurth_WE-MAPI_4020.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

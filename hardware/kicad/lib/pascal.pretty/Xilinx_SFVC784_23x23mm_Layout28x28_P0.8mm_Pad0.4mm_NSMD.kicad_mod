@@ -815,4 +815,5 @@
 	(pad "T17" smd circle (at 2 1.2) (size 0.4 0.4) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (solder_paste_margin 0.05) (uuid "9f45da59-72aa-5940-8769-1465792f9604"))
 	(pad "T18" smd circle (at 2.8 1.2) (size 0.4 0.4) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (solder_paste_margin 0.05) (uuid "c5266f2e-9a14-5aa7-b74b-72f5e9cfa214"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Xilinx_SFVC784_23x23mm_Layout28x28_P0.8mm_Pad0.4mm_NSMD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

@@ -55,4 +55,5 @@
 	(pad "E4" smd circle (at 1 2) (size 0.4 0.4) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (uuid "800f451d-8e50-56d1-b033-29b96b298393"))
 	(pad "E5" smd circle (at 2 2) (size 0.4 0.4) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.05) (uuid "89a8dcb5-2f7b-54b3-9f5d-50d2350742fc"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

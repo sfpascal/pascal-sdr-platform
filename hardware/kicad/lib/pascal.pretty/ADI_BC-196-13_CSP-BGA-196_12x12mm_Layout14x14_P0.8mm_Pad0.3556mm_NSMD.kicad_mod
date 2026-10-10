@@ -227,4 +227,5 @@
 	(pad "P13" smd circle (at 4.4 5.2) (size 0.3556 0.3556) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.0635) (uuid "2a394adb-c645-568f-85af-ead8c9a498ef"))
 	(pad "P14" smd circle (at 5.2 5.2) (size 0.3556 0.3556) (property pad_prop_bga) (layers "F.Cu" "F.Mask" "F.Paste") (solder_mask_margin 0.0635) (uuid "54189cc6-27fd-5ecc-b476-b66d6fee4809"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

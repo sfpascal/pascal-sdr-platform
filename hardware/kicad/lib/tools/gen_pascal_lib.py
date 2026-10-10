@@ -36,6 +36,8 @@ DS = "${KIPRJMOD}/../../../docs/datasheet/"
 MODEL_DIR = "${KIPRJMOD}/../lib/pascal.3dshapes/"
 STOCK3D = "${KICAD10_3DMODEL_DIR}/"
 KICAD_FP = os.environ.get("KICAD10_FOOTPRINT_DIR", r"D:\Program Files\KiCad\10.0\share\kicad\footprints")
+KICAD_3D = os.environ.get("KICAD10_3DMODEL_DIR", r"D:\Program Files\KiCad\10.0\share\kicad\3dmodels")
+MODEL_LOCAL = os.path.join(LIB, "pascal.3dshapes")
 NS = uuid.UUID("6f1c2d3e-8a4b-4c5d-9e6f-7a8b9c0d1e2f")
 
 GRID = 2.54
@@ -50,6 +52,22 @@ def fmt(v):
 
 def q(s):
     return '"' + s.replace("\\", "\\\\").replace('"', '\\"') + '"'
+
+
+def model_path(path, fp_name):
+    """Full model path; a KiCad stock model absent from the install falls back to the
+    box named after the footprint in pascal.3dshapes (gen_box_step.py); so does no model at all."""
+    own = fp_name + ".step"
+    if path is None:
+        return MODEL_DIR + own if os.path.isfile(os.path.join(MODEL_LOCAL, own)) else None
+    if not path.startswith("${"):
+        return MODEL_DIR + path
+    if path.startswith(STOCK3D) and not os.path.isfile(os.path.join(KICAD_3D, path[len(STOCK3D):])):
+        for name in (own, path.rsplit("/", 1)[-1]):
+            if os.path.isfile(os.path.join(MODEL_LOCAL, name)):
+                return MODEL_DIR + name
+        print(f"  ! {fp_name}: 3D model missing {path}")
+    return path
 
 
 # --------------------------------------------------------------------------- symbols
@@ -693,9 +711,10 @@ class FP:
         s.append('\t(duplicate_pad_numbers_are_jumpers no)')
         s += self.gfx + pads
         s.append('\t(embedded_fonts no)')
-        if self.model:
-            path, off, rot = self.model
-            s.append(f'\t(model {q(path if path.startswith("${") else MODEL_DIR + path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
+        path, off, rot = self.model or (None, (0, 0, 0), (0, 0, 0))
+        path = model_path(path, self.name)
+        if path:
+            s.append(f'\t(model {q(path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
                      f' (scale (xyz 1 1 1)) (rotate (xyz {" ".join(fmt(v) for v in rot)})))')
         s.append(')')
         os.makedirs(FP_OUT, exist_ok=True)
@@ -1233,6 +1252,11 @@ def footprints():
             "Murata LQH3NP_JR/GR/ME wire-wound inductor 3.0x3.0x1.5 mm (O05E catalogue p139 land a 1.4 / b 3.0 / c 2.7)",
             "inductor Murata LQH3NP 1212", (3.0, 3.0), 0.8, 2.7, 1.1,
             model=("L_Murata_LQH3NP.step", (0, 0, 0), (0, 0, 0)))
+    two_pad("Crystal_Abracon_ABS07_3.2x1.5mm",
+            "Abracon ABS07 32.768 kHz crystal 3.2x1.5x0.9 mm (ABS07 rev 08-10-22 p4 recommended land 1.1x1.9, "
+            "gap 1.4). Stock Crystal_SMD_3215 pads are 1.0x1.8",
+            "crystal Abracon ABS07 3215 32.768kHz", (3.2, 1.5), 1.1, 1.9, 1.25,
+            model="Crystal.3dshapes/Crystal_SMD_3215-2Pin_3.2x1.5mm.step")
     two_pad("L_Murata_BLM31KN_1206",
             "Murata BLM31KN 1206 ferrite bead (BLM31KN121SN1L spec p6 12.1: a 2.0 / b 4.3 / c 1.8). "
             "6 A needs land and trace width d >= 3.3 mm at 35 um copper (same table)",
@@ -1305,7 +1329,7 @@ def footprints():
              10, 0.5, 0.889, 0.305, 2.107, "Package_SO.3dshapes/MSOP-10_3x3mm_P0.5mm.step")
     gullwing("TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm",
              "TI DCU0008A VSSOP-8 2.3x2.0 mm (pca9306 p32 land: 8x 0.85x0.3, (3.1) span, 0.5 pitch)",
-             "VSSOP-8 DCU0008A PCA9306", (-1.0, -1.15, 1.0, 1.15), 8, 0.5, 0.85, 0.3, 1.55,
+             "VSSOP-8 DCU0008A PCA9306", (-1.15, -1.0, 1.15, 1.0), 8, 0.5, 0.85, 0.3, 1.55,
              "Package_SO.3dshapes/VSSOP-8_2.3x2mm_P0.5mm.step")
     gullwing("TI_DCK0006A_SC-70-6",
              "TI DCK0006A SC-70-6 (sn74lvc2g17 p21 land: 6x 0.9x0.4, (2.2) span, 0.65 pitch)",
@@ -1338,7 +1362,7 @@ def footprints():
         x = -0.6 + 0.4 * i
         f.rect(str(5 + i), x, 1.2, 0.2, 0.6, r=0.05)
         f.rect(str(16 - i), x, -1.2, 0.2, 0.6, r=0.05)
-    f.model = (STOCK3D + "Package_DFN_QFN.3dshapes/UQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
+    f.model = ("Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
     def qfn(name, descr, tags, size, per_side, w, h, c, ep, paste_n, paste_s, paste_p, model, pad_paste=None,
@@ -1375,7 +1399,7 @@ def footprints():
     qfn("Renesas_NLG24P1_VFQFPN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
         "Renesas NLG24P1 VFQFPN-24 4x4 mm (9FGV0241 datasheet p14 recommended land: 0.25x0.55, inner 3.20 / outer 4.30, "
         "EP 2.45). EP paste 9x 0.66 (about 65%)", "VFQFPN NLG24P1 9FGV0241", 4.0, 6, 0.25, 0.55, 1.875, (2.45, 2.45),
-        3, 0.66, 0.82, "Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step")
+        3, 0.66, 0.82, "Package_DFN_QFN.3dshapes/Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.step")
     qfn("Microchip_32QFN-5x5B_QFN-32-1EP_5x5mm_P0.5mm_EP3.3x3.3mm",
         "Microchip 32QFN-5x5B (USB3320 DS00001792E p64 outline, p65 land: X 0.24 / Y 0.69, GD 4.00, D2' 3.30; "
         "stencil Xs 0.23 / Ys 0.62, EP 3x3 0.80 openings)", "QFN-32 USB3320", 5.0, 8, 0.24, 0.69, 2.345, (3.3, 3.3),
@@ -1398,7 +1422,7 @@ def footprints():
     for x in (-0.475, 0.475):
         for y in (-0.66, 0.66):
             f.rect("", x, y, 0.75, 1.1, layers=("F.Paste",), r=0.05)
-    f.model = (STOCK3D + "Package_DFN_QFN.3dshapes/WDFN-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm.step", (0, 0, 0), (0, 0, 0))
+    f.model = (STOCK3D + "Package_SON.3dshapes/Microchip_USON-10-1EP_3x3mm_P0.5mm_EP1.8x2.5mm.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
     # Vishay PowerPAK SO-8L single, recommended minimum pad (sqj479ep p9, doc 63818); same origin as the KiCad stock
@@ -1497,6 +1521,7 @@ def stock_copy(lib, src, dst, note, subs, keepout=None):
         if a not in txt:
             raise ValueError(f"{src}: {a} not found")
         txt = txt.replace(a, b)
+    txt = re.sub(r'\(model "([^"]*)"', lambda m: f'(model {q(model_path(m.group(1), dst))}', txt)
     if keepout:
         p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in keepout)
         zone = (f'\t(zone (layer "F.Cu") (uuid "{uuid.uuid5(NS, dst + "/keepout")}") (hatch full 0.5) '

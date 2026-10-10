@@ -121,7 +121,7 @@ def draw(sheet, inst):
         pg.passive("R", g(126 + 22 * (i % 3)), g(178 + 20 * (i // 3)), "4.70k", R0402, top, bot)
     # RTC 32.768 kHz
     Y = pg.part("Device:Crystal", g(170), g(258), "Y0501", "ABS07-32.768KHZ-T",
-                "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm")
+                "pascal:Crystal_Abracon_ABS07_3.2x1.5mm")
     pg.pins(Y, {"1": "PS_RTC_XI", "2": "PS_RTC_XO"}, n=1)
     pg.passive("C", g(166), g(272), "12pF/50V", C0402, "PS_RTC_XI", "GND")
     pg.passive("C", g(182), g(272), "12pF/50V", C0402, "PS_RTC_XO", "GND")

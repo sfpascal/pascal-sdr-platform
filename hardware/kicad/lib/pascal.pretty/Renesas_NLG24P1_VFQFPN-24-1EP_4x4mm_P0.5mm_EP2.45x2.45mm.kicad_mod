@@ -65,5 +65,5 @@
 	(pad "" smd roundrect (at 0.82 0) (size 0.66 0.66) (layers "F.Paste") (roundrect_rratio 0.0758) (uuid "077c34f5-ec99-57ac-a4a9-a3c5082882fb"))
 	(pad "" smd roundrect (at 0.82 0.82) (size 0.66 0.66) (layers "F.Paste") (roundrect_rratio 0.0758) (uuid "9e4e8e4f-69be-5cb2-a3ce-8b62c3717d51"))
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

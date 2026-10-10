@@ -76,6 +76,7 @@ hardware/kicad/lib/pascal.3dshapes/Coilcraft_*.step
 # PCBA agent working state (hashes, reviews, quotes); the sourcing lock is tracked
 .pcba-workflow/*
 !.pcba-workflow/sourcing-lock.csv
+!.pcba-workflow/sourcing-reserve-dnp.csv
 
 # Local upstream clones (MakerSkillTree PDFs, nested git); skills are vendored into .cursor/skills/
 .cursor/vendor/

@@ -35,4 +35,5 @@
 	(pad "2" smd custom (at 1.6675 3.05) (size 0.1 0.1) (layers "B.Cu" "B.Mask") (property pad_prop_castellated) (options (clearance outline) (anchor rect)) (primitives (gr_poly (pts (xy 0.8325 -3.05) (xy -0.0925 -3.05) (xy -0.0925 1.15) (xy -1.0175 1.15) (xy -1.0175 3.05) (xy 0.8325 3.05)) (width 0) (fill yes))) (uuid "e8343b54-7694-5b9e-a834-70ad5ee45900"))
 	(pad "1" smd rect (at 0 5.15) (size 0.4 1.9) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "b60904b4-b660-5ae0-8dd7-522d65c7c756"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

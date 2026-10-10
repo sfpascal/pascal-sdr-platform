@@ -35,4 +35,5 @@
 	(pad "3" smd rect (at 2.54 -2) (size 1.8 2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "84f05f19-b7f7-5945-af75-4a9201f802b2"))
 	(pad "4" smd rect (at -2.54 -2) (size 1.8 2) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "98c56e90-1282-5d25-8025-e445b4b2c7b8"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Oscillator_Microchip_VCC1_LDFN-4_7.0x5.0mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

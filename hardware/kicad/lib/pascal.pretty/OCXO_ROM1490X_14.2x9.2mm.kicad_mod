@@ -37,4 +37,5 @@
 	(pad "5" smd rect (at 0 -3.75) (size 1.6 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "ae133eff-d91e-5043-b5ea-a0bfe441b9f6"))
 	(pad "4" smd rect (at 2.54 -3.75) (size 1.6 1.8) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "3e621a67-f1d2-5f51-9a83-ed3a97d7e1c9"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/OCXO_ROM1490X_14.2x9.2mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

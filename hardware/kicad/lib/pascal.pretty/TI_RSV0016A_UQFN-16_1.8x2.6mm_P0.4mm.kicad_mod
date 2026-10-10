@@ -47,5 +47,5 @@
 	(pad "8" smd roundrect (at 0.6 1.2) (size 0.2 0.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (uuid "5c3f6234-e830-5fae-948a-56ed185f10ff"))
 	(pad "13" smd roundrect (at 0.6 -1.2) (size 0.2 0.6) (layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25) (uuid "d3c6ddf1-46ae-57b4-b0df-d56d148324de"))
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/UQFN-16_1.8x2.6mm_P0.4mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Nexperia_SOT1161-1_XQFN-16_1.8x2.6mm_P0.4mm.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

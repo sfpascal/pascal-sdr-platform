@@ -7638,7 +7638,7 @@
 		(uuid "fb38e64a-dc37-50f7-a185-6bdeeb9f81a3")
 		(property "Reference" "Y0501" (at 214.63 323.85 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "ABS07-32.768KHZ-T" (at 218.44 331.47 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Crystal:Crystal_SMD_2012-2Pin_2.0x1.2mm" (at 215.9 327.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:Crystal_Abracon_ABS07_3.2x1.5mm" (at 215.9 327.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 215.9 327.66 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "25c03391-4b40-54e8-af10-9cce6e141376"))
 		(pin "2" (uuid "2d46d01e-8431-5248-975c-595100f74d00"))

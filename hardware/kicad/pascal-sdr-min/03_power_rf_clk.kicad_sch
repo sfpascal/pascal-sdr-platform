@@ -2804,7 +2804,7 @@
 		(instances (project "pascal-sdr-min" (path "/69c972df-5c66-45a5-9c95-f5e6be31673d/2ee4f89e-5258-5e3e-94fb-b55a9a1e2104/d5a98ebd-fd8b-5262-a93a-34157196b615" (reference "#PWRpage-03_063") (unit 1))))
 	)
 	(rectangle (start 17.78 154.94) (end 226.06 226.06) (stroke (width 0.15) (type dash)) (fill (type none)) (uuid "e61d98cf-3484-5076-bc1a-387c6316801e"))
-	(text "TPS62916 → 1P3_RF 1.315 V（1 MHz，RF_EN）"
+	(text "TPS62916 → 1P3_RF 1.310 V（1 MHz，RF_EN）"
 		(exclude_from_sim no)
 		(at 19.05 157.48 0)
 		(effects (font (size 1.8 1.8) (bold yes)) (justify left bottom))
@@ -3112,7 +3112,7 @@
 		(dnp no)
 		(uuid "972c55f8-ce5a-5d04-a8d3-d06bca3a3956")
 		(property "Reference" "R0411" (at 139.19 174.62 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Value" "3.21k 1%" (at 139.19 175.9 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Value" "1.37k 1%" (at 139.19 175.9 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 137.16 175.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 137.16 175.26 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "00d61229-6940-5cbd-8906-ecb5977a1d0c"))
@@ -3148,7 +3148,7 @@
 		(dnp no)
 		(uuid "f7523788-27ac-5e79-98bb-5a7791faddfd")
 		(property "Reference" "R0412" (at 139.19 189.86 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Value" "4.99k 1%" (at 139.19 191.14 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Value" "2.15k 1%" (at 139.19 191.14 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(property "Footprint" "Resistor_SMD:R_0402_1005Metric" (at 137.16 190.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 137.16 190.5 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "17e90bfc-bdc4-5da4-897b-cf4db1c8357d"))

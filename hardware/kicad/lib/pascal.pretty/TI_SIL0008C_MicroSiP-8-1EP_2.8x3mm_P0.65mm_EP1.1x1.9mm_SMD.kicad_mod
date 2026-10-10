@@ -42,4 +42,5 @@
 	(pad "" smd roundrect (at 0 -0.525) (size 1.04 0.85) (layers "F.Paste") (roundrect_rratio 0.0588) (uuid "647df97c-2864-5a34-b9cf-0fcace52e99e"))
 	(pad "" smd roundrect (at 0 0.525) (size 1.04 0.85) (layers "F.Paste") (roundrect_rratio 0.0588) (uuid "3ed3ac7e-bb34-5246-a624-f6cdc588b68b"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/TI_SIL0008C_MicroSiP-8-1EP_2.8x3mm_P0.65mm_EP1.1x1.9mm_SMD.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
