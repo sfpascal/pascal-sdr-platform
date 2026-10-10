@@ -313,7 +313,8 @@ class Placer:
         self.put("U0901", W * 0.56, RFD - 10.5, 0, False, RF_CLR)
         # 数字岛：XAZU 居中、紧贴射频岛（GTH 朝 9009），LPDDR4 在左
         xz, yz = W * 0.5, RFD + 3 + 12.6
-        self.put("U0501", xz, yz)
+        # 270°：GTH 224（1–4 列）朝上对 9009，bank 504 DDR 朝左下对 LPDDR4，PS-GTR 朝右下对 M.2（0° 时恰好相反）
+        self.put("U0501", xz, yz, 270)
         self.put("U0701", xz - 12.6 - 1.2 - 6.1, yz, 0, False)
         # FX23L 沿两长边
         ym = (RFD + H - 14) / 2 + 2

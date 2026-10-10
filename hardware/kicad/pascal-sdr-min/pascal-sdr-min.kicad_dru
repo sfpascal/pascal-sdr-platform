@@ -25,3 +25,10 @@
 (rule "SKRTLAE010 peg"
   (condition "A.memberOfFootprint('SW120?') && B.memberOfFootprint('SW120?')")
   (constraint hole_clearance (min 0.09mm)))
+
+# XAZU4EV 背面球下去耦按 IPC 最紧档排（0402 跨相邻球，焊盘净距 ≥ 0.16 mm 由铜间距规则把关），courtyard 允许重叠
+# 区域由 tools/pdn_mpsoc.py 生成的规则区 MPSOC_DECAP 限定
+(rule "MPSoC under-BGA decap courtyard"
+  (condition "A.insideArea('MPSOC_DECAP') && B.insideArea('MPSOC_DECAP')")
+  (constraint courtyard_clearance (min -2mm))
+  (severity ignore))

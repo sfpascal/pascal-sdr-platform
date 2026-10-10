@@ -34,7 +34,7 @@ TE0820（同为 ZU4EV SFVC784）实际用：U5 `MPM3860GQW-Z` → `PL_VCCINT`；
 
 | 轨 | 器件 | 负载（预算） | 器件额定 | 设定 |
 |---|---|---|---|---|
-| `VCCINT` | **`MPM3860GQW-Z`** | 3.0 A `[XPE]` | 6 A | V<sub>FB</sub> 0.600 V：R<sub>上</sub> 10.0 k / R<sub>下</sub> 24.0 k → 0.850 V |
+| `VCCINT` | **`MPM3860GQW-Z`** | 3.0 A `[XPE]` | 6 A | V<sub>FB</sub> 0.600 V：R<sub>上</sub> 10.0 k / R<sub>下</sub> 24.0 k → 0.850 V（**已更新**：10-09 按 DS Table 1 改 20.0 k / 47.5 k + CF 39 pF → 0.853 V；10-10 R<sub>上</sub> 改接远端采样网 `VCCINT_SNS`，见 [`mpsoc-pdn-layout`](mpsoc-pdn-layout-2026-10-10.md) §4.1） |
 | `VCC_PSINTFP` + `VCC_PSINTFP_DDR` | `TPS82085SILR` #5 | 2.5 A | 3 A（83 %） | V<sub>FB</sub> 0.8 V：10 k / 160 k |
 | `VCC_PSINTLP` | `TPS82085SILR` #6 | 0.35 A | 3 A | 同上 |
 | `VCCINT_IO` + `VCCBRAM` | `TPS82085SILR` #7 | 0.25 A | 3 A | 同上 |

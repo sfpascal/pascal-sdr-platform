@@ -153,7 +153,7 @@
       <ul>
       <li><span class="stage">①</span> <span class="node dig"><span class="rail">5V_DIG</span> <span class="v">5.0 V</span> <span class="d">SW1 · 2.26 A / 4 A（57 %）</span></span>
         <ul>
-        <li><span class="stage">②</span> <span class="node core"><span class="chip">MPM3860</span> <span class="rail">VCCINT</span> <span class="v">0.85 V</span> <span class="d">3.0 A / 6 A · PL 核心</span></span></li>
+        <li><span class="stage">②</span> <span class="node core"><span class="chip">MPM3860</span> <span class="rail">VCCINT</span> <span class="v">0.85 V</span> <span class="d">3.0 A / 6 A · PL 核心 · BGA 处远端采样（VCCINT_SNS）</span></span></li>
         <li><span class="stage">②</span> <span class="node core"><span class="chip">TPS82085 #6</span> <span class="rail">VCC_PSINTLP</span> <span class="v">0.85 V</span> <span class="d">0.35 A / 3 A · PS 低功耗域（RPU、LPD 外设）</span></span></li>
         <li><span class="stage">③</span> <span class="node core"><span class="chip">TPS82085 #5</span> <span class="rail">VCC_PSINTFP(+_DDR)</span> <span class="v">0.85 V</span> <span class="d">2.5 A / 3 A · APU ×4、DDR 控制器</span></span></li>
         <li><span class="stage">③</span> <span class="node core"><span class="chip">TPS82085 #7</span> <span class="rail">VCCINT_IO + VCCBRAM</span> <span class="v">0.85 V</span> <span class="d">0.30 A / 3 A</span></span></li>
@@ -255,7 +255,7 @@
 <tr><td>02</td><td class="mono">TPS65400QRGZRQ1</td><td>四路同步 Buck，400 kHz</td><td class="c">4.5–18 V</td><td class="c">SYS 9–15 V</td><td class="c">SW1 5.0 / SW2 1.1 / SW3 1.8 / SW4 3.3 V</td><td class="c">2.26 / 1.2 / 1.14 / 1.06 A；额定 4 / 4 / 2 / 2 A</td><td>V<sub>FB</sub> ±1 %</td><td>5V_DIG、1.1V、1.8V_DIG、3.3V_DIG（见电源树）</td></tr>
 
 <tr class="grp g-core"><td colspan="9">MPSoC 核电与 GTH（全部从 5V_DIG 取电）</td></tr>
-<tr><td>02</td><td class="mono">MPM3860GQW-Z</td><td>6 A 电源模块（内置电感），1.2 MHz</td><td class="c">2.75–7 V</td><td class="c">5V_DIG</td><td class="c mono">VCCINT 0.85 V</td><td class="c">3.0 A / 6 A</td><td>V<sub>FB</sub> 0.6 V，±1.5 %（591–609 mV）</td><td>PL 逻辑核心</td></tr>
+<tr><td>02</td><td class="mono">MPM3860GQW-Z</td><td>6 A 电源模块（内置电感），1.2 MHz</td><td class="c">2.75–7 V</td><td class="c">5V_DIG</td><td class="c mono">VCCINT 0.85 V</td><td class="c">3.0 A / 6 A</td><td>V<sub>FB</sub> 0.6 V，±1.5 %（591–609 mV）；分压 20.0 k / 47.5 k → 0.853 V</td><td>PL 逻辑核心；上电阻 R0302 接 VCCINT_SNS（R0517 0 Ω 在 BGA 核心球下，R0354 100 Ω 兜底），CF 39 pF 接本地</td></tr>
 <tr><td>02</td><td class="mono">TPS82085SILR #6</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">VCC_PSINTLP 0.85 V</td><td class="c">0.35 / 3 A</td><td rowspan="7">V<sub>FB</sub> 0.8 V，±1 %（792–808 mV）</td><td>PS 低功耗域</td></tr>
 <tr><td>02</td><td class="mono">TPS82085SILR #5</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">VCC_PSINTFP 0.85 V</td><td class="c">2.5 / 3 A</td><td>PS 全功耗域 + DDR 控制器</td></tr>
 <tr><td>02</td><td class="mono">TPS82085SILR #7</td><td>3 A 模块</td><td class="c">2.5–6 V</td><td class="c">5V_DIG</td><td class="c mono">VCCINT_IO+BRAM 0.85 V</td><td class="c">0.30 / 3 A</td><td>PL I/O 核心 + Block RAM</td></tr>
@@ -298,7 +298,7 @@
 <table>
 <thead><tr><th>电源轨</th><th>标称</th><th>电源芯片精度</th><th>静态最坏</th><th>负载允许范围</th><th>剩余给动态的余量</th><th>结论</th></tr></thead>
 <tbody>
-<tr><td class="mono">VCCINT</td><td class="c">0.850 V</td><td>±1.5 %（MPM3860）</td><td class="c">0.836–0.864</td><td class="c">0.825–0.876（DS925）</td><td class="c">约 ±12 mV</td><td class="tight">最紧，需按 UG583 去耦，首板测纹波</td></tr>
+<tr><td class="mono">VCCINT</td><td class="c">0.850 V</td><td>±1.5 %（MPM3860）</td><td class="c">0.836–0.864</td><td class="c">0.825–0.876（DS925）</td><td class="c">约 ±12 mV</td><td class="tight">最紧，需按 UG583 去耦，首板测纹波；平面压降约 10 mV @3 A 由远端采样补偿</td></tr>
 <tr><td class="mono">VCC_PSINTFP / PSINTLP</td><td class="c">0.850 V</td><td>±1 %</td><td class="c">0.840–0.860</td><td class="c">0.808–0.892</td><td class="c">约 ±32 mV</td><td class="ok">充裕</td></tr>
 <tr><td class="mono">VCCINT_IO + VCCBRAM</td><td class="c">0.850 V</td><td>±1 %</td><td class="c">0.840–0.860</td><td class="c">0.825–0.876</td><td class="c">约 ±15 mV</td><td class="ok">满足</td></tr>
 <tr><td class="mono">VCCINT_VCU / MGTAVCC</td><td class="c">0.900 V</td><td>±1 %</td><td class="c">0.890–0.910</td><td class="c">0.873–0.927</td><td class="c">约 ±17 mV</td><td class="ok">满足</td></tr>
@@ -463,7 +463,7 @@ SYS_PG ──────────→ TPS22918 ON ────→ FAN_5V
 </ul>
 
 <footer>
-生成日期 2026-10-08，2026-10-09、2026-10-10 复核（10-10 含射频电源低噪声整改）。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、ADP1763 / ADM7154 ADI 数据手册（10-10 下载）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.30 Table 1（在线）/ v1.17 Table 2、DS925 v1.23 Table 11（上升时间）、MPM3860 p4 / p14（I<sub>SS</sub>）、TPS65400-Q1 p8（I<sub>SS</sub>）、TPS720-Q1 p6（t<sub>STR</sub> 140 µs）、TPS22918 Rev C p6（t<sub>R</sub>）。
+生成日期 2026-10-08，2026-10-09、2026-10-10 复核（10-10 含射频电源低噪声整改、VCCINT 远端采样）。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、ADP1763 / ADM7154 ADI 数据手册（10-10 下载）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.30 Table 1（在线）/ v1.17 Table 2、DS925 v1.23 Table 11（上升时间）、MPM3860 p4 / p14（I<sub>SS</sub>）、TPS65400-Q1 p8（I<sub>SS</sub>）、TPS720-Q1 p6（t<sub>STR</sub> 140 µs）、TPS22918 Rev C p6（t<sub>R</sub>）。
 </footer>
 </main>
 </body>

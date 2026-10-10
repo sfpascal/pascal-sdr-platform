@@ -117,6 +117,7 @@ enclosure/README.md
 | [power-tree-and-sequence-2026-10-08.html](specs/power-tree-and-sequence-2026-10-08.html) | **现行（HTML）** | 电源树 + 芯片详表 + 精度对照 + 上电时序 + EN / PG 链 + 掉电 + PD 档位；10-10 按最新手册更新 |
 | [clock-tree-2026-10-10.html](specs/clock-tree-2026-10-10.html) | **现行（HTML）** | 时钟信号树：4 个时钟域、频率规划（DEV_CLK 245.76 MHz、GTH 收发各 4 lane）、信号详表、精度链、起钟顺序、布局约束 |
 | [mpsoc-decoupling-2026-10-10.md](specs/mpsoc-decoupling-2026-10-10.md) | 核实 | MPSoC 各轨去耦按 AR39033 / UG583 满载表对照原理图，全部满足；布局距离约束；PDM 复算待完整 HDL + PCB |
+| [mpsoc-pdn-layout-2026-10-10.md](specs/mpsoc-pdn-layout-2026-10-10.md) | **已落 PCB** | U0501 改 270°；叠层分工（L6 电源分割 VCCINT / 1.1V）；BGA 背面去耦逐球放置；VCCINT 压降 ≈ 10 mV @3 A，已做远端采样（`VCCINT_SNS`） |
 | [ncv59744-eval-2026-10-08.md](specs/ncv59744-eval-2026-10-08.md) | 已定 | 库存 `NCV59744` 替换 `NCV59748` ×6（10-10 减到 4）；3.3 V 三路 VBIAS 改 5V_DIG |
 | [adrv9009-supply-noise-2026-10-10.md](specs/adrv9009-supply-noise-2026-10-10.md) | **已定（方案 A）** | 9009 模拟 1.3 V 加 `ADP1763` 后级、1.8 V 改 `ADM7154`、合成器 / VCO 各脚独立 0 Ω、`VDD_INTERFACE` 磁珠分出；时序与热 |
 | [surge-protection-review-2026-10-08.md](specs/surge-protection-review-2026-10-08.md) | PASS（方案级） | 入口浪涌 / 瞬态 / 反接 / 出壳 ESD 审查；待按网表复查 |

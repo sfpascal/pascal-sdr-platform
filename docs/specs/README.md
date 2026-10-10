@@ -56,6 +56,7 @@
 | [power-tree-and-sequence-2026-10-08.html](power-tree-and-sequence-2026-10-08.html) | **电源路径与上电时序总图（现行，HTML）**：电源树、电源芯片详表、精度对照、上电时序、EN / PG 硬连线链、掉电、PD 档位与可用功能、待首板实测项；10-10 按最新手册与 10-09 审计后原理图更新 |
 | [clock-tree-2026-10-10.html](clock-tree-2026-10-10.html) | **时钟信号树（现行，HTML）**：4 个时钟域、AD9528 / AD9545 / VCXO / OCXO 树、JESD204B 频率规划（DEV_CLK 245.76 MHz、GTH 收发各 4 lane）、信号详表、波形、精度链、起钟顺序、布局约束、待定项 |
 | [mpsoc-decoupling-2026-10-10.md](mpsoc-decoupling-2026-10-10.md) | **MPSoC 去耦核实（10-10）**：按 AR39033 / UG583 满载表逐轨对照原理图网表，全部满足（补 PS_MGTRAVTT 4.7 µF）；`TPS82085` 输出电容超 150 µF 的启动核算；布局距离约束；PDM 复算待完整 HDL + `.kicad_pcb` |
+| [mpsoc-pdn-layout-2026-10-10.md](mpsoc-pdn-layout-2026-10-10.md) | **MPSoC 电源分配布局（10-10，已落 PCB）**：U0501 0° → 270°（GTH 朝 9009、DDR 朝 LPDDR4）；L2/L4/L7/L9 地、L6 电源分割（VCCINT、1.1V）；47 颗 0402 逐球放在 BGA 背面；VCCINT 压降预算，远端采样已做（`VCCINT_SNS`，R0517 / R0354）；稳压器挪近建议 |
 | [ncv59744-eval-2026-10-08.md](ncv59744-eval-2026-10-08.md) | **已定**：库存 `NCV59744`（QFN20 5×5）替换 `NCV59748` ×6；顺带修正 3.3 V 三路 VBIAS 改接 5V_DIG；符号 / 封装 / 锁料已同步 |
 | [surge-protection-review-2026-10-08.md](surge-protection-review-2026-10-08.md) | **PASS（方案级）**：Type-C / Nano-Fit 入口到 SYS 的过压、热插振铃、反冲、反接与出壳接口 ESD 审查；Nano-Fit 支路后续改 `LTC4368-2` + `LM74700` 方案；待按网表复查 |
 | [vin-protection-stock-eval-2026-10-08.md](vin-protection-stock-eval-2026-10-08.md) | **已定 A**：库存 `LTC4368-2` + `LM74700` + `SQJQ900E` + `WSL2726` 只用于 Nano-Fit 实验室口（替换 `V15P8HM3`，耐压上限 24 V）；`SH8K26GZ0TB` 因 V<sub>GSS</sub> ±12 V 不可用 |

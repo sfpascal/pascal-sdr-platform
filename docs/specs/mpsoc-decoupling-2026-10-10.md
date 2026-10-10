@@ -51,3 +51,5 @@
 - VCC_PSDDR_PLL 走独立 planelet（≥ 2 mm），磁珠后 10 µF 0402 紧贴球。
 - VCCO_PSDDR 的 100 µF 放在 MPSoC 与 LPDDR4 之间，10 µF 0402 在 bank 504 球下。
 - 布局完成后：按上表逐颗核对距离；有完整 HDL 后在 PDM GUI 导入 XPE 复算并记录差异。
+
+**10-10 已落到 PCB**：`tools/pdn_mpsoc.py` 按上表放置（全部 10 µF / 2.2 µF / 1 µF 0402 在球下，100 nF 不够时移外圈），并建 L6 电源分割；结果、VCCINT 压降预算与待决项见 [`mpsoc-pdn-layout-2026-10-10.md`](mpsoc-pdn-layout-2026-10-10.md)。

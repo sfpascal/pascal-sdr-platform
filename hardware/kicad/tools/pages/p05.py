@@ -64,6 +64,10 @@ def draw(sheet, inst):
     # 12 g pitch: one rail name + "100nF/10V" per column without overlap
     for i, (rail, val, fp) in enumerate(caps):
         pg.passive("C", g(214 + 12 * (i % 8)), g(40 + 20 * (i // 8)), val, fp, rail, "GND")
+    # MPM3860 远端采样点：放 BGA 背面核心 VCCINT 球上，单独细线回 02b 页 R1
+    pg.passive("R", g(274), g(80), "0", R0402, "VCCINT", "VCCINT_SNS", ref="R0517")
+    pg.flag("VCCINT_SNS", g(290), g(74), wl=g(14))
+    pg.text("VCCINT_SNS：0 Ω 在核心 VCCINT 球下取样", g(262), g(96), size=1.27)
 
     # ---- unit 9 bank 503 ----
     pg.box(g(14), g(166), g(200), g(286), "U0501 单元9 — bank 503 配置 / JTAG / MODE")

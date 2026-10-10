@@ -316,7 +316,7 @@ VIN 9–15 V
 |---|---|---|
 | `TPS65400QRGZRQ1` | 1 | SW1 5.0 V（52 %）；SW2 1.1 V（30 %）；SW3 1.8 V（57 %）；SW4 3.3 V（33 %，含 `SGM3833`）；**f<sub>SW</sub> = 400 kHz**（10-07，t<sub>ON(min)</sub> 限制，[`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §3.1） |
 | ~~`LP87524-Q1`~~ | 0 | **2026-10-01 撤**，见 [`mpsoc-core-power-2026-10-01.md`](mpsoc-core-power-2026-10-01.md) |
-| **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（10.0 k / 24.0 k），3.0 A `[XPE]` / 6 A |
+| **`MPM3860GQW-Z`** | **1** | VCCINT 0.85 V（20.0 k / 47.5 k，BGA 处远端采样），3.0 A `[XPE]` / 6 A |
 | `TPS82085SILR` | **7** | #1 VCCINT_VCU 0.90 V；#2 MGTAVCC 0.90 V；#3 MGTAVTT 1.20 V；#4 PS_MGTRAVCC 0.85 V；**#5 VCC_PSINTFP + _DDR 0.85 V（2.5 A）**；**#6 VCC_PSINTLP 0.85 V**；**#7 VCCINT_IO + VCCBRAM 0.85 V**。（09-25 释放的旧 #5「PS_MGTRAVTT 1.2 V」为错，PS_MGTRAVTT 1.8 V 走 1.8V_DIG 铁氧体） |
 | **`VCC_PSPLL` 1.2 V LDO** | **1（新增）** | Vivado 0.069 A，预算 0.10 A，**额定 ≥ 150 mA**，从 1.8V_DIG；✅ **`TPS72012QDRVRQ1`**（10-07 锁；BIAS 接 `PSPLL_BIAS` = 5V_DIG 经 `BAT54J` + 10 µF，10-09） |
 | `TPS62916QRPYRQ1` | 1 | **1.315 V**（3.16 k / 4.99 k），**f<sub>SW</sub> = 1 MHz**（S-CONF→GND），L = `XGL4020-102MEC` |
@@ -339,7 +339,7 @@ VIN 9–15 V
 | 1.1 V | TPS65400 SW2 | 15.0 k | 40.2 k | 1.099 V | Rc 43.2 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 6.8 µH |
 | 1.8V_DIG | TPS65400 SW3 | 24.9 k | 20.0 k | 1.796 V | Rc 66.5 k / Cc 3.3 nF / Croll 22 pF；Css 15 nF；L 10 µH |
 | 3.3V_DIG | TPS65400 SW4 | 31.6 k | 10.0 k | 3.328 V | Rc 26.1 k / Cc 5.6 nF / Croll 10 pF；Css 15 nF；L 10 µH |
-| VCCINT 0.85 V | MPM3860 | 10.0 k | 24.0 k | 0.850 V | Css 22 nF；内置补偿 |
+| VCCINT 0.85 V | MPM3860 | 20.0 k | 47.5 k | 0.853 V | DS Table 1：CF 39 pF ∥ R<sub>top</sub>（接本地 VCCINT）；Css 22 nF；**10-10 远端采样**：R<sub>top</sub> 接 `VCCINT_SNS`（R0517 0 Ω 在 BGA 核心球下，R0354 100 Ω 开路兜底），见 [`mpsoc-pdn-layout`](mpsoc-pdn-layout-2026-10-10.md) §4.1 |
 | VCC_PSINTLP / FP / IO / PS_MGTRAVCC 0.85 V | TPS82085 | 6.34 k | 100 k | 0.850 V | 模块内置 |
 | VCCINT_VCU / MGTAVCC 0.90 V | TPS82085 | 10.0 k | 80.6 k | 0.900 V | 模块内置 |
 | MGTAVTT 1.20 V | TPS82085 | 10.0 k | 20.0 k | 1.200 V | 模块内置 |

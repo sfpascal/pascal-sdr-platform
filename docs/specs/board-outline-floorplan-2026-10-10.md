@@ -26,7 +26,7 @@
 | SW1201–SW1203 | 侧按键 ×3 | 58.0 / 64.0 / 70.0 | 95.65 | 180° | F | 节距 6.0 |
 | J1201 | 屏 FPC 33P | 81.8 | 94.8 | 90° | F | |
 | J1301 / J1302 | FX23L-60S ×2 | 6.5 / 93.5 | 59.0 | 90° | F | 两长边 |
-| U0501 | XAZU4EV | 50.0 | 45.6 | 0° | F | 射频岛外沿 y = 30 往里 15.6 |
+| U0501 | XAZU4EV | 50.0 | 45.6 | **270°** | F | 射频岛外沿 y = 30 往里 15.6；10-10 由 0° 改 270°（GTH 朝 9009、DDR 朝 LPDDR4），见 [`mpsoc-pdn-layout-2026-10-10.md`](mpsoc-pdn-layout-2026-10-10.md) |
 | U0701 | LPDDR4 | 30.1 | 45.6 | 0° | F | XAZU 左侧 |
 | U0901 | ADRV9009 | 56.0 | 19.5 | 0° | F | 射频岛中央 |
 | J1303 | M.2 2230 座 | 50.0 | 64.81 | 0° | B | XAZU 投影下沿，卡朝人机边 |
@@ -66,6 +66,8 @@ kicad-cli pcb drc hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb
 ```
 
 `--write` 会重建整块 PCB（覆盖手工细排），细排开始后不要再用；之后改原理图走 KiCad「从原理图更新 PCB」。
+
+**10-10 续（MPSoC 电源分配）**：`tools/pdn_mpsoc.py` 在现有 PCB 上就地把 U0501 转到 270°、重排 BGA 背面去耦、移出背面杂件、建 L2/L4/L7/L9 地平面与 L6 电源分割（VCCINT、1.1V），见 [`mpsoc-pdn-layout-2026-10-10.md`](mpsoc-pdn-layout-2026-10-10.md)。`floorplan_pcb.py` 的骨架已同步为 270°。
 
 ## 6. 还没做的
 

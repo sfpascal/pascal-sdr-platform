@@ -61,9 +61,12 @@ def draw(sheet, inst):
     pg.passive("CP", g(108), g(92), "220uF/6.3V", C_POSCAP_D, "VCCINT", "GND", ref="C0390")
     pg.passive("CP", g(138), g(70), "220uF/6.3V", C_POSCAP_D, "VCCINT", "GND", ref="C0392", dnp=True)
     # DS Table 1：R1 = 20 k、CF 39 pF ∥ R1、RT = 0；R2 = 47.5 k → 0.853 V
-    pg.passive("R", g(90), g(106), "20.0k 1%", R0402, "VCCINT", "MPM_FB")
+    # R1 取 BGA 处直流（VCCINT_SNS，05 页 0 Ω 在核心球下并回 VCCINT）；CF 仍接本地 VCCINT，COT 纹波取自模块输出
+    pg.passive("R", g(90), g(106), "20.0k 1%", R0402, "VCCINT_SNS", "MPM_FB")
     pg.passive("R", g(112), g(106), "47.5k 1%", R0402, "MPM_FB", "GND")
     pg.passive("C", g(102), g(106), "39pF C0G", C0402, "VCCINT", "MPM_FB")
+    # 采样线开路兜底：本地 VCCINT → VCCINT_SNS 100 Ω（远端 0 Ω 在时只走约 0.1 mA）
+    pg.passive("R", g(80), g(70), "100", R0402, "VCCINT", "VCCINT_SNS", ref="R0354")
     pg.passive("C", g(122), g(106), "22nF/10V", C0402, "MPM_SS", "GND")
     pg.passive("C", g(134), g(106), "100nF/25V", C0402, "MPM_BST", "MPM_SW")
     pg.conn(M, "7", "MPM_SW", 1)
