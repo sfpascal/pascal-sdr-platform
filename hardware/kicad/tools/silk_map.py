@@ -6,10 +6,13 @@ stays on the Fab layer. Outputs:
   hardware/kicad/pascal-sdr-min/assembly/refdes-top.pdf
   hardware/kicad/pascal-sdr-min/assembly/refdes-bottom.pdf
 
-On the export copy, each Fab reference is sized to stay inside its own
-courtyard, and no larger than 0.7 mm. The board file keeps the original
-text size and position.
+On the export copy, each Fab reference is sized to stay inside the Fab
+body, and no larger than 0.7 mm. A DNP cross is drawn inside that body
+with a gap around the reference. The PDF then fills that body with light
+gray and marks each test point with a light-blue disc. The board file is
+left unchanged.
 """
+import json
 import os
 import shutil
 import subprocess
@@ -36,6 +39,26 @@ def _text_box(item):
 
 def _boxes_hit(a, b, gap=0.08):
     return a[0] < b[2] - gap and b[0] < a[2] - gap and a[1] < b[3] - gap and b[1] < a[3] - gap
+
+
+def _fab_body(fp, back):
+    """Union of Fab graphics other than the reference text."""
+    want = "B.Fab" if back else "F.Fab"
+    box = None
+    for item in fp.GraphicalItems():
+        if item.GetLayerName() != want or item.GetClass() == "PCB_TEXT":
+            continue
+        b = _text_box(item)
+        box = b if box is None else (min(box[0], b[0]), min(box[1], b[1]),
+                                    max(box[2], b[2]), max(box[3], b[3]))
+    return box
+
+
+def _usable(box):
+    if box is None:
+        return False
+    w, h = box[2] - box[0], box[3] - box[1]
+    return max(w, h) >= 0.8 and min(w, h) >= 0.30
 
 
 def _courtyard(fp, back):
@@ -65,7 +88,7 @@ def _apply_label(item, height, angle, cx, cy):
     return _text_box(item)
 
 
-def _fits(box, cy, margin=0.05):
+def _fits(box, cy, margin=0.08):
     return (box[0] >= cy[0] + margin and box[1] >= cy[1] + margin
             and box[2] <= cy[2] - margin and box[3] <= cy[3] - margin)
 
@@ -93,12 +116,148 @@ def _best_fit(item, cy):
     return _apply_label(item, height, angle, cx, cy_mid), height
 
 
-def spread_fab_refs(board):
-    """Fit each Fab reference inside its own courtyard on this board object.
+def _add_seg(fp, x0, y0, x1, y1, layer):
+    seg = pcbnew.PCB_SHAPE(fp)
+    seg.SetShape(pcbnew.SHAPE_T_SEGMENT)
+    seg.SetStart(pcbnew.VECTOR2I(int(pcbnew.FromMM(x0 + 100.0)), int(pcbnew.FromMM(y0 + 100.0))))
+    seg.SetEnd(pcbnew.VECTOR2I(int(pcbnew.FromMM(x1 + 100.0)), int(pcbnew.FromMM(y1 + 100.0))))
+    seg.SetLayer(layer)
+    seg.SetWidth(int(pcbnew.FromMM(0.10)))
+    fp.Add(seg)
 
-    The export copy is the only thing modified. A label inside its courtyard
-    cannot cover a neighbor, because courtyards on the same side do not overlap.
-    Parts that already fit keep a centered label up to 0.70 mm.
+
+def _runs_outside(p, q, hole):
+    """Pieces of segment p-q that stay outside the text hole."""
+    def inside(x, y):
+        return hole is not None and hole[0] <= x <= hole[2] and hole[1] <= y <= hole[3]
+    steps = 20
+    runs = []
+    cur = None
+    for i in range(steps + 1):
+        t = i / steps
+        pt = (p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t)
+        if inside(*pt):
+            if cur and len(cur) >= 2:
+                runs.append((cur[0], cur[-1]))
+            cur = None
+        elif cur is None:
+            cur = [pt]
+        else:
+            cur.append(pt)
+    if cur and len(cur) >= 2:
+        runs.append((cur[0], cur[-1]))
+    return [r for r in runs if abs(r[0][0] - r[1][0]) + abs(r[0][1] - r[1][1]) >= 0.22]
+
+
+def mark_dnp(board):
+    """Draw a DNP cross inside the Fab body, broken around the reference.
+
+    KiCad's plot cross follows the courtyard, so it sticks out of the body
+    and covers the neighbor. This mark stays on the body.
+    """
+    marked = 0
+    for fp in board.GetFootprints():
+        if not fp.IsDNP():
+            continue
+        back = fp.GetLayer() == pcbnew.B_Cu
+        body = _fab_body(fp, back)
+        if not _usable(body):
+            continue
+        short = min(body[2] - body[0], body[3] - body[1])
+        # Chamfered bodies (baluns) need a deeper inset or the diagonal leaves the octagon.
+        inset = 0.10 if short < 2.2 else max(0.55, short * 0.18)
+        box = (body[0] + inset, body[1] + inset, body[2] - inset, body[3] - inset)
+        if box[2] - box[0] < 0.3 or box[3] - box[1] < 0.2:
+            continue
+        hole = None
+        for item in fp.GraphicalItems():
+            if item.GetClass() != "PCB_TEXT" or "Fab" not in item.GetLayerName():
+                continue
+            if item.GetText() not in ("${REFERENCE}", fp.GetReference()):
+                continue
+            b = _text_box(item)
+            hole = (b[0] - 0.06, b[1] - 0.06, b[2] + 0.06, b[3] + 0.06)
+            break
+        layer = pcbnew.B_Fab if back else pcbnew.F_Fab
+        corners = (
+            ((box[0], box[1]), (box[2], box[3])),
+            ((box[0], box[3]), (box[2], box[1])),
+        )
+        for p, q in corners:
+            for a, b in _runs_outside(p, q, hole):
+                _add_seg(fp, a[0], a[1], b[0], b[1], layer)
+        marked += 1
+    return marked
+
+
+def _fab_shape_count(fp, back):
+    want = "B.Fab" if back else "F.Fab"
+    return sum(1 for item in fp.GraphicalItems()
+               if item.GetLayerName() == want and item.GetClass() != "PCB_TEXT")
+
+
+def _park_symbol_labels(board):
+    """Move a reference off a multi-stroke Fab symbol so it does not cover the drawing."""
+    rows = []
+    for fp in board.GetFootprints():
+        ref = fp.GetReference()
+        back = fp.GetLayer() == pcbnew.B_Cu
+        body = _fab_body(fp, back)
+        complex_sym = _fab_shape_count(fp, back) >= 3 and _usable(body)
+        for item in fp.GraphicalItems():
+            if item.GetClass() != "PCB_TEXT" or "Fab" not in item.GetLayerName():
+                continue
+            if item.GetText() not in ("${REFERENCE}", ref):
+                continue
+            rows.append([item, back, body, complex_sym])
+    boxes = [(_text_box(row[0]), "B" if row[1] else "F") for row in rows]
+    bodies = []
+    for fp in board.GetFootprints():
+        back = fp.GetLayer() == pcbnew.B_Cu
+        body = _fab_body(fp, back)
+        if body:
+            bodies.append((body, "B" if back else "F"))
+    parked = 0
+    for i, (item, back, body, complex_sym) in enumerate(rows):
+        if not complex_sym:
+            continue
+        side = "B" if back else "F"
+        height = min(0.55, max(0.40, _mm(item.GetTextHeight())))
+        probe = _apply_label(item, height, pcbnew.ANGLE_0, 0.0, 0.0)
+        tw, th = probe[2] - probe[0], probe[3] - probe[1]
+        cx = (body[0] + body[2]) / 2
+        cy = (body[1] + body[3]) / 2
+        gap = 0.25
+        candidates = (
+            (cx, body[3] + gap + th / 2),
+            (cx, body[1] - gap - th / 2),
+            (body[2] + gap + tw / 2, cy),
+            (body[0] - gap - tw / 2, cy),
+        )
+        placed = False
+        for x, y in candidates:
+            trial = _apply_label(item, height, pcbnew.ANGLE_0, x, y)
+            if trial[0] < 0 or trial[2] > 82 or trial[1] < -2 or trial[3] > 98:
+                continue
+            if any(s == side and _boxes_hit(trial, b, 0.06) for b, s in bodies):
+                continue
+            if any(j != i and s == side and _boxes_hit(trial, ob, 0.06) for j, (ob, s) in enumerate(boxes)):
+                continue
+            boxes[i] = (trial, side)
+            parked += 1
+            placed = True
+            break
+        if not placed:
+            _best_fit(item, body)
+            boxes[i] = (_text_box(item), side)
+    return parked
+
+
+def spread_fab_refs(board):
+    """Fit each Fab reference inside the Fab body on this board object.
+
+    The export copy is the only thing modified. The label stays off the
+    body outline. Parts with no usable body fall back to the courtyard.
     """
     records = []
     shrunk = 0
@@ -110,14 +269,17 @@ def spread_fab_refs(board):
             if item.GetText() not in ("${REFERENCE}", ref):
                 continue
             back = "B.Fab" in item.GetLayerName()
-            cy = _courtyard(fp, back)
+            cy = _fab_body(fp, back)
+            if not _usable(cy):
+                cy = _courtyard(fp, back)
             if cy is None or (cy[2] - cy[0]) < 0.4 or (cy[3] - cy[1]) < 0.4:
                 continue
             _box, height = _best_fit(item, cy)
-            records.append((item, cy, back))
+            records.append((item, cy, back, fp))
             if height < 0.69:
                 shrunk += 1
-    # Courtyard boxes can still graze. Shrink those few until the strings separate.
+    shrunk += _park_symbol_labels(board)
+    # Strings that still touch shrink in place. Do not pull a parked label back onto its symbol.
     for _round in range(4):
         boxes = [(rec, _text_box(rec[0])) for rec in records]
         hit = set()
@@ -130,11 +292,11 @@ def spread_fab_refs(board):
         if not hit:
             break
         for i in hit:
-            item, cy, _back = records[i]
+            item = records[i][0]
             height = max(0.22, _mm(item.GetTextHeight()) * 0.82)
-            cx = (cy[0] + cy[2]) / 2
-            cy_mid = (cy[1] + cy[3]) / 2
-            _apply_label(item, height, item.GetTextAngle(), cx, cy_mid)
+            cur = _text_box(item)
+            _apply_label(item, height, item.GetTextAngle(),
+                         (cur[0] + cur[2]) / 2, (cur[1] + cur[3]) / 2)
             shrunk += 1
     remain = 0
     final = [_text_box(rec[0]) for rec in records]
@@ -162,6 +324,104 @@ def raise_fab_refs(board):
             item.SetTextThickness(int(thick))
             raised += 1
     return raised
+
+
+def _board_pt(p):
+    return (round(_mm(p.x) - 100.0, 3), round(_mm(p.y) - 100.0, 3))
+
+
+def _hull(points):
+    pts = sorted({(round(x, 3), round(y, 3)) for x, y in points})
+    if len(pts) <= 2:
+        return []
+
+    def cross(o, a, b):
+        return (a[0] - o[0]) * (b[1] - o[1]) - (a[1] - o[1]) * (b[0] - o[0])
+
+    lower = []
+    for p in pts:
+        while len(lower) >= 2 and cross(lower[-2], lower[-1], p) <= 0:
+            lower.pop()
+        lower.append(p)
+    upper = []
+    for p in reversed(pts):
+        while len(upper) >= 2 and cross(upper[-2], upper[-1], p) <= 0:
+            upper.pop()
+        upper.append(p)
+    return lower[:-1] + upper[:-1]
+
+
+def _fab_outline(fp, back):
+    """Closed Fab outline of one footprint, in board millimetres."""
+    want = "B.Fab" if back else "F.Fab"
+    rects = []
+    polys = []
+    ends = []
+    for item in fp.GraphicalItems():
+        if item.GetLayerName() != want or item.GetClass() == "PCB_TEXT":
+            continue
+        shape = item.GetShape()
+        if shape == pcbnew.SHAPE_T_RECT:
+            a, b = _board_pt(item.GetStart()), _board_pt(item.GetEnd())
+            rects.append([(a[0], a[1]), (b[0], a[1]), (b[0], b[1]), (a[0], b[1])])
+        elif shape == pcbnew.SHAPE_T_POLY:
+            chain = item.GetPolyShape().Outline(0)
+            polys.append([_board_pt(chain.CPoint(i)) for i in range(chain.PointCount())])
+        elif shape == pcbnew.SHAPE_T_SEGMENT:
+            ends.append(_board_pt(item.GetStart()))
+            ends.append(_board_pt(item.GetEnd()))
+    if rects:
+        return rects
+    if polys:
+        return polys
+    hull = _hull(ends)
+    return [hull] if len(hull) >= 3 else []
+
+
+def _tp_disc(fp):
+    """Center and radius of a test point, from its courtyard circle."""
+    back = fp.GetLayer() == pcbnew.B_Cu
+    want = "B.Courtyard" if back else "F.Courtyard"
+    for item in fp.GraphicalItems():
+        if item.GetLayerName() != want or item.GetShape() != pcbnew.SHAPE_T_CIRCLE:
+            continue
+        c = _board_pt(item.GetCenter())
+        r = _mm(item.GetRadius())
+        if r >= 0.3:
+            return c[0], c[1], round(r, 3)
+    box = _courtyard(fp, back)
+    if box is None:
+        return None
+    r = min(box[2] - box[0], box[3] - box[1]) / 2
+    if r < 0.3:
+        return None
+    return (box[0] + box[2]) / 2, (box[1] + box[3]) / 2, round(r, 3)
+
+
+def write_assembly_marks(board):
+    """DNP body outlines and test-point discs for the PDF overlay."""
+    dnp = {"F": [], "B": []}
+    tp = {"F": [], "B": []}
+    for fp in board.GetFootprints():
+        back = fp.GetLayer() == pcbnew.B_Cu
+        side = "B" if back else "F"
+        ref = fp.GetReference()
+        if ref.startswith("TP"):
+            disc = _tp_disc(fp)
+            if disc:
+                tp[side].append(disc)
+            continue
+        if not fp.IsDNP():
+            continue
+        for poly in _fab_outline(fp, back):
+            if len(poly) >= 3:
+                dnp[side].append(poly)
+    path = os.path.join(fpl.BUILD, "assembly-marks.json")
+    os.makedirs(fpl.BUILD, exist_ok=True)
+    with open(path, "w", encoding="utf-8") as fh:
+        json.dump({"dnp": dnp, "tp": tp}, fh)
+    print(f"dnp fills F {len(dnp['F'])} B {len(dnp['B'])}, tp discs F {len(tp['F'])} B {len(tp['B'])}")
+    return path
 
 
 def save_export_board(board):
@@ -200,8 +460,7 @@ def export_maps(board_path):
         final = os.path.join(ASSEMBLY, name)
         subprocess.run(
             [cli, "pcb", "export", "pdf", "--mode-single", "-o", staged, *extra,
-             "--exclude-value", "--crossout-DNP-footprints-on-fab-layers",
-             "--black-and-white", "--scale", "0", board_path],
+             "--exclude-value", "--black-and-white", "--scale", "0", board_path],
             check=True,
         )
         overlay = os.path.join(os.path.dirname(__file__), "amoled_overlay.py")
@@ -230,7 +489,9 @@ def main():
     raised = raise_fab_refs(board)
     moved, shrunk, _stuck, remain = spread_fab_refs(board)
     print(f"hidden {hidden}, still visible {still}, fab ref raised {raised}")
-    print(f"fab ref fitted {moved}, shrunk {shrunk}, overlaps {remain}")
+    write_assembly_marks(board)
+    marked = mark_dnp(board)
+    print(f"fab ref fitted {moved}, shrunk {shrunk}, overlaps {remain}, dnp marks {marked}")
     export_maps(save_export_board(board))
 
 

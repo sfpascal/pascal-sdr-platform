@@ -6,6 +6,7 @@ through the 5 mm plate over the vertical top-entry socket. Yellow marks the thre
 RF port names sit just outside the board edge: GNSS, RX1, RX2, ORX1, ORX2,
 TX1, TX2 on the RF edge, and 10MHz on the rubidium port.
 """
+import json
 import os
 import sys
 
@@ -62,6 +63,31 @@ def rect(frame, box, mirror=False):
                      x0 + box[2] * sx, y0 + box[3] * sy)
 
 
+def _pdf_pt(frame, x, y, mirror):
+    x0, y0, sx, sy = frame
+    if mirror:
+        x = BOARD_W - x
+    return fitz.Point(x0 + x * sx, y0 + y * sy)
+
+
+def draw_marks(page, frame, mirror, pdf_path):
+    """Light gray DNP bodies and light-blue test-point discs, behind the strokes."""
+    path = os.path.join(os.path.dirname(pdf_path), "assembly-marks.json")
+    if not os.path.isfile(path):
+        return
+    data = json.load(open(path, encoding="utf-8"))
+    side = "B" if mirror else "F"
+    shape = page.new_shape()
+    for poly in data.get("dnp", {}).get(side, []):
+        shape.draw_polyline([_pdf_pt(frame, x, y, mirror) for x, y in poly])
+        shape.finish(fill=(0.78, 0.78, 0.78), color=None, closePath=True, width=0)
+    for cx, cy, radius in data.get("tp", {}).get(side, []):
+        c = _pdf_pt(frame, cx, cy, mirror)
+        shape.draw_circle(c, radius * frame[2])
+        shape.finish(fill=(0.55, 0.78, 0.95), color=None, closePath=True, width=0)
+    shape.commit(overlay=False)
+
+
 def draw_ports(page, frame, mirror):
     """Name each RF port in the margin, outside the board outline."""
     x0, y0, sx, sy = frame
@@ -92,6 +118,7 @@ def stamp(path, bottom=False):
         mb = page.mediabox
         page.set_mediabox(fitz.Rect(mb.x0, mb.y0 - max(extra_y, 0),
                                     mb.x1 + max(extra_x, 0), mb.y1))
+    draw_marks(page, frame, mirror=bottom, pdf_path=path)
     shape = page.new_shape()
     if not bottom:
         shape.draw_rect(glass)
