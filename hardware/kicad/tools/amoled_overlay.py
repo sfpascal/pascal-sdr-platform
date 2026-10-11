@@ -5,8 +5,9 @@ the USB edge. Red is the HD191001C33 glass on the board, and also the 30 mm
 fan pocket below the tall crystals. Green is the hole through the 5 mm plate over
 the vertical screen socket. Yellow marks the three LEDs. Brown is the fan
 header courtyard. Blue is the slot in the aluminum over that header. The LEDs
-are on the back; the bottom map is mirrored. Fan, header and slot are drawn
-on both maps, with the glyphs left upright.
+are on the front, outside the screen socket, and show through the plate hole.
+The bottom map is mirrored. LEDs, fan, header and slot are drawn on both maps,
+with the glyphs left upright.
 RF port names sit just outside the board edge: GNSS, RX1, RX2, ORX1, ORX2,
 TX1, TX2 on the RF edge, and 10MHz on the rubidium port.
 """
@@ -19,10 +20,12 @@ import fitz
 BOARD_W = 82.0
 BOARD_H = 96.0
 # glass on the board, tail on the plate, plate hole, FXZT body outline
-GLASS = (51.96, 16.63, 75.36, 67.95)
-TAIL = (58.06, 67.95, 68.26, 88.80)
-OPENING = (55.76, 88.80, 70.00, 96.00)
-BODY = (56.76, 91.38, 69.56, 94.22)
+# Socket anchor (63.16, 90.30). Glass and tail follow it, so the tail length is unchanged.
+# The hole still runs to the board edge so the LEDs below the socket stay visible.
+GLASS = (51.96, 14.13, 75.36, 65.45)
+TAIL = (58.06, 65.45, 68.26, 86.30)
+OPENING = (55.76, 86.30, 70.00, 96.00)
+BODY = (56.76, 88.88, 69.56, 91.72)
 # KDB0305HA3-00 nominal 30 mm body. Top edge is 3 mm below the Y0402
 # body (fab ends at y = 40.37), so the pocket is not over the tall cans.
 FAN = (1.5, 43.37, 31.5, 73.37)
@@ -42,11 +45,11 @@ PORTS = (
     ("TX2", 71.0, 0.0),
     ("10MHz", 73.0, 96.0),
 )
-# courtyard of the LEDs on the back, board mm
+# courtyard of the LEDs on the front, board mm
 LEDS = (
     ("D1202", (60.51, 92.91, 62.60, 95.00)),
     ("D1201", (64.10, 92.91, 66.19, 95.00)),
-    ("D0115", (67.69, 93.31, 70.00, 95.00)),
+    ("D0115", (67.49, 93.31, 69.80, 95.00)),
 )
 
 
