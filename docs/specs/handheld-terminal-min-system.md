@@ -28,7 +28,7 @@
 > | MPSoC 核电 | **`MPM3860GQW-Z`**（VCCINT）+ `TPS82085` ×7（含 PSINTFP / PSINTLP / VCCINT_IO+BRAM） | `LP87524-Q1` |
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
 > | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV` ×2（宽边左右各一），扩展板 `FX23L-60P-0.5SV12` ×2（12 mm），共 120 信号 + 8 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。旧文档 / 旧网名中的 "DF40" 均指此座 | Hirose DF40 |
-> | 屏 FPC 座 | **Hirose `FH26W-33S-0.3SHW(60)`**（2026-10-07） | 型号未锁 |
+> | 屏 FPC 座 | **JST `33FXZT-SM1-GAN-TF`**（2026-10-11 立式顶插；原 Hirose `FH26W` 作废） | 焊盘待客户图 |
 > | 风扇 | **10-08/10-10**：4 线 PicoBlade 1.25 mm，板端 `Molex 53261-0471`，5 V / 0.5 A；MCU PA6 PWM（~25 kHz）→ `Si2302` 开漏，TACH → PA15；`5V_DIG` → `BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） → `TPS22918`（ON = `SYS_PG`）→ `FAN_5V`；本体（50×50×3 mm 涡轮扇 + CNC 铝散热器）归结构（§4.14） | PL HD44 控制、低边开关、JST GH、库存 AAVID |
 > | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器 **`TPS3808G01DBVR`**（监测 1.1 V，MR ← MCU `POR_MR_N`） | 各节"未选型"字样；TPS3106 |
 > | 屏蔽罩 / 导热垫 / 散热片 | 本轮不考虑（2026-10-07 用户） | — |
@@ -1701,7 +1701,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 11h | **外接天线** | 主射频（按封面频段）+ **多频测量型 GNSS 天线**（cm 级 RTK）。均外接，板上无净空区（§9.2） |
 | 11i | GNSS 有源天线馈电 | **已锁**：3.3V_DIG → `TPS2552DBVR-1`（110–150 mA）→ `BLM18KG471` → `GNSS_RF`；`FAULT` → `ANT_SHORT_N` |
 | 11j | **射频座 ×8** | **已定 `GPPO-JHD12`**：射频短边 7 口（2T2R+ORx+GNSS），人机短边铷钟。放弃直拧 SMA |
-| 12 | 屏幕排线座 | **面板 `HD191001C33` 33P FPC**（2026-09-25 改，原 20P 作废）；**10-07 锁 Hirose `FH26W-33S-0.3SHW(60)`**（下接触、后翻盖 ZIF），座子朝向在 PCB 阶段按面板 1 脚对齐（`connectors-fpc-b2b-fan-2026-10-07.md` §1） |
+| 12 | 屏幕排线座 | **面板 `HD191001C33` 33P FPC**（2026-09-25 改，原 20P 作废）；**10-11 改 JST `33FXZT-SM1-GAN-TF`**（立式顶插；10-07 的 `FH26W` 卧式下接触作废），焊盘等客户图（`connectors-fpc-b2b-fan-2026-10-07.md` §1） |
 | 13 | 关机键 | 与复位/用户键同型号（`SKRTLAE010` 侧按，行程 0.2 mm），需确认壳体按键帽行程与防误触 |
 | 14 | **按键开关机控制器** | **已锁：`STM6601CM2DDM6F` + `TPS70933DBVR`**。`PSHOLD` 由 1.8 V MIO22 直驱（10-07 取消转换器）；FSBL 5.6 s 内拉高 |
 | 15 | 高侧负载开关 | **已锁：`TPS259474LRPWR`**，ILIM ≈ 5 A（`RILM=665 Ω`）；~~OVLO 接地~~ **10-07 改**：OVLO 2.49 MΩ / 196 kΩ（16.4 V），EN/UVLO 1.00 MΩ / 174 kΩ（8.1 V），见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md) §1 |
@@ -1722,7 +1722,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 28 | MPSoC / 9009 局部散热片 | **本轮不考虑**（10-07 用户）；CNC 铝散热器随风扇归结构 |
 | 30 | **监管 MCU** | **已锁（10-08）：`STM32G071EBY6TR`** + `TPS70918DBVR`（1V8_AON）+ `TPS3808G01DBVR`（PS_POR_B）；红绿灯 `APHB1608CGKSURKC` |
 | 31 | **LPDDR4** | **已锁：`MT53D512M32D2DS-053 AUT:D`（D9WRW）×1**（U0701） |
-| 32 | **AMOLED 屏电源 / FPC** | **已锁**：`SGM3833B` + `FH26W-33S-0.3SHW(60)`（#12） |
+| 32 | **AMOLED 屏电源 / FPC** | **已锁电源，座子 10-11 改立式**：`SGM3833B` + `33FXZT-SM1-GAN-TF`（#12） |
 | 29 | **口级 TVS（Type-C ×2）** | **已锁：** VBUS `TVS2200DRVR` ×2、CC `TPD2S300YFFR` ×2、D± `TPD2E2U06DRLR` ×2 焊盘（C1 贴）、SS 仍 `TPD4E02B04` ×1；**10-08 加** VBUS 对地 `SS34` ×2（10-10 改 `PMEG4030ER` SOD-123W）、VIN 节点 `TVS2200DRVR` ×1 + 8 × 1210 MLCC（~~测试口限 ≤ 20 V~~，同日 Nano-Fit 改 `LTC4368-2` + `LM74700` 保护后放宽到 ≤ 24 V，见 [`vin-protection-stock-eval-2026-10-08.md`](vin-protection-stock-eval-2026-10-08.md)），见 [`surge-protection-review-2026-10-08.md`](surge-protection-review-2026-10-08.md)。按键/TF/RF 座另表，见 [`port-tvs-2026-09-24.md`](port-tvs-2026-09-24.md) |
 
 库存（`current-bom-min-system-map.md`）里除 **AAVID 5 V 风扇（C1-0072，仅作早期热验证参考）** 与 10-08 评估过的 VIN 保护料（`LM74700` / `SQJQ900E` / `LTC4368` / `WSL2726`）外基本没有，其余全部外购。库存的 DC 桶座与板端 SMA 在手持形态下不再使用。

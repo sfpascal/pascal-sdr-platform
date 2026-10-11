@@ -109,7 +109,7 @@
 | 11 | ZED-F9P 3.0 V LDO；UART 1.8 ↔ 3.0 V 转换；TIMEPULSE 缓冲；`RESET_N` / `SAFEBOOT_N` MOSFET；天线馈电限流；备份电芯；SAW 预留 | ✅ 10-07 |
 | 12 | RTC 3.0 V LDO + I²C 转换；`SK6805` 3.3 → 5 V；风扇 N-MOSFET；`SGM3833B` 外围 Q1 / Q2 | ✅ 10-07 |
 | 多页 | 按键 / TF / 射频座 ESD | ✅ 10-07 |
-| 连接器 | M.2 座 TE `1-2199230-5`；屏 `FH26W-33S-0.3SHW(60)`；扩展 B2B FX23L；风扇座 `Molex 53261-0471`（10-08） | ✅ 见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)；M.2 螺柱高度首板后锁 |
+| 连接器 | M.2 座 TE `1-2199230-5`；屏立式 `33FXZT-SM1-GAN-TF`（10-11，原 `FH26W` 作废）；扩展 B2B FX23L；风扇座 `Molex 53261-0471`（10-08） | ✅ 见 [`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)；M.2 螺柱高度首板后锁 |
 | 机械 | 屏蔽罩、9009 导热垫、MPSoC / 9009 散热片 | 本轮不考虑（用户 10-07） |
 | 订货确认 | `ROM1490X`、`CVHD-950X`、`UT12113`、`TPD2S300` 装配等级、`XAZU4EV` 货源、`SGM3833B`（NRND）、~~`CVS-04TB`~~（10-08 取消） / `TPS2116` / `TPS22918`、NVMe SSD | 10-10 用户定：`ROM1490X` / `CVHD-950X` / `VCC1-H3D` / `UT12113` / `GPPO-JHD12` / `RV-3028-C7` 按现型号直购；`XAZU4EV`、`SGM3833B`、`MT25QU01G`、`ML414H` 用户库存够 10 板；LPDDR4 `AUT:D` 保留、贸易商买；`STM32G071` 嘉立创贴 5 板、余 5 板后补；`ZED-F9P-15B` 接受 IBS 货源。见 `.pcba-workflow/sourcing-lock.csv` |
 

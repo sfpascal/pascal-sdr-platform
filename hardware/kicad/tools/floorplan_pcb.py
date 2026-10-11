@@ -414,10 +414,11 @@ class Placer:
         gj = geom(self.comps["J1201"]["fp"], 90, False)
         xj = min(W - 18.2, xr + gr[0] - 0.3 - 0.5 - (gj[0] + gj[2]))
         self.put("J1201", xj, H - 3.2, 90)
-        gs = geom(self.comps["SW1201"]["fp"], 180, False)
+        # 封装局部 +Y 是推杆。0° 时推杆朝人机边；x 向 courtyard 对称，锚点与 180° 时相同。
+        gs = geom(self.comps["SW1201"]["fp"], 0, False)
         xs3 = min(xz + 20.0, xj + gj[0] - 0.5 - (gs[0] + gs[2]))
         for i, r in enumerate(("SW1201", "SW1202", "SW1203")):
-            self.put(r, xs3 - (2 - i) * 6.0, H - 2.35, 180)
+            self.put(r, xs3 - (2 - i) * 6.0, H - 2.35, 0)
         # 背面：F9P 在 GNSS 角（避开 MH1 与 9009 投影），上沿让开 GPPO 地脚
         yg = max(t[3] for t in thru_rects(self.comps["J1101"]["fp"], 0, False))
         gf = geom(self.comps["U1102"]["fp"], 0, True)

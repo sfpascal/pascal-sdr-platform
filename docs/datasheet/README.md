@@ -77,7 +77,8 @@
 | [DM3AT/](DM3AT/) | Hirose microSD 卡座 2D 图纸（推荐焊盘、禁布区、回流曲线）+ PCN 430-19009；**10-06 锁 `DM3AT-SF-PEJM5`**，KiCad 官方封装已核对 |
 | [FTSH/](FTSH/) | Samtec `FTSH-1xx-DV` 推荐焊盘图（Rev H） |
 | [FX23L/](FX23L/) | Hirose FX23 / FX23L 浮动 B2B 目录 + 60 芯插座 / 插针 2D 图、规格书、设计指南（**10-07 锁扩展 B2B `FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2**） |
-| [FH26W/](FH26W/) | Hirose FH26W 0.3 mm FPC 座（**10-07 锁屏 33P `FH26W-33S-0.3SHW(60)`**） |
+| [FH26W/](FH26W/) | Hirose FH26W 0.3 mm 卧式 FPC 座（10-07 曾锁，**10-11 屏座改立式，不再使用**） |
+| [FXZT/](FXZT/) | JST FXZT 0.3 mm 立式顶插 FPC 座（**10-11 屏座 `33FXZT-SM1-GAN-TF`**，目录；客户 2D 图未下到） |
 | [TPS72012/](TPS72012/) · [LP5907/](LP5907/) | 10-07 锁的 LDO：`VCC_PSPLL` 1.2 V、ZED-F9P 3.0 V |
 | [PCA9306/](PCA9306/) · [SN74LVC1T45/](SN74LVC1T45/) · [SN74LVC2G17/](SN74LVC2G17/) | 10-07 锁的电平转换 / 缓冲（RTC I²C、F9P UART、SK6805、TIMEPULSE） |
 | [SN74AXC4T774/](SN74AXC4T774/) · [74LVC1G125/](74LVC1G125/) | 10-08 D1：`AD9528` 3.3 V ↔ 1.8 V 控制 / SPI 电平转换（逐位 DIR）与 SDO 三态缓冲 |
