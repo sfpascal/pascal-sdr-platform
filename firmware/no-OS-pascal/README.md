@@ -44,7 +44,7 @@ QPLL0 VCO = 9.8304 GHz（RX D=1，TX/ORx D=2），参考 = AD9528 OUT12（FMC_CL
 
 | DPLL0 profile | 源 | 输入配置 | R | 优先级 |
 |---|---|---|---|---|
-| 0.0 | REFA/REFAA：铷钟 10 MHz | 差分 AC 耦合 | 50（200 kHz） | **0**（最高） |
+| 0.0 | REFA：铷钟 10 MHz；REFAA 不用 | 单端 AC 耦合 | 50（200 kHz） | **0**（最高） |
 | 0.1 | REFB：GNSS PPS 1 Hz | 单端 1.8 V DC | 1 | **16** |
 
 - 无铷钟：REFA 无效，自动选 PPS。

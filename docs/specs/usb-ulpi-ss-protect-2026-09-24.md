@@ -1,7 +1,7 @@
 # USB：ULPI 用 USB3320 评估 + SuperSpeed 保护（2026-09-24）
 
 > **10-08 接口审计更正（[`io-interface-audit-2026-10-08.md`](io-interface-audit-2026-10-08.md) §3 #5–#7、§4）**：
-> - `USB3320`：**VDD18 与 VDDIO 短接 1.8V_DIG**（VDD18 = 0 时 VDDIO 绝对最大仅 0.7 V）；REFSEL[2:0] = **111**（24 MHz，三脚接 VDDIO）；ID 悬空（B 设备）。
+> - `USB3320`：**VDD18 与 VDDIO 短接 1.8V_DIG**（VDD18 = 0 时 VDDIO 绝对最大仅 0.7 V）；REFSEL[2:0] = **111**（24 MHz，三脚接 VDDIO）；device-only 模式下 ID 接 VDD33（现网 `3.3V_DIG`），不悬空。
 > - `USB3320` VBUS：R<sub>VBUS</sub> **10 kΩ**（Table 5-7 仅设备）+ VBUS 脚约 **5.6 V 稳压管**到地：芯片断电时内部 OVP 不工作，15 V PD 会经分压在脚上形成约 13 V（绝对最大 6 V）。
 > - `HD3SS3212`：VCC 3.3V_DIG，SEL **10 kΩ 上拉到 3.3V_DIG**（Rev F 无内部下拉），接 `TPS25730` PLUG_FLIP（开漏，高 = 插反）；SEL 高 = A → C，**C 口接 TX2/RX2，B 口接 TX1/RX1**；OEn 接 GND。
 > - `TPS25730`：FAULT_IN 10 kΩ 上拉到本口 LDO_3V3；CAP_MIS 悬空。`TPD2S300`：VM 短接 VPWR，FLT 悬空。

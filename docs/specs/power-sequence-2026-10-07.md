@@ -79,7 +79,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF → VDDD
 | 级 | 电源 | 由谁使能 | 满足的约束 |
 |---|---|---|---|
 | ① | 5V_DIG（SW1） | SYS_PG → CE；ENSW1 悬空 | SYS_PG 上拉 3.3V_ALWAYS ≤ CE 的 3.6 V |
-| ② | PSINTLP（#6）、VCCINT（MPM3860） | `EN_CORE` = 5V_DIG × 24.9 kΩ / 10.0 kΩ 分压（5 V 时 1.43 V） | MPM3860 在 5V_DIG ≈ 4.3 V 时开启；#6 VIH ≤ 1.0 V → 不晚于 3.5 V（同时受其 2.4 V UVLO）。PS 与 PL 独立，先后不限 |
+| ② | PSINTLP（#6）、VCCINT（MPM3860） | `EN_CORE`：24.9 kΩ 上拉、10.0 kΩ下拉，`5V_DIG × 10.0/(24.9+10.0)`（5 V 时 1.43 V） | MPM3860 在 5V_DIG ≈ 4.3 V 时开启；#6 VIH ≤ 1.0 V → 不晚于 3.5 V（同时受其 2.4 V UVLO）。PS 与 PL 独立，先后不限 |
 | ③ | PSINTFP（#5） | PG#6 | LPD 先于 FPD |
 | ③ | INT_IO+BRAM（#7）、VCU（#1）、MGTAVCC（#2） | PG_MPM（`PG_PU` 上拉，≤ 4 V） | VCCINT 先 |
 | ④ | PS_MGTRAVCC（#4） | PG#5 | PSINTFP 先 |
@@ -113,7 +113,7 @@ RF_EN（PL GPIO，100 kΩ 下拉）→ TPS62916 EN ──→ ⑩ 1P3_RF → VDDD
 
 ## 4. 复位与时钟释放（固件侧）
 
-1. `PS_POR_B`：**10-08 锁 `TPS3808G01DBVR`**。SENSE 经 140 kΩ / 100 kΩ 监测 1.1 V（PS 链最后一级，门限 0.972 V），CT 悬空 20 ms，VDD 接 3.3V_ALWAYS，RESET 10 kΩ 上拉 1.8V_DIG；`MR` 接监管 MCU 的 `POR_MR_N`。详见 `supervisor-mcu` §5.1。原理图保留 `PS_POR_B` 测试点。
+1. `PS_POR_B`：**10-08 锁 `TPS3808G01DBVR`**。SENSE 经 140 kΩ / 100 kΩ 监测 1.1 V（PS 链最后一级，门限 0.972 V），CT 悬空 20 ms，VDD 接 3.3V_ALWAYS，RESET 10 kΩ 上拉 1.8V_DIG；`MR` 接监管 MCU 的 `POR_MR_N`。**PA1 必须配置成开漏，只允许拉低或高阻释放**；若推挽输出 1.8 V，高电平低于 MR 的 2.31 V 最小 VIH，会落入未定义区。详见 `supervisor-mcu` §5.1。原理图保留 `PS_POR_B` 测试点。
 1a. **启动时自动上电的负载**：SSD、OCXO 改为 FSBL 判档后再开，避免 18 W 适配器在判档前被约 26 W 的瞬时负载拖垮重启（`external-mcu-eval` §1）。
 2. `9FGV0241`（GTR 参考时钟）须在 FSBL 初始化 PS-GTR 之前稳定输出。
 3. `RF_EN` 之前，PL 驱动 9009 的 SPI、`RESET`、`TX/RX_ENABLE`、`SYSREF`、`SYNC` 必须为低或高阻，避免向未上电的 9009 灌电流（`pl-bank-plan` §5 第 3 条已要求这些脚板上下拉）。

@@ -94,7 +94,7 @@
 | 未放件 | 0 |
 | KiCad DRC（错误） | **0**（未连线 499 项属正常，未布线） |
 | 原理图一致性 | 44 项「从 BOM 排除」不一致（测试点 / 安装孔 / Fiducial 官方封装自带 exclude-from-BOM，符号没勾），原有问题，待原理图侧补；DNP 属性 10-10 晚起由 `floorplan_pcb.py` 同步 |
-| KiCad DRC（警告） | 2026-10-11 位号退出丝印后：丝印压丝印 39、丝印压铜 11、丝印离边 2、GPPO padstack 32（共 84，0 错误）。位号见 `assembly/refdes-top.pdf`、`assembly/refdes-bottom.pdf` |
+| KiCad DRC（警告） | 2026-10-12 全量复跑：78 warning、0 几何 error、499 未连接。分类为丝印压丝印 34、丝印压铜 9、丝印离边 2、GPPO padstack 30、孤立铜 2、J1102 库封装不一致 1。位号见 `assembly/refdes-top.pdf`、`assembly/refdes-bottom.pdf`；详见 `pcb-start-readiness-2026-10-12.md` |
 | 3D 模型 | `sourcing_lock.py check3d`：89 种封装全部 verified |
 
 板级规则（`.kicad_pro`）按嘉立创 HDI 一阶下限设：最小线宽 / 间距 0.089 mm（3.5 mil）、激光孔 0.125 / 0.275 mm、通孔 / 埋孔最小钻 0.15 mm、孔环 0.075 mm、孔到铜 0.17 mm、铜到板边 0.3 mm；Default netclass 0.1 / 0.1 mm，过孔 0.45 / 0.2 mm。
@@ -151,3 +151,5 @@ kicad-cli pcb drc hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb
 - 射频口节距 10.0 mm 对 SSMP 跳线弯折半径与壳体 SMA 间距的影响，等壳体草图核对。
 - 背面中尺寸 IC（Buck / LDO / PHY）的散热：背面无壳体导热路径时，细排复核 `U0209` / `U0210` / `U0206` 等是否回正面。
 - 1.8V_DIG 体电容 C0569 / C0570（100 µF）被 `pdn_mpsoc.py` 兜底挤到 BGA 外约 40 mm，细排挪到 L0203 输出侧。
+- 2026-10-12 只读准入复核把普通低速布线降为 `NO-GO`：Y0402–U0401 当前约 39.79 mm（目标 ≤10 mm）；C4901–C4934 多组时钟去耦离管脚 15.9–23 mm，且 C4932–C4934 落入射频岛；R0730–R0738 离 U0501 约 16–31 mm并侵入岛内/岛界。以上器件先归位，再做三颗 BGA 电源/地扇出，之后才重新申请布线准入。
+- 三颗 BGA 和八个 GPPO 属冻结锚点，细排不得移动；不得重新运行会重建整板位置的 `floorplan_pcb.py --write`。

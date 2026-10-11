@@ -11,7 +11,8 @@
  *     single-ended AC-coupled mode; REFAA is unused.  The previous
  *     differential transformer path is DNP because differential AC mode is
  *     specified only above 10.24 MHz.
- *   - REFB: GNSS PPS through 1.00k/820 divider (~1.49 V high); REFBB NC.
+ *   - REFB: GNSS PPS through 1.00k/1.21k divider (about 1.81 V from
+ *     a 3.3 V source); REFBB NC.
  *   - OUT0A/OUT0AA: HCSL, 49.9 R to GND, AC-coupled to AD9528 REFA.
  *
  *   Loop bandwidths are starting values; tune on the bench against the
@@ -126,7 +127,7 @@ static void pascal_ad9545_fill(struct ad9545_init_param *ip)
 	r->phase_lock_fill_rate = 20;
 	r->phase_lock_drain_rate = 20;
 
-	/* REFB: GNSS PPS, ~1.49 V CMOS into the 1.8 V DC-coupled receiver */
+	/* REFB: GNSS PPS, about 1.81 V CMOS into the 1.8 V DC-coupled receiver */
 	r = &ip->ref_in_clks[PASCAL_REFB];
 	r->ref_used = true;
 	r->address = PASCAL_REFB;
