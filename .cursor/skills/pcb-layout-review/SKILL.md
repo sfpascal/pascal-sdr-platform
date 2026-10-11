@@ -19,7 +19,7 @@ For a derivative board, also read
 
 ## Establish truth
 
-1. Read repository rules, native board/project sources, product brief,
+1. For this repository, read `docs/specs/pcb-layout-handbook-2026-10-11.md` before the generic checklist. Then read repository rules, native board/project sources, product brief,
    architecture, sourcing lock, circuit review, schematic/netlist, mechanics,
    enclosure, manufacturer constraints, and project-local layout lessons.
 2. Identify the board source of truth and supported adapter. KiCad may use

@@ -64,6 +64,7 @@ enclosure/README.md
 | ---------------------------------------------------------------------------------- | --------- | -------------------------------------------- |
 | [handheld-terminal-min-system.md](specs/handheld-terminal-min-system.md)           | **活规格（总规格）**   | 手持终端：资源、接口、布局岛、§11 待选、**§13 已决**；10-10 按原理图定稿同步修订为 v1 |
 | [board-outline-floorplan-2026-10-10.md](specs/board-outline-floorplan-2026-10-10.md) | **板框（现行）** | 10-11 缩板 82 × 96 mm（~~100 × 98~~、~~86 × 93~~）：FX23L ×2 / M.2 横放 / TF 在背面，阻容优先背面；固定件坐标、HDI 规则、DRC 0 错误 |
+| [pcb-layout-handbook-2026-10-11.md](specs/pcb-layout-handbook-2026-10-11.md) | **画 PCB 入口** | skill 与冻结约束收成一份：叠层、netclass、LPDDR4 / JESD / 射频、铺铜、一博取舍 |
 | [compact-parts-eval-2026-10-10.md](specs/compact-parts-eval-2026-10-10.md) | 评估 + 落地（10-10） | 电感 / 磁珠 / 钽 / XO / 巴伦 / LDO 等大件按功率与功能条件取最小封装，A / B / 保持三档；已落地 A 档全部 + C0290（约省 250 mm²） |
 | [system-doc-audit-2026-10-10.md](specs/system-doc-audit-2026-10-10.md)             | 审计（10-10） | 三份系统文档 + 索引对照原理图脚本，约 180 处过时 / 不一致 / 技术错误清单 |
 | [schematic-hierarchy-2026-10-09.md](specs/schematic-hierarchy-2026-10-09.md)       | **现行**   | 总图 → M1–M6 → 18 张页图；跨页总线、命名规则、生成 / 自检工具 |
@@ -168,6 +169,7 @@ enclosure/README.md
 | [jlcpcb-fab-inquiry-2026-09-22.md](specs/jlcpcb-fab-inquiry-2026-09-22.md)       | 话术   | 给板厂的确认项 v2                                 |
 | [jlcpcb-fab-reply-2026-09-23.md](specs/jlcpcb-fab-reply-2026-09-23.md)           | ✅ 工艺 | 叠孔可做、埋孔 0.15 mm、线到孔边 6.7 mil、JESD ≥3.5 mil |
 | [lpddr4-routing-rules-ug583.md](specs/lpddr4-routing-rules-ug583.md)             | 规则   | UG583 摘录 + 本板冲突 + netclass 草案              |
+| [pcb-layout-handbook-2026-10-11.md](specs/pcb-layout-handbook-2026-10-11.md) | **入口** | 画铜前读这一份；skill 与规格的现行约束 |
 | [pcb-design-skills-comparison.md](specs/pcb-design-skills-comparison.md)         | 流程   | 采用 Keitark 技能，不用创客技能树当规范                   |
 
 

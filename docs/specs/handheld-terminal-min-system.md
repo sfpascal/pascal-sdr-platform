@@ -29,7 +29,7 @@
 > | 按键 | **ALPS `SKRTLAE010`** 白色 ×3，4.5×3.4×3.3 mm 侧按 | SKSGADE010 / SKSGPCE010 |
 > | 扩展 B2B | **Hirose FX23L 浮动 0.5 mm**：主板 `FX23L-60S-0.5SV` ×2（宽边左右各一），扩展板 `FX23L-60P-0.5SV12` ×2（12 mm），共 120 信号 + 8 电源触点（2026-10-07，[`connectors-fpc-b2b-fan-2026-10-07.md`](connectors-fpc-b2b-fan-2026-10-07.md)）。旧文档 / 旧网名中的 "DF40" 均指此座 | Hirose DF40 |
 > | 屏 FPC 座 | **JST `33FXZT-SM1-GAN-TF`**（2026-10-11 立式顶插；原 Hirose `FH26W` 作废） | 焊盘按目录参考图，待客户 2D 复核 |
-> | 风扇 | **10-11**：板端 ACES `50207-004` 立式（配线端 `50375`），脚序 1 `FAN_5V` / 2 GND / 3 FG / 4 PWM；MCU PA6 PWM（~25 kHz）→ `Si2302` 开漏，TACH → PA15；`5V_DIG` → `BLM18KG121TN1D` → `TPS22918`（ON = `SYS_PG`）→ `FAN_5V`；本体 **台达 `KDB0305HA3-00`**（30×30×3.4 mm），口袋在板子左上、顶边 y = 15（§4.14） | PL HD44 控制、低边开关、JST GH、PicoBlade |
+> | 风扇 | **10-11**：板端 ACES `50207-004` 立式（配线端 `50375`），脚序 1 `FAN_5V` / 2 GND / 3 FG / 4 PWM；MCU PA6 PWM（~25 kHz）→ `Si2302` 开漏，TACH → PA15；`5V_DIG` → `BLM18KG121TN1D` → `TPS22918`（ON = `SYS_PG`）→ `FAN_5V`；本体 **台达 `KDB0305HA3-00`**（30×30×3.4 mm），口袋在 `Y0402` 下方 3 mm、顶边 y = 43.37（§4.14） | PL HD44 控制、低边开关、JST GH、PicoBlade |
 > | 小器件 / 上电时序 | 见 [`small-parts-lock-2026-10-07.md`](small-parts-lock-2026-10-07.md)、[`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)；OVP/UVLO/OCP 比较器与分流放大器取消；`PS_POR_B` 监控器 **`TPS3808G01DBVR`**（监测 1.1 V，MR ← MCU `POR_MR_N`） | 各节"未选型"字样；TPS3106 |
 > | 屏蔽罩 / 导热垫 / 散热片 | 本轮不考虑（2026-10-07 用户） | — |
 
@@ -1711,7 +1711,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 18c | **IMU（6 轴）** | **已选：ST `ISM330DHCXTR`**（LGA-14L 2.5×3，60 µg/√Hz，ODR 6.667 kHz，FIFO 9 KB，1.71–3.6 V），SPI → PL；9 轴扩展 `LIS2MDLTR` 挂其传感器 hub，**首版 DNP**；紧贴 OCXO/VCXO |
 | 18b | **温湿度传感器** | **已选：`SHT40-AD1F-R2`**（Sensirion 3.000.820，含聚酰亚胺膜，0x44，DFN-4 1.5×1.5，1.08–3.6 V）；放进风口（§7 / [`sensor-selection-2026-09-23.md`](sensor-selection-2026-09-23.md)） |
 | 19 | **风扇（4 pin，PWM + TACH）** | 台达 `KDB0305HA3-00`，30×30×3.4 mm，5 V / 最大 0.50 A（§4.14） |
-| 20 | **风扇 4 pin 连接器** | 线端 ACES `50375`。板端 ACES `50207-004` 立式，锚点 (4.70, 9.80)。~~Molex `53261-0471`~~ ~~JST GH / SH~~ |
+| 20 | **风扇 4 pin 连接器** | 线端 ACES `50375`。板端 ACES `50207-004` 立式，锚点 (3.50, 22.00)，180°。~~Molex `53261-0471`~~ ~~JST GH / SH~~ |
 | 21 | 风扇驱动 | **已锁**：MCU PA6 → `Si2302CDS`（Q1203）开漏 PWM；TACH 1 kΩ → PA15；`BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） + `TPS22918DBVR`（U1203，ON = `SYS_PG`）；`TPD1E10B06` ×2。~~PL HD44 直连~~ |
 | 22 | GTR 参考时钟源 | **已锁：`9FGV0241AKILFT`** + 晶体 **`S3225000081040`**（Y0403）；DIF0 → RefClk0（PCIe+USB3），DIF1 → M.2 |
 | 23 | **外接天线（主射频 + GNSS）** | 主用频段天线 + 多频测量型 GNSS 天线。**板上无净空区**；壳体转接口位置仍是布局硬约束（§9.1） |

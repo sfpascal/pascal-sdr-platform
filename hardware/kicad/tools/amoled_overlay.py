@@ -2,7 +2,7 @@
 
 Board millimetres match floorplan: origin at the RF-edge left corner, y toward
 the USB edge. Red is the HD191001C33 glass on the board, and also the 30 mm
-fan pocket at the upper left. Green is the hole through the 5 mm plate over
+fan pocket below the tall crystals. Green is the hole through the 5 mm plate over
 the vertical screen socket. Yellow marks the three LEDs. Brown is the fan
 header courtyard. Blue is the slot in the aluminum over that header. The LEDs
 are on the back; the bottom map is mirrored. Fan, header and slot are drawn
@@ -23,12 +23,13 @@ GLASS = (51.96, 16.63, 75.36, 67.95)
 TAIL = (58.06, 67.95, 68.26, 88.80)
 OPENING = (55.76, 88.80, 70.00, 96.00)
 BODY = (56.76, 91.38, 69.56, 94.22)
-# KDB0305HA3-00 nominal body, top edge 15 mm from the RF edge, left edge 1.5 mm in.
-FAN = (1.5, 15.0, 31.5, 45.0)
-# J1202 courtyard after the vertical header is placed at (4.70, 9.80), rotation 0.
-FAN_CONN = (1.735, 8.665, 7.665, 11.425)
-# Header body 5.38 x 1.70 plus 0.8 mm, the slot milled for the mated connector.
-FAN_SLOT = (1.21, 8.15, 8.19, 11.45)
+# KDB0305HA3-00 nominal 30 mm body. Top edge is 3 mm below the Y0402
+# body (fab ends at y = 40.37), so the pocket is not over the tall cans.
+FAN = (1.5, 43.37, 31.5, 73.37)
+# J1202 courtyard after the vertical header is placed at (3.5, 22.0), rotation 180.
+FAN_CONN = (0.515, 20.355, 6.485, 23.155)
+# Header body 5.38 x 1.70 plus 0.8 mm. The left 0.8 mm runs off the board, so the slot starts at x = 0.
+FAN_SLOT = (0.0, 20.35, 6.99, 23.65)
 # function label, connector x, connector y. Text is drawn off the board.
 PORTS = (
     ("GNSS", 11.0, 0.0),
@@ -115,11 +116,11 @@ def draw_ports(page, frame, mirror):
         )
 
 
-def _label(page, frame, box, text, size, color, mirror):
+def _label(page, frame, box, text, size, color, mirror, font="helv"):
     r = rect(frame, box, mirror=mirror)
     page.insert_textbox(
         fitz.Rect(r.x0, r.y0, r.x1, r.y1),
-        text, fontsize=size, fontname="helv", color=color, align=fitz.TEXT_ALIGN_CENTER,
+        text, fontsize=size, fontname=font, color=color, align=fitz.TEXT_ALIGN_CENTER,
     )
 
 
@@ -166,9 +167,9 @@ def stamp(path, bottom=False):
                  fill_opacity=0.40, stroke_opacity=1)
     shape.commit()
     draw_ports(page, frame, mirror=bottom)
-    _label(page, frame, (1.5, 28.2, 31.5, 32.6), "FAN", 9, (0.7, 0, 0), bottom)
-    _label(page, frame, (1.76, 11.55, 7.64, 14.4), "J1202", 6, (0.42, 0.20, 0.06), bottom)
-    _label(page, frame, (8.4, 8.6, 14.2, 11.2), "铝槽", 6, (0.05, 0.20, 0.70), bottom)
+    _label(page, frame, (1.5, 56.4, 31.5, 60.8), "FAN", 9, (0.7, 0, 0), bottom)
+    _label(page, frame, (0.55, 18.00, 6.40, 20.17), "J1202", 5, (0.42, 0.20, 0.06), bottom)
+    _label(page, frame, (0.55, 15.75, 6.40, 17.92), "铝槽", 5, (0.05, 0.20, 0.70), bottom, font="china-s")
     if bottom:
         tmp = path + ".tmp"
         doc.save(tmp, garbage=4, deflate=True)

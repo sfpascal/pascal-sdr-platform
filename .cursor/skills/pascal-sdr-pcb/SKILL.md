@@ -9,11 +9,12 @@ description: Coordinates Pascal SDR minimum-system PCB work in KiCad 10 with fro
 
 开始前读：
 
-1. [sdr-gates.md](sdr-gates.md) — 本板额外门禁
-2. [competency-map.md](competency-map.md) — 人类能力 vs 本板实际工作
-3. [`docs/specs/minimum-system-hardware-framework.md`](../../../docs/specs/minimum-system-hardware-framework.md)
-4. [`docs/specs/xazu4ev-min-system-feasibility.md`](../../../docs/specs/xazu4ev-min-system-feasibility.md)
-5. [`docs/specs/jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md) — 打样 DFM（源：`docs/manuals/嘉立创PCB工艺信息.txt`）
+1. [`docs/specs/pcb-layout-handbook-2026-10-11.md`](../../../docs/specs/pcb-layout-handbook-2026-10-11.md) — 画 PCB 的现行约束（本技能、门禁、一博 overlay 的取舍都收在这里）
+2. [sdr-gates.md](sdr-gates.md) — 本板额外门禁
+3. [competency-map.md](competency-map.md) — 人类能力 vs 本板实际工作
+4. [`docs/specs/minimum-system-hardware-framework.md`](../../../docs/specs/minimum-system-hardware-framework.md)
+5. [`docs/specs/xazu4ev-min-system-feasibility.md`](../../../docs/specs/xazu4ev-min-system-feasibility.md)
+6. [`docs/specs/jlcpcb-hdi-prototype-process.md`](../../../docs/specs/jlcpcb-hdi-prototype-process.md) — 打样 DFM（源：`docs/manuals/嘉立创PCB工艺信息.txt`）
 
 EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kicad/pascal-sdr-min/`。不要用 Altium 当源。
 
@@ -27,7 +28,7 @@ EDA：**KiCad 10.0**（`D:\Program Files\KiCad\10.0`）。工程：`hardware/kic
 | 射频 | 1 × ADRV9009BBCZ；TX1/2、RX1/2 接出，**ORx1/2 座保留** |
 | 时钟 | AD9528 + 122.88 MHz VCXO；DEV_CLK **245.76 MHz**；外参考 AD9545 + ROM1490X OCXO 38.88 MHz（CMOS 3.3 V） |
 | 射频座 | **`GPPO-JHD12` ×8**（2026-10-05 改锁；第二货源 `JL-SSMP-JHD02B` 同外形，共用封装 `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm`）：7 个射频短边 + 1 个铷钟对边，板边开槽嵌入，跳线到壳体 SMA；板上不做 SMA |
-| 板框 | **86 × 93 mm**（射频边宽 82、深 96；10-10 晚 / 10-11 两轮缩板，~~100 × 98~~、~~86 × 93~~）；FX23L ×2、M.2（横放，卡下只许 ≤ 0.6 mm 高的 0402）、TF、F9P 在背面；两长边无突出件；坐标见 [`board-outline-floorplan-2026-10-10.md`](../../../docs/specs/board-outline-floorplan-2026-10-10.md) |
+| 板框 | **82 × 96 mm**（10-11 定；~~100 × 98~~、~~86 × 93~~）；坐标与禁布见 [`pcb-layout-handbook-2026-10-11.md`](../../../docs/specs/pcb-layout-handbook-2026-10-11.md) |
 | PCB | **10 层**一阶 HDI，叠层 **`JLCH101611Y1-2116`**（1.55 mm）；激光孔 0.125 / 0.275 mm，埋孔 0.15 / 0.30 mm；netclass 按 [`stackup-impedance-10l`](../../../docs/specs/stackup-impedance-10l-2026-09-22.md) §6.2；沉金 |
 | 输入 | **双 Type-C PD 9–15 V**（无 12 V 桶座、无网口/PHY）；`VCCINT_VCU` 必须接 |
 

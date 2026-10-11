@@ -14,7 +14,7 @@ description: Apply verified 2006 Yibo (一博科技) PCB house-practice as a DFM
 3. [vintage-and-conflicts.md](vintage-and-conflicts.md) — 2006 过时项，以及与本仓库冻结约束的冲突
 4. [source-map.md](source-map.md) — 章节索引（便于回查原件，不是引用许可）
 
-本 skill 是 `$pcb-layout-review` 与 `$pascal-sdr-pcb` 的 **DFM/工艺 overlay**，不是发板门禁。冲突时优先级：
+本 skill 是 `$pcb-layout-review` 与 `$pascal-sdr-pcb` 的 **DFM/工艺 overlay**，不是发板门禁。本板现行数字在 [`docs/specs/pcb-layout-handbook-2026-10-11.md`](../../../docs/specs/pcb-layout-handbook-2026-10-11.md)。冲突时优先级：
 
 1. 本仓库冻结规格与 `$pascal-sdr-pcb` / `sdr-gates.md`
 2. 器件手册、JEDEC、USB-IF、PCI-SIG、IPC-2221/2152/7351、板厂工艺单
