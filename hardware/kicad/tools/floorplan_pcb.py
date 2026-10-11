@@ -432,10 +432,18 @@ class Placer:
         # 两颗中线都在 x = 78.865。J0501 背面夹子右沿 x = 81.70、上沿 y = 6.90。
         self.put("J0501", 78.865, 12.695, 90)
         self.put("J0104", 78.865, 22.535, 90)
-        # 三颗灯在背面，M.2 座下方。锚点是封装原点。
-        self.put("D1202", 55.045, 73.545, 0, True)
-        self.put("D1201", 57.435, 73.545, 0, True)
-        self.put("D0115", 59.935, 73.345, 0, True)
+        # 调试口原位给屏偏置：U1201 + L1203 + ELVDD 电容 C1300，都在背面。
+        self.put("L1203", 54.555, 74.645, 90, True)
+        self.put("U1201", 57.995, 74.645, 180, True)
+        self.put("C1300", 61.875, 74.645, 180, True)
+        # 三颗灯在 FPC 背面、贴人机边，courtyard 间距 1.5 mm，右沿停在 J1102 左侧。
+        self.put("R1301", 75.387, 92.475, 90, True)
+        self.put("R0462", 75.387, 94.475, 90, True)
+        self.put("C0187", 65.755, 92.255, 180, True)
+        self.put("R1305", 67.365, 91.725, 90, True)
+        self.put("D1202", 61.555, 93.955, 0, True)
+        self.put("D1201", 65.145, 93.955, 0, True)
+        self.put("D0115", 68.845, 94.155, 0, True)
         return {"rf_x": self.rf_x}
 
     def fixed_overlaps(self):

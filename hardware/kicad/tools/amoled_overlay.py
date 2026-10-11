@@ -3,6 +3,8 @@
 Board millimetres match floorplan: origin at the RF-edge left corner, y toward
 the USB edge. Red is the HD191001C33 glass on the board. Green is the hole
 through the 5 mm plate over the vertical top-entry socket. Yellow marks the three LEDs. They are on the back; the bottom map is mirrored.
+RF port names sit just outside the board edge: GNSS, RX1, RX2, ORX1, ORX2,
+TX1, TX2 on the RF edge, and 10MHz on the rubidium port.
 """
 import os
 import sys
@@ -16,11 +18,22 @@ GLASS = (51.96, 16.63, 75.36, 67.95)
 TAIL = (58.06, 67.95, 68.26, 88.80)
 OPENING = (55.76, 88.80, 70.00, 96.00)
 BODY = (56.76, 91.38, 69.56, 94.22)
+# function label, connector x, connector y. Text is drawn off the board.
+PORTS = (
+    ("GNSS", 11.0, 0.0),
+    ("RX1", 21.0, 0.0),
+    ("RX2", 31.0, 0.0),
+    ("ORX1", 41.0, 0.0),
+    ("ORX2", 51.0, 0.0),
+    ("TX1", 61.0, 0.0),
+    ("TX2", 71.0, 0.0),
+    ("10MHz", 73.0, 96.0),
+)
 # courtyard of the LEDs on the back, board mm
 LEDS = (
-    ("D1202", (54.00, 72.50, 56.09, 74.59)),
-    ("D1201", (56.39, 72.50, 58.48, 74.59)),
-    ("D0115", (58.78, 72.50, 61.09, 74.19)),
+    ("D1202", (60.51, 92.91, 62.60, 95.00)),
+    ("D1201", (64.10, 92.91, 66.19, 95.00)),
+    ("D0115", (67.69, 93.31, 70.00, 95.00)),
 )
 
 
@@ -47,6 +60,23 @@ def rect(frame, box, mirror=False):
     x0, y0, sx, sy = frame
     return fitz.Rect(x0 + box[0] * sx, y0 + box[1] * sy,
                      x0 + box[2] * sx, y0 + box[3] * sy)
+
+
+def draw_ports(page, frame, mirror):
+    """Name each RF port in the margin, outside the board outline."""
+    x0, y0, sx, sy = frame
+    for text, x, y in PORTS:
+        if mirror:
+            x = BOARD_W - x
+        # Snout of a GPPO hangs about 1.7 mm past the edge. Sit the label beyond that.
+        label_y = -3.4 if y < 48 else BOARD_H + 3.4
+        cx = x0 + x * sx
+        cy = y0 + label_y * sy
+        page.insert_textbox(
+            fitz.Rect(cx - 22, cy - 6, cx + 22, cy + 6),
+            text, fontsize=7, fontname="helv", color=(0, 0, 0),
+            align=fitz.TEXT_ALIGN_CENTER,
+        )
 
 
 def stamp(path, bottom=False):
@@ -81,6 +111,7 @@ def stamp(path, bottom=False):
         shape.finish(color=(0.72, 0.45, 0.0), fill=(1, 0.82, 0.1), width=1.6,
                      fill_opacity=0.22, stroke_opacity=1)
     shape.commit()
+    draw_ports(page, frame, mirror=bottom)
     if bottom:
         tmp = path + ".tmp"
         doc.save(tmp, garbage=4, deflate=True)
