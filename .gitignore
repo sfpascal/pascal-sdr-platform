@@ -70,8 +70,8 @@ fp-info-cache
 _autosave-*
 \#auto_saved_files#
 # Vendor 3D models whose licence forbids redistribution: download locally (see docs/datasheet/<part>/README.md)
-hardware/kicad/lib/pascal.3dshapes/Hirose_*.step
-hardware/kicad/lib/pascal.3dshapes/Coilcraft_*.step
+#hardware/kicad/lib/pascal.3dshapes/Hirose_*.step
+#hardware/kicad/lib/pascal.3dshapes/Coilcraft_*.step
 
 # PCBA agent working state (hashes, reviews, quotes); the sourcing lock is tracked
 .pcba-workflow/*
