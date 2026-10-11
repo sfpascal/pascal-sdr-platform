@@ -26,10 +26,11 @@ BODY = (56.76, 91.38, 69.56, 94.22)
 # KDB0305HA3-00 nominal 30 mm body. Top edge is 3 mm below the Y0402
 # body (fab ends at y = 40.37), so the pocket is not over the tall cans.
 FAN = (1.5, 43.37, 31.5, 73.37)
-# J1202 courtyard after the vertical header is placed at (3.5, 22.0), rotation 180.
-FAN_CONN = (0.515, 20.355, 6.485, 23.155)
-# Header body 5.38 x 1.70 plus 0.8 mm. The left 0.8 mm runs off the board, so the slot starts at x = 0.
-FAN_SLOT = (0.0, 20.35, 6.99, 23.65)
+# J1202 courtyard at (3.5, 20.3), rotation 90. Long side runs with the left edge.
+FAN_CONN = (2.345, 17.315, 5.145, 23.285)
+# Header body 5.38 x 1.70 plus 0.8 mm. The cell side stops at 23.65 so it
+# stays 0.14 mm clear of the BT1101 courtyard.
+FAN_SLOT = (1.85, 16.81, 5.15, 23.65)
 # function label, connector x, connector y. Text is drawn off the board.
 PORTS = (
     ("GNSS", 11.0, 0.0),
@@ -116,6 +117,28 @@ def draw_ports(page, frame, mirror):
         )
 
 
+def _arrow(page, frame, tail, head, color, mirror):
+    """Board-mm arrow. X is mirrored with the bottom sheet so it keeps the physical edge."""
+    a = _pdf_pt(frame, tail[0], tail[1], mirror)
+    b = _pdf_pt(frame, head[0], head[1], mirror)
+    vx, vy = b.x - a.x, b.y - a.y
+    length = (vx * vx + vy * vy) ** 0.5
+    if length < 1:
+        return
+    ux, uy = vx / length, vy / length
+    px, py = -uy, ux
+    barb = 7.0
+    wing = 3.2
+    left = fitz.Point(b.x - ux * barb + px * wing, b.y - uy * barb + py * wing)
+    right = fitz.Point(b.x - ux * barb - px * wing, b.y - uy * barb - py * wing)
+    shape = page.new_shape()
+    shape.draw_line(a, b)
+    shape.draw_line(b, left)
+    shape.draw_line(b, right)
+    shape.finish(color=color, width=1.5)
+    shape.commit()
+
+
 def _label(page, frame, box, text, size, color, mirror, font="helv"):
     r = rect(frame, box, mirror=mirror)
     page.insert_textbox(
@@ -167,9 +190,17 @@ def stamp(path, bottom=False):
                  fill_opacity=0.40, stroke_opacity=1)
     shape.commit()
     draw_ports(page, frame, mirror=bottom)
-    _label(page, frame, (1.5, 56.4, 31.5, 60.8), "FAN", 9, (0.7, 0, 0), bottom)
-    _label(page, frame, (0.55, 18.00, 6.40, 20.17), "J1202", 5, (0.42, 0.20, 0.06), bottom)
-    _label(page, frame, (0.55, 15.75, 6.40, 17.92), "铝槽", 5, (0.05, 0.20, 0.70), bottom, font="china-s")
+    # Label face is the intake and faces the cavity. On that face the outlet
+    # arrow points at one edge and the leads leave the opposite corner. Rotated
+    # so the outlet leaves the left board edge; the leads then sit at the
+    # bottom-right corner.
+    _arrow(page, frame, (18.0, 52.0), (4.2, 52.0), (0.55, 0, 0), bottom)
+    _label(page, frame, (4.4, 47.6, 16.5, 51.2), "出风", 8, (0.55, 0, 0), bottom, font="china-s")
+    _label(page, frame, (16.8, 47.6, 31.2, 51.2), "进风", 8, (0.15, 0.15, 0.45), bottom, font="china-s")
+    _label(page, frame, (16.2, 54.6, 31.2, 58.4), "铭牌朝腔", 7, (0.15, 0.15, 0.45), bottom, font="china-s")
+    _label(page, frame, (1.5, 66.5, 31.5, 71.2), "FAN", 9, (0.7, 0, 0), bottom)
+    _label(page, frame, (0.30, 14.45, 5.40, 16.62), "J1202", 5, (0.42, 0.20, 0.06), bottom)
+    _label(page, frame, (0.30, 12.20, 5.40, 14.37), "铝槽", 5, (0.05, 0.20, 0.70), bottom, font="china-s")
     if bottom:
         tmp = path + ".tmp"
         doc.save(tmp, garbage=4, deflate=True)

@@ -1711,7 +1711,7 @@ TX1 / TX2 / RX1 / RX2（必须）+ ORX1 / ORX2（打盘可 DNP）+ **GNSS 天线
 | 18c | **IMU（6 轴）** | **已选：ST `ISM330DHCXTR`**（LGA-14L 2.5×3，60 µg/√Hz，ODR 6.667 kHz，FIFO 9 KB，1.71–3.6 V），SPI → PL；9 轴扩展 `LIS2MDLTR` 挂其传感器 hub，**首版 DNP**；紧贴 OCXO/VCXO |
 | 18b | **温湿度传感器** | **已选：`SHT40-AD1F-R2`**（Sensirion 3.000.820，含聚酰亚胺膜，0x44，DFN-4 1.5×1.5，1.08–3.6 V）；放进风口（§7 / [`sensor-selection-2026-09-23.md`](sensor-selection-2026-09-23.md)） |
 | 19 | **风扇（4 pin，PWM + TACH）** | 台达 `KDB0305HA3-00`，30×30×3.4 mm，5 V / 最大 0.50 A（§4.14） |
-| 20 | **风扇 4 pin 连接器** | 线端 ACES `50375`。板端 ACES `50207-004` 立式，锚点 (3.50, 22.00)，180°。~~Molex `53261-0471`~~ ~~JST GH / SH~~ |
+| 20 | **风扇 4 pin 连接器** | 线端 ACES `50375`。板端 ACES `50207-004` 立式，锚点 (3.50, 20.30)，90°，长边顺着左板边。~~Molex `53261-0471`~~ ~~JST GH / SH~~ |
 | 21 | 风扇驱动 | **已锁**：MCU PA6 → `Si2302CDS`（Q1203）开漏 PWM；TACH 1 kΩ → PA15；`BLM18KG121TN1D`（10-10 由 BLM31KN121 改 0603） + `TPS22918DBVR`（U1203，ON = `SYS_PG`）；`TPD1E10B06` ×2。~~PL HD44 直连~~ |
 | 22 | GTR 参考时钟源 | **已锁：`9FGV0241AKILFT`** + 晶体 **`S3225000081040`**（Y0403）；DIF0 → RefClk0（PCIe+USB3），DIF1 → M.2 |
 | 23 | **外接天线（主射频 + GNSS）** | 主用频段天线 + 多频测量型 GNSS 天线。**板上无净空区**；壳体转接口位置仍是布局硬约束（§9.1） |

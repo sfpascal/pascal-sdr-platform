@@ -196,20 +196,66 @@ def _fab_shape_count(fp, back):
                if item.GetLayerName() == want and item.GetClass() != "PCB_TEXT")
 
 
-def _park_symbol_labels(board):
-    """Move a reference off a multi-stroke Fab symbol so it does not cover the drawing."""
+def _edge_gap(pt, body):
+    return min(pt[0] - body[0], body[2] - pt[0], pt[1] - body[1], body[3] - pt[1])
+
+
+def _symbol_obstacles(fp, back, body):
+    """Fab strokes that are a symbol, not the body outline or a pin-1 chamfer.
+
+    A stroke counts when both ends sit inboard of the outline. Chamfer ends
+    stay on the outline, so an empty centre is not treated as a symbol.
+    """
+    want = "B.Fab" if back else "F.Fab"
+    obstacles = []
+    for item in fp.GraphicalItems():
+        if item.GetLayerName() != want or item.GetClass() == "PCB_TEXT":
+            continue
+        shape = item.GetShape()
+        if shape == pcbnew.SHAPE_T_SEGMENT:
+            a, b = _board_pt(item.GetStart()), _board_pt(item.GetEnd())
+            if _edge_gap(a, body) <= 0.30 and _edge_gap(b, body) <= 0.30:
+                continue
+            box = (min(a[0], b[0]), min(a[1], b[1]), max(a[0], b[0]), max(a[1], b[1]))
+        elif shape in (pcbnew.SHAPE_T_CIRCLE, pcbnew.SHAPE_T_ARC):
+            c = _board_pt(item.GetCenter())
+            if _edge_gap(c, body) <= 0.45:
+                continue
+            box = _text_box(item)
+        else:
+            box = _text_box(item)
+            inset = 0.35
+            if (box[0] <= body[0] + inset or box[1] <= body[1] + inset
+                    or box[2] >= body[2] - inset or box[3] >= body[3] - inset):
+                continue
+        obstacles.append((box[0] - 0.06, box[1] - 0.06, box[2] + 0.06, box[3] + 0.06))
+    return obstacles
+
+
+def _hits_any(box, obstacles):
+    return any(_boxes_hit(box, ob, 0.0) for ob in obstacles)
+
+
+def _clear_of_symbols(board):
+    """Keep an empty body labelled in its middle. Move a label off a symbol.
+
+    The old rule treated every multi-stroke outline as a symbol and parked the
+    reference beside the body. A rectangle drawn as five segments then lost
+    the empty centre. A real symbol (diode, crystal mark) stays covered only
+    when the label cannot sit inside without crossing it.
+    """
     rows = []
     for fp in board.GetFootprints():
         ref = fp.GetReference()
         back = fp.GetLayer() == pcbnew.B_Cu
         body = _fab_body(fp, back)
-        complex_sym = _fab_shape_count(fp, back) >= 3 and _usable(body)
         for item in fp.GraphicalItems():
             if item.GetClass() != "PCB_TEXT" or "Fab" not in item.GetLayerName():
                 continue
             if item.GetText() not in ("${REFERENCE}", ref):
                 continue
-            rows.append([item, back, body, complex_sym])
+            obstacles = _symbol_obstacles(fp, back, body) if _usable(body) else []
+            rows.append([item, back, body, obstacles])
     boxes = [(_text_box(row[0]), "B" if row[1] else "F") for row in rows]
     bodies = []
     for fp in board.GetFootprints():
@@ -217,40 +263,64 @@ def _park_symbol_labels(board):
         body = _fab_body(fp, back)
         if body:
             bodies.append((body, "B" if back else "F"))
-    parked = 0
-    for i, (item, back, body, complex_sym) in enumerate(rows):
-        if not complex_sym:
+    moved = 0
+    for i, (item, back, body, obstacles) in enumerate(rows):
+        if not obstacles or not _usable(body):
             continue
         side = "B" if back else "F"
-        height = min(0.55, max(0.40, _mm(item.GetTextHeight())))
-        probe = _apply_label(item, height, pcbnew.ANGLE_0, 0.0, 0.0)
-        tw, th = probe[2] - probe[0], probe[3] - probe[1]
+        cur = _text_box(item)
+        if _fits(cur, body, 0.04) and not _hits_any(cur, obstacles):
+            continue
         cx = (body[0] + body[2]) / 2
         cy = (body[1] + body[3]) / 2
-        gap = 0.25
-        candidates = (
-            (cx, body[3] + gap + th / 2),
-            (cx, body[1] - gap - th / 2),
-            (body[2] + gap + tw / 2, cy),
-            (body[0] - gap - tw / 2, cy),
-        )
         placed = False
-        for x, y in candidates:
-            trial = _apply_label(item, height, pcbnew.ANGLE_0, x, y)
-            if trial[0] < 0 or trial[2] > 82 or trial[1] < -2 or trial[3] > 98:
-                continue
-            if any(s == side and _boxes_hit(trial, b, 0.06) for b, s in bodies):
-                continue
-            if any(j != i and s == side and _boxes_hit(trial, ob, 0.06) for j, (ob, s) in enumerate(boxes)):
-                continue
-            boxes[i] = (trial, side)
-            parked += 1
-            placed = True
-            break
+        passes = []
+        for height in (0.62, 0.48, 0.36, 0.28):
+            probe = _apply_label(item, height, pcbnew.ANGLE_0, cx, cy)
+            tw, th = probe[2] - probe[0], probe[3] - probe[1]
+            inside_spots = []
+            if body[2] - body[0] > tw + 0.16 and body[3] - body[1] > th + 0.16:
+                steps = 4
+                for ix in range(steps + 1):
+                    for iy in range(steps + 1):
+                        x = body[0] + tw / 2 + 0.08 + (body[2] - body[0] - tw - 0.16) * ix / steps
+                        y = body[1] + th / 2 + 0.08 + (body[3] - body[1] - th - 0.16) * iy / steps
+                        inside_spots.append((x, y))
+            gap = 0.25
+            outside_spots = (
+                (cx, body[3] + gap + th / 2),
+                (cx, body[1] - gap - th / 2),
+                (body[2] + gap + tw / 2, cy),
+                (body[0] - gap - tw / 2, cy),
+            )
+            passes.append((height, inside_spots, True))
+            passes.append((height, outside_spots, False))
+        # Inside spots first, at every size, before any outside spot.
+        passes.sort(key=lambda p: 0 if p[2] else 1)
+        for height, spots, want_inside in passes:
+            for x, y in spots:
+                trial = _apply_label(item, height, pcbnew.ANGLE_0, x, y)
+                inside = _fits(trial, body, 0.04)
+                if want_inside != inside:
+                    continue
+                if not inside and (trial[0] < 0 or trial[2] > 82 or trial[1] < -2 or trial[3] > 98):
+                    continue
+                if not inside and any(s == side and _boxes_hit(trial, b, 0.06) for b, s in bodies):
+                    continue
+                if inside and _hits_any(trial, obstacles):
+                    continue
+                if any(j != i and s == side and _boxes_hit(trial, ob, 0.06) for j, (ob, s) in enumerate(boxes)):
+                    continue
+                boxes[i] = (trial, side)
+                moved += 1
+                placed = True
+                break
+            if placed:
+                break
         if not placed:
             _best_fit(item, body)
             boxes[i] = (_text_box(item), side)
-    return parked
+    return moved
 
 
 def spread_fab_refs(board):
@@ -278,7 +348,7 @@ def spread_fab_refs(board):
             records.append((item, cy, back, fp))
             if height < 0.69:
                 shrunk += 1
-    shrunk += _park_symbol_labels(board)
+    shrunk += _clear_of_symbols(board)
     # Strings that still touch shrink in place. Do not pull a parked label back onto its symbol.
     for _round in range(4):
         boxes = [(rec, _text_box(rec[0])) for rec in records]
