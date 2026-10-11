@@ -2,8 +2,7 @@
 
 Board millimetres match floorplan: origin at the RF-edge left corner, y toward
 the USB edge. Red is the HD191001C33 glass on the board. Green is the hole
-through the 5 mm plate over the vertical top-entry socket. Yellow is the
-three LEDs already on the front: D0115, D1201, D1202.
+through the 5 mm plate over the vertical top-entry socket. Yellow marks the three LEDs. They are on the back; the bottom map is mirrored.
 """
 import os
 import sys
@@ -17,11 +16,11 @@ GLASS = (51.96, 16.63, 75.36, 67.95)
 TAIL = (58.06, 67.95, 68.26, 88.80)
 OPENING = (55.76, 88.80, 70.00, 96.00)
 BODY = (56.76, 91.38, 69.56, 94.22)
-# courtyard of the LEDs on the front, board mm
+# courtyard of the LEDs on the back, board mm
 LEDS = (
-    ("D0115", (8.25, 70.25, 9.94, 72.56)),
-    ("D1202", (4.00, 82.00, 6.09, 84.09)),
-    ("D1201", (4.00, 84.25, 6.09, 86.34)),
+    ("D1202", (54.00, 72.50, 56.09, 74.59)),
+    ("D1201", (56.39, 72.50, 58.48, 74.59)),
+    ("D0115", (58.78, 72.50, 61.09, 74.19)),
 )
 
 
@@ -42,13 +41,15 @@ def board_frame(page):
     return x0, y0, (x1 - x0) / BOARD_W, (y1 - y0) / BOARD_H
 
 
-def rect(frame, box):
+def rect(frame, box, mirror=False):
+    if mirror:
+        box = (BOARD_W - box[2], box[1], BOARD_W - box[0], box[3])
     x0, y0, sx, sy = frame
     return fitz.Rect(x0 + box[0] * sx, y0 + box[1] * sy,
                      x0 + box[2] * sx, y0 + box[3] * sy)
 
 
-def stamp(path):
+def stamp(path, bottom=False):
     doc = fitz.open(path)
     page = doc[0]
     frame = board_frame(page)
@@ -62,23 +63,31 @@ def stamp(path):
         page.set_mediabox(fitz.Rect(mb.x0, mb.y0 - max(extra_y, 0),
                                     mb.x1 + max(extra_x, 0), mb.y1))
     shape = page.new_shape()
-    shape.draw_rect(glass)
-    shape.finish(color=(0.8, 0, 0), fill=(1, 0.55, 0.55), width=1.4,
-                 fill_opacity=0.28, stroke_opacity=1)
-    shape.draw_rect(tail)
-    shape.finish(color=(0.8, 0, 0), fill=(1, 0.35, 0.35), width=1.1,
-                 fill_opacity=0.35, stroke_opacity=1)
-    shape.draw_rect(opening)
-    shape.finish(color=(0.0, 0.45, 0.15), fill=(0.55, 0.9, 0.55), width=1.6,
-                 fill_opacity=0.45, stroke_opacity=1)
-    shape.draw_rect(body)
-    shape.finish(color=(0.0, 0.35, 0.1), width=1.2, stroke_opacity=1)
+    if not bottom:
+        shape.draw_rect(glass)
+        shape.finish(color=(0.8, 0, 0), fill=(1, 0.55, 0.55), width=1.4,
+                     fill_opacity=0.28, stroke_opacity=1)
+        shape.draw_rect(tail)
+        shape.finish(color=(0.8, 0, 0), fill=(1, 0.35, 0.35), width=1.1,
+                     fill_opacity=0.35, stroke_opacity=1)
+        shape.draw_rect(opening)
+        shape.finish(color=(0.0, 0.45, 0.15), fill=(0.55, 0.9, 0.55), width=1.6,
+                     fill_opacity=0.45, stroke_opacity=1)
+        shape.draw_rect(body)
+        shape.finish(color=(0.0, 0.35, 0.1), width=1.2, stroke_opacity=1)
     for _name, box in LEDS:
         grown = (box[0] - 0.35, box[1] - 0.35, box[2] + 0.35, box[3] + 0.35)
-        shape.draw_rect(rect(frame, grown))
+        shape.draw_rect(rect(frame, grown, mirror=bottom))
         shape.finish(color=(0.72, 0.45, 0.0), fill=(1, 0.82, 0.1), width=1.6,
                      fill_opacity=0.22, stroke_opacity=1)
     shape.commit()
+    if bottom:
+        tmp = path + ".tmp"
+        doc.save(tmp, garbage=4, deflate=True)
+        doc.close()
+        os.replace(tmp, path)
+        print("overlay", path)
+        return
     page.insert_textbox(
         fitz.Rect(glass.x0, glass.y0 + glass.height * 0.42,
                   glass.x1, glass.y0 + glass.height * 0.58),
@@ -98,4 +107,4 @@ def stamp(path):
 
 
 if __name__ == "__main__":
-    stamp(sys.argv[1])
+    stamp(sys.argv[1], bottom=len(sys.argv) > 2 and sys.argv[2] == "bottom")

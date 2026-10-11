@@ -150,8 +150,8 @@ def geom(fpid, rot, back):
             x0, y0, w, h = geom(fpid, rot, False)
             _geo[k] = (-(x0 + w), y0, w, h)
             return _geo[k]
-        if "TC2050" in fpid and rot == 0:
-            _geo[k] = both_courtyards(fpid)
+        if "TC2050" in fpid:
+            _geo[k] = both_courtyards(fpid, rot)
             return _geo[k]
         fp = load_fp(fpid)
         fp.SetPosition(pcbnew.VECTOR2I(0, 0))
@@ -231,9 +231,11 @@ def thru_rects(fpid, rot, back):
     return [(-b[2], b[1], -b[0], b[3]) for b in _tpads[k]]
 
 
-def both_courtyards(fpid):
-    """TC2050 夹子之类：正 / 背 courtyard 外包（正面、0°）。"""
+def both_courtyards(fpid, rot=0):
+    """TC2050 夹子之类：正 / 背 courtyard 外包，相对封装原点。"""
     fp = load_fp(fpid)
+    fp.SetPosition(pcbnew.VECTOR2I(0, 0))
+    fp.SetOrientationDegrees(rot)
     fp.BuildCourtyardCaches()
     bb = None
     for ly in (pcbnew.F_CrtYd, pcbnew.B_CrtYd):
@@ -426,9 +428,14 @@ class Placer:
         # TF 背面、PS MIO 一侧，自动避开 FX23L / M.2 卡 / F9P
         if not self.auto("J0601", xz - 20.0, H - 12.0, sides=(True,)):
             self.skel_failed.append("J0601")
-        # TC2050-NL：正面贴片焊盘 + 背面夹子区，两面都占，夹子不能伸进 M.2 卡下
-        if not self.auto("J0501", W - 24.0, H - 26.0, sides=(False,), avoid_card=True, rots=(0,)):
-            self.skel_failed.append("J0501")
+        # 调试口竖排在右缘、TX2 右侧（射频岛内，2026-10-11 用户确认）。
+        # 两颗中线都在 x = 78.865。J0501 背面夹子右沿 x = 81.70、上沿 y = 6.90。
+        self.put("J0501", 78.865, 12.695, 90)
+        self.put("J0104", 78.865, 22.535, 90)
+        # 三颗灯在背面，M.2 座下方。锚点是封装原点。
+        self.put("D1202", 55.045, 73.545, 0, True)
+        self.put("D1201", 57.435, 73.545, 0, True)
+        self.put("D0115", 59.935, 73.345, 0, True)
         return {"rf_x": self.rf_x}
 
     def fixed_overlaps(self):
@@ -650,7 +657,7 @@ def main():
            "fixed": {r: pl.pos[r] for r in ("MH1", "MH2", "MH3", "MH4", "MH5", "J1101", "J1003", "J1004", "J1005",
                                              "J1006", "J1001", "J1002", "J1102", "J0101", "J0102", "J0103", "SW1201",
                                              "SW1202", "SW1203", "J1201", "J1301", "J1302", "J1303", "U0501", "U0701",
-                                             "U0901", "U1102", "J0601", "J0501")}}
+                                             "U0901", "U1102", "J0601", "J0501", "J0104")}}
     os.makedirs(BUILD, exist_ok=True)
     json.dump(rep, open(os.path.join(BUILD, "floorplan.json"), "w"), indent=1)
     print(f"BOARD {W} x {H} mm  unplaced {failed}  util {pl.util()}")

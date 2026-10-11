@@ -38,16 +38,6 @@ def raise_fab_refs(board):
             item.SetTextSize(pcbnew.VECTOR2I(int(floor), int(floor)))
             item.SetTextThickness(int(thick))
             raised += 1
-        # D1201 / D1202 sit against L1201. A 0.7 mm "D120x" runs into that
-        # inductor, so slide those two labels toward the board edge.
-        if fp.GetReference() in ("D1201", "D1202"):
-            dx = pcbnew.FromMM(1.1)
-            for item in fp.GraphicalItems():
-                if item.GetClass() != "PCB_TEXT" or "Fab" not in item.GetLayerName():
-                    continue
-                if item.GetText() not in ("${REFERENCE}", fp.GetReference()):
-                    continue
-                item.SetPosition(pcbnew.VECTOR2I(int(item.GetX()) - int(dx), int(item.GetY())))
     return raised
 
 
@@ -91,9 +81,11 @@ def export_maps(board_path):
              "--black-and-white", "--scale", "0", board_path],
             check=True,
         )
+        overlay = os.path.join(os.path.dirname(__file__), "amoled_overlay.py")
         if name == "refdes-top.pdf":
-            overlay = os.path.join(os.path.dirname(__file__), "amoled_overlay.py")
             subprocess.run(["py", "-3", overlay, staged], check=True)
+        elif name == "refdes-bottom.pdf":
+            subprocess.run(["py", "-3", overlay, staged, "bottom"], check=True)
         copy_over(staged, final)
         print(final)
 
