@@ -858,12 +858,17 @@ def gppo_jhd12():
     for a, b in (((-w / 2, 0), (-w / 2, d)), ((-w / 2, d), (w / 2, d)), ((w / 2, d), (w / 2, 0))):
         f.line("Edge.Cuts", a[0], a[1], b[0], b[1], 0.05)
     f.line("F.Fab", 0, d, 0, d + 1.4, 0.3)
+    # One pad per side spans F+B. Separate B.Cu-only custom pads, and any B.Cu
+    # copper on a 180°-rotated front footprint, make KiCad 10 report phantom
+    # shorting_items / solder_mask_bridge against distant back pads. Library
+    # default is F+B for the usual 0° RF-edge seats. J1102 (180° on the USB
+    # edge) must keep pad 2 on F only after place; B.Cu ground there comes
+    # from the pour to the castellated notch.
     left = [(-gw / 2, 0), (-w / 2, 0), (-w / 2, d), (-ch / 2, d), (-ch / 2, gd), (-gw / 2, gd)]
     right = [(-x, y) for x, y in left]
     for pts in (left, right):
-        f.poly("2", pts, ("F.Cu", "F.Mask", "F.Paste"))
-        f.poly("2", pts, ("B.Cu", "B.Mask"))
-    for i in range(len(f.pads) - 4, len(f.pads)):
+        f.poly("2", pts, ("F.Cu", "B.Cu", "F.Mask", "B.Mask", "F.Paste"))
+    for i in range(len(f.pads) - 2, len(f.pads)):
         f.pads[i] = f.pads[i].replace(" (options", " (property pad_prop_castellated) (options")
     f.rect("1", 0, (d + gd) / 2, pin, gd - d)
     f.keepout("In1.Cu", [(-ch / 2, d), (ch / 2, d), (ch / 2, gd), (-ch / 2, gd)])

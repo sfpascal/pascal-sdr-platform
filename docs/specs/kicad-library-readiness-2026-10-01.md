@@ -193,7 +193,7 @@ D: 构建树 `D:\pascal-build\kicad-check\`：`idx.py` 生成自带库符号 / �
 | ~~`BZB84-B16`~~（10-08 撤） | 自带 `Device:D_Zener_Dual_CommonAnode_KKA` | 自带 `SOT-23` | 1 K1 / 2 K2 / 3 公共阳极 |
 | `SS34`（10-08 加） | 自带 `Device:D_Schottky` | 自带 `Diode_SMD:D_SMA` | 色环 = 阴极 = 脚 1；手册 `docs/datasheet/SS34/` |
 | Type-C 座 `UT12113-1240H-7H` ×2 | 自带 `Connector:USB_C_Receptacle`（外壳 `SH`） | `pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H` | DWG 327-0000-3928 第 2 页（矢量，坐标直接取自图形路径并与标注核对）：24 × 0.27 × 0.90 两排错位 0.25，定位孔 Ø0.70 圆 + 0.85 × 0.70 长圆，8 条金属化外壳槽（L 形用两条长圆叠成）。推荐板厚 1.2，本板 1.55（用户已接受）；0.50 金属化槽嘉立创可做。见 [`typec-foxconn-ut12113-2026-09-24.md`](typec-foxconn-ut12113-2026-09-24.md) §6 |
-| 板端射频座 `GPPO-JHD12` ×8（第二货源 `JL-SSMP-JHD02B`） | 自带 `Connector:Conn_Coaxial`（1 中心针 / 2 外壳） | `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm` | Gwave JHD12 图：板边槽 3.15 × 4.2、信号焊盘 0.4、净空 1.3；地焊接区 5 × 6.1 取自同外形的极连图。槽画在 Edge.Cuts，两侧 L 形地焊盘上下两面各一份并标 castellated（槽壁金属化），信号焊盘下 In1.Cu 禁布。摆位时板框要在槽口处断开接上 |
+| 板端射频座 `GPPO-JHD12` ×8（第二货源 `JL-SSMP-JHD02B`） | 自带 `Connector:Conn_Coaxial`（1 中心针 / 2 外壳） | `pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm` | Gwave JHD12 图：板边槽 3.15 × 4.2、信号焊盘 0.4、净空 1.3；地焊接区 5 × 6.1 取自同外形的极连图。槽画在 Edge.Cuts，两侧 L 形地焊盘每块同时挂 F+B 并标 castellated（槽壁金属化），信号焊盘下 In1.Cu 禁布。摆位时板框要在槽口处断开接上。`J1102`（180°）板上地焊盘只留 F，见 [`rf-connector-gppo-jhd-eval-2026-10-05.md`](rf-connector-gppo-jhd-eval-2026-10-05.md) §6 |
 
 ### 8.3 仍未解决（不能自己补）
 
