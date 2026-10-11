@@ -6654,7 +6654,7 @@
 			)
 		)
 	)
-	(footprint "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical"
+	(footprint "pascal:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical_Fence"
 		(layer "F.Cu")
 		(uuid "0ed3ac5b-5b80-44fc-928f-a9d5e3a729c9")
 		(at 178.865 122.535 90)
@@ -6731,6 +6731,86 @@
 			)
 			(layer "F.SilkS")
 			(uuid "ce49dbe5-4b8b-4900-a0fc-dcb4a6990897")
+		)
+		(fp_line
+			(start -3.35 -0.55)
+			(end -1.8 -1.75)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "2697bfef-a5d0-5926-8779-3af770576e18")
+		)
+		(fp_line
+			(start -1.8 -1.75)
+			(end 2.9 -1.75)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "b3412305-8d7d-5ddd-8909-7843ee0600b9")
+		)
+		(fp_line
+			(start 2.9 -1.75)
+			(end 3.35 -1.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "28f91f83-0113-500d-82d1-f1e00281243d")
+		)
+		(fp_line
+			(start 3.35 -1.3)
+			(end 3.35 1.3)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "5c233fe4-fba2-5ffd-b96d-b0c66a308daf")
+		)
+		(fp_line
+			(start 3.35 1.3)
+			(end 2.9 1.75)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "1c0bad10-e3a3-5504-be6f-dbf408e2c768")
+		)
+		(fp_line
+			(start 2.9 1.75)
+			(end -1.8 1.75)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "fe3925bf-0e31-510f-8b23-295ddcb41694")
+		)
+		(fp_line
+			(start -1.8 1.75)
+			(end -3.35 0.55)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "d51b4b8c-1698-550f-8f57-2fd94ef846ca")
+		)
+		(fp_line
+			(start -3.35 0.55)
+			(end -3.35 -0.55)
+			(stroke
+				(width 0.12)
+				(type solid)
+			)
+			(layer "F.SilkS")
+			(uuid "8c2c6fb9-99ac-558b-af9c-0ecac58abdb0")
 		)
 		(fp_line
 			(start 3.5 -2)

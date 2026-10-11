@@ -2877,7 +2877,7 @@
 		(uuid "863f9d59-6c7c-5dfe-aa76-1b0393b07a97")
 		(property "Reference" "J0104" (at 86.36 187.2 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TC2030-NL" (at 91.44 201.93 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical" (at 88.9 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical_Fence" (at 88.9 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 88.9 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "61d883b4-328e-5898-9799-066f4c522d46"))
 		(pin "2" (uuid "3aaffbe3-d618-57bc-af77-455d24a06ea1"))

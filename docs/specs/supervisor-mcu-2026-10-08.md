@@ -15,7 +15,7 @@
 | MCU | **ST `STM32G071EBY6TR`** | WLCSP-25，**2.30 × 2.48 mm**，0.4 mm 节距；1.7–3.6 V；22 GPIO + NRST；**2 路硬件 I²C**（FM+）、4 USART、12 位 ADC、RTC、IWDG；128 KB Flash / 36 KB RAM；−40–85 °C。LCSC **C529344**（10-08 查：LCSC 70 片，JLC 129 片，10+ 约 4.5 美元） |
 | 1.8 V 常电 LDO | **TI `TPS70918DBVR`** | 与已锁 `TPS70933` / `TPS70930` 同系列；I<sub>Q</sub> 1 µA，150 mA，SOT-23-5；LCSC **C779346** |
 | `PS_POR_B` 监控器 | **TI `TPS3808G01DBVR`** | SOT-23-6，可调门限 0.405 V（±2 %），MR 输入，开漏 RESET；LCSC **C19653**（10-08 查：JLC 14 990 片，1+ 约 0.28 美元）；接法见 §5 |
-| 编程口 | Tag-Connect **TC2030-NL**（6 脚）：SWDIO / SWCLK / NRST / 1V8_AON / GND | 库存 C1-0014 已有 TC2030 夹具；正面无元件、无丝印 |
+| 编程口 | Tag-Connect **TC2030-NL**（6 脚）：SWDIO / SWCLK / NRST / 1V8_AON / GND | 库存 C1-0014 已有 TC2030 夹具；正面保留仿 TC2050 的闭合丝印围栏与 1 脚标记，围栏在 courtyard 内 |
 
 ### 1.1 落选候选
 

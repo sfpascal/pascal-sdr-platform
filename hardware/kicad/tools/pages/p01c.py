@@ -62,7 +62,7 @@ def draw(sheet, inst):
     # ---- SWD (Tag-Connect TC2030, ARM pinout)
     pg.box(g(14), g(132), g(150), g(176), "SWD：TC2030-NL（1 VCC / 2 SWDIO / 3 NRST / 4 SWCLK / 5 GND / 6 NC）")
     T = pg.part("Connector:TC2030", g(70), g(154), "J0104", "TC2030-NL",
-                "Connector:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical")
+                "pascal:Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical_Fence")
     pg.pins(T, {"1": "1V8_AON", "3": "MCU_NRST", "5": "GND", "2": "MCU_SWDIO", "4": "MCU_SWCLK", "6": None}, n=2)
     pg.text("PA14 = SWCLK，应用固件启动后复用 USART2_TX（1.8 V 状态日志），调试用 connect-under-reset", g(18), g(170), size=1.27)
     return pg

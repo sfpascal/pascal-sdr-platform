@@ -1561,6 +1561,20 @@ def footprints():
         f.rect(n, x, y, 0.9, 0.8, r=0.05)
     f.emit()
 
+    tc2030_fence_pts = (
+        (-3.35, -0.55), (-1.80, -1.75), (2.90, -1.75), (3.35, -1.30),
+        (3.35, 1.30), (2.90, 1.75), (-1.80, 1.75), (-3.35, 0.55),
+    )
+    tc2030_fence = "".join(
+        f'\t(fp_line (start {fmt(a[0])} {fmt(a[1])}) (end {fmt(b[0])} {fmt(b[1])})'
+        f' (stroke (width 0.12) (type solid)) (layer "F.SilkS")'
+        f' (uuid "{uuid.uuid5(NS, f"TC2030/fence/{i}")}"))\n'
+        for i, (a, b) in enumerate(zip(tc2030_fence_pts, tc2030_fence_pts[1:] + tc2030_fence_pts[:1]))
+    )
+    stock_copy("Connector", "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical",
+               "Tag-Connect_TC2030-IDC-NL_2x03_P1.27mm_Vertical_Fence",
+               "Pascal front silkscreen fence patterned after TC2050; fence stays inside the stock courtyard",
+               [], extra_graphics=tc2030_fence)
     stock_copy("Connector", "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip",
                "Tag-Connect_TC2050-IDC-NL_2x05_P1.27mm_Vertical_with_bottom_clip_NoTracks",
                "TC2050-IDC-NL-FP note 1: no tracks or vias between the contact rows",
@@ -1651,7 +1665,7 @@ def testpoint_pad():
         fh.write(body)
 
 
-def stock_copy(lib, src, dst, note, subs, keepout=None):
+def stock_copy(lib, src, dst, note, subs, keepout=None, extra_graphics=""):
     with open(os.path.join(KICAD_FP, lib + ".pretty", src + ".kicad_mod"), encoding="utf-8") as fh:
         txt = fh.read()
     txt = txt.replace(f'(footprint "{src}"', f'(footprint "{dst}"', 1)
@@ -1662,6 +1676,9 @@ def stock_copy(lib, src, dst, note, subs, keepout=None):
             raise ValueError(f"{src}: {a} not found")
         txt = txt.replace(a, b)
     txt = re.sub(r'\(model "([^"]*)"', lambda m: f'(model {q(model_path(m.group(1), dst))}', txt)
+    if extra_graphics:
+        i = txt.rindex("\t(embedded_fonts")
+        txt = txt[:i] + extra_graphics + txt[i:]
     if keepout:
         p = " ".join(f"(xy {fmt(x)} {fmt(y)})" for x, y in keepout)
         zone = (f'\t(zone (layer "F.Cu") (uuid "{uuid.uuid5(NS, dst + "/keepout")}") (hatch full 0.5) '
