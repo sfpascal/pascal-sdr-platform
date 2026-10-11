@@ -1,10 +1,10 @@
-"""Page 12: AMOLED+SGM3833+FH26、按键、SK6805、风扇、TMP/SHT/IMU/RTC。"""
+"""Page 12: AMOLED+SGM3833+33FXZT、按键、SK6805、风扇、TMP/SHT/IMU/RTC。"""
 import symgeom
 from pagekit import C0402, C0603, R0402, Page, g
 
 RC_START = (1300, 1300)
 FP_SGM = "pascal:SGMicro_TQFN-16-1EP_3x3mm_P0.5mm_EP1.7x1.7mm"
-FP_FH = "Connector_FFC-FPC:Hirose_FH26-33S-0.3SHW_2Rows-33Pins-1MP_P0.60mm_Horizontal"
+FP_FXZT = "pascal:JST_33FXZT-SM1-GAN-TF"
 FP_1T45 = "pascal:TI_DBV0006A_SOT-23-6"
 FP_709 = "pascal:TI_DBV0005A_SOT-23-5"
 FP_22918 = "pascal:TI_DBV0006A_SOT-23-6"
@@ -13,7 +13,7 @@ FP_SHT = "Sensor_Humidity:Sensirion_DFN-4_1.5x1.5mm_P0.8mm_SHT4x_NoCentralPad"
 FP_TMP = "Package_SON:Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm_ThermalVias"
 FP_RTC = "Package_SON:MicroCrystal_C7_SON-8_1.5x3.2mm_P0.9mm"
 FP_9306 = "pascal:TI_DCU0008A_VSSOP-8_2.3x2mm_P0.5mm"
-FP_FAN = "Connector_Molex:Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal"
+FP_FAN = "pascal:ACES_50207-004_1x04_P0.80mm_Vertical"
 FP_LED = "pascal:LED_SK6805-1515_1.5x1.5mm"
 FP_KEY = "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
 FP_L47 = "pascal:L_Murata_DFE322520F"
@@ -23,8 +23,8 @@ FP_ESD = "Package_SON:Texas_DPY0002A_0.6x1mm_P0.65mm"  # TPD1E10B06DPYR X1SON-2
 FP_ML414 = "pascal:Battery_ML414H_IV01E"
 
 
-def fh26_table():
-    """HD191001C33 33P + connectors §1 / amoled §3.1 QSPI。"""
+def lcd_table():
+    """HD191001C33 33P + connectors §1 / amoled §3.1 QSPI。立式座无屏蔽焊盘。"""
     t = {
         "1": None, "2": None, "3": None, "4": None, "5": None,
         "6": "GND",
@@ -46,14 +46,13 @@ def fh26_table():
         "29": None,               # VPP
         "30": "ELVDD", "31": "ELVDD",
         "32": "ELVSS", "33": "ELVSS",
-        "MP": "GND",
     }
     return t
 
 
 def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
-    pg.text("HMI：FH26W+SGM3833、按键、SK6805、风扇 PicoBlade、TMP1075×3/SHT40/ISM330、RV-3028。",
+    pg.text("HMI：33FXZT+SGM3833、按键、SK6805、风扇 PicoBlade、TMP1075×3/SHT40/ISM330、RV-3028。",
             g(16), g(16), size=1.5)
 
     # ===== SGM3833 + Q1/Q2 + L =====
@@ -103,14 +102,14 @@ def draw(sheet, inst):
     )
     for i, (val, top, bot, dnp) in enumerate(row):
         pg.passive("R", g(22 + 18 * i), g(126), val + (" DNP" if dnp else ""), R0402, top, bot, dnp=dnp)
-    pg.text("L1202 为 VO2 反相 buck-boost 电感（SW2→GND）；CT=GND；IM[1:0]=10 在 FH26 侧", g(18), g(144),
+    pg.text("L1202 为 VO2 反相 buck-boost 电感（SW2→GND）；CT=GND；IM[1:0]=10 在座子侧", g(18), g(144),
             size=1.27)
 
-    # ===== FH26 =====
-    pg.box(g(210), g(24), g(400), g(150), "J1201 FH26W-33S — HD191001C33 QSPI")
-    J = pg.part("pascal:FH26W-33S-0.3SHW", g(300), g(85), "J1201", "FH26W-33S-0.3SHW(60)", FP_FH,
+    # ===== 33FXZT =====
+    pg.box(g(210), g(24), g(400), g(150), "J1201 33FXZT — HD191001C33 QSPI")
+    J = pg.part("pascal:33FXZT-SM1-GAN-TF", g(300), g(85), "J1201", "33FXZT-SM1-GAN-TF", FP_FXZT,
                 label_side="t")
-    ft = fh26_table()
+    ft = lcd_table()
     # 交错排脚：GND/电源不可 side-tie（会压过相邻信号脚）
     pg.pins(J, ft, n=1, keep=tuple(ft.keys()))
     pg.passive("R", g(370), g(40), "0 DNP", R0402, "LCD_SDO", "LCD.D0", dnp=True)
@@ -158,7 +157,7 @@ def draw(sheet, inst):
     pg.pins(D2, {"1": "LED_DOUT", "2": "5V_DIG", "4": "GND", "3": None}, n=1, keep=("1",))
 
     # ===== Fan =====
-    pg.box(g(14), g(240), g(200), g(330), "风扇 Molex 53261-0471")
+    pg.box(g(14), g(240), g(200), g(330), "风扇 ACES 50207-004 立式")
     Sw = pg.part("pascal:TPS22918DBVR", g(40), g(265), "U1203", "TPS22918DBVR", FP_22918)
     pg.pins(Sw, {"1": "FAN_5V_IN", "3": "SYS_PG", "2": "GND", "6": "FAN_5V", "4": None, "5": None},
             n=1, keep=("1", "3", "6"))
@@ -171,8 +170,9 @@ def draw(sheet, inst):
     Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
     pg.pins(Qf, {"1": "SUPV.FAN_PWM", "3": "FAN_PWM_OD", "2": "GND"}, n=1, keep=("1", "3"))
     pg.passive("R", g(90), g(310), "1.00k", R0402, "FAN_TACH_J", "SUPV.FAN_TACH")
-    Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "53261-0471", FP_FAN, label_side="t")
-    pg.pins(Fan, {"1": "GND", "2": "FAN_5V", "3": "FAN_TACH_J", "4": "FAN_PWM_OD"}, n=1,
+    Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "50207-004", FP_FAN, label_side="t")
+    # KDB0305HA3-00：1 红 +5V，2 黑 GND，3 蓝 FG，4 黄 PWM。立式顶插，配线端 50375。
+    pg.pins(Fan, {"1": "FAN_5V", "2": "GND", "3": "FAN_TACH_J", "4": "FAN_PWM_OD"}, n=1,
             keep=("1", "2", "3", "4"))
     pg.diode("Device:D_TVS", g(160), g(310), "D1214", "TPD1E10B06DPYR", FP_ESD, "FAN_TACH_J", "GND")
     pg.diode("Device:D_TVS", g(180), g(310), "D1215", "TPD1E10B06DPYR", FP_ESD, "FAN_PWM_OD", "GND")

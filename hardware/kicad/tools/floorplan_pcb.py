@@ -412,15 +412,12 @@ class Placer:
         # 右段从板角往左排：铷钟 GPPO → FPC → 键 ×3（板宽收窄时键跟着 FPC 左移，键距 6.0 不变）
         xr = W - 9.0
         self.put("J1102", xr, H, 180, False, 0.3)
-        gr = geom(self.comps["J1102"]["fp"], 180, False)
-        gj = geom(self.comps["J1201"]["fp"], 90, False)
-        xj = min(W - 18.2, xr + gr[0] - 0.3 - 0.5 - (gj[0] + gj[2]))
-        self.put("J1201", xj, H - 3.2, 90)
-        # 封装局部 +Y 是推杆。0° 时推杆朝人机边；x 向 courtyard 对称，锚点与 180° 时相同。
-        gs = geom(self.comps["SW1201"]["fp"], 0, False)
-        xs3 = min(xz + 20.0, xj + gj[0] - 0.5 - (gs[0] + gs[2]))
-        for i, r in enumerate(("SW1201", "SW1202", "SW1203")):
-            self.put(r, xs3 - (2 - i) * 6.0, H - 2.35, 0)
+        # 屏座立式，锚点冻结。长轴沿板 X，0°。1 脚在左、靠人机边，与原 FH26W 的 1 脚同端。
+        self.put("J1201", 63.16, 92.80, 0)
+        # 三颗键的位置同一天冻结，不再跟座子 courtyard 走。
+        self.put("SW1201", 41.54, 93.65, 0)
+        self.put("SW1202", 47.54, 93.65, 0)
+        self.put("SW1203", 53.54, 93.65, 0)
         # 背面：F9P 在 GNSS 角（避开 MH1 与 9009 投影），上沿让开 GPPO 地脚
         yg = max(t[3] for t in thru_rects(self.comps["J1101"]["fp"], 0, False))
         gf = geom(self.comps["U1102"]["fp"], 0, True)
@@ -432,6 +429,8 @@ class Placer:
         # 两颗中线都在 x = 78.865。J0501 背面夹子右沿 x = 81.70、上沿 y = 6.90。
         self.put("J0501", 78.865, 12.695, 90)
         self.put("J0104", 78.865, 22.535, 90)
+        # 风扇座立式顶插。引线只有 30 mm，跟风扇留在左上、离射频边约 15 mm。
+        self.put("J1202", 4.70, 9.80, 0)
         # 调试口原位给屏偏置：U1201 + L1203 + ELVDD 电容 C1300，都在背面。
         self.put("L1203", 54.555, 74.645, 90, True)
         self.put("U1201", 57.995, 74.645, 180, True)
@@ -678,7 +677,7 @@ def main():
            "fixed": {r: pl.pos[r] for r in ("MH1", "MH2", "MH3", "MH4", "MH5", "J1101", "J1003", "J1004", "J1005",
                                              "J1006", "J1001", "J1002", "J1102", "J0101", "J0102", "J0103", "SW1201",
                                              "SW1202", "SW1203", "J1201", "J1301", "J1302", "J1303", "U0501", "U0701",
-                                             "U0901", "U1102", "J0601", "J0501", "J0104")}}
+                                             "U0901", "U1102", "J0601", "J0501", "J0104", "J1202")}}
     os.makedirs(BUILD, exist_ok=True)
     json.dump(rep, open(os.path.join(BUILD, "floorplan.json"), "w"), indent=1)
     print(f"BOARD {W} x {H} mm  unplaced {failed}  util {pl.util()}")

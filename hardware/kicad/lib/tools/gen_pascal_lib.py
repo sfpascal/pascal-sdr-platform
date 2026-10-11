@@ -543,6 +543,11 @@ SIMPLE = [
      "Connector_FFC-FPC:Hirose_FH26-33S-0.3SHW_2Rows-33Pins-1MP_P0.60mm_Horizontal",
      "FH26W/hirose-FH26W-33S-0.3SHW-C424654.pdf",
      "Hirose FH26W-33S-0.3SHW(60) 0.3 mm FPC ZIF, 33P + 2 MP. AMOLED HD191001C33", None),
+    ("FXZT-33S.csv", "33FXZT-SM1-GAN-TF",
+     "pascal:JST_33FXZT-SM1-GAN-TF",
+     "FXZT/jst-FXZT-catalog.pdf",
+     "JST 33FXZT-SM1-GAN-TF vertical top-entry FPC ZIF, 33P 0.3 mm. AMOLED HD191001C33. "
+     "Catalog land is a guideline; no solder tabs", None),
 ]
 
 
@@ -577,7 +582,7 @@ def all_symbols():
             s["ref"] = "R"
         elif name.startswith(("ROM1490", "CVHD", "VCC1")):
             s["ref"] = "Y"
-        elif name.startswith(("FX23L", "FH26W")):
+        elif name.startswith(("FX23L", "FH26W", "33FXZT")):
             s["ref"] = "J"
         syms.append(s)
     return syms
@@ -936,6 +941,56 @@ def te_m2_2199230_m():
     f.emit()
 
 
+def jst_fxzt_33():
+    # JST eFXZT catalog p1, mounting-side view. The catalog says the figure is a guideline
+    # and to contact JST for the official drawing. No mounting / solder-tab pads are drawn.
+    # Pad 0.30 x 1.30. Same-row pitch 0.60. Row stagger 0.30. The 3.2 dimension spans the
+    # outer edges of both rows, so the row centres sit at y = ±0.95.
+    # A = 0.3 x (33-1) = 9.6 (catalog p2). Pin 1 is at the left of the +y row so it stays
+    # on the same end as the FH26W this connector replaces: board anchor (63.16, 92.80),
+    # rotation 0, pin 1 toward -x and the human edge.
+    # Body is catalog p2 for 33FXZT-SM1-GAN-TF: C 12.8 x housing width 2.85, centred.
+    f = FP("JST_33FXZT-SM1-GAN-TF",
+           "JST 33FXZT-SM1-GAN-TF vertical top-entry FPC ZIF, 33P, 0.3 mm staggered, slider lock. "
+           "Catalog eFXZT p1 land (guideline, contact JST for the customer drawing): "
+           "pads 0.3x1.3, same-row pitch 0.6, stagger 0.3, outer row span 3.2 so centres at y+-0.95; "
+           "A=9.6 pin 1 at (-4.8, +0.95), pin 33 at (+4.8, +0.95). "
+           "Body C 12.8 x 2.85 (catalog p2). No solder tabs on the land",
+           "JST FXZT vertical FPC ZIF 33P 0.3mm",
+           (-6.4, -1.425, 6.4, 1.425), pin1="bl")
+    for i in range(17):
+        f.rect(str(1 + 2 * i), -4.8 + 0.6 * i, 0.95, 0.3, 1.3)
+    for i in range(16):
+        f.rect(str(2 + 2 * i), -4.5 + 0.6 * i, -0.95, 0.3, 1.3)
+    f.emit()
+
+
+def aces_50207_4():
+    # ACES 50207, drawing title "0.8mm Pitch WTB Header SMT S/T TYPE" (straight, mates upward).
+    # 4-circuit row of the table on that drawing: A 2.40, B 3.50, C 5.38, D 4.64.
+    # Land, read off the PCB LAYOUT: signal pads 0.50 x 1.00 at pitch 0.80; Circuit NO.1
+    # is the left end. The dashed centreline meets the top of the signal pads, and the
+    # 1.0 arrow is the pad length, so the pads occupy y = 0 to 1.0.
+    # End pads are 1.70 tall and start 0.35 above the centreline. The 0.70 dimension is
+    # the gap from the end-pad inner edge to the end-pin centre; the pad is drawn the
+    # same 0.70 wide, which keeps its outer edge inside Dim C. Confirm with ACES before
+    # a tooling order — the drawing says the figure is the series land, and the
+    # orderable suffix (plating / colour / packing) is not locked here.
+    f = FP("ACES_50207-004_1x04_P0.80mm_Vertical",
+           "ACES 50207-004 vertical SMT wire-to-board header, 4P, 0.80 mm, mates 50375. "
+           "S/T = straight, mating axis +Z. 4-ckt table: A 2.40, B 3.50, C 5.38, D 4.64. "
+           "Signal pads 0.50x1.00, pitch 0.80, pin 1 at x=-1.20, pads on y=0..1.0. "
+           "End pads 0.70x1.70, inner edge 0.70 from the end-pin centre, top 0.35 above the centreline. "
+           "Body Dim C 5.38 x 1.70. Mated height (3.95). No 3D model",
+           "ACES 50207 vertical header 4P 0.8mm",
+           (-2.69, -0.85, 2.69, 0.85), pin1="bl")
+    for i, num in enumerate(("1", "2", "3", "4")):
+        f.rect(num, -1.2 + 0.8 * i, 0.5, 0.5, 1.0)
+    f.rect("MP", -2.25, 0.5, 0.7, 1.7)
+    f.rect("MP", 2.25, 0.5, 0.7, 1.7)
+    f.emit()
+
+
 def hirose_fx23l_60s():
     # Hirose FX23L-60S-0.5SV (CL0573-2303-4-00), EDC-358066-00-00 recommended PCB (t = 1.6), top view.
     # Origin: connector centre. Contacts 1..30 on the -y row, 31..60 on the +y row, both left to right.
@@ -1182,6 +1237,8 @@ def footprints():
     gppo_jhd12()
     ut12113_1240h()
     te_m2_2199230_m()
+    jst_fxzt_33()
+    aces_50207_4()
     hirose_fx23l_60s()
 
     f = FP("Battery_ML414H_IV01E",

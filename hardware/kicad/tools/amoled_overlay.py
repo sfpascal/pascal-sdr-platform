@@ -1,8 +1,12 @@
 """Stamp the front refdes map.
 
 Board millimetres match floorplan: origin at the RF-edge left corner, y toward
-the USB edge. Red is the HD191001C33 glass on the board. Green is the hole
-through the 5 mm plate over the vertical top-entry socket. Yellow marks the three LEDs. They are on the back; the bottom map is mirrored.
+the USB edge. Red is the HD191001C33 glass on the board, and also the 30 mm
+fan pocket at the upper left. Green is the hole through the 5 mm plate over
+the vertical screen socket. Yellow marks the three LEDs. Brown is the fan
+header courtyard. Blue is the slot in the aluminum over that header. The LEDs
+are on the back; the bottom map is mirrored. Fan, header and slot are drawn
+on both maps, with the glyphs left upright.
 RF port names sit just outside the board edge: GNSS, RX1, RX2, ORX1, ORX2,
 TX1, TX2 on the RF edge, and 10MHz on the rubidium port.
 """
@@ -19,6 +23,12 @@ GLASS = (51.96, 16.63, 75.36, 67.95)
 TAIL = (58.06, 67.95, 68.26, 88.80)
 OPENING = (55.76, 88.80, 70.00, 96.00)
 BODY = (56.76, 91.38, 69.56, 94.22)
+# KDB0305HA3-00 nominal body, top edge 15 mm from the RF edge, left edge 1.5 mm in.
+FAN = (1.5, 15.0, 31.5, 45.0)
+# J1202 courtyard after the vertical header is placed at (4.70, 9.80), rotation 0.
+FAN_CONN = (1.735, 8.665, 7.665, 11.425)
+# Header body 5.38 x 1.70 plus 0.8 mm, the slot milled for the mated connector.
+FAN_SLOT = (1.21, 8.15, 8.19, 11.45)
 # function label, connector x, connector y. Text is drawn off the board.
 PORTS = (
     ("GNSS", 11.0, 0.0),
@@ -105,6 +115,14 @@ def draw_ports(page, frame, mirror):
         )
 
 
+def _label(page, frame, box, text, size, color, mirror):
+    r = rect(frame, box, mirror=mirror)
+    page.insert_textbox(
+        fitz.Rect(r.x0, r.y0, r.x1, r.y1),
+        text, fontsize=size, fontname="helv", color=color, align=fitz.TEXT_ALIGN_CENTER,
+    )
+
+
 def stamp(path, bottom=False):
     doc = fitz.open(path)
     page = doc[0]
@@ -137,8 +155,20 @@ def stamp(path, bottom=False):
         shape.draw_rect(rect(frame, grown, mirror=bottom))
         shape.finish(color=(0.72, 0.45, 0.0), fill=(1, 0.82, 0.1), width=1.6,
                      fill_opacity=0.22, stroke_opacity=1)
+    shape.draw_rect(rect(frame, FAN, mirror=bottom))
+    shape.finish(color=(0.75, 0, 0), fill=(1, 0.40, 0.40), width=1.7,
+                 fill_opacity=0.16, stroke_opacity=1)
+    shape.draw_rect(rect(frame, FAN_SLOT, mirror=bottom))
+    shape.finish(color=(0.05, 0.20, 0.70), fill=(0.45, 0.65, 1.0), width=1.5,
+                 fill_opacity=0.35, stroke_opacity=1)
+    shape.draw_rect(rect(frame, FAN_CONN, mirror=bottom))
+    shape.finish(color=(0.42, 0.20, 0.06), fill=(0.62, 0.40, 0.22), width=1.5,
+                 fill_opacity=0.40, stroke_opacity=1)
     shape.commit()
     draw_ports(page, frame, mirror=bottom)
+    _label(page, frame, (1.5, 28.2, 31.5, 32.6), "FAN", 9, (0.7, 0, 0), bottom)
+    _label(page, frame, (1.76, 11.55, 7.64, 14.4), "J1202", 6, (0.42, 0.20, 0.06), bottom)
+    _label(page, frame, (8.4, 8.6, 14.2, 11.2), "铝槽", 6, (0.05, 0.20, 0.70), bottom)
     if bottom:
         tmp = path + ".tmp"
         doc.save(tmp, garbage=4, deflate=True)

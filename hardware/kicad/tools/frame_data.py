@@ -102,9 +102,9 @@ PAGES = {
         "铷钟 10 MHz 输入 GPPO-JHD12 J1102（对边）→ RB_10M（衰减与巴伦在 04 页）",
     ]),
     "12": ("12_hmi", "12_hmi.kicad_sch", "12 人机 / 传感", [
-        "AMOLED FH26W-33S-0.3SHW(60) + SGM3833BYTQ16G（P-FET 负载开关）；QSPI 脚位见 amoled-power-sgm3833 §3.1",
+        "AMOLED 33FXZT-SM1-GAN-TF + SGM3833BYTQ16G（P-FET 负载开关）；QSPI 脚位见 amoled-power-sgm3833 §3.1",
         "按键 SKRTLAE010 ×3（电源 / 用户 / 复位）+ TPD1E10B06 ×3",
-        "SK6805-1515 + SN74LVC1T45DBVR；风扇 Molex 53261-0471 + TPS22918（ON ← SYS_PG）+ Si2302CDS + TPD1E10B06 ×2",
+        "SK6805-1515 + SN74LVC1T45DBVR；风扇 ACES 50207-004 立式 + TPS22918（ON ← SYS_PG）+ Si2302CDS + TPD1E10B06 ×2",
         "TMP1075 ×3、SHT40-AD1F、ISM330DHCX（SPI）、LIS2MDL（DNP）",
         "RV-3028-C7 + ML414H IV01E + TPS70930 + PCA9306DCUR",
     ]),

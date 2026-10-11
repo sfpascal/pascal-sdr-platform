@@ -113,7 +113,7 @@ enclosure/README.md
 | [supervisor-mcu-2026-10-08.md](specs/supervisor-mcu-2026-10-08.md) | 已锁 | 监管 MCU `STM32G071EBY6TR`（WLCSP-25）+ `TPS70918DBVR` 1.8 V 常电；引脚分配；救砖与 PD 预判 |
 | [external-mcu-eval-2026-10-08.md](specs/external-mcu-eval-2026-10-08.md) | 已改：加 MCU | 原建议不加 MCU；`PS_POR_B` 单路监控器；FSBL 读 PD 合约判档；SSD / OCXO 改 GPIO 门控 |
 | [tps25730-strap-eval-2026-10-07.md](specs/tps25730-strap-eval-2026-10-07.md) | 已核 | `TPS25730D` 9–15 V 范围择优（共同最高功率）；strap 1/5/3/1；VIN + `CAP_MIS` 定档；兼容 `TPS25730A` |
-| [connectors-fpc-b2b-fan-2026-10-07.md](specs/connectors-fpc-b2b-fan-2026-10-07.md) | 已锁 | 屏 33P 立式顶插 JST `33FXZT-SM1-GAN-TF`（10-11 起，原 `FH26W` 卧式作废）；扩展 B2B 改 Hirose FX23L 浮动（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，宽边左右各一共 120 芯，12 mm；`pascal` 封装已建）；风扇 4 个 Ø1 mm 测试点 |
+| [connectors-fpc-b2b-fan-2026-10-07.md](specs/connectors-fpc-b2b-fan-2026-10-07.md) | 已锁 | 屏 33P 立式顶插 JST `33FXZT-SM1-GAN-TF`（10-11 起，原 `FH26W` 卧式作废，焊盘按目录参考图）；扩展 B2B 改 Hirose FX23L 浮动（`FX23L-60S-0.5SV` / `-60P-0.5SV12` ×2，宽边左右各一共 120 芯，12 mm；`pascal` 封装已建）；风扇 4 个 Ø1 mm 测试点 |
 | [power-sequence-2026-10-07.md](specs/power-sequence-2026-10-07.md) | 已定 | 整板上电 / 掉电 EN-PG 链（DS925 / LPDDR4 / ADRV9009），不依赖 PMBus；PG 统一上拉 `PG_PU` 3.0 V；`PS_POR_B` 监控器已锁 `TPS3808G01DBVR` |
 | [power-tree-and-sequence-2026-10-08.html](specs/power-tree-and-sequence-2026-10-08.html) | **现行（HTML）** | 电源树 + 芯片详表 + 精度对照 + 上电时序 + EN / PG 链 + 掉电 + PD 档位；10-10 按最新手册更新 |
 | [clock-tree-2026-10-10.html](specs/clock-tree-2026-10-10.html) | **现行（HTML）** | 时钟信号树：4 个时钟域、频率规划（DEV_CLK 245.76 MHz、GTH 收发各 4 lane）、信号详表、精度链、起钟顺序、布局约束 |
