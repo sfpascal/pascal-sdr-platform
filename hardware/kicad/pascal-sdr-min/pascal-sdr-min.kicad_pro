@@ -891,7 +891,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "位号"
+      "sort_field": "\u4f4d\u53f7"
     },
     "bus_aliases": {
       "ADC_SPI": [

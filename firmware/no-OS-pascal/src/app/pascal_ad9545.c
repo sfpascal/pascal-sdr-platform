@@ -7,7 +7,10 @@
  *     AC-coupled into XOA; XOB AC-grounded; no doubler. OCXO LDO is gated by
  *     OCXO_EN (PS MIO28, default off).
  *   - I2C0 @ 0x4A (M4 = 1 -> I2C, M5 = 0, M6 = 1). RESET has only a pull-up.
- *   - REFA/REFAA: rubidium 10 MHz via ADT1-1+ and 100 nF, clamped by BAT54S.
+ *   - REFA: rubidium 10 MHz through the pi attenuator and 100 nF in
+ *     single-ended AC-coupled mode; REFAA is unused.  The previous
+ *     differential transformer path is DNP because differential AC mode is
+ *     specified only above 10.24 MHz.
  *   - REFB: GNSS PPS through 1.00k/820 divider (~1.49 V high); REFBB NC.
  *   - OUT0A/OUT0AA: HCSL, 49.9 R to GND, AC-coupled to AD9528 REFA.
  *
@@ -106,12 +109,12 @@ static void pascal_ad9545_fill(struct ad9545_init_param *ip)
 	ip->sys_clk.sys_clk_freq_doubler = false;
 	ip->sys_clk.ref_freq_hz = PASCAL_OCXO_FREQ_HZ;
 
-	/* REFA: Rb 10 MHz, R = 50 -> 200 kHz at the DPLL phase detector */
+	/* REFA: Rb 10 MHz single-ended AC, R = 50 -> 200 kHz at the DPLL PFD */
 	r = &ip->ref_in_clks[PASCAL_REFA];
 	r->ref_used = true;
 	r->address = PASCAL_REFA;
-	r->mode = AD9545_DIFFERENTIAL;
-	r->d_conf = AD9545_AC_COUPLED;
+	r->mode = AD9545_SINGLE_ENDED;
+	r->s_conf = AD9545_AC_COUPLED_IF;
 	r->r_div_ratio = 50;
 	r->d_tol_ppb = 10000000;
 	r->monitor_hyst_scale = 7;

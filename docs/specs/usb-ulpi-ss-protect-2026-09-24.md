@@ -63,6 +63,12 @@ LCSC（2026-09-24）：`HD3SS3212IRKSR` **C544517**；`TPD4E02B04DQAR` **C106794
 
 评估时必须同时有：ULPI 12 根到 USB0 固定 MIO、`RESETB` 晚于 1.8/3.3、`RBIAS` 按手册、D± 经 `TPD2E2U06` 进 C1。没有 SuperSpeed mux + ESD，只能测到 USB2 回落，测不了 5 Gb/s。
 
+2026-10-12 原理图整改：
+
+- USB3320 pin 23 `ID` 在 device-only 模式直接接 `3.3V_DIG`（VDD33），不再悬空。
+- `ULPI_DATA[7:0]` 与 `ULPI_STP` 在 MPSoC 端各串 30 Ω（R0730–R0738）；`ULPI_CLK` 保持 PHY→MPSoC 直连。
+- SD CLK/CMD/DATA0–3 的 R0720–R0725 保持 0 Ω调试位；NXS0506GU 已在 A/B 两侧内置约 22.5 Ω / 15 Ω串阻，不再叠加首装 30 Ω。最终阻值仍以首板波形/SI 为准。
+
 量产若要换更新的 ULPI（`USB3343` 一类）再走替代门；**评估板就用 3320**，和 TE0820 / Xilinx 例程对齐。
 
 ---

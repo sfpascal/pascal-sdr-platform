@@ -174,7 +174,7 @@ def draw(sheet, inst):
     }, n=1, keep=("15", "14", "5", "16", "3", "4", "1", "2", "8", "13", "10", "9", "12", "11"))
     pg.passive("C", g(240), g(354), "100nF/10V", C0402, "1.8V_DIG", "GND")
     pg.passive("C", g(256), g(354), "100nF/10V", C0402, "SD_VCCB", "GND")
-    # MIO→A 侧 0 Ω 串阻位（调试用；首板直通）
+    # NXS0506GU 已在 A/B 两侧集成约 22.5/15 Ω 串阻；MIO→A 侧保留 0 Ω 调试位。
     for a, b, x in (
         ("SDIO1_CLK", "SD_CLKA", g(168)), ("SDIO1_CMD", "SD_CMDA", g(188)),
         ("SDIO1_DAT0", "SD_DAT0A", g(208)), ("SDIO1_DAT1", "SD_DAT1A", g(228)),
@@ -194,18 +194,20 @@ def draw(sheet, inst):
     # ---- USB3320 ----
     pg.box(g(14), g(410), g(330), g(500), "USB3320C ULPI + 24 MHz OT3225；D±→USB_C1；VBUS 10k+5.6V")
     U = pg.part("pascal:USB3320C-EZK-TR", g(70), g(460), "U0606", "USB3320C-EZK-TR", FP_USB)
+    # ID 紧邻 VBUS_SENSE，单独向外引出，避免自动并脚线跨过 pin22。
+    pg.conn(U, "23", "3.3V_DIG", 6)
     pg.pins(U, {
         "21": "3.3V_DIG", "20": "3.3V_DIG",  # VBAT+VDD33
         "28": "1.8V_DIG", "30": "1.8V_DIG", "32": "1.8V_DIG",
         "26": "USB_REFCLK", "25": None,  # XO NC（有源晶振）
         "8": "1.8V_DIG", "11": "1.8V_DIG", "14": "1.8V_DIG",  # REFSEL=111 → 24 MHz
         "27": "USB_PHY_RESET_N",
-        "1": "ULPI_CLK", "31": "ULPI_DIR", "2": "ULPI_NXT", "29": "ULPI_STP",
-        "3": "ULPI_DATA0", "4": "ULPI_DATA1", "5": "ULPI_DATA2", "6": "ULPI_DATA3",
-        "7": "ULPI_DATA4", "9": "ULPI_DATA5", "10": "ULPI_DATA6", "13": "ULPI_DATA7",
+        "1": "ULPI_CLK", "31": "ULPI_DIR", "2": "ULPI_NXT", "29": "ULPI_STP_PHY",
+        "3": "ULPI_DATA0_PHY", "4": "ULPI_DATA1_PHY", "5": "ULPI_DATA2_PHY", "6": "ULPI_DATA3_PHY",
+        "7": "ULPI_DATA4_PHY", "9": "ULPI_DATA5_PHY", "10": "ULPI_DATA6_PHY", "13": "ULPI_DATA7_PHY",
         "33": "GND",
         "18": "USB_C1.DP", "19": "USB_C1.DN",
-        "22": "USB_VBUS_SENSE", "23": None,  # ID float
+        "22": "USB_VBUS_SENSE", "23": None,  # Device-only：ID 已单独接 VDD33
         "17": None, "15": None, "16": None, "12": None,
         "24": "USB_RBIAS",
     }, n=1, keep=("21", "20", "28", "30", "32", "26", "8", "11", "14", "27",
@@ -219,6 +221,14 @@ def draw(sheet, inst):
     for rail, x, bulk in (("3.3V_DIG", g(120), "2.2uF/10V"), ("1.8V_DIG", g(140), "1uF/10V")):
         pg.passive("C", x, g(456), "100nF/10V", C0402, rail, "GND")
         pg.passive("C", x, g(478), bulk, C0402, rail, "GND")
+
+    # UG583 p211：60 MHz ULPI DATA[7:0]/STP 在 MPSoC 端串 30 Ω。
+    pg.box(g(154), g(504), g(250), g(548), "ULPI 源端串阻（靠近 MPSoC）")
+    for i in range(8):
+        pg.passive("R", g(170 + 20 * (i % 4)), g(516 + 18 * (i // 4)), "30 1%", R0402,
+                   f"ULPI_DATA{i}", f"ULPI_DATA{i}_PHY", ref=f"R{730 + i:04d}", horiz=True)
+    pg.passive("R", g(170), g(544), "30 1%", R0402, "ULPI_STP", "ULPI_STP_PHY",
+               ref="R0738", horiz=True)
 
     Y = pg.part("Oscillator:ASE-xxxMHz", g(220), g(450), "Y0601", "OT322524MJBA4SL 24MHz", FP_OSC)
     pg.pins(Y, {"4": "1.8V_DIG", "1": "1.8V_DIG", "2": "GND", "3": "USB_OSC"},

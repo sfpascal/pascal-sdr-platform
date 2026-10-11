@@ -257,7 +257,7 @@ flowchart TB
 | M.2 | 2230 M-key，PCIe Gen2 ×2 |
 | 调试 | TC2050-IDC-NL（PS JTAG + UART0）；TC2030（MCU SWD） |
 | 按键 / 指示 | `SKRTLAE010` ×3（电源 / 用户 / 复位）；`SK6805-1515` |
-| 风扇 | ACES `50207-004` 立式，`TPS22918` 高边 + `Si2302` PWM（监管 MCU 控制） |
+| 风扇 | ACES `50207-00471-001` 立式，`TPS22918` 高边 + `Si2302` PWM（监管 MCU 控制） |
 | 屏蔽罩 | 射频区围框焊盘 |
 
 板框近正方形 95–105 mm，见 [`handheld-terminal-min-system.md`](handheld-terminal-min-system.md) §14。MPSoC、9009 背面开窗或导热垫到壳体。

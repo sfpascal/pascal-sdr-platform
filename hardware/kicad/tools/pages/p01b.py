@@ -56,7 +56,8 @@ def nanofit(pg, Y):
     L = pg.part("pascal:LM74700QDBVRQ1", g(204), Y + g(24), "U0116", "LM74700QDBVRQ1", "pascal:TI_DBV0006A_SOT-23-6")
     pg.pins(L, {"6": "NF_CS", "3": "NF_CS", "2": "GND", "5": "NF_G2", "1": "NF_VCAP", "4": "NF_D2"})
     pg.passive("C", g(232), Y + g(24), "100nF/25V", C0402, "NF_VCAP", "NF_CS")
-    pg.text("EN 接 ANODE 常开；VCAP ≥ 10 × Ciss（5.9 nF max）", g(194), Y + g(36), size=1.27)
+    pg.passive("C", g(242), Y + g(24), "22nF/100V", C0603, "NF_CS", "GND", ref="C0180")
+    pg.text("EN 接 ANODE 常开；ANODE 就近 22 nF→GND；VCAP 100 nF→ANODE", g(194), Y + g(36), size=1.27)
 
     R = pg.part("pascal:WSL2726", g(250), Y, "R0110", "WSL2726 3mΩ 1%", "pascal:R_Vishay_WSL2726_Kelvin")
     pg.pins(R, {"1": "NF_D2", "3": "NF_SENSE", "2": "VIN", "4": "VIN"})

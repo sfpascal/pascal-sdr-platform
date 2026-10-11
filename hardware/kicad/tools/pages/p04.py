@@ -50,23 +50,24 @@ def draw(sheet, inst):
             n=1, keep=("4", "1", "3"))
     pg.passive("C", g(176), g(36), "100nF/10V", C0402, "1.8V_DIG", "GND")
 
-    # ---- Rubidium → REFA (small-parts-lock §5) ----
-    # π 294∥ / 17.4 串 / 294∥ → ADT1-1+（脚3信号/脚1 GND）→ 49.9 → AC+100Ω → BAT54S×2
-    pg.box(g(206), g(22), g(358), g(68), "RB_10M → REFA（π + ADT1-1+ + BAT54S×2）")
+    # ---- Rubidium → REFA (AD9545 Rev.C p52: 10 MHz uses single-ended AC mode) ----
+    # π 294∥ / 17.4 串 / 294∥，RB_PI 以 49.9 Ω 端接；再经 100 nF + 100 Ω → REFA。
+    # 原差分变压器与负腿仅保留 DNP 历史占位；不得直接装料，恢复差分须重画并复核。
+    pg.box(g(206), g(22), g(358), g(68), "RB_10M → REFA（单端 AC；历史差分位 DNP/禁装）")
     pg.passive("R", g(214), g(52), "294 1%", R0402, "RB_10M", "GND")
     pg.passive("R", g(226), g(36), "17.4 1%", R0402, "RB_10M", "RB_PI")
     pg.passive("R", g(238), g(52), "294 1%", R0402, "RB_PI", "GND")
-    T = pg.part("Transformer:ADT1-1", g(258), g(42), "T0401", "ADT1-1+", FP_ADT)
-    pg.pins(T, {"3": "RB_PI", "1": "GND", "4": "RB_SEC_P", "6": "RB_SEC_N"}, n=1, keep=("3", "4", "6"))
-    pg.passive("R", g(278), g(42), "49.9 1%", R0603, "RB_SEC_P", "RB_SEC_N")
-    pg.passive("C", g(290), g(32), "100nF/50V", C0402, "RB_SEC_P", "RB_AC_P")
-    pg.passive("C", g(290), g(52), "100nF/50V", C0402, "RB_SEC_N", "RB_AC_N")
+    T = pg.part("Transformer:ADT1-1", g(258), g(42), "T0401", "ADT1-1+", FP_ADT, dnp=True)
+    pg.pins(T, {"3": "RB_PI", "1": "GND", "4": None, "6": "RB_SEC_N"}, n=1, keep=("3", "6"))
+    pg.passive("R", g(278), g(42), "49.9 1%", R0603, "RB_PI", "GND")
+    pg.passive("C", g(290), g(32), "100nF/50V", C0402, "RB_PI", "RB_AC_P")
+    pg.passive("C", g(290), g(52), "100nF/50V", C0402, "RB_SEC_N", "RB_AC_N", dnp=True)
     pg.passive("R", g(302), g(32), "100 1%", R0402, "RB_AC_P", "AD9545_REFA")
-    pg.passive("R", g(302), g(52), "100 1%", R0402, "RB_AC_N", "AD9545_REFAA")
+    pg.passive("R", g(302), g(52), "100 1%", R0402, "RB_AC_N", "AD9545_REFAA", dnp=True)
     # BAT54S: pin1→GND, pin2→VDD, pin3→signal（双向钳位）
     D1 = pg.part("Diode:BAT54S", g(330), g(32), "D0401", "BAT54S,215", FP_BAT, label_side="r")
     pg.pins(D1, {"1": "GND", "2": "1.8V_AD9545", "3": "AD9545_REFA"}, n=1, keep=("1", "2", "3"))
-    D2 = pg.part("Diode:BAT54S", g(330), g(52), "D0402", "BAT54S,215", FP_BAT, label_side="r")
+    D2 = pg.part("Diode:BAT54S", g(330), g(52), "D0402", "BAT54S,215", FP_BAT, label_side="r", dnp=True)
     pg.pins(D2, {"1": "GND", "2": "1.8V_AD9545", "3": "AD9545_REFAA"}, n=1, keep=("1", "2", "3"))
 
     # ---- AD9545 ----
@@ -76,7 +77,7 @@ def draw(sheet, inst):
     tbl = {
         **vdd,
         "3": "1.8V_DIG", "34": "1.8V_DIG",  # VDDIOA / VDDIOB（io-audit）
-        "47": "AD9545_REFA", "46": "AD9545_REFAA",
+        "47": "AD9545_REFA", "46": None,
         "38": "AD9545_REFB", "39": None,
         "42": "AD9545_XOA", "43": "AD9545_XOB",  # 单端驱动：XOB 100 nF 到地
         "48": "AD9545_RESET",
@@ -117,9 +118,9 @@ def draw(sheet, inst):
     pg.text("M4=4.7k↑ M5=100k↓ M6=10k↑ → 0x4A；VDDIO=1.8V_DIG；RESET 10k↑", g(18), g(154), size=1.27)
 
     # ---- GNSS_PPS → REFB ----
-    pg.box(g(206), g(72), g(310), g(110), "GNSS_PPS → REFB（1.00k/820 → ≈1.49 V）")
+    pg.box(g(206), g(72), g(310), g(110), "GNSS_PPS → REFB（1.00k/1.21k → ≈1.81 V）")
     pg.passive("R", g(230), g(88), "1.00k 1%", R0402, "GNSS_PPS", "AD9545_REFB")
-    pg.passive("R", g(250), g(88), "820 1%", R0402, "AD9545_REFB", "GND")
+    pg.passive("R", g(250), g(88), "1.21k 1%", R0402, "AD9545_REFB", "GND")
     pg.text("单端 1.8 V CMOS；REFBB NC", g(210), g(102), size=1.27)
 
     # ---- VCXO ----
@@ -263,4 +264,15 @@ def draw(sheet, inst):
     pg.passive("R", g(176), g(54), "33 1%", R0402, "PS_REF_SRC", "REFCLK.PS_REF_CLK")
     pg.passive("R", g(182), g(138), "10.0k", R0402, "1.8V_DIG", "AD9545_M6")
     pg.passive("R", g(296), g(256), "10.0k", R0402, "1.8V_DIG", "M2.REFCLK_OE_N")
+
+    # AD9545/AD9528 每个 VDD 电源脚各有一颗就近 100 nF。上方已有 AD9545 ×1、AD9528 ×4，
+    # 这里补足到 13 / 19 颗；PCB 必须按电源脚分散放置，不可聚成共享电容阵列。
+    pg.box(g(14), g(326), g(198), g(376), "AD9545 VDD 逐脚去耦（补 12；合计 13）")
+    for i in range(12):
+        pg.passive("C", g(30 + 28 * (i % 6)), g(342 + 24 * (i // 6)),
+                   "100nF/10V", C0402, "1.8V_AD9545", "GND", ref=f"C{4901 + i}")
+    pg.box(g(206), g(326), g(358), g(394), "AD9528 电源脚逐脚去耦（补 15；合计 19）")
+    for i in range(15):
+        pg.passive("C", g(220 + 28 * (i % 5)), g(342 + 20 * (i // 5)),
+                   "100nF/10V", C0402, "3P3V_CLK1", "GND", ref=f"C{4920 + i}")
     return pg

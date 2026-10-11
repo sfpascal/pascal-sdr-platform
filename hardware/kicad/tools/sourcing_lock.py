@@ -4,9 +4,11 @@
   add      网表里未入表的贴装件（DNP / 测试点 / 安装孔 / Tag-Connect 除外）新增行：
            阻容按值 / 耐压 / 介质 / 尺寸选嘉立创基础库（没有再扩展库），其余按 value 当料号查
   check3d  PCB 上每个封装的 3D 模型 XY 外框对比库封装 F.Fab 外框，结果写入 model_3d_status
+  normalize 修正锁料表生命周期状态，并写入已确认的完整连接器料号
+  reconcile 不联网，按现有网表同值/同封装行增删位号并刷新数量
 
 用法（KiCad 自带 python，需联网）：
-  "D:\\Program Files\\KiCad\\10.0\\bin\\python.exe" hardware/kicad/tools/sourcing_lock.py refresh|add|check3d [--dry-run]
+  "D:\\Program Files\\KiCad\\10.0\\bin\\python.exe" hardware/kicad/tools/sourcing_lock.py refresh|add|check3d|normalize|reconcile [--dry-run]
 """
 from __future__ import annotations
 
@@ -48,7 +50,7 @@ def board_parts():
             skip.add(ref)
     out = {}
     for c in comps:
-        if (c["ref"] in skip or "DNP" in c["val"].upper() or re.match(r"(TP|MH|FID)\d", c["ref"])
+        if (c["ref"] in skip or "DNP" in c["val"].upper() or re.match(r"(TP|MH|FID|RT)\d", c["ref"])
                 or "Tag-Connect" in c["fp"] or c["fp"].startswith(("TestPoint:", "MountingHole:", "Fiducial:"))):
             continue
         out[c["ref"]] = (c["val"], c["fp"], c["sheet"])
@@ -71,7 +73,11 @@ _cache = None
 def jlc(keyword, base=False, size=100):
     global _cache
     if _cache is None:
-        _cache = json.load(open(CACHE, encoding="utf-8")) if os.path.isfile(CACHE) else {}
+        try:
+            _cache = json.load(open(CACHE, encoding="utf-8")) if os.path.isfile(CACHE) else {}
+        except (OSError, json.JSONDecodeError):
+            # 联网刷新被中断时缓存可能只写了一半；缓存不是锁料证据，可安全重建。
+            _cache = {}
     key = f"{keyword}|{base}|{size}"
     hit = _cache.get(key)
     if hit and time.time() - hit["t"] < 6 * 3600:
@@ -325,6 +331,71 @@ def note(row, text):
     day = NOW[:10]
     if text not in row["notes"]:
         row["notes"] = (row["notes"] + f"; {day} {text}").lstrip("; ")
+
+
+def cmd_normalize(dry):
+    """应用无需联网查询的锁料一致性规则。"""
+    cols, rows = load()
+    changed = []
+    for row in rows:
+        lifecycle = (row.get("lifecycle") or "").lower()
+        if lifecycle not in ("", "active") and row.get("status") == "PASS":
+            row["status"] = "USER_REVIEW"
+            note(row, f"{lifecycle.upper()} 生命周期例外不得标 PASS；客供只豁免本批采购")
+            changed.append(f"{row['reference']}: lifecycle")
+        if row.get("reference") == "J1202":
+            row["requested_mpn"] = "50207-00471-001"
+            row["mpn"] = "50207-00471-001"
+            row["supplier_part_number"] = "ACES-50207-00471-001"
+            row["datasheet_url"] = "https://www.acesconn.com/series/50207/3477"
+            row["evidence_url"] = "https://www.acesconn.com/series/50207/3477"
+            row["status"] = "USER_REVIEW"
+            row["notes"] = row["notes"].replace(
+                "Orderable suffix not locked.",
+                "Orderable suffix locked to 50207-00471-001."
+            )
+            note(row, "完整订货号已锁；量产前归档官方 2D 并复核固定焊盘")
+            changed.append("J1202: exact MPN")
+    print("normalize:", ", ".join(changed) if changed else "无变化")
+    if not dry:
+        save(cols, rows)
+
+
+def cmd_reconcile(dry):
+    """不访问供应商接口，只按已锁行的同值/同封装签名同步位号。"""
+    cols, rows = load()
+    parts = board_parts()
+    owner = {}
+    retained = {}
+    sig_rows = defaultdict(list)
+    for i, row in enumerate(rows):
+        refs = [r.strip() for r in row["reference"].split(",") if r.strip()]
+        keep = [r for r in refs if r in parts]
+        retained[i] = keep
+        for ref in keep:
+            sig_rows[(parts[ref][0], parts[ref][1])].append(i)
+            owner[ref] = i
+    unresolved = []
+    for ref in sorted(set(parts) - set(owner), key=ref_key):
+        cand = sorted(set(sig_rows.get((parts[ref][0], parts[ref][1]), [])))
+        if len(cand) != 1:
+            unresolved.append(ref)
+            continue
+        retained[cand[0]].append(ref)
+        owner[ref] = cand[0]
+    changed = 0
+    for i, row in enumerate(rows):
+        refs = sorted(set(retained[i]), key=ref_key)
+        old = row["reference"]
+        new = ",".join(refs)
+        if new and new != old:
+            row["reference"] = new
+            set_qty(row, len(refs))
+            note(row, f"offline reconcile refs {old} -> {new}")
+            changed += 1
+    print(f"reconcile: 更新 {changed} 行；未解析 {len(unresolved)}：{' '.join(unresolved)}")
+    if not dry:
+        save(cols, rows)
 
 
 def match_refs(row, parts):
@@ -632,4 +703,5 @@ def cmd_check3d(dry):
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else ""
     dry = "--dry-run" in sys.argv
-    {"refresh": cmd_refresh, "add": cmd_add, "check3d": cmd_check3d}.get(cmd, lambda _d: print(__doc__))(dry)
+    {"refresh": cmd_refresh, "add": cmd_add, "check3d": cmd_check3d,
+     "normalize": cmd_normalize, "reconcile": cmd_reconcile}.get(cmd, lambda _d: print(__doc__))(dry)

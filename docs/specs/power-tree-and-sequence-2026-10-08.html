@@ -135,7 +135,7 @@
 <li><span class="node in"><span class="chip">Nano-Fit 105314</span> 实验室 12 V 直灌（≤ 24 V，可反接） <span class="d">入口 SMAJ24CA 双向 TVS + 1 µF/50 V</span></span>
   <ul>
   <li><span class="node in"><span class="chip">LTC4368-2</span> 过压 / 欠压 / 短路断路，驱动 Q1 <span class="d">UV 7.99 V / OV 18.1 V（0.5 V ±1.5 %）；WSL2726 3 mΩ 上 13–20 A 断路；上电去抖 32 ms</span></span></li>
-  <li><span class="node in"><span class="chip">LM74700</span> 理想二极管，驱动 Q2 <span class="d">20 mV 正向调节；反向 &lt; 0.75 µs 关断；与 Type-C 无缝 OR</span></span></li>
+  <li><span class="node in"><span class="chip">LM74700</span> 理想二极管，驱动 Q2 <span class="d">20 mV 正向调节；反向 &lt; 0.75 µs 关断；VCAP→ANODE 100 nF，ANODE/NF_CS→GND 22 nF；与 Type-C 无缝 OR</span></span></li>
   <li><span class="node in"><span class="chip">SQJQ900E</span> Q1 / Q2 共源背靠背（40 V，3.9 mΩ） <span class="d">Q1 G–S 并 BZT52C15；3 A 时三件合计 ≈ 0.16 W</span></span></li>
   </ul>
 </li>
@@ -180,7 +180,7 @@
         <li><span class="node per"><span class="chip">TPS2116</span> <span class="rail">SD_VCCB</span> <span class="v">3.3 / 1.8 V</span> <span class="d">NXS0506 卡侧电平（MIO39 切换，默认 3.3 V）</span></span></li>
         <li><span class="node per"><span class="chip">LP5907-3.0</span> <span class="rail">GNSS_3V0</span> <span class="v">3.0 V</span> <span class="d">≈ 0.13 A / 250 mA · ZED-F9P</span></span></li>
         <li><span class="node per"><span class="chip">TPS2552-1</span> 天线馈电 <span class="v">3.3 V</span> <span class="d">限流 110–150 mA · 有源 GNSS 天线 Bias-T</span></span></li>
-        <li><span class="node per"><span class="chip">TPS70930</span> <span class="rail">RTC_3V0</span> <span class="v">3.0 V</span> <span class="d">µA 级 · RV-3028 + ML414H 涓流充电</span></span></li>
+        <li><span class="node per"><span class="chip">TPS70930</span> <span class="rail">RTC_3V0</span> <span class="v">3.0 V</span> <span class="d">µA 级 · RV-3028 VDD；ML414H 经 330 Ω 接 VBACKUP，电池侧、VBACKUP 与 VDD 各 100 nF 局部去耦</span></span></li>
         <li><span class="node per"><span class="chip">SI2301 开关 → SGM3833B</span> <span class="rail">ELVDD / ELVSS</span> <span class="v">+4.6 V / −4.9 V</span> <span class="d">输入 ≈ 0.25 A · AMOLED 面板</span></span></li>
         </ul>
       </li>
@@ -463,7 +463,7 @@ SYS_PG ──────────→ TPS22918 ON ────→ FAN_5V
 </ul>
 
 <footer>
-生成日期 2026-10-08，2026-10-09、2026-10-10 复核（10-10 含射频电源低噪声整改、VCCINT 远端采样）。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、ADP1763 / ADM7154 ADI 数据手册（10-10 下载）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 p5–6、DS925 v1.30 Table 1（在线）/ v1.17 Table 2、DS925 v1.23 Table 11（上升时间）、MPM3860 p4 / p14（I<sub>SS</sub>）、TPS65400-Q1 p8（I<sub>SS</sub>）、TPS720-Q1 p6（t<sub>STR</sub> 140 µs）、TPS22918 Rev C p6（t<sub>R</sub>）。
+生成日期 2026-10-08，2026-10-12 复核（含 LM74700 ANODE 22 nF 与 RV-3028 后备电池限流/去耦整改）。数值以各专题文档和原厂手册为准，若与本页冲突以专题文档的最新修订为准。精度数据来自：TPS65400-Q1 §7.5（V<sub>FB</sub> ±1 %）、MPM3860 Rev 1.0 p4（591–609 mV）、TPS82085 p5（792–808 mV）、TPS62913 / TPS62916 p6 / p5（±1 %）、NCV59744/D Rev 2 p4（±1 %）、ADP1763 / ADM7154 ADI 数据手册（10-10 下载）、TPS720-Q1 p1（2 %）、LP5907 p1（±2 %）、TPS709 p5（±1 % / ±2 %）、SGM3833A/B p1、TPS25947 p1、LTC4368 Rev C p3–4、LM74700-Q1 Rev.G §6.3、RV-3028 Application Manual Rev.1.4 §7.3、DS925、MPM3860、TPS65400-Q1、TPS22918。
 </footer>
 </main>
 </body>

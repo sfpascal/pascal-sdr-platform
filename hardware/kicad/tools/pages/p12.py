@@ -157,7 +157,7 @@ def draw(sheet, inst):
     pg.pins(D2, {"1": "LED_DOUT", "2": "5V_DIG", "4": "GND", "3": None}, n=1, keep=("1",))
 
     # ===== Fan =====
-    pg.box(g(14), g(240), g(200), g(330), "风扇 ACES 50207-004 立式")
+    pg.box(g(14), g(240), g(200), g(330), "风扇 ACES 50207-00471-001")
     Sw = pg.part("pascal:TPS22918DBVR", g(40), g(265), "U1203", "TPS22918DBVR", FP_22918)
     pg.pins(Sw, {"1": "FAN_5V_IN", "3": "SYS_PG", "2": "GND", "6": "FAN_5V", "4": None, "5": None},
             n=1, keep=("1", "3", "6"))
@@ -170,7 +170,8 @@ def draw(sheet, inst):
     Qf = pg.part("Transistor_FET:2N7002", g(40), g(300), "Q1203", "Si2302CDS-T1-GE3", FP_SOT23, label_side="r")
     pg.pins(Qf, {"1": "SUPV.FAN_PWM", "3": "FAN_PWM_OD", "2": "GND"}, n=1, keep=("1", "3"))
     pg.passive("R", g(90), g(310), "1.00k", R0402, "FAN_TACH_J", "SUPV.FAN_TACH")
-    Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "50207-004", FP_FAN, label_side="t")
+    Fan = pg.part("Connector:Conn_01x04_Pin", g(140), g(280), "J1202", "50207-00471-001", FP_FAN,
+                  label_side="t")
     # KDB0305HA3-00：1 红 +5V，2 黑 GND，3 蓝 FG，4 黄 PWM。立式顶插，配线端 50375。
     pg.pins(Fan, {"1": "FAN_5V", "2": "GND", "3": "FAN_TACH_J", "4": "FAN_PWM_OD"}, n=1,
             keep=("1", "2", "3", "4"))
@@ -242,10 +243,16 @@ def draw(sheet, inst):
             n=1, keep=("7", "6", "3", "4", "2", "8"))
     pg.passive("R", g(20), g(422), "10k", R0402, "RTC_EVI", "GND")  # EVI 不用：10 kΩ→VSS
     pg.passive("C", g(90), g(420), "4.7uF/10V", C0603, "RTC_VBAT", "GND")
+    pg.passive("C", g(106), g(420), "100nF/10V", C0402, "RTC_VBAT", "GND", ref="C1280")
+    pg.passive("C", g(106), g(398), "100nF/10V", C0402, "RTC_3V0", "GND", ref="C1281")
     pg.flag("RTC_VBAT", g(104), g(400))
     Bat = pg.part("Device:Battery_Cell", g(140), g(410), "BT1201", "ML414H IV01E", FP_ML414, label_side="t")
-    pg.pins(Bat, {"1": "RTC_VBAT", "2": "GND"}, n=1, keep=("1",))
-    pg.text("涓流充电由 RV-3028 内部（TCE=1，TCR=3k）；RTC_INT_N 上拉在 06 页", g(18), g(438), size=1.27)
+    pg.pins(Bat, {"1": "RTC_CELL", "2": "GND"}, n=1, keep=("1",))
+    pg.passive("R", g(124), g(410), "330 1%", R0402, "RTC_CELL", "RTC_VBAT",
+               ref="R1280", horiz=True)
+    pg.passive("C", g(156), g(420), "100nF/10V", C0402, "RTC_CELL", "GND", ref="C1282")
+    pg.text("ML414H 串 330 Ω；VDD/VBACKUP 两侧各 100 nF；TCE=1，TCR=3k；RTC_INT_N 上拉在 06 页",
+            g(18), g(438), size=1.27)
 
     # SK6805 ×2 VDD + U1202 VCCB: local 5V_DIG decoupling
     for x in (300, 318, 336):

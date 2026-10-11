@@ -1,6 +1,6 @@
 # 原理图开画复查（2026-10-09）
 
-> **2026-10-11：** 01–14 页已经画完。现行电气审查在 [`.pcba-workflow/circuit-review.md`](../../.pcba-workflow/circuit-review.md) 第七轮（`a18e4be`，`USER_REVIEW`：连通性与分压无新缺陷，射频匹配取值和固件约束仍开放）。同日用户确认各器件手头有料，采购不再挡锁定；锁料表 216 行状态均为 PASS，校验器只剩 LPDDR4 EOL 与 SGM3833 NRND 两条生命周期。下文「可画」和 §4 采购表是 10-09 开画时的结论，不要再当成现状。
+> **2026-10-12：** 现行电气结论见 [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md)，整改后状态 `CONDITIONAL PASS`：已知原理图连接错误已关闭，频段匹配、浪涌、环路/热、高速 SI 和首板测量仍是门禁。下文「可画」和 §4 采购表是 10-09 开画时的结论，不要再当成现状。
 
 > 取代 [`schematic-readiness-2026-10-08.md`](schematic-readiness-2026-10-08.md) 的 §1 结论与 §6 门禁；10-08 文档的缺陷闭合记录（D1–D3、§3.1–3.6）仍有效。布局侧阻塞以 [`pcb-readiness-audit-2026-10-08.md`](pcb-readiness-audit-2026-10-08.md) 为准，用户待定项总表以 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md) 为准。
 >

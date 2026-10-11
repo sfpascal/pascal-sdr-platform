@@ -3,7 +3,7 @@
 π 匹配位按 DNP 占位；天线频段待定不影响原理图结构。
 """
 import symgeom
-from pagekit import C0402, R0402, Page, g
+from pagekit import C0402, C0603, R0402, Page, g
 
 RC_START = (1100, 1100)
 FP_9009 = "pascal:ADI_BC-196-13_CSP-BGA-196_12x12mm_Layout14x14_P0.8mm_Pad0.3556mm_NSMD"
@@ -14,7 +14,7 @@ U = "pascal:ADRV9009BBCZ"
 
 def draw(sheet, inst):
     pg = Page(sheet, inst, RC_START)
-    pg.text("ADRV9009 射频：TCM1-83X+ ×6（平衡端 5/4 直连芯片）+ 18 pF 隔直 + π DNP；座 GPPO-JHD12 ×7（ORx 链 DNP）。",
+    pg.text("ADRV9009 射频：TCM1-83X+ ×6（pin2 直连 GND，pin1/6 NC）+ 18 pF 隔直 + π DNP；ORx 差分侧 AC 耦合。",
             g(16), g(16), size=1.5)
 
     pg.box(g(14), g(24), g(140), g(150), "U0901 单元1 — RF 口")
@@ -45,38 +45,56 @@ def draw(sheet, inst):
         pg.passive("L", x, g(234), "43nH LQW18AN43NG00D", "Inductor_SMD:L_0603_1608Metric",
                    "1.8V_TX", f"{tag}_{pol}", ref=f"L100{k + 1}")
         pg.passive("C", x, g(258), "100nF/6.3V", C0402, "1.8V_TX", "GND")
-    pg.text("馈电端 100 nF 贴电感 1.8 V 端；1.8V_TX 两路各自分区铺铜（DS Fig 442）", g(18), g(278), size=1.27)
+    pg.passive("C", g(44), g(274), "10uF/6.3V", C0603, "1.8V_TX", "GND", ref="C1150")
+    pg.passive("C", g(100), g(274), "10uF/6.3V", C0603, "1.8V_TX", "GND", ref="C1151")
+    pg.text("每路 TX：100 nF 贴扼流，10 µF 贴本地馈电区；两路分区回流（DS Fig 442）", g(18), g(282), size=1.27)
 
-    # 链路照 W/PCBZ T201/T302：芯片 ±→0 Ω→巴伦 5/4（平衡端，无隔直）；pin1 GND；pin2 经电容交流接地；
-    # pin3 单端→18 pF 隔直→π→座。差分两侧并联位与单端 π 默认 DNP，待定频后按 .s1p 填值
+    # TCM1-83X+ Rev.C p2：pin2 = GND，pin1/6 = NC，pin3 为单端点端，pin5/4 为平衡端。
+    # TX/RX：芯片 ±→0 Ω→巴伦 5/4；ORX：芯片 ±→AC 电容→巴伦 5/4（整链仍 DNP）。
+    # pin3→18 pF 隔直→π→座。差分并联位与单端 π 默认 DNP，待定频后按 .s1p 填值。
     chains = [
-        ("TX1", g(170), g(50), "TX1_P", "TX1_N", False),
-        ("TX2", g(170), g(95), "TX2_P", "TX2_N", False),
-        ("RX1", g(170), g(140), "RX1_P", "RX1_N", False),
-        ("RX2", g(170), g(185), "RX2_P", "RX2_N", False),
-        ("ORX1", g(170), g(230), "ORX1_P", "ORX1_N", True),
-        ("ORX2", g(170), g(275), "ORX2_P", "ORX2_N", True),
+        # tag, x, y, p, n, chain_dnp, C refs (diff-in, diff-bal, single-series, pi-in, pi-out), R refs
+        ("TX1", g(170), g(50), "TX1_P", "TX1_N", False,
+         ("C1104", "C1105", "C1110", "C1111", "C1112"), ("R1101", "R1102", "R1103")),
+        ("TX2", g(170), g(95), "TX2_P", "TX2_N", False,
+         ("C1113", "C1114", "C1119", "C1120", "C1121"), ("R1104", "R1105", "R1106")),
+        ("RX1", g(170), g(140), "RX1_P", "RX1_N", False,
+         ("C1122", "C1123", "C1126", "C1127", "C1128"), ("R1107", "R1108", "R1109")),
+        ("RX2", g(170), g(185), "RX2_P", "RX2_N", False,
+         ("C1129", "C1130", "C1133", "C1134", "C1135"), ("R1110", "R1111", "R1112")),
+        ("ORX1", g(170), g(230), "ORX1_P", "ORX1_N", True,
+         ("C1136", "C1137", "C1140", "C1141", "C1142"), ("R1113", "R1114", "R1115")),
+        ("ORX2", g(170), g(275), "ORX2_P", "ORX2_N", True,
+         ("C1143", "C1144", "C1147", "C1148", "C1149"), ("R1116", "R1117", "R1118")),
     ]
-    for i, (tag, x, y, p, n, dnp) in enumerate(chains, start=1):
+    for i, (tag, x, y, p, n, dnp, cr, rr) in enumerate(chains, start=1):
         pg.box(x - g(8), y - g(18), x + g(152), y + g(20), tag + (" DNP" if dnp else ""))
-        bp, bn, ct, se, m, ant = (f"{tag}_BP", f"{tag}_BN", f"{tag}_CT", f"{tag}_SE", f"{tag}_M", f"{tag}_ANT")
-        pg.passive("C", x, y, "DNP", C0402, p, n, dnp=True)
-        pg.passive("R", x + g(14), y - g(8), "0", R0402, p, bp, horiz=True, dnp=dnp)
-        pg.passive("R", x + g(14), y + g(8), "0", R0402, n, bn, horiz=True, dnp=dnp)
-        pg.passive("C", x + g(28), y, "DNP", C0402, bp, bn, dnp=True)
+        bp, bn, se, m, ant = (f"{tag}_BP", f"{tag}_BN", f"{tag}_SE", f"{tag}_M", f"{tag}_ANT")
+        pg.passive("C", x, y, "DNP", C0402, p, n, ref=cr[0], dnp=True)
+        pg.passive("R", x + g(14), y - g(8), "0", R0402, p, bp, ref=rr[0], horiz=True, dnp=dnp)
+        pg.passive("R", x + g(14), y + g(8), "0", R0402, n, bn, ref=rr[1], horiz=True, dnp=dnp)
+        if tag == "ORX1":
+            pg.passive("C", x + g(14), y - g(13), "100pF C0G", C0402, p, bp,
+                       ref="C1152", horiz=True, dnp=True)
+            pg.passive("C", x + g(14), y + g(13), "100pF C0G", C0402, n, bn,
+                       ref="C1153", horiz=True, dnp=True)
+        elif tag == "ORX2":
+            pg.passive("C", x + g(14), y - g(13), "100pF C0G", C0402, p, bp,
+                       ref="C1154", horiz=True, dnp=True)
+            pg.passive("C", x + g(14), y + g(13), "100pF C0G", C0402, n, bn,
+                       ref="C1155", horiz=True, dnp=True)
+        pg.passive("C", x + g(28), y, "DNP", C0402, bp, bn, ref=cr[1], dnp=True)
         T = pg.part("pascal:TCM1-83X+", x + g(56), y, f"T100{i}", "TCM1-83X+", FP_TCM, mirror="y", dnp=dnp)
-        pg.pins(T, {"5": bp, "4": bn, "1": "GND", "6": None, "3": se, "2": ct},
-                n=1, keep=("5", "4", "1", "3", "2"))
-        cts = (("51pF C0G", False), ("75pF C0G", False), ("10pF C0G", False), ("27pF C0G", False)) \
-            if tag.startswith("TX") else (("27pF C0G", False), ("10pF C0G", True))
-        for k, (v, d) in enumerate(cts):
-            pg.passive("C", x + g(40 + 12 * k), y + g(14), v, C0402, ct, "GND", dnp=dnp or d)
-        pg.passive("C", x + g(86), y - g(4), "18pF C0G", C0402, se, m, horiz=True, dnp=dnp)
-        pg.passive("C", x + g(98), y + g(4), "DNP", C0402, m, "GND", dnp=True)
-        pg.passive("R", x + g(110), y - g(4), "0", R0402, m, ant, horiz=True, dnp=dnp)
-        pg.passive("C", x + g(122), y + g(4), "DNP", C0402, ant, "GND", dnp=True)
+        pg.pins(T, {"5": bp, "4": bn, "1": None, "6": None, "3": se, "2": "GND"},
+                n=1, keep=("5", "4", "3", "2"))
+        pg.passive("C", x + g(86), y - g(4), "18pF C0G", C0402, se, m,
+                   ref=cr[2], horiz=True, dnp=dnp)
+        pg.passive("C", x + g(98), y + g(4), "DNP", C0402, m, "GND", ref=cr[3], dnp=True)
+        pg.passive("R", x + g(110), y - g(4), "0", R0402, m, ant,
+                   ref=rr[2], horiz=True, dnp=dnp)
+        pg.passive("C", x + g(122), y + g(4), "DNP", C0402, ant, "GND", ref=cr[4], dnp=True)
         J = pg.part("Connector:Conn_Coaxial", x + g(144), y, f"J100{i}", "GPPO-JHD12", FP_SSMP, dnp=dnp)
         pg.pins(J, {"1": ant, "2": "GND"}, n=1)
 
-    pg.text("ORx 巴伦+座 DNP；π 并联位 DNP 待天线频段，串联 0 Ω 实贴", g(18), g(204), size=1.27)
+    pg.text("ORx 巴伦+座 DNP；启用时按匹配/SI 在 C1152–C1155 与 0 Ω 直通位中二选一", g(18), g(204), size=1.27)
     return pg

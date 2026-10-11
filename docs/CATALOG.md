@@ -14,7 +14,7 @@
 | 1   | `[specs/handheld-terminal-min-system.md](specs/handheld-terminal-min-system.md)` **§13 已决表**                                                                              | 产品形态与已锁决策（VIN、双 Type-C、器件、接口）                          |
 | 2   | `[specs/power-architecture-2026-09-22.md](specs/power-architecture-2026-09-22.md)`                                                                                        | 电源树、PD、保护 ×2、ADS7953 通道                                |
 | 2   | `[specs/stackup-impedance-10l-2026-09-22.md](specs/stackup-impedance-10l-2026-09-22.md)` + `[specs/jlcpcb-fab-reply-2026-09-23.md](specs/jlcpcb-fab-reply-2026-09-23.md)` | 10 层叠层 / 阻抗 / 板厂已确认工艺                                  |
-| 3   | `[specs/schematic-readiness-2026-10-09.md](specs/schematic-readiness-2026-10-09.md)` + `[specs/schematic-hierarchy-2026-10-09.md](specs/schematic-hierarchy-2026-10-09.md)` | 原理图就绪度与层次约定：01–14 页已画完；电气审查 10-11 为 `USER_REVIEW`（见 `.pcba-workflow/circuit-review.md`）；采购 10-11 不再挡锁定（手头有料） |
+| 3   | `[specs/schematic-audit-2026-10-12.md](specs/schematic-audit-2026-10-12.md)` + `[specs/schematic-hierarchy-2026-10-09.md](specs/schematic-hierarchy-2026-10-09.md)` | 原理图电气审计与层次约定：10-12 整改后 `CONDITIONAL PASS`（42 项明细）；01–14 页已画完 |
 | 3   | `[specs/bom-audit-2026-09-23.md](specs/bom-audit-2026-09-23.md)` + `[specs/current-bom-min-system-map.md](specs/current-bom-min-system-map.md)`                           | 已锁 MPN、库存抽料、缺口                                         |
 | 4   | `[specs/minimum-system-hardware-framework.md](specs/minimum-system-hardware-framework.md)`                                                                                | 早期最小系统框架；手持形态下**部分被取代**（桶座/SMA/网口/电源链），拓扑与 9009 七子轨仍引用 |
 | 5   | `docs/sessions/`                                                                                                                                                          | 决策过程；结论须已回写 specs 才算冻结                                 |
@@ -68,7 +68,8 @@ enclosure/README.md
 | [compact-parts-eval-2026-10-10.md](specs/compact-parts-eval-2026-10-10.md) | 评估 + 落地（10-10） | 电感 / 磁珠 / 钽 / XO / 巴伦 / LDO 等大件按功率与功能条件取最小封装，A / B / 保持三档；已落地 A 档全部 + C0290（约省 250 mm²） |
 | [system-doc-audit-2026-10-10.md](specs/system-doc-audit-2026-10-10.md)             | 审计（10-10） | 三份系统文档 + 索引对照原理图脚本，约 180 处过时 / 不一致 / 技术错误清单 |
 | [schematic-hierarchy-2026-10-09.md](specs/schematic-hierarchy-2026-10-09.md)       | **现行**   | 总图 → M1–M6 → 18 张页图；跨页总线、命名规则、生成 / 自检工具 |
-| [schematic-readiness-2026-10-09.md](specs/schematic-readiness-2026-10-09.md)       | **就绪度（开画记录）** | 01–14 页已画完；电气审查见 `.pcba-workflow/circuit-review.md` 第七轮（10-11，`USER_REVIEW`）；采购 10-11 不再挡锁定（手头有料）；板框 82 × 96，剩天线频段 |
+| [schematic-audit-2026-10-12.md](specs/schematic-audit-2026-10-12.md)               | **审计（现行）** | 2026-10-12 原理图复审与整改：7 类 42 项；已知连接缺陷关闭，物理验证门禁保留 |
+| [schematic-readiness-2026-10-09.md](specs/schematic-readiness-2026-10-09.md)       | **就绪度（开画记录）** | 01–14 页已画完；现行电气结论见 `schematic-audit-2026-10-12`（`CONDITIONAL PASS`）；板框 82 × 96，剩天线频段 |
 | [minimum-system-hardware-framework.md](specs/minimum-system-hardware-framework.md) | 基线 / 部分取代 | 最小板上电+JESD 框架、原理图分页草案、9009 七子轨               |
 | [xazu4ev-min-system-feasibility.md](specs/xazu4ev-min-system-feasibility.md)       | 冻结；10-10 勘误：GTH 收发各 4 lane | `XAZU4EV-1SFVC784Q` + 4 GTH + 1×D9WRW + 10 层 |
 | [adrv9009-full-duplex-200mhz-mpsoc.md](specs/adrv9009-full-duplex-200mhz-mpsoc.md) | 冻结        | 200 MHz 双工对 GTH/MPSoC 的约束                    |

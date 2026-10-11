@@ -208,15 +208,15 @@ class Sheet:
     def write(self, path, **kw):
         text = self.render(**kw)
         # Windows: editor / indexer may hold the file briefly (EINVAL / EACCES)
-        for attempt in range(5):
+        for attempt in range(20):
             try:
                 with open(path, "w", encoding="utf-8", newline="\n") as f:
                     f.write(text)
                 return
             except OSError:
-                if attempt == 4:
+                if attempt == 19:
                     raise
-                time.sleep(0.5)
+                time.sleep(0.75)
 
 
 def _block(text, start):

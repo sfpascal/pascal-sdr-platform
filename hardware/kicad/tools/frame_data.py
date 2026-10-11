@@ -47,7 +47,7 @@ PAGES = {
     ]),
     "04": ("04_clocks", "04_clocks.kicad_sch", "04 时钟", [
         "ROM1490X OCXO 38.88 MHz → 衰减 → AD9545 XOA",
-        "AD9545 I²C 0x4A（M4↑/M5↓/M6 NC）；OUT0A 30.72 MHz HCSL AC→AD9528 REFA；REFB←GNSS_PPS 1.00k/820",
+        "AD9545 I²C 0x4A（M4↑/M5↓/M6↑）；铷钟 10 MHz 单端 AC→REFA；REFB←GNSS_PPS 1.00k/1.21k",
         "AD9528 + CVHD-950X-122.880；OUT0=DEV_CLK、OUT5=SYSREF、OUT6=FSYSREF、OUT12=GTH0、OUT13 NC",
         "SPI 电平转换 SN74AXC4T774RSVR ×2 + 74LVC1G125GW（SDO 合并到共享 MISO）",
         "9FGV0241 + S3225000081040 25 MHz：DIF0 → GTR0，DIF1 → M.2 REFCLK",
@@ -71,8 +71,8 @@ PAGES = {
         "XAZU4EV 单元 6–8（MIO bank 500/501/502）",
         "QSPI ×2 MT25QU01GBBB8E12-0AUT（双并联）",
         "microSD DM3AT + NXS0506GU + TPS2116 + TPS22918（SD 3.0）",
-        "USB3320C-EZK-TR + 24 MHz OT322524MJBA4SL；VBUS 10k + 5.6 V 稳压管",
-        "I2C0 2.2k 上拉；MIO 外围无源件按 ps-mio-plan §6.1",
+        "USB3320C-EZK-TR + 24 MHz OT322524MJBA4SL；ID 接 VDD33；VBUS 10k + 5.6 V 稳压管",
+        "SD CLK/CMD/DATA 保留 0 Ω 调试位；ULPI DATA/STP 在 MPSoC 端各串 30 Ω；I2C0 2.2k 上拉",
     ]),
     "07": ("07_lpddr4", "07_lpddr4.kicad_sch", "07 LPDDR4", [
         "D9WRW MT53D512M32D2DS-053 AUT:D ×32 单 rank",
@@ -92,7 +92,7 @@ PAGES = {
         "spi_csn_adrv9009 上拉接 VDD_INTERFACE 所在轨（io-interface-audit §3 #12）",
     ]),
     "10": ("10_adrv9009_rf", "10_adrv9009_rf.kicad_sch", "10 ADRV9009 射频", [
-        "TCM1-83X+ 巴伦 ×6（TX1/2、RX1/2、ORX1/2），π 匹配位按 DNP 占位",
+        "TCM1-83X+ 巴伦 ×6（pin2=GND，pin1/6=NC）；TX 每路本地 10 µF；ORx 差分侧 AC 电容 DNP",
         "GPPO-JHD12 射频座 ×7（短边；JL-SSMP-JHD02B 同外形二供）；ORx 器件 DNP",
         "天线频段待用户（不影响原理图）",
     ]),
@@ -104,9 +104,9 @@ PAGES = {
     "12": ("12_hmi", "12_hmi.kicad_sch", "12 人机 / 传感", [
         "AMOLED 33FXZT-SM1-GAN-TF + SGM3833BYTQ16G（P-FET 负载开关）；QSPI 脚位见 amoled-power-sgm3833 §3.1",
         "按键 SKRTLAE010 ×3（电源 / 用户 / 复位）+ TPD1E10B06 ×3",
-        "SK6805-1515 + SN74LVC1T45DBVR；风扇 ACES 50207-004 立式 + TPS22918（ON ← SYS_PG）+ Si2302CDS + TPD1E10B06 ×2",
+        "SK6805-1515 + SN74LVC1T45DBVR；风扇 ACES 50207-00471-001 + TPS22918（ON ← SYS_PG）+ Si2302CDS + TPD1E10B06 ×2",
         "TMP1075 ×3、SHT40-AD1F、ISM330DHCX（SPI）、LIS2MDL（DNP）",
-        "RV-3028-C7 + ML414H IV01E + TPS70930 + PCA9306DCUR",
+        "RV-3028-C7 + ML414H IV01E（330 Ω 限流、VDD/VBACKUP 局部去耦）+ TPS70930 + PCA9306DCUR",
     ]),
     "13": ("13_storage_m2", "13_storage_m2.kicad_sch", "13 存储 / M.2 / B2B", [
         "M.2 2230 M-key TE 1-2199230-5（3V3_SSD），PERST# ≥ 100 ms",
