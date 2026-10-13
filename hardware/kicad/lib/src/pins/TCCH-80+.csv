@@ -1,0 +1,5 @@
+number,name,type,side
+3,DC,passive,L
+2,NC,no_connect,L
+1,RF+DC,passive,R
+4,NC,no_connect,R

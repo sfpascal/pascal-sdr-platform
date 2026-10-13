@@ -77,6 +77,7 @@ BOXES = {
     "pascal:LED_Kingbright_APHB1608_1.6x0.8mm": (1.6, 0.8, 0.65, "Kingbright APHB1608 drawing"),
     "pascal:LED_SK6805-1515_1.5x1.5mm": (1.5, 1.5, 0.75, "SK6805-1515 DS"),
     "pascal:L_Wurth_WE-MAPI_4020": (4.1, 4.1, 2.1, "Wurth 74438356022 DS"),
+    "pascal:Mini-Circuits_GU1604_TCCH-80": (3.81, 3.81, 3.81, "Mini-Circuits GU1604 Rev W"),
     "pascal:MPS_MPM3860_QFN-24_4x6mm": (4.0, 6.0, 1.65, "MPM3860 DS p19"),
     "pascal:Micron_TBGA-24_6x8mm_Layout5x5_P1.0mm_Pad0.4mm": (6.0, 8.0, 1.2, "MT25QU01G DS p12"),
     "pascal:Micron_WFBGA-200_10x14.5mm_Layout12x22_P0.8x0.65mm_Pad0.35mm": (10.0, 14.5, 0.8, "MT53D512M32D2DS DS p25"),

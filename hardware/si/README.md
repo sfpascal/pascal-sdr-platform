@@ -35,6 +35,18 @@ D:\sim\ems.cmd hardware\si\check_openems.py
 D:\sim\venv\Scripts\python.exe hardware\si\lpddr4_corner.py
 # 输出：D:\sim\runs\lpddr4_corner\write_falling_corners.png 与 summary.json
 
+# ADRV9009 RF 前端 F28/F29 拓扑筛选
+D:\sim\venv\Scripts\python.exe hardware\si\rf_frontend_sweep.py
+# 输出：D:\sim\runs\rf_frontend_sweep\rf_frontend_sweep.png 与 summary.json
+
+# TCCH + TCM1-83X+ + 100 pF 复数混模组件级模型
+D:\sim\venv\Scripts\python.exe hardware\si\rf_frontend_mixedmode.py
+# 输出：D:\sim\runs\rf_frontend_mixedmode\rf_frontend_mixedmode.png 与 summary.json
+
+# RM67162 / ADRV9009 SYNC 静态接口裕量
+D:\sim\venv\Scripts\python.exe hardware\si\interface_dc_margin.py
+# 输出：D:\sim\runs\interface_dc_margin\summary.json
+
 # PyBERT 图形界面
 D:\sim\venv\Scripts\python.exe -m pybert
 ```
@@ -50,6 +62,14 @@ D:\sim\venv\Scripts\python.exe -m pybert
 **限制（刻意）：** KiCad KIBIS 主要支持 IBIS 2.1；Micron `z11m` 是 **IBIS 5.0**，不能直接塞进 ngspice。角点脚本用 IBIS 里读出的 **40 Ω / C_comp≈0.8 pF** 做通道，量化板厂 ±5 Ω 反射风险，**不是**完整 IBIS 眼图签核。
 
 `ngspice_shared.py` 是 KiCad `ngspice.dll` 的最小 ctypes 封装（加载网表、运行、取向量），用于 LPDDR4 这类 IBIS + 传输线瞬态仿真。
+
+### RF 前端扫频说明
+
+`rf_frontend_sweep.py` 是旧装料筛选：使用 ADRV9009 封装端口 S1P 与 Murata LQW18AN43NG/NJ 官方 S2P，量化 43 nH 和理想隔直电容；TCM1-83X+ 在该脚本中仍只是标量典型插损。
+
+`rf_frontend_mixedmode.py` 使用两颗 TCCH-80+ 的官方 100 mA S2P、TCM1-83X+ 官方 S3P、Murata `GRM1555C1H101JA01` S2P 和 ADRV9009 TX 封装阻抗，按差分源→双 shunt choke→巴伦→单端隔直→50 Ω负载求解复数网络。它覆盖 U1/U1、U2/U2 和 U1/U2 器差组合；100 pF 模型低于 100 MHz 的部分明确按首点 ESR + 有效 C 外推。仍未加入 PCB/π 焊盘/GPPO 电磁模型，不能代替首板签核。结论见 `docs/specs/rf-frontend-simulation-2026-10-12.md`。
+
+`interface_dc_margin.py` 从 AMD `HP_LVCMOS18_S_12` 静态 I/V 表计算 RM67162 共轨 DC 裕量，并按 DS925/ADRV9009 数据手册计算 LVDS 独立最坏边界。AMD `HP_LVDS` 使用 ISSO 差分修正，脚本不会用无效的单端 I/V 求解冒充完整仿真；F06 仍需 ISSO-capable 仿真或台架测量。结论见 `docs/specs/interface-margin-simulation-2026-10-12.md`。
 
 ## 重建步骤
 

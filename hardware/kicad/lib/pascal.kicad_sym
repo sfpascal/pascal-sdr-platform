@@ -2392,6 +2392,23 @@
 		)
 		(embedded_fonts no)
 	)
+	(symbol "TCCH-80+"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "L" (at -7.62 6.35 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
+		(property "Value" "TCCH-80+" (at -7.62 -3.81 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Footprint" "pascal:Mini-Circuits_GU1604_TCCH-80" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/TCCH-80/TCCH-80+.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Mini-Circuits 50-8200 MHz bias-tee RF choke, GU1604. Pin 1 RF+DC, pin 3 DC, pins 2/4 NC; mounting surface must be isolated from external conductors" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "TCCH-80+_1_1"
+			(rectangle (start -7.62 5.08) (end 7.62 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))
+			(pin passive line (at -10.16 2.54 0) (length 2.54) (name "DC" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+			(pin no_connect line (at -10.16 0 0) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+			(pin passive line (at 10.16 2.54 180) (length 2.54) (name "RF+DC" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+			(pin no_connect line (at 10.16 0 180) (length 2.54) (name "NC" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+		)
+		(embedded_fonts no)
+	)
 	(symbol "V15P8HM3"
 		(pin_names (offset 1.016))
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)

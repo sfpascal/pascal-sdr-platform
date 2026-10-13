@@ -83,14 +83,20 @@ def m2_table():
         "1": "GND", "3": "GND", "9": "GND", "15": "GND", "21": "GND", "27": "GND",
         "33": "GND", "39": "GND", "45": "GND", "51": "GND", "57": "GND",
         "71": "GND", "73": "GND", "75": "GND",
-        # M.2 规范以主机为视角：PET = 主机 TX（经 220 nF）→ 模块 RX；PER = 模块 TX → 主机 RX
-        "49": "PCIE.RX0_P", "47": "PCIE.RX0_N",
-        "43": "M2_PET0_P", "41": "M2_PET0_N",
-        "37": "PCIE.RX1_P", "35": "PCIE.RX1_N",
-        "31": "M2_PET1_P", "29": "M2_PET1_N",
+        # M.2 规范以主机为视角：49/47、37/35 = PET = 主机 TX（经 220 nF）；
+        # 43/41、31/29 = PER = 主机 RX，模块侧隔直，主板不再串联电容。
+        "49": "M2_PET0_P", "47": "M2_PET0_N",
+        "43": "PCIE.RX0_P", "41": "PCIE.RX0_N",
+        "37": "M2_PET1_P", "35": "M2_PET1_N",
+        "31": "PCIE.RX1_P", "29": "PCIE.RX1_N",
         "55": "M2.REFCLK_P", "53": "M2.REFCLK_N",
         "50": "M2_PERST_3V3", "52": "M2_CLKREQ_N",
     }
+    assert t["49"] == "M2_PET0_P" and t["47"] == "M2_PET0_N"
+    assert t["37"] == "M2_PET1_P" and t["35"] == "M2_PET1_N"
+    assert t["43"] == "PCIE.RX0_P" and t["41"] == "PCIE.RX0_N"
+    assert t["31"] == "PCIE.RX1_P" and t["29"] == "PCIE.RX1_N"
+    assert "M2_PERST" not in t["49"] and "M2_PERST" not in t["43"]
     for num, nm, *_ in __import__("symgeom").pins(U_M2):
         if num not in t:
             t[num] = None

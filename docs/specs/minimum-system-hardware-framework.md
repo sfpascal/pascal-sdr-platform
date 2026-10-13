@@ -29,7 +29,7 @@ EDA：KiCad 10，工程放 `hardware/kicad/`。
 | 处理 | 1 × `XAZU4EV-1SFVC784Q`，**PL GTH Quad 224 收发各 4 lane 全接**（gth_rx0–3 ← SERDOUTA–D，gth_tx0–3 → SERDINA–D） |
 | 内存 | PS LPDDR4 ×32 **单 rank**（1 × D9WRW，共 2 GB） |
 | PCB | **10 层 HDI**，叠层 `JLCH101611Y1-2116`（[`stackup-impedance-10l-2026-09-22.md`](stackup-impedance-10l-2026-09-22.md) §6） |
-| 射频 | 1 × ADRV9009，TX1/TX2、RX1/RX2 出 GPPO 板端座；ORX1/ORX2 链路 DNP |
+| 射频 | 1 × ADRV9009，TX1/TX2、RX1/RX2、ORX1/ORX2 均出 GPPO 板端座并首板实贴 |
 | 时钟 | OCXO 38.88 MHz → AD9545 → AD9528 + 122.88 MHz VCXO（DEV_CLK **245.76 MHz**） |
 | 启动 | QSPI32（2 × RW320）+ JTAG + UART0 |
 | 电源 | Type-C PD ×2（**9–15 V**）+ Nano-Fit 测试口 → eFuse；含独立 `VCCINT_VCU` |
@@ -100,7 +100,7 @@ flowchart LR
 
   subgraph rf [射频 M4]
     T9[ADRV9009]
-    RFC[GPPO TX x2 / RX x2 / ORx x2 DNP]
+    RFC[GPPO TX x2 / RX x2 / ORx x2]
     T9 --- RFC
   end
 
@@ -241,8 +241,8 @@ flowchart TB
 
 目标：实验室接信号源 / 频谱仪，验证收发与 JESD，不追求整机灵敏度。
 
-- TX1、TX2、RX1、RX2：`TCM1-83X+` 巴伦 + 串联隔直位 + π 匹配位 + **GPPO-JHD12** 板端座（极连 `JL-SSMP-JHD02B` 同外形二供），壳体端转 SMA。现图实贴 18 pF 在 50 Ω模型下约形成 88 MHz 高通，不能在 75 MHz 下限冻结；须按 F28/F29 与 TX 馈电扼流联合仿真后定值。走线对称。
-- ORX1、ORX2：巴伦与座的焊盘在板上，器件 DNP。
+- TX1、TX2、RX1、RX2：`TCM1-83X+` 巴伦 + Murata `GRM1555C1H101JA01D` 100 pF + π 匹配位 + **GPPO-JHD12** 板端座（极连 `JL-SSMP-JHD02B` 同外形二供），壳体端转 SMA。TX 每条差分腿用一颗 `TCCH-80+`，四颗 GU1604 已置于 U0901 背面左右两侧；旧 43 nH / 220 nH 双装料结构删除。走线对称。
+- ORX1、ORX2：首板全装巴伦、100 pF AC 耦合和座；并联 0 Ω直通位 DNP。无外部反馈时接 50 Ω，外部 PA 反馈必须经定向耦合、衰减和限幅。
 - 本振全在 9009 片内，板级不另做 RF PLL。
 - 75 MHz–6 GHz **单副天线 + 一组 π 值**做不到最优；匹配按调试频段填 π 位。75 MHz 端还受 TX 扼流和串联隔直限制，F28/F29 关闭前不得宣称全段覆盖。
 - RF 区禁数字开关电源、禁止分割回波地。射频座外壳就近多过孔接地。
@@ -252,7 +252,7 @@ flowchart TB
 | 接口 | 实现 |
 |------|------|
 | 电源输入 | Type-C ×2（`UT12113-1240H-7H` + `TPS25730D`）+ Nano-Fit `105314` 测试口 |
-| 射频 | GPPO-JHD12（TX ×2、RX ×2 实贴，ORx ×2 DNP）；铷钟 10 MHz 输入在 11 页 |
+| 射频 | GPPO-JHD12（TX ×2、RX ×2、ORx ×2 全部实贴）；铷钟 10 MHz 输入在 11 页 |
 | 扩展 B2B | Hirose `FX23L-60S-0.5SV` ×2（J1301：bank 66 + RGMII；J1302：bank 45/46 + GTR3） |
 | M.2 | 2230 M-key，PCIe Gen2 ×2 |
 | 调试 | TC2050-IDC-NL（PS JTAG + UART0）；TC2030（MCU SWD） |

@@ -209,6 +209,7 @@
 
 **10-08 改**（[`io-interface-audit`](io-interface-audit-2026-10-08.md) §3 #11）：**3.3V_DIG → `TPS2552DBVR-1` → 偏置电感 → RF_IN**，F9P `VCC_RF` 悬空。原方案从 `VCC_RF` 取电，但它**运行最大 50 mA**（ZED-F9P Table 15；300 mA 是 Table 14 绝对最大），而限流点 110–150 mA，短路时先超 `VCC_RF` 规格。
 
+- **10-14 冻结：**偏置器件改为 `L1101 Mini-Circuits TCCH-80+`（GU1604）；pin 1 接 `GNSS_RF`，pin 3 接 `ANT_BIAS`，pin 2/4 NC。电气连续上限 200 mA、DCR 0.1 Ω typ，原厂明确列出 active antenna 应用。旧 `FB1101 BLM18KG471SN1D` 在 L1/L2/L5 的隔离不足，退出 GNSS 用途。
 - R<sub>ILIM</sub> = **210 kΩ** → 限流 110–150 mA（手册 p7 表）。
 - `EN`（低有效）← F9P `ANT_OFF`（高 = 关天线），**100 kΩ 上拉到 F9P 3.0 V**：F9P 未配置 / 备份模式时天线默认关。
 - `FAULT`（开漏）→ F9P `ANT_SHORT_N`，10 kΩ 上拉到 F9P 3.0 V。`-1` 版锁存，由 F9P 天线监控自动翻转 `ANT_OFF` 重试。PL 侧 `gnss_ant_*` 三脚释放。

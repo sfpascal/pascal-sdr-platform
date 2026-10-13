@@ -35,6 +35,25 @@ ANCHORS = {
     "C1282": "BT1201",
 }
 REPACK = {"C0180", "C1281", "C4908"}
+FORCE_REBUILD = {"L1001", "L1002", "L1003", "L1004", "L1101"}
+
+# 经 courtyard 搜索确认的 RF 局部固定位置。GU1604 不能沿用原 0603 坐标；
+# TX choke 位于 U0901 背面两侧、GNSS choke 位于 RF 直通线左侧。
+# TP1450 是电源测试点，为右侧 TX choke 让位。
+PLACEMENTS = {
+    "L1001": (161.5, 117.5, True, 0.0),
+    "L1002": (161.5, 123.0, True, 0.0),
+    "L1003": (132.75, 123.0, True, 180.0),
+    "L1004": (132.75, 117.5, True, 180.0),
+    "L1101": (108.75, 110.75, False, 270.0),
+    "TP1450": (165.0, 119.4, True, 180.0),
+    "TP1446": (165.0, 122.6, True, 180.0),
+    "C0439": (156.5, 124.0, True, 90.0),
+    "R0426": (163.5, 128.75, True, 90.0),
+    "R0430": (163.5, 126.5, True, 90.0),
+    "TP1448": (165.0, 126.0, True, 180.0),
+    "TP1452": (166.75, 123.0, True, 180.0),
+}
 
 
 def mm(v: int) -> float:
@@ -92,7 +111,7 @@ def main() -> int:
         raise SystemExit("PCB 已有走线，拒绝自动同步；请改用 KiCad 从原理图更新 PCB")
 
     by_ref = {fp.GetReference(): fp for fp in board.GetFootprints()}
-    rebuild = {
+    rebuild = FORCE_REBUILD | {
         ref for ref in set(by_ref) & set(sch)
         if by_ref[ref].GetFPIDAsString() != sch[ref]["fp"]
     }
@@ -114,6 +133,17 @@ def main() -> int:
     # pcbnew.SWIG 在 Remove() 后会使同一批次取得的其它封装包装器失效；
     # 先完成全部读取/更新，最后再统一删除。
     gone_fp = [by_ref.pop(ref) for ref in gone]
+
+    # 先移动需要给新 RF 器件让位的既有器件；新/重建封装在后面按同一表落位。
+    for ref, (x, y, back, angle) in PLACEMENTS.items():
+        fp = by_ref.get(ref)
+        if fp is None:
+            continue
+        if fp.IsFlipped() != back:
+            fpl.flip(fp)
+        fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+        fp.SetOrientationDegrees(angle)
+        print(f"{ref}: 固定放置 ({x:.2f}, {y:.2f}) {'B' if back else 'F'} {angle:.0f}°")
 
     net_items = {}
     for name in nets:
@@ -194,8 +224,9 @@ def main() -> int:
     # 新件优先与锚点同面；若同面拥挤则试另一面，既有器件绝不移动。
     for ref in new:
         c = sch[ref]
+        fixed = PLACEMENTS.get(ref)
         anchor = by_ref.get(ANCHORS.get(ref, ""))
-        if anchor is None:
+        if fixed is None and anchor is None:
             raise RuntimeError(f"{ref}: 未定义有效功能锚点")
         fp = fpl.load_fp(c["fp"])
         reset_footprint_uuids(fp)
@@ -207,30 +238,47 @@ def main() -> int:
         fp.SetPath(pcbnew.KIID_PATH(c["path"]))
         board.Add(fp)
         fp.Reference().SetVisible(False)
-        fp.SetOrientationDegrees(anchor.GetOrientationDegrees())
-
-        ap = anchor.GetPosition()
-        ax, ay = mm(ap.x), mm(ap.y)
         placed = False
-        for back in (anchor.IsFlipped(), not anchor.IsFlipped()):
+        if fixed is not None:
+            x, y, back, angle = fixed
             if fp.IsFlipped() != back:
                 fpl.flip(fp)
-            for x, y in candidates(ax, ay):
-                fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
-                bb = box(fp)
-                if (
-                    bb[0] < limits[0]
-                    or bb[1] < limits[1]
-                    or bb[2] > limits[2]
-                    or bb[3] > limits[3]
-                    or any(hit(bb, ob) for ob in occupied[back])
-                ):
-                    continue
-                occupied[back].append(bb)
-                placed = True
-                break
-            if placed:
-                break
+            fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+            fp.SetOrientationDegrees(angle)
+            bb = box(fp)
+            if (
+                bb[0] < limits[0]
+                or bb[1] < limits[1]
+                or bb[2] > limits[2]
+                or bb[3] > limits[3]
+                or any(hit(bb, ob) for ob in occupied[back])
+            ):
+                raise RuntimeError(f"{ref}: 固定 RF 位置与现有 courtyard 冲突")
+            occupied[back].append(bb)
+            placed = True
+        else:
+            fp.SetOrientationDegrees(anchor.GetOrientationDegrees())
+            ap = anchor.GetPosition()
+            ax, ay = mm(ap.x), mm(ap.y)
+            for back in (anchor.IsFlipped(), not anchor.IsFlipped()):
+                if fp.IsFlipped() != back:
+                    fpl.flip(fp)
+                for x, y in candidates(ax, ay):
+                    fp.SetPosition(pcbnew.VECTOR2I_MM(x, y))
+                    bb = box(fp)
+                    if (
+                        bb[0] < limits[0]
+                        or bb[1] < limits[1]
+                        or bb[2] > limits[2]
+                        or bb[3] > limits[3]
+                        or any(hit(bb, ob) for ob in occupied[back])
+                    ):
+                        continue
+                    occupied[back].append(bb)
+                    placed = True
+                    break
+                if placed:
+                    break
         if not placed:
             raise RuntimeError(f"{ref}: 锚点 {anchor.GetReference()} 周边无空位")
         for pad in fp.Pads():
@@ -240,11 +288,9 @@ def main() -> int:
             else:
                 pad.SetNetCode(0)
         by_ref[ref] = fp
-        print(
-            f"{ref}: {anchor.GetReference()} 邻近 "
-            f"({mm(fp.GetPosition().x):.2f}, {mm(fp.GetPosition().y):.2f}) "
-            f"{'B' if fp.IsFlipped() else 'F'}"
-        )
+        source = "固定 RF 位置" if fixed is not None else f"{anchor.GetReference()} 邻近"
+        print(f"{ref}: {source} ({mm(fp.GetPosition().x):.2f}, {mm(fp.GetPosition().y):.2f}) "
+              f"{'B' if fp.IsFlipped() else 'F'}")
 
     for fp in gone_fp:
         board.Remove(fp)

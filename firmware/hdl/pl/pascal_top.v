@@ -216,6 +216,8 @@ module pascal_top (
   assign spi_mosi = spi0_m_o;
   assign spi_csn_adrv9009 = spi0_ss1_o_n;
   assign spi_csn_ad9528 = spi0_ss_o_n;
+  // US+ HP termination is DIFF_TERM_ADV=TERM_100 in pascal_pl_pins.xdc.
+  // Keep the 7-series IBUFDS parameter false so these pairs are not terminated twice.
   wire adrv9009_sysref_i; IBUFDS #(.DIFF_TERM("FALSE")) u_ib_adrv9009_sysref (.I(adrv9009_sysref_p), .IB(adrv9009_sysref_n), .O(adrv9009_sysref_i));
   wire tx_sync_i; IBUFDS #(.DIFF_TERM("FALSE")) u_ib_tx_sync (.I(tx_sync_p), .IB(tx_sync_n), .O(tx_sync_i));
   wire tx_sync_1_i; IBUFDS #(.DIFF_TERM("FALSE")) u_ib_tx_sync_1 (.I(tx_sync_1_p), .IB(tx_sync_1_n), .O(tx_sync_1_i));

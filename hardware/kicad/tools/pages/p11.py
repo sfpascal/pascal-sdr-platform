@@ -87,8 +87,15 @@ def draw(sheet, inst):
         "2": "GND", "6": "ANT_BIAS", "4": "ANT_SHORT_N",
     }, n=1, keep=("1", "3", "5", "6", "4"))
     pg.passive("R", g(90), g(216), "210k 1%", R0402, "ANT_ILIM", "GND")
-    pg.passive("L", g(90), g(236), "BLM18KG471", "pascal:L_Murata_BLM18KG_0603", "ANT_BIAS", "GNSS_RF",
-               ref="FB1101", horiz=True)
+    # TCCH-80+ 原厂明确列出 active antenna 应用；50–8200 MHz 典型插损约 0.35–0.57 dB，
+    # 相比 0603 磁珠在 L1/L2/L5 的约 108–146 Ω，不再形成约 0.6–0.8 dB 的并联加载。
+    # pin1 为 RF+DC，pin3 为 DC；pin2/4 NC，安装面必须隔离无关导体。
+    choke = pg.part(
+        "pascal:TCCH-80+", g(90), g(236), "L1101", "TCCH-80+",
+        "pascal:Mini-Circuits_GU1604_TCCH-80", label_side="r",
+    )
+    pg.pins(choke, {"1": "GNSS_RF", "3": "ANT_BIAS", "2": None, "4": None},
+            n=1, keep=("1", "3"))
     pg.passive("C", g(76), g(256), "100nF/10V", C0402, "ANT_BIAS", "GND")
     pg.diode("Device:D_TVS", g(120), g(256), "D1101", "PESD5V0F1BL,315", FP_ESD, "GNSS_RF", "GND")
     J = pg.part("Connector:Conn_Coaxial", g(140), g(250), "J1101", "GPPO-JHD12", FP_SSMP)

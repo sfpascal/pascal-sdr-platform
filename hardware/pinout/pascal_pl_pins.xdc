@@ -2,6 +2,7 @@
 # HP 64/65/66 VCCO = 1.8 V ; HD 43/44/45/46 VCCO = 3.3 V
 set_property -dict {PACKAGE_PIN L3 IOSTANDARD LVDS} [get_ports adrv9009_sysref_p] ; # IO_L12P_T1U_N10_GC_65 AD9528 SYSREF -> FPGA, GC
 set_property -dict {PACKAGE_PIN L2 IOSTANDARD LVDS} [get_ports adrv9009_sysref_n] ; # IO_L12N_T1U_N11_GC_65
+# Single 100 ohm termination for this pair. Do not add a parallel board resistor.
 set_property DIFF_TERM_ADV TERM_100 [get_ports {adrv9009_sysref_p adrv9009_sysref_n}]
 set_property -dict {PACKAGE_PIN K4 IOSTANDARD LVDS} [get_ports tx_sync_p] ; # IO_L11P_T1U_N8_GC_65 9009 SYNCOUT0 -> FPGA, GC
 set_property -dict {PACKAGE_PIN K3 IOSTANDARD LVDS} [get_ports tx_sync_n] ; # IO_L11N_T1U_N9_GC_65
@@ -13,6 +14,8 @@ set_property -dict {PACKAGE_PIN K2 IOSTANDARD LVDS} [get_ports rx_sync_p] ; # IO
 set_property -dict {PACKAGE_PIN J2 IOSTANDARD LVDS} [get_ports rx_sync_n] ; # IO_L9N_T1L_N5_AD12N_65
 set_property -dict {PACKAGE_PIN J1 IOSTANDARD LVDS} [get_ports rx_os_sync_p] ; # IO_L8P_T1L_N2_AD5P_65 FPGA -> 9009 SYNCIN1
 set_property -dict {PACKAGE_PIN H1 IOSTANDARD LVDS} [get_ports rx_os_sync_n] ; # IO_L8N_T1L_N3_AD5N_65
+# DS925 LVDS bounds used for F06 assume PRE_EMPHASIS false. ADRV9009 SYNCIN already has 100 ohms.
+set_property LVDS_PRE_EMPHASIS FALSE [get_ports {rx_sync_p rx_sync_n rx_os_sync_p rx_os_sync_n}]
 set_property -dict {PACKAGE_PIN W8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports spi_clk] ; # IO_L1P_T0L_N0_DBC_65 shared SPI
 set_property -dict {PACKAGE_PIN Y8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports spi_mosi] ; # IO_L1N_T0L_N1_DBC_65 shared SPI
 set_property -dict {PACKAGE_PIN U9 IOSTANDARD LVCMOS18} [get_ports spi_miso] ; # IO_L2P_T0L_N2_65 shared SPI
@@ -48,16 +51,16 @@ set_property -dict {PACKAGE_PIN K8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports adr
 set_property -dict {PACKAGE_PIN K7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports adrv9009_gpio_16] ; # IO_L22N_T3U_N7_DBC_AD0N_65
 set_property -dict {PACKAGE_PIN K9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports adrv9009_gpio_17] ; # IO_L23P_T3U_N8_I2C_SCLK_65
 set_property -dict {PACKAGE_PIN J9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports adrv9009_gpio_18] ; # IO_L23N_T3U_N9_65
-set_property -dict {PACKAGE_PIN AC9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_sclk] ; # IO_L1P_T0L_N0_DBC_64 RM67162 QSPI
-set_property -dict {PACKAGE_PIN AD9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_csn] ; # IO_L1N_T0L_N1_DBC_64 pull-up
-set_property -dict {PACKAGE_PIN AE9 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_d0] ; # IO_L2P_T0L_N2_64
-set_property -dict {PACKAGE_PIN AE8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_d1] ; # IO_L2N_T0L_N3_64
-set_property -dict {PACKAGE_PIN AB8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_d2] ; # IO_L3P_T0L_N4_AD15P_64
-set_property -dict {PACKAGE_PIN AC8 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_d3] ; # IO_L3N_T0L_N5_AD15N_64
-set_property -dict {PACKAGE_PIN AD7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_reset_n] ; # IO_L4P_T0U_N6_DBC_AD7P_64 pull-down
+set_property -dict {PACKAGE_PIN AC9 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_sclk] ; # IO_L1P_T0L_N0_DBC_64 RM67162 QSPI
+set_property -dict {PACKAGE_PIN AD9 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_csn] ; # IO_L1N_T0L_N1_DBC_64 pull-up
+set_property -dict {PACKAGE_PIN AE9 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_d0] ; # IO_L2P_T0L_N2_64
+set_property -dict {PACKAGE_PIN AE8 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_d1] ; # IO_L2N_T0L_N3_64
+set_property -dict {PACKAGE_PIN AB8 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_d2] ; # IO_L3P_T0L_N4_AD15P_64
+set_property -dict {PACKAGE_PIN AC8 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_d3] ; # IO_L3N_T0L_N5_AD15N_64
+set_property -dict {PACKAGE_PIN AD7 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_reset_n] ; # IO_L4P_T0U_N6_DBC_AD7P_64 pull-down
 set_property -dict {PACKAGE_PIN AE7 IOSTANDARD LVCMOS18} [get_ports lcd_te] ; # IO_L4N_T0U_N7_DBC_AD7N_64
-set_property -dict {PACKAGE_PIN AB7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_swire] ; # IO_L5P_T0U_N8_AD14P_64 SGM3833B CTRL threshold TBD
-set_property -dict {PACKAGE_PIN AC7 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports lcd_ol_en] ; # IO_L5N_T0U_N9_AD14N_64 0R option
+set_property -dict {PACKAGE_PIN AB7 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_swire] ; # IO_L5P_T0U_N8_AD14P_64 SGM3833B CTRL threshold TBD
+set_property -dict {PACKAGE_PIN AC7 IOSTANDARD LVCMOS18 DRIVE 12 SLEW SLOW} [get_ports lcd_ol_en] ; # IO_L5N_T0U_N9_AD14N_64 0R option
 set_property -dict {PACKAGE_PIN AG4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports imu_csn] ; # IO_L19P_T3L_N0_DBC_AD9P_64
 set_property -dict {PACKAGE_PIN AH4 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports imu_sck] ; # IO_L19N_T3L_N1_DBC_AD9N_64
 set_property -dict {PACKAGE_PIN AG3 IOSTANDARD LVCMOS18 SLEW SLOW} [get_ports imu_sdi] ; # IO_L20P_T3L_N2_AD1P_64

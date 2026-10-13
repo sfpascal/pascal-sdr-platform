@@ -59,7 +59,7 @@ flowchart LR
   C9528[AD9528]
   VCXO[122.88 MHz VCXO]
   T9[ADRV9009]
-  RF[GPPO TX/RX x4，ORx x2 DNP]
+  RF[GPPO TX/RX x4，ORx x2 首板实贴]
 
   VIN --> MP
   VIN --> C9528
@@ -125,7 +125,7 @@ UG-1295：Framer A+B 合计 ≤ **4 条 serializer**。RX（L=2）+ ORx（L=2）
 
 ### 4.3 ~~放弃并发 ORx 的具体损失~~（10-10 删除）
 
-原表基于"ORx 无 lane"的错误前提，已删除。现行：ORx 有独立的 2 条 lane，FDD 外部 DPD、ORx 并行观测都可由固件 profile 打开；硬件 ORx 链路器件首板 DNP，按需贴装。
+原表基于"ORx 无 lane"的错误前提，已删除。现行：ORx 有独立的 2 条 lane，FDD 外部 DPD、ORx 并行观测都可由固件 profile 打开；硬件 ORx 链路首板全装，差分侧 100 pF AC 耦合、并联 0 Ω DNP。
 
 ### 4.4 固件工作量（最大风险之一）
 
@@ -258,7 +258,7 @@ ADI HDL / device tree / no-OS 默认按 ZU11EG 等 8 transceiver 平台。本板
 | 启动 / 调试 | **2 × `MT25QU01GBBB8E12-0AUT`（`RW320`）**，1.8 V，dual-parallel = 256 MB，**QSPI32**；`TC2050-IDC-NL`（PS JTAG + UART0） |
 | 网口 | 板上无 PHY；GEM3 经 EMIO 出 RGMII 到扩展 B2B J1301 |
 | PS-GTR | lane0/1 PCIe Gen2 ×2 → M.2；lane2 USB3（`HD3SS3212`）；lane3 → J1302 |
-| RF | `TCM1-83X+` 巴伦 + **`GPPO-JHD12`** 板端座：TX/RX 各 2 实贴，ORx ×2 DNP |
+| RF | `TCM1-83X+` 巴伦 + **`GPPO-JHD12`** 板端座：TX/RX/ORx 六路首板全装 |
 
 ---
 
@@ -271,7 +271,7 @@ ADI HDL / device tree / no-OS 默认按 ZU11EG 等 8 transceiver 平台。本板
 | R3 | 2 GB 跑 Linux 长采集不足 | 中 | 缓冲策略；4 GB 只能换 `FW` 封装双 rank 料并改版（见 §5.3），本版不留兼容焊盘 |
 | R4 | 10 层电源切缝破坏 DDR 参考 | 高 | 叠层冻结 + 分割评审 + PI 仿真 |
 | R5 | 0.8 mm 扇出不开 | 高 | via-in-pad / HDI；参考 TE0820 朝向 |
-| R6 | FDD + 外部 DPD 需求出现 | 低 | ORx 有独立 lane，固件开并发 profile 即可；首板 ORx 链路器件 DNP，需贴装 |
+| R6 | FDD + 外部 DPD 需求出现 | 低 | ORx 有独立 lane 且首板已装；外部 PA 反馈仍须增加定向耦合、衰减/限幅和固件时分调度 |
 | R7 | XA 交期 / 库存 XCZU4EG 封装不符 | 中 | 外购核球图；勿用不明封装库存顶替 |
 
 ---

@@ -1,6 +1,6 @@
 # 原理图开画复查（2026-10-09）
 
-> **2026-10-12：** 现行电气结论见 [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md)。后续复核新增 F27–F30：M.2 PET/PER 接反、TX 低频扼流/18 pF 隔直风险、PL FSYSREF/TX SYNC 端接缺失，修复前状态 `BLOCKED`；浪涌、环路/热、高速 SI 和首板测量仍是门禁。下文「可画」和 §4 采购表是 10-09 开画时的历史结论，不要再当成现状。
+> **2026-10-13：** 现行电气结论见 [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md)。F27 已修；F28 的 43 nH 仍不足；F29 隔直已从 18 pF 改为 100 pF 但未签核；F30 端接在 XDC。状态仍 `BLOCKED`。下文「可画」和 §4 采购表是 10-09 开画时的历史结论，不要再当成现状。
 
 > 取代 [`schematic-readiness-2026-10-08.md`](schematic-readiness-2026-10-08.md) 的 §1 结论与 §6 门禁；10-08 文档的缺陷闭合记录（D1–D3、§3.1–3.6）仍有效。布局侧阻塞以 [`pcb-readiness-audit-2026-10-08.md`](pcb-readiness-audit-2026-10-08.md) 为准，用户待定项总表以 [`unlocked-items-audit-2026-10-07.md`](unlocked-items-audit-2026-10-07.md) 为准。
 >

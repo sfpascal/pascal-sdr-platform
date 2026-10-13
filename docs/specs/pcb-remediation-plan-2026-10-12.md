@@ -25,7 +25,7 @@
 
 ### 2.1 F27 — M.2 PCIe PET/PER 方向接反
 
-现状：J1303 lane 0/1 均把主机 `PCIE.TX` 经 220 nF 接到插座 PER，把插座 PET 直连主机 `PCIE.RX`。M.2 规范中 PET 是主机发送、PER 是主机接收；当前连接会导致 NVMe 链路无法建立。P/N 极性本身没有单独反相。
+2026-10-12 已落地：`p13.py` 按下面的脚表接线，生成器含脚号断言，原理图已重生成，PCB 上 J1303 对应焊盘已同步。修复前的错误是主机 TX 经 220 nF 接到 PER、PET 直连主机 RX。
 
 生成器修复表：
 
@@ -58,12 +58,18 @@
 - `hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_sch`
 - `hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb`
 
-### 2.2 F28/F29 — TX 扼流与 18 pF 低频覆盖
+### 2.2 F28/F29 — TX 扼流与串联隔直低频覆盖
 
 现状：
 
-- L1001–L1004 为 43 nH。75 MHz 时感抗约 20 Ω，不满足 ADRV9009“最低工作频率处至少为负载阻抗 3 倍”的馈电扼流判据；电流额定值足够，但不能替代低频阻抗判据。
-- C1110/C1119/C1126/C1133 为实贴 18 pF 串联隔直。按 50 Ω单端模型，其高通拐点约 88 MHz，75 MHz 时容抗约 118 Ω；不能与“75 MHz 起覆盖”同时直接放行。
+- 2026-10-14 已改为 L1001–L1004 `TCCH-80+`，删除 R1119–R1122、L1005–L1008 与 C1156–C1159 双装料结构；GU1604 已置于 U0901 背面两侧。
+- C1110/C1119/C1126/C1133 原为实贴 18 pF。2026-10-13 已改为 100 pF C0G。18 pF 在 75 MHz 的容抗约 118 Ω，不能与“75 MHz 起覆盖”同时放行；100 pF 只是筛选后的首装值。
+
+2026-10-12 首轮仿真结果见 [`rf-frontend-simulation-2026-10-12.md`](rf-frontend-simulation-2026-10-12.md)：
+
+- Murata 官方 NG 模型的两腿差分阻抗要到约 277 MHz 才达到 150 Ω；75 MHz 仅 41.29 Ω，F28 明确 FAIL。
+- 理想 18 pF 在 75 MHz 的 TX 联合 choke 路径损耗约 5.48 dB（加巴伦典型后约 7.10 dB），RX 仅电容路径约 3.78 dB，F29 明确 FAIL。
+- 2026-10-14：RF 隔直锁 Murata `GRM1555C1H101JA01D` 100 pF；与 TCCH、TCM1-83X+ 的复数组件模型已通过。F29 仍未最终关闭，因为缺 PCB/GPPO、温度和成板通道。C0211 的 18 pF 补偿电容不动。
 
 实施与验收：
 
@@ -83,7 +89,7 @@
 
 ### 2.3 F30 — PL FSYSREF 与 TX SYNC 接收端接
 
-现状：`REFCLK.FSYSREF_P/N`、`JSYNC.TX_SYNC_P/N`、`TX_SYNC1_P/N` 均进入 FPGA。原理图未放外部 100 Ω；`pascal_top.v` 的对应 `IBUFDS` 使用 `DIFF_TERM("FALSE")`，也未找到 XDC 内部端接，因此三对当前没有接收端差分终端。
+现状：`REFCLK.FSYSREF_P/N`、`JSYNC.TX_SYNC_P/N`、`TX_SYNC1_P/N` 均进入 FPGA。复核确认 `hardware/pinout/pascal_pl_pins.xdc` 已对三对设置 `DIFF_TERM_ADV=TERM_100`，且 `build_pl.tcl` 会加载该 XDC。`pascal_top.v` 的对应 `IBUFDS` 保持 `DIFF_TERM("FALSE")` 是为避免重复端接；当前只缺综合后 I/O 属性报告。
 
 实施：
 
@@ -102,6 +108,8 @@
 ### 2.4 F05 — RM67162 1.8 V 显示接口
 
 现状：保守比较把 XAZU4EV LVCMOS18 的保证 VOH 与 RM67162 VIH 放在最坏角，得到约 90 mV 负裕量。这个结果可能包含“输出保证值按额定灌拉电流、实际 CMOS 输入只有微安级负载”的保守叠加，不能据此直接添加转换器。
+
+2026-10-12 静态 IBIS 复核见 [`interface-margin-simulation-2026-10-12.md`](interface-margin-simulation-2026-10-12.md)：面板与 bank 64 共用 `1.8V_DIG`，AMD `HP_LVCMOS18_S_12` 在 1.71 V/1 µA 最小角的高、低裕量均约 +342 mV，TE 反向也有 +198/+288 mV，**DC 门通过且无需转换器**。2026-10-13 已把对应输出写成 `DRIVE 12 SLEW SLOW`。面板无 IBIS/输入电容，40 MHz 波形、FPC 和串阻仍待布局后仿真/实测。
 
 | 步骤 | 动作 | 产出 / 验收 |
 |---|---|---|
@@ -124,10 +132,12 @@
 
 现状：现有最坏估算的共模低端约 0.773 V，低于 ADRV9009 规范下限 0.825 V。SYNC 是控制信号，不允许未经波形验证就照搬时钟链的 AC 耦合。
 
+2026-10-12 静态边界复核见 [`interface-margin-simulation-2026-10-12.md`](interface-margin-simulation-2026-10-12.md)：ADRV9009 Rev.B 已明确 SYNCIN 内部 100 Ω端接，不加外部 100 Ω。AMD DS925 典型值给出单脚 1.075/1.425 V，各有 250 mV 裕量；独立 `VOCM(min)` 与 `VOD(max)` 组合仍得到 0.773 V（−52 mV）。两极值未必相关，须用支持 IBIS ISSO 的仿真器或台架测量关闭，F06 保持 OPEN。2026-10-13 已把 `rx_sync_*`、`rx_os_sync_*` 的 `LVDS_PRE_EMPHASIS` 明确写成 FALSE。
+
 | 步骤 | 动作 | 产出 / 验收 |
 |---|---|---|
 | 1 | 使用 AMD bank 65 LVDS 输出 IBIS 与仓库内 `adrv9009_cmos_gpio_SYNC LVDS.ibs` 联合仿真；包含 100 Ω差分端接、实际走线和 PVT | 差分摆幅、共模、单端最大/最小、电流和建立保持时间报告 |
-| 2 | 核实 ADRV9009 SYNCIN 是否已有内部端接；若无，100 Ω放在接收端；若有，禁止再并联导致 50 Ω | 原理图和 BOM 中端接唯一、位置明确 |
+| 2 | **已完成**：ADRV9009 Rev.B Table 2 明确 SYNCIN 内部 100 Ω端接；禁止再并联外部 100 Ω导致 50 Ω | 原理图/BOM 保持无外部端接，内部端接唯一 |
 | 3 | 若 DC 耦合全角通过，保留直连，并在 FPGA 端和 ADRV9009 端各留一组可测点；不添加无依据的共模偏置 | 共模和差分摆幅对数据手册上下限均留可量化裕量 |
 | 4 | 若 DC 耦合失败，优先选择 1.8 V 输入、输出共模明确覆盖 ADRV9009 的 LVDS buffer/translator；次选才是经 ADI 确认的 AC 耦合 + 接收端偏置网络 | 器件额定值、掉电状态、延迟/skew、输出共模全角通过 |
 | 5 | 首板对 RX_SYNC/ORX_SYNC 两对分别测量，不以其中一对代替另一对；同时验证 FPGA 未配置和 RF 未上电时不倒灌 | 共模、差分幅度、脉宽和 JESD 链路重复同步通过 |

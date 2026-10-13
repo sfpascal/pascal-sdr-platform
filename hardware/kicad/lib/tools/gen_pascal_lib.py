@@ -520,6 +520,10 @@ SIMPLE = [
      "Microchip VCC1 CMOS XO 1.8 V 15 pF tri-state, +-50 ppm -40..85 C, 33.3333 MHz, LDFN-4 7x5. Pins p10, land p13", None),
     ("TCM1-83X.csv", "TCM1-83X+", "RF_Mini-Circuits:Mini-Circuits_DB1627",
      "TCM1-83X/TCM1-83X+.pdf", "Mini-Circuits 1:1 RF balun transformer 10-8000 MHz, case DB1627 (PL-395)", None),
+    ("TCCH-80+.csv", "TCCH-80+", "pascal:Mini-Circuits_GU1604_TCCH-80",
+     "TCCH-80/TCCH-80+.pdf",
+     "Mini-Circuits 50-8200 MHz bias-tee RF choke, GU1604. Pin 1 RF+DC, pin 3 DC, pins 2/4 NC; "
+     "mounting surface must be isolated from external conductors", None),
     ("V15P8HM3.csv", "V15P8HM3", "Package_TO_SOT_SMD:TO-277A",
      "V15P8HM3/v15p8.pdf", "Vishay 15A 80V TMBS Schottky rectifier, TO-277A (SMPC). Pins 1,2 = anode, tab = cathode", None),
     ("LTC4368.csv", "LTC4368IMS-2", "pascal:ADI_MS10_MSOP-10_3x3mm_P0.5mm",
@@ -574,6 +578,8 @@ def all_symbols():
             s["ref"] = "D"
         elif name.startswith("TCM1"):
             s["ref"] = "T"
+        elif name.startswith("TCCH"):
+            s["ref"] = "L"
         elif name.startswith("SK68"):
             s["ref"] = "D"
         elif name.startswith("SQJ"):
@@ -1085,6 +1091,34 @@ def footprints():
             ("7", 0.75, -0.75, 0.25, 0.55), ("8", 0.25, -0.75, 0.25, 0.55),
             ("9", -0.25, -0.75, 0.25, 0.55), ("10", -0.75, -0.75, 0.25, 0.55)):
         f.rect(n, x, y, w, h, r=0.05)
+    f.emit()
+
+    # Mini-Circuits GU1604 Rev W: body 3.81 square; recommended lands
+    # 0.76 x 1.27, columns 2.54 apart, overall vertical land extent 4.06.
+    # GU1604 outline drawing numbers the mounting face 2/1 over 3/4. Mirrored
+    # into KiCad's top view, pin 1 is TL and pin 3 is BR. The complete body
+    # area is a copper/via keepout; lands extend beyond the body in Y so tracks
+    # can enter from the package ends without copper under the ceramic base.
+    f = FP(
+        "Mini-Circuits_GU1604_TCCH-80",
+        "Mini-Circuits GU1604 Rev W (02 Jul 2024): 3.81x3.81x3.81 mm, "
+        "land KxH 0.76x1.27 mm, column pitch D 2.54 mm, overall land height J 4.06 mm. "
+        "TCCH-80+ pin 1 RF+DC, pin 3 DC, pins 2/4 NC. Mounting surface isolated from external conductors",
+        "Mini-Circuits GU1604 TCCH-80 bias tee RF choke",
+        (-1.905, -1.905, 1.905, 1.905),
+        pin1="tl",
+    )
+    for number, x, y in (
+        ("1", -1.27, -1.395),
+        ("2", 1.27, -1.395),
+        ("3", 1.27, 1.395),
+        ("4", -1.27, 1.395),
+    ):
+        f.rect(number, x, y, 0.76, 1.27)
+    f.keepout(
+        "F.Cu",
+        [(-1.905, -1.905), (1.905, -1.905), (1.905, 1.905), (-1.905, 1.905)],
+    )
     f.emit()
 
     # HD3SS3212 RKS0020A: p20 outline, p21 land (pads 0.6x0.25, columns (2.3) apart, EP 1x3), p22 stencil

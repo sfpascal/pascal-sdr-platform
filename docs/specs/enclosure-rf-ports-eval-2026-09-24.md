@@ -26,7 +26,7 @@
 |---|---|---|---|
 | TX1 / TX2 | SSMP | SMA | 否 |
 | RX1 / RX2 | SSMP | SMA | 否 |
-| ORX1 / ORX2 | SSMP（可 DNP） | SMA 或堵头 | 壳体可先打孔不装座 |
+| ORX1 / ORX2 | GPPO/SSMP 首板实贴 | SMA | ORX QEC 调试接 50 Ω；外部 PA 反馈须经耦合、衰减和限幅 |
 | GNSS（L1+L5 有源） | SSMP，**背面 F9P 同侧** | SMA | 否 |
 | 铷钟 10 MHz | SSMP | SMA（可标 10 MHz） | 否 |
 

@@ -18,10 +18,14 @@
 | [schematic-hierarchy-2026-10-09.md](schematic-hierarchy-2026-10-09.md) | **原理图层次与模块接口约定（现行）**：总图 → 6 个模块（M1–M6）→ 18 张页图（01 / 01b / 01c / 02 / 02b / 03 / 04 / 05 / 05b / 06–14，合计 25 个 `.kicad_sch`）；跨页总线表、命名规则、生成 / 自检工具；`RF_EN` 定为 W12（HD 44，原 `pwr_status0`） |
 | [board-outline-floorplan-2026-10-10.md](board-outline-floorplan-2026-10-10.md) | **板框（现行）**：10-11 缩板 **82 × 96 mm**（~~100 × 98~~、~~86 × 93~~，−19.7 %）；中尺寸 IC / 电感也可下背面；FX23L ×2、M.2（横放）、TF、F9P 在背面，阻容优先背面；安装孔 / 7+1 GPPO / Type-C / 键 / FPC / FX23L / XAZU / 9009 / M.2 / F9P / TF 坐标；HDI 板级规则与 DRC 例外；DRC 0 错误 |
 | [pcb-layout-handbook-2026-10-11.md](pcb-layout-handbook-2026-10-11.md) | **画 PCB 入口**：skill 优先级、冻结板框与坐标、叠层 / netclass / 走线 / 铺铜、一博 overlay 取舍、布线前还没做的 |
-| [pcb-start-readiness-2026-10-12.md](pcb-start-readiness-2026-10-12.md) | **PCB 开工准入（现行）**：A 机械/功能细排、B BGA 电源地扇出 `CONDITIONAL GO`；C 普通低速与 D LPDDR4/JESD/RF/电源关键布线 `NO-GO`；原理图 F27–F30 仍阻断 |
+| [pcb-start-readiness-2026-10-12.md](pcb-start-readiness-2026-10-12.md) | **PCB 开工准入（现行）**：A 机械/功能细排、B BGA 电源地扇出 `CONDITIONAL GO`；C 普通低速与 D LPDDR4/JESD/RF/电源关键布线 `NO-GO`；F27 已修，F30 待综合报告，F28/F29 实测模型判定失败 |
 | [pcb-remediation-plan-2026-10-12.md](pcb-remediation-plan-2026-10-12.md) | **整改执行方案（现行）**：覆盖 F27–F30、电气门禁、VCXO/去耦/ULPI/体电容归位、BGA 扇出、netclass、机械/叠层、ERC/DRC 和采购验收 |
-| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画历史记录**：01–14 页已画完；现行电气结论以 [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md) 为准（F27–F30 未闭合，当前 `BLOCKED`）；板框 82 × 96 |
-| [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md) | **原理图电气审计明细（现行）**：7 类 46 项；F27–F30 覆盖 M.2 方向、TX 43 nH/18 pF 低频风险及 PL LVDS 端接缺失，当前 `BLOCKED` |
+| [rf-frontend-simulation-2026-10-12.md](rf-frontend-simulation-2026-10-12.md) | **F28/F29 仿真**：旧 43 nH 失败；`TCCH-80+` + `TCM1-83X+` + Murata 100 pF 复数组件模型 PASS，PCB/GPPO 与成板门禁未关 |
+| [rf-component-reassessment-2026-10-14.md](rf-component-reassessment-2026-10-14.md) | **全部 RF 组件复核（现行）**：TX/GNSS 冻结 `TCCH-80+`，自动切换否决；ORX 六路首板全装；GU1604 排布与锁料已同步 |
+| [interface-margin-simulation-2026-10-12.md](interface-margin-simulation-2026-10-12.md) | **F05/F06 静态仿真**：RM67162 共轨 DC 裕量通过、不加转换器，XDC 已写 DRIVE 12；SYNCIN 有内部 100 Ω且预加重已关，典型通过但独立最坏低脚仍 −52 mV |
+| [simulation-results-archive-2026-10-12.md](simulation-results-archive-2026-10-12.md) | **仿真结果回溯总表**：F28/F29/F05/F06 输入、复现命令、数值、门禁、原始产物路径与未做项一览 |
+| [schematic-readiness-2026-10-09.md](schematic-readiness-2026-10-09.md) | **原理图开画历史记录**：01–14 页已画完；现行电气结论以 [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md) 为准（F28/F29 仍阻断射频冻结）；板框 82 × 96 |
+| [schematic-audit-2026-10-12.md](schematic-audit-2026-10-12.md) | **原理图电气审计明细（现行）**：7 类 46 项；F27 已修，F30 端接在 XDC；F28/F29 仍使射频冻结 `BLOCKED` |
 | [schematic-readiness-2026-10-08.md](schematic-readiness-2026-10-08.md) | ~~现行~~ **10-09 结论被取代**（缺陷闭合记录仍有效）：逐项回手册核对；3 个跨电压域缺陷（`AD9528` SPI 3.3 V 直连 HP 1.8 V、PPS 3.3 V 进 `AD9545` REF、铷钟幅度超范围）+ 5 个定义缺口（`ADS7953` 基准 / 通道表、时钟 OUTn 分配、lane 数文档冲突、反馈电阻、屏 QSPI 脚位）。**10-08 第二轮**：D2、D3 闭合（铷钟改差分 + `ADT1-1+` 巴伦），`ADS7953` 基准锁 `REF3425IDBVR`；只剩 D1 挡 09 页，其余可开画 |
 | [io-interface-audit-2026-10-08.md](io-interface-audit-2026-10-08.md) | **全芯片接口审计（10-08）**：逐信号核对电平 / 绝对最大 / 上下拉域 / 断电倒灌 / strap。3 项整机上不了电（`STM6601` 订货码错——10-08 已改 `CM2D`；ENSW3 PG 线与死锁；eFuse PGTH 未接）+ 14 项接法缺陷（TF 卡 BootROM 无电、M.2 卡侧缺 REFCLK、F9P `VCC_RF` 超 50 mA、`MCU_INT` / `ADS7953` / VCXO 倒灌等），改法已回写；约 30 项未用脚默认处理 |
 | [schematic-readiness-2026-10-01.md](schematic-readiness-2026-10-01.md) | ~~现行~~ **10-08 被取代**：P0 = MPSoC 引脚 / bank 规划、上电时序（核电 OTP 问题已闭合）；小器件与连接器缺口；15 页分页与每页就绪度 |
