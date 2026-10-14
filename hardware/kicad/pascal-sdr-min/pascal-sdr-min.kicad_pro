@@ -514,6 +514,25 @@
       },
       {
         "bus_width": 12,
+        "clearance": 0.1372,
+        "diff_pair_gap": 0.1524,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.1372,
+        "line_style": 0,
+        "microvia_diameter": 0.275,
+        "microvia_drill": 0.125,
+        "name": "RF_DIFF",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 11,
+        "schematic_color": "rgba(0, 0, 0, 0.000)",
+        "track_width": 0.1372,
+        "tuning_profile": "",
+        "via_diameter": 0.45,
+        "via_drill": 0.2,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
         "clearance": 0.094,
         "diff_pair_gap": 0.254,
         "diff_pair_via_gap": 0.25,
@@ -743,6 +762,102 @@
         "pattern": "*ORX2_SE*"
       },
       {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX1_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX1_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX1_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX1_BN"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX2_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX2_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX2_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/TX2_BN"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX1_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX1_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX1_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX1_BN"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX2_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX2_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX2_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/RX2_BN"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX1_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX1_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX1_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX1_BN"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX2_P"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX2_N"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX2_BP"
+      },
+      {
+        "netclass": "RF_DIFF",
+        "pattern": "*/ORX2_BN"
+      },
+      {
         "netclass": "JESD_100",
         "pattern": "*GTH_RX*"
       },
@@ -781,6 +896,38 @@
       {
         "netclass": "JESD_100",
         "pattern": "*FMC_CLK*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*ORX_SYNC_P*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*ORX_SYNC_N*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*RX_SYNC_P*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*RX_SYNC_N*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*TX_SYNC_P*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*TX_SYNC_N*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*TX_SYNC1_P*"
+      },
+      {
+        "netclass": "JESD_100",
+        "pattern": "*TX_SYNC1_N*"
       },
       {
         "netclass": "USB3_90",
@@ -982,7 +1129,7 @@
       "include_excluded_from_bom": true,
       "name": "Default Editing",
       "sort_asc": true,
-      "sort_field": "\u4f4d\u53f7"
+      "sort_field": "位号"
     },
     "bus_aliases": {
       "ADC_SPI": [

@@ -133,6 +133,8 @@ def cls(name, priority, track, clearance=None, diff_w=None, diff_gap=None):
 # priority：数字越小越优先；Default 最大
 CLASSES = [
     cls("RF_50", 10, mil(7.0)),
+    # 9009↔巴伦差分：Jupiter/本仓目标奇模 35–40 Ω → Zdiff≈70–80 Ω；几何暂用 L5 76 Ω 已反算值作 L1 起点，发板前须 L1 coupon 复核
+    cls("RF_DIFF", 11, mil(5.4), mil(5.4), mil(5.4), mil(6.0)),
     cls("JESD_100", 20, mil(3.7), mil(3.7), mil(3.7), mil(10.0)),
     cls("USB3_90", 30, mil(4.0), mil(4.0), mil(4.0), mil(6.0)),
     cls("USB2_90", 31, mil(4.0), mil(4.0), mil(4.0), mil(6.0)),
@@ -159,6 +161,31 @@ PATTERNS = [
     ("RF_50", "*RX2_SE*"),
     ("RF_50", "*ORX1_SE*"),
     ("RF_50", "*ORX2_SE*"),
+    # 巴伦差分（含 BP/BN 与 P/N）；须排在更宽通配之前
+    ("RF_DIFF", "*/TX1_P"),
+    ("RF_DIFF", "*/TX1_N"),
+    ("RF_DIFF", "*/TX1_BP"),
+    ("RF_DIFF", "*/TX1_BN"),
+    ("RF_DIFF", "*/TX2_P"),
+    ("RF_DIFF", "*/TX2_N"),
+    ("RF_DIFF", "*/TX2_BP"),
+    ("RF_DIFF", "*/TX2_BN"),
+    ("RF_DIFF", "*/RX1_P"),
+    ("RF_DIFF", "*/RX1_N"),
+    ("RF_DIFF", "*/RX1_BP"),
+    ("RF_DIFF", "*/RX1_BN"),
+    ("RF_DIFF", "*/RX2_P"),
+    ("RF_DIFF", "*/RX2_N"),
+    ("RF_DIFF", "*/RX2_BP"),
+    ("RF_DIFF", "*/RX2_BN"),
+    ("RF_DIFF", "*/ORX1_P"),
+    ("RF_DIFF", "*/ORX1_N"),
+    ("RF_DIFF", "*/ORX1_BP"),
+    ("RF_DIFF", "*/ORX1_BN"),
+    ("RF_DIFF", "*/ORX2_P"),
+    ("RF_DIFF", "*/ORX2_N"),
+    ("RF_DIFF", "*/ORX2_BP"),
+    ("RF_DIFF", "*/ORX2_BN"),
     ("JESD_100", "*GTH_RX*"),
     ("JESD_100", "*GTH_TX*"),
     ("JESD_100", "*GTH_REF*"),
@@ -169,6 +196,15 @@ PATTERNS = [
     ("JESD_100", "*SYSREF_P*"),
     ("JESD_100", "*SYSREF_N*"),
     ("JESD_100", "*FMC_CLK*"),
+    # LVDS SYNC（勿用 *SYSREF* 以免误收 SYSREF_REQ）
+    ("JESD_100", "*ORX_SYNC_P*"),
+    ("JESD_100", "*ORX_SYNC_N*"),
+    ("JESD_100", "*RX_SYNC_P*"),
+    ("JESD_100", "*RX_SYNC_N*"),
+    ("JESD_100", "*TX_SYNC_P*"),
+    ("JESD_100", "*TX_SYNC_N*"),
+    ("JESD_100", "*TX_SYNC1_P*"),
+    ("JESD_100", "*TX_SYNC1_N*"),
     ("USB3_90", "*USB_SS*"),
     ("USB3_90", "*USB_C1.SSTX*"),
     ("USB3_90", "*USB_C1.SSRX*"),
@@ -211,6 +247,75 @@ def write_pro():
         f.write("\n")
     os.replace(tmp, PRO)
     print(f"netclasses {len(CLASSES)}  patterns {len(PATTERNS)} → {PRO}")
+
+
+def _ensure_board_netclass(ns, cdict):
+    """Create/update a NETCLASS on the loaded board from CLASSES dict (mm)."""
+    name = cdict["name"]
+    if name == "Default":
+        return ns.GetDefaultNetclass()
+    if ns.HasNetclass(name):
+        nc = ns.GetNetClassByName(name)
+    else:
+        nc = pcbnew.NETCLASS(name)
+        ns.SetNetclass(name, nc)
+        nc = ns.GetNetClassByName(name)
+    nc.SetName(name)
+    nc.SetPriority(int(cdict["priority"]))
+    nc.SetTrackWidth(pcbnew.FromMM(cdict["track_width"]))
+    nc.SetClearance(pcbnew.FromMM(cdict["clearance"]))
+    nc.SetDiffPairWidth(pcbnew.FromMM(cdict["diff_pair_width"]))
+    nc.SetDiffPairGap(pcbnew.FromMM(cdict["diff_pair_gap"]))
+    nc.SetDiffPairViaGap(pcbnew.FromMM(cdict["diff_pair_via_gap"]))
+    nc.SetViaDiameter(pcbnew.FromMM(cdict["via_diameter"]))
+    nc.SetViaDrill(pcbnew.FromMM(cdict["via_drill"]))
+    nc.SetuViaDiameter(pcbnew.FromMM(cdict["microvia_diameter"]))
+    nc.SetuViaDrill(pcbnew.FromMM(cdict["microvia_drill"]))
+    return nc
+
+
+def apply_netclass_patterns(board=None):
+    """Match PATTERNS onto board nets (first match wins) and sync CLASSES into board."""
+    import fnmatch
+
+    own = board is None
+    if own:
+        board = pcbnew.LoadBoard(PCB)
+    ns = board.GetDesignSettings().m_NetSettings
+    by_name = {}
+    for cdict in CLASSES:
+        by_name[cdict["name"]] = _ensure_board_netclass(ns, cdict)
+
+    netinfo = board.GetNetInfo()
+    changed = 0
+    assigned = {}
+    for i in range(netinfo.GetNetCount()):
+        ni = netinfo.GetNetItem(i)
+        if not ni:
+            continue
+        name = ni.GetNetname()
+        if not name:
+            continue
+        hit = None
+        for cls_name, pat in PATTERNS:
+            if fnmatch.fnmatchcase(name, pat):
+                hit = cls_name
+                break
+        if hit is None:
+            continue
+        nc = by_name.get(hit)
+        if nc is None:
+            continue
+        if ni.GetNetClassName() != hit:
+            ni.SetNetClass(nc)
+            changed += 1
+        assigned[name] = hit
+    if own:
+        # SaveBoard rewrites .kicad_pro — restore rules afterward
+        pcbnew.SaveBoard(PCB, board)
+        write_pro()
+    print(f"netclass assign: {changed} changed, {len(assigned)} matched patterns")
+    return assigned
 
 
 def write_stackup():
@@ -272,10 +377,38 @@ def rename_lpddr4_nets():
 
 
 def main():
+    import sys
+
     # SaveBoard 会重写 .kicad_pro / 可能丢掉 stackup：先改网络，再写叠层与 netclass
+    if "--netclass-only" in sys.argv:
+        write_pro()
+        apply_netclass_patterns()
+        board = pcbnew.LoadBoard(PCB)
+        still_default = []
+        sync_ok = 0
+        for i in range(board.GetNetInfo().GetNetCount()):
+            ni = board.GetNetInfo().GetNetItem(i)
+            if not ni:
+                continue
+            n = ni.GetNetname()
+            if re.search(r"/(TX|RX|ORX)[12]_(P|N|BP|BN)$", n):
+                if ni.GetNetClassName() == "Default":
+                    still_default.append(n)
+                elif ni.GetNetClassName() == "RF_DIFF":
+                    sync_ok += 1
+        print("balun-diff RF_DIFF:", sync_ok)
+        print("balun-diff still Default:", still_default)
+        assert not still_default, still_default
+        assert sync_ok == 24, sync_ok
+        d = json.load(open(PRO, encoding="utf-8"))
+        assert "RF_DIFF" in {c["name"] for c in d["net_settings"]["classes"]}
+        print("OK netclass-only")
+        return
+
     rename_lpddr4_nets()
     write_stackup()
     write_pro()
+    apply_netclass_patterns()
     board = pcbnew.LoadBoard(PCB)
     txt = open(PCB, encoding="utf-8").read()
     assert "(stackup" in txt and "dielectric 1" in txt
