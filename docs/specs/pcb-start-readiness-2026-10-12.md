@@ -2,9 +2,11 @@
 
 > **2026-10-14 RF 更新：** RF 不再限高 2.7 mm。TX/GNSS 已冻结 `TCCH-80+`，ORX 首板全装，GU1604 局部排布和 TCCH + TCM1-83X+ + Murata 100 pF 复数组件模型已完成。RF 最终铜的 `NO-GO` 仍不变，剩余阻断为 PCB/GPPO、温度/偏置角和首板 VNA/EVM，而非器件未选。
 
-- 审计基线：提交 `1b43987`
+- 审计基线：提交 `1b43987`；RF/M.2/netclass 落地基线 `ef8dacd`
 - 审计对象：`pascal-sdr-min` 原理图、现有 PCB 起点、现行规格、锁料表与已归档原厂资料
-- 2026-10-14 复确认：自检 242 个跨页网 0 问题，conncheck 4125 脚、0 短路/开路；锁料 218 行（213 PASS、5 USER_REVIEW、0 BLOCKED）；PCB 仍是 1154 封装、0 走线、0 过孔。未重跑 ERC、DRC 和 `sourcing_lock.py` reconcile。
+- 2026-10-14 复确认（提交后）：`selftest` 242 跨页网 0 问题，`conncheck` 4125 脚、0 短路/开路；锁料 215 行（209 PASS、6 USER_REVIEW、0 BLOCKED，含 GPPO 整组）；PCB 仍是 1154 封装、1325 网、0 走线、0 过孔。未重跑 ERC、DRC 和 `sourcing_lock.py` reconcile。
+- 2026-10-14 归位：Y0402 已收到 U0401 背面约 7.07 mm；C4901–C4934、R0730–R0738、C0569/C0570、Y0404 已退出射频岛或贴锚点。
+- 2026-10-14 续：Y0401 已出岛至 (161.38, 181.50) F，距 U0402 约 28 mm；FID1–3 正面全局保留，新增 FID4–6 背面全局与 FID7–10 局部（U0501/U0901）。普通低速布线仍 NO-GO，因 BGA 电源/地尚未扇出。
 - 总结论：**准备工作没有全部就绪。** A 机械/功能布局与 B BGA 电源地扇出仍是 CONDITIONAL GO；C 普通低速布线及 D 全部关键布线 NO-GO；F27 已修，F28/F29 的器件级条件已关闭但板级条件仍阻断射频铜冻结；placement freeze 与发板 NO-GO。
 - 适用边界：本结论允许在冻结约束内继续布局，不表示电气、SI、热或制造释放已经通过。
 
@@ -30,9 +32,9 @@
 | `conncheck.py` | 4125 个意图脚；missing/conflict/short/open 全为 0 | 通过 |
 | KiCad ERC | 原始 408 error + 4 warning；408 项全部来自生成器 `RT*` 路由令牌的故意悬空脚，4 项为既有符号脚型 `pin_to_pin` | 电气连通无新增缺陷；原始 ERC 非零仍是流程债务，释放前应配置显式豁免或 NC，避免真实错误被噪声淹没 |
 | 锁料 reconcile | 更新 0、未解析 0 | 覆盖完整 |
-| 锁料状态 | 2026-10-14 计数 218 行：213 PASS、5 USER_REVIEW、0 BLOCKED | J1201、J1202、T0401、U0701、U1201 仍需人工门禁；100 pF 行是手工从已锁料号拆出，未重跑 reconcile |
-| PCB DRC | 78 条，全部 warning；0 几何 error；499 个未连接 | 适合布局起步，不适合布线/发板 |
-| PCB 规模 | 10 层；1154 footprints；1314 nets；0 tracks；0 vias | 当前仍是布局起点 |
+| 锁料状态 | 2026-10-14 计数 215 行：209 PASS、6 USER_REVIEW、0 BLOCKED | J1201、J1202、T0401、U0701、U1201、GPPO×8 仍需人工门禁；未重跑 reconcile |
+| PCB DRC | 上次 78 条，全部 warning；0 几何 error；499 个未连接 | 适合布局起步，不适合布线/发板 |
+| PCB 规模 | 10 层；1154 footprints；1325 nets；0 tracks；0 vias | 当前仍是布局起点 |
 | 器件分布 | 正面 508、背面 646；三颗 BGA 封装/焊盘网络与原理图差为 0 | 大器件基线可继续细排，不代表周边器件已归位 |
 | 机械锚点 | 82 × 96 mm；8 个 GPPO 3.15 mm 槽口；冻结锚点 0 处偏差 | 不重跑 `floorplan_pcb.py --write`，细排不得移动三颗 BGA 与八个 GPPO |
 | 铜区 | 7 个已填充电源/地铜区 + 1 个 `MPSOC_DECAP` 规则区 | 平面策略已落板，但孤立铜和最终回流仍须随布线复查 |
@@ -66,8 +68,8 @@ DRC 78 条分类：
 | GNSS / RTC / 风扇 / 调试 | F9P-15B、RV-3028、KDB0305HA3-00、TC2050/TC2030 | 手册版本和已知接法闭合；风扇 0% 停转未获保证，调试脚复用仍有使用约束 | **CONDITIONAL PASS** | 布局可继续；热策略和接口标签须保留 |
 | 连接器与机械 | J1201、J1202、FX23L、M.2、风扇口袋、屏孔 | 坐标与禁布区已定义；J1201/J1202 正式客户图、壳体 2D/叠高未归档 | **USER_REVIEW** | 阻断机械/placement freeze，不阻断粗布局 |
 | 叠层与阻抗 | 10 层 `JLCH101611Y1-2116`、10 个 netclass、HDI 孔规则 | 已补 JESD/USB/PCIe/RF/LPDDR4 漏配，并去掉 `M2_PERST`、`SYSREF_REQ`、`GTR_RREF` 误配；Dk/tanδ 仍为占位值 | **CONDITIONAL PASS** | 可规划和试扇出；关键阻抗铜冻结前须取得最终回签 |
-| 采购与生命周期 | 218 行 sourcing lock | 无 BLOCKED；D9WRW EOL、SGM3833B NRND 等 5 项 USER_REVIEW。射频隔直已拆成独立 100 pF 行 | **USER_REVIEW** | 本批手头料可支持试制；量产释放不得标 PASS |
-| PCB 物理准入 | VCXO/去耦/ULPI/体电容位置、fiducial | Y0402–U0401 39.79 mm（目标 ≤10 mm）；多组去耦/串阻远离端点且部分落入射频岛。netclass 已是 10 类、48 条，不再是开工阻断项 | **OPEN / MAJOR** | 只允许器件归位和受控 BGA 电源地扇出；普通及关键布线均 NO-GO |
+| 采购与生命周期 | 215 行 sourcing lock | 无 BLOCKED；J1201/J1202、D9WRW EOL、SGM3833B NRND、GPPO 库存/货源等 6 项 USER_REVIEW | **USER_REVIEW** | 本批手头料可支持试制；量产释放不得标 PASS |
+| PCB 物理准入 | VCXO/去耦/ULPI/体电容位置、fiducial | Y0402–U0401 约 7.07 mm（背面）；Y0401 已出岛；全局 F×3+B×3 与 BGA 局部×4 已落。netclass 已是 10 类 | **CONDITIONAL / MAJOR** | 可开始 BGA 电源地扇出；普通布线仍等扇出完成 |
 
 ## 4. PCB 开工前后的硬边界
 
@@ -75,14 +77,14 @@ DRC 78 条分类：
 
 1. 锁定板框、安装孔、GPPO、Type-C、按键、J1201/J1202、FX23L、M.2、TF、F9P 与调试口的机械走廊，但所有未归档客户图的连接器标记为“待签字”。
 2. 按射频岛、数字岛、电源区、风扇口袋、屏孔、M.2 卡下限高做约束布局。
-3. 把 Y0402 收到 U0401 10 mm 内；把 C4901–C4934 收到对应电源脚；把 R0730–R0738 移出射频岛并靠近 U0501；把 C0569/C0570 收到 L0203 输出侧。
+3. 2026-10-14 已完成：Y0402 背面约 7.07 mm；C4901–C4934、R0730–R0738、C0569/C0570、Y0404、Y0401 归位/出岛；FID4–10 已补。
 4. 为 F05/F06 的电平转换或偏置备选、F24 的 TVS/FET 备选、F25 的附加输出电容保留明确空间。
 5. 在不移动三颗 BGA 和八个 GPPO 的前提下，按规定激光孔/埋孔先做三颗 BGA 的电源球与地球扇出；信号线暂不开始。
 
 ### 4.2 现在不能开始
 
 1. 不冻结 LPDDR4、JESD、SYSREF、DEV_CLK、GTH REFCLK、USB3、PCIe 和 RF 的最终铜。F27 的脚映射已修；RF 器件可按已冻 GU1604/巴伦/100 pF 精排，但铜和 π 终值仍等板级模型与首板测量。
-2. 不开始普通低速布线；先完成上述器件归位、BGA 电源/地扇出和 netclass 修正。
+2. 不开始普通低速布线；先完成 BGA 电源/地扇出；netclass 已是 10 类，布线前再导出复核即可。
 3. 不冻结入口保护区和大电流电源回路。
 4. 不把现有 499 个未连接和 78 个 warning 当成可发板状态。
 5. 不因 `conncheck` 通过而跳过 F05/F06/F24/F25；这些属于裕量和物理实现，不是网表连通问题。
@@ -97,13 +99,13 @@ DRC 78 条分类：
 5. **P0 机械**：归档 J1201/J1202 官方客户图，完成壳体 2D、叠高、风扇风道和射频跳线弯折复核。
 6. **P0 制造参数**：让板厂对 `JLCH101611Y1-2116` 最终介质、Dk、阻抗线宽/线距、coupon 位置签字；回写 KiCad。
 7. **P1 需求与固件**：冻结 RF 工作频段；关闭扩展口冷插拔/反供要求；落实 RTC、屏电源、M.2、AD9528/ADRV9009 时序契约。
-8. **P0 PCB 归位与规则**：关闭 VCXO/去耦/ULPI/体电容距离问题；补局部/背面基准。10 类、48 条 netclass 已在工程里，布线前再导出清单复核，不再把漏配当成未做项。
+8. **P0 PCB 归位与规则**：VCXO/去耦/ULPI/体电容/Y0401/fiducial 主项已关。10 类、48 条 netclass 已在工程里，布线前再导出清单复核。
 9. **P1 布局复核**：清理会影响装配的 DRC warning，确认所有电源和高速器件的回流、散热、调试和探测空间。
 
 ## 6. 最终判断
 
 **A 机械/功能细排和 B 三颗 BGA 的电源/地扇出可以按“CONDITIONAL GO”执行。** 板框、三颗 BGA 和冻结锚点已对齐，HDI 工艺有可行性证据；不得重跑整板自动布局，不得移动三颗 BGA和八个 GPPO。
 
-**C 普通低速布线和 D LPDDR4/JESD/RF/电源关键布线均为 NO-GO。** VCXO、去耦、ULPI 串阻和体电容尚未归位，BGA 电源/地尚未扇出；现在下铜会锁死通道。netclass 漏配已不在阻断项里。placement freeze 与发板继续禁止。
+**C 普通低速布线和 D LPDDR4/JESD/RF/电源关键布线均为 NO-GO。** §5.4 主归位与 fiducial 已关，但 BGA 电源/地尚未扇出；现在下铜会锁死通道。netclass 漏配已不在阻断项里。placement freeze 与发板继续禁止。
 
 逐项修复、验证和验收步骤见 [`pcb-remediation-plan-2026-10-12.md`](pcb-remediation-plan-2026-10-12.md)。

@@ -23,11 +23,24 @@ def draw(sheet, inst):
         pg.conn(mh, "1", "GND")
     pg.text("MH1–4 扩展板四角，MH5 两座之间；定位非对称（偏 3 mm）", g(20), g(100), size=1.27)
     pg.box(g(14), g(130), g(200), g(220), "基准点 / 屏蔽罩")
-    for i in range(3):
-        pg.part("Mechanical:Fiducial", g(36 + i * 34), g(150), f"FID{i + 1}", "Fiducial",
-                "Fiducial:Fiducial_1mm_Mask2mm")
-    pg.text("Fiducial ×3（对角+中心偏置，⌀1 mm / 开窗 2 mm）", g(20), g(170), size=1.5)
-    pg.text("屏蔽罩焊盘：MPSoC / 9009 / AD9528 岛（尺寸壳体定稿后回填）", g(20), g(190), size=1.5)
+    # FID1–3 正面全局；FID4–6 背面全局；FID7–8 XAZU 局部；FID9–10 ADRV9009 局部
+    for i in range(10):
+        col, row = i % 5, i // 5
+        pg.part(
+            "Mechanical:Fiducial",
+            g(28 + col * 34),
+            g(148 + row * 28),
+            f"FID{i + 1}",
+            "Fiducial",
+            "Fiducial:Fiducial_1mm_Mask2mm",
+        )
+    pg.text(
+        "Fiducial ×10：全局 F×3+B×3，局部 U0501×2 + U0901×2（⌀1 mm / 开窗 2 mm）",
+        g(20),
+        g(205),
+        size=1.27,
+    )
+    pg.text("屏蔽罩焊盘：MPSoC / 9009 / AD9528 岛（尺寸壳体定稿后回填）", g(20), g(214), size=1.27)
     pg.box(g(210), g(28), g(330), g(220), "板框 / 壳体接口")
     pg.text("外形：近正方形 95–105 mm", g(220), g(60), size=1.5)
     pg.text("RF 口坐标：待用户（不影响电原理）", g(220), g(90), size=1.5)
