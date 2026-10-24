@@ -103,7 +103,7 @@
 - [x] **供应门永久关闭**（2026-10-23）：[`supply-freeze-confirmation-2026-10-23.md`](supply-freeze-confirmation-2026-10-23.md)；跳过库存/交期/EOL 催签/买家评估
 - [ ] 归档 datasheet PDF（工程卫生，非供应门）；PAD 核对勾 pre-schematic §1（几何，非供应）
 - [ ] （可选）再刷一次 PL 综合刷新 F30 io.rpt；不冻高速铜
-- [x] F13 已审签（MCU_PID+FULL）；[ ] F14=`LABEL` 已冻；F15 仍待：[f13-f15-contract-review-packet-2026-10-23.md](f13-f15-contract-review-packet-2026-10-23.md)
+- [x] F13 已审签（MCU_PID+FULL）；[x] F14=`LABEL` 已冻；[x] F15=`COLD` 已冻（2026-10-24）；原理图警示文案 2026-10-25 已落地，见 [f14-silkscreen-manual-stub-2026-10-24.md](f14-silkscreen-manual-stub-2026-10-24.md) / [f15-cold-plug-assembly-note-2026-10-24.md](f15-cold-plug-assembly-note-2026-10-24.md)
 - [x] F24 生成器对齐：`p01.py` 口级 Value→TVS1800DRVR；`p01b.py` Q0110→SQJQ980EL（与 sch 一致；未动铜）
 
 ### 3.2 P0 证据
@@ -146,3 +146,10 @@
 - [x] 剩余开放总表：[remaining-open-sweep-2026-10-24.md](remaining-open-sweep-2026-10-24.md)
 - [x] **JESD_4LANE_FREEZE**（2026-10-24）：4 GTH 预算已冻；[hdl-jesd-200mhz-pointer-2026-10-23.md](hdl-jesd-200mhz-pointer-2026-10-23.md) §5
 - [x] 纸面续扫（2026-10-24）：F04/F05 检查表；courtyard §4 模板；HDL §5 GTH 4-lane 提醒；F24 状态 [f24-pad-uis-paper-status-2026-10-24.md](f24-pad-uis-paper-status-2026-10-24.md)；F12 §3 挂 F06 TP0962–65
+
+> 2026-10-24：电源余量/去耦纸面审计见 [power-margin-decouple-audit-2026-10-24.md](power-margin-decouple-audit-2026-10-24.md)（U0304→TPS62916；去耦×1.2）。供应门/铜 NO-GO 不变。
+
+> 2026-10-25 纸面：F04 原理图 `TP0463`；F14/F15 原理图警示文案已 regen（`p05`/`p13`）；selftest PASS；铜/供应 NO-GO 未变。
+
+
+> 2026-10-25：纸面关不掉/仍阻塞项详细处理见 [blocked-items-handling-2026-10-25.md](blocked-items-handling-2026-10-25.md)（对照矩阵与开放总表；无铜 GO）。

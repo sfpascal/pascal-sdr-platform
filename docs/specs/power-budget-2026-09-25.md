@@ -391,3 +391,9 @@ PG_PU 分压（5V_DIG→≈3.0 V）：2.00 k / 3.01 k。EN_CORE：10.0 k / 24.9 
 3. ~~AMOLED 电源 IC~~ ✅ `SGM3833B`（2026-09-25）；~~F9P 3.0 V LDO、RTC 3.0 V LDO、`VCC_PSPLL` 1.2 V LDO 的 MPN~~ ✅ 10-07 锁；上电时序见 [`power-sequence-2026-10-07.md`](power-sequence-2026-10-07.md)。
 4. VCXO A0145 与 9FGV0241 电流补核（手册入库）。
 5. ~~D9WRW `AUT:D` 生命周期~~ ✅ 用户确认在产（2026-09-25）。
+
+---
+
+## 2026-10-24 余量审计补记
+
+原「`TPS62913` #3 → `3V3_SSD` 3 A」在 NVMe 峰 2.8 A + µSD 时余量 <10%。已改为 **`TPS62916QRPYRQ1`（U0304，6 A）**，见 [power-margin-decouple-audit-2026-10-24.md](power-margin-decouple-audit-2026-10-24.md)。上表历史行保留；BOM/原理图以 p03 生成器与该审计为准。

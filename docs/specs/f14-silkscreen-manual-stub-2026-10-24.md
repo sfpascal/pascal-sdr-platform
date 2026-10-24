@@ -27,6 +27,7 @@ pin9=UART0.RX
 
 ## 3. 跟踪勾选
 
+- [x] 原理图警示文案（`p05.py` / `05_mpsoc_power_cfg`：`F14=LABEL: Pascal DEBUG / NOT std Cortex / pin9=UART0.RX`，2026-10-25）
 - [ ] 丝印字符串进入 PCB 文字层（布局时）  
 - [ ] 装配说明 / bring-up 手册收入 §2  
 - [ ] F12 契约「接口丝印/说明书 I2」勾选
@@ -36,3 +37,4 @@ pin9=UART0.RX
 | 日期 | 内容 |
 |---|---|
 | 2026-10-24 | LABEL 落地 stub |
+| 2026-10-25 | 原理图加 F14 警示文案（不改网络） |

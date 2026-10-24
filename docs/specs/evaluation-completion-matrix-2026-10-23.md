@@ -5,6 +5,7 @@
 > **禁止：** 虚构实验室量测；RF/JESD/入口大电流铜冻结；git commit。  
 > 交互版 Canvas 由父代理同步；本文件为本机 MD 基线。  
 > **剩余开放总表：** [remaining-open-sweep-2026-10-24.md](remaining-open-sweep-2026-10-24.md)（2026-10-24）。
+> **纸面关不掉处理：** [blocked-items-handling-2026-10-25.md](blocked-items-handling-2026-10-25.md)（2026-10-25）。
 
 **总览（本轮）：** 纸面已关 **22**｜计划/审签依赖 **12**｜阻塞首硅 **6**（见 §3）。**供应门永久关闭**（[`supply-freeze-confirmation-2026-10-23.md`](supply-freeze-confirmation-2026-10-23.md)，2026-10-23 Fei）→ EOL/AVL/买家纸面不再挡。若干项同时属「计划已写 + 铜仍 NO-GO」，矩阵按**能否关 finding 纸面结论**计数，铜门禁另列。
 
@@ -113,7 +114,21 @@ irmware/hdl/pl/README.md | 移植 ADI 全链；现仅为 pin/power 验证工程 
 
 
 | [remaining-open-sweep-2026-10-24.md](remaining-open-sweep-2026-10-24.md) | 剩余开放总表 |
+| [blocked-items-handling-2026-10-25.md](blocked-items-handling-2026-10-25.md) | 纸面关不掉项+建议处理 |
 | [f07-pdm-xpe-pointer-2026-10-24.md](f07-pdm-xpe-pointer-2026-10-24.md) | F07 PDM 指针 |
 | [f25-si-blocked-checklist-2026-10-24.md](f25-si-blocked-checklist-2026-10-24.md) | F25-SI 阻塞 |
 | [out-mech-stackup-paper-status-2026-10-24.md](out-mech-stackup-paper-status-2026-10-24.md) | OUT 纸面状态 |
 | [ls-lowspeed-admission-boundary-2026-10-24.md](ls-lowspeed-admission-boundary-2026-10-24.md) | 低速准入边界 |
+
+## 2026-10-24 电源余量/去耦审计
+
+- 报告：[power-margin-decouple-audit-2026-10-24.md](power-margin-decouple-audit-2026-10-24.md)
+- **<10%**：仅 `3V3_SSD`/原 U0304 TPS62913 → **已改 TPS62916 6 A**。
+- 去耦：p05/p09/p04/p07 按手册基线 **×1.2（ceil）** 写入生成器。
+- 供应 CLOSED；铜 NO-GO 不变。
+
+## 2026-10-25 纸面落地
+
+- F04：原理图 `TP0463` on `REFCLK.PS_REF_CLK`（PCB 布局仍 OPEN）。
+- F14/F15：原理图警示文案已写（丝印/手册 stub 仍跟踪）。
+- selftest：PASS（problems 0）。
