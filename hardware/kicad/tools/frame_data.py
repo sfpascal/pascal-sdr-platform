@@ -92,8 +92,8 @@ PAGES = {
         "spi_csn_adrv9009 上拉接 VDD_INTERFACE 所在轨（io-interface-audit §3 #12）",
     ]),
     "10": ("10_adrv9009_rf", "10_adrv9009_rf.kicad_sch", "10 ADRV9009 射频", [
-        "TCM1-83X+ 巴伦 ×6（pin2=GND，pin1/6=NC）；TX 每路本地 10 µF；ORx 差分侧 AC 电容 DNP",
-        "GPPO-JHD12 射频座 ×7（短边；JL-SSMP-JHD02B 同外形二供）；ORx 器件 DNP",
+        "TCM1-83X+ 巴伦 ×6（pin2=GND，pin1/6=NC）；TX 每路本地 10 µF；ORx 差分侧 AC 100 pF 全装（与 TX/RX 同策）",
+        "GPPO-JHD12 射频座 ×7（短边；JL-SSMP-JHD02B 同外形二供）；ORx 巴伦/匹配/座 首板全装",
         "天线频段待用户（不影响原理图）",
     ]),
     "11": ("11_gnss", "11_gnss.kicad_sch", "11 GNSS / 铷钟口", [

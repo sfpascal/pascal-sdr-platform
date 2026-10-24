@@ -2467,23 +2467,23 @@
 		)
 		(embedded_fonts no)
 	)
-	(symbol "SQJQ900E"
+	(symbol "SQJQ980EL"
 		(pin_names (offset 1.016))
 		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
 		(property "Reference" "Q" (at -5.08 8.89 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
-		(property "Value" "SQJQ900E" (at -5.08 -3.81 0) (effects (font (size 1.27 1.27)) (justify left top)))
+		(property "Value" "SQJQ980EL" (at -5.08 -3.81 0) (effects (font (size 1.27 1.27)) (justify left top)))
 		(property "Footprint" "pascal:Vishay_PowerPAK_8x8L_Dual" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/SQJQ900E/sqjq900e.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(property "Description" "Vishay dual N-channel 40V 3.9mOhm @10V, VGS +-20V, AEC-Q101, PowerPAK 8x8L dual. Pins p1 (1 G1, 2 S1, 3 S2, 4 G2, D1 / D2 tabs = 5 / 6), pad pattern p9" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/SQJQ980EL/sqjq980el.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Vishay dual N-channel 80V (SQJQ980EL), PowerPAK 8x8L dual; F24=A replace of SQJQ900E. Pins same family (1 G1, 2 S1, 3 S2, 4 G2, D1/D2 tabs=5/6); verify PAD vs Vishay doc before copper freeze" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
 		(property "ki_locked" "" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
-		(symbol "SQJQ900E_1_1"
+		(symbol "SQJQ980EL_1_1"
 			(rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))
 			(text "Channel 1" (at 0 6.35 0) (effects (font (size 1.27 1.27)) (justify bottom)))
 			(pin input line (at -7.62 2.54 0) (length 2.54) (name "G1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at 7.62 2.54 180) (length 2.54) (name "D1" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
 			(pin passive line (at 7.62 0 180) (length 2.54) (name "S1" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
 		)
-		(symbol "SQJQ900E_2_1"
+		(symbol "SQJQ980EL_2_1"
 			(rectangle (start -5.08 5.08) (end 5.08 -2.54) (stroke (width 0.254) (type default)) (fill (type background)))
 			(text "Channel 2" (at 0 6.35 0) (effects (font (size 1.27 1.27)) (justify bottom)))
 			(pin input line (at -7.62 2.54 0) (length 2.54) (name "G2" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))

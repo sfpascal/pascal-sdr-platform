@@ -158,15 +158,33 @@ _rcount = {}
 
 
 def selftest_resistors(s, bus, members, x, y, inst_path, page):
+    """Hierarchy probe tokens. Pin 1 ties the net; pin 2 is intentionally open (NC).
+
+    Not BOM/board parts. ERC must not treat pin 2 as a real defect — place no_connect.
+    """
+    r_half = 3.81  # Device:R pin offset from symbol origin
     for i, m in enumerate(members):
         n = _rcount.get(page, 0) + 1
         _rcount[page] = n
         ref = f"RT{page}_{n}"
         px = x + i * g(4)
-        s.symbol("Device:R", px, y + g(3), ref, "test", inst_path, pin_numbers=("1", "2"),
-                 fields={"TEST_NET": f"{bus}.{m}" if m else bus})
-        s.wire([(px, y), (px, y + g(3) - 3.81)])
+        sy = y + g(3)
+        # power=True → in_bom/on_board no (probe only; sync must not place on PCB)
+        s.symbol(
+            "Device:R",
+            px,
+            sy,
+            ref,
+            "test",
+            inst_path,
+            pin_numbers=("1", "2"),
+            fields={"TEST_NET": f"{bus}.{m}" if m else bus},
+            power=True,
+        )
+        # Pin 1 at (px, sy - r_half) == (px, y); label attaches the hierarchy net.
         s.label(f"{bus}.{m}" if m else bus, px, y, angle=90)
+        # Pin 2 deliberately unused — NC clears pin_not_connected ERC noise.
+        s.no_connect(px, sy + r_half)
 
 
 # ---------------------------------------------------------------- modules

@@ -88,6 +88,12 @@ def draw(sheet, inst):
         else:
             t2[num] = None
     pg.pins(U2, t2, n=1, keep=tuple(t2.keys()))
+    # F06=PROBE：SYNCIN 近端探点（网表旁路；不改端接、不加 AC 耦）。布局须靠 U0901 SYNCIN 球。
+    pg.text("F06 probe TP0962–65 → JSYNC.RX/ORX_SYNC (place near SYNCIN)", g(118), g(28), size=1.2)
+    pg.tp(g(148), g(40), "TP0962", "JSYNC.RX_SYNC_P")
+    pg.tp(g(148), g(48), "TP0963", "JSYNC.RX_SYNC_N")
+    pg.tp(g(148), g(60), "TP0964", "JSYNC.ORX_SYNC_P")
+    pg.tp(g(148), g(68), "TP0965", "JSYNC.ORX_SYNC_N")
     # DS Fig. 435：REF_CLK_IN± 交流耦合 + 100 Ω 端接，均靠近管脚
     pg.passive("C", g(124), g(134), "100nF/10V", C0402, "DEVCLK.DEV_CLK_P", "DEV_CLK_AC_P", horiz=True)
     pg.passive("C", g(124), g(142), "100nF/10V", C0402, "DEVCLK.DEV_CLK_N", "DEV_CLK_AC_N", horiz=True)

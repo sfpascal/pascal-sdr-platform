@@ -44,9 +44,9 @@ def nanofit(pg, Y):
     pg.text("RETRY 22 nF：短路断路后约 120 ms 自动重试（5.5 ms/nF）；SHDN 经 100k 接输入，反接时限流 < 1 mA；FAULT 悬空",
             g(84), Y + g(42), size=1.27)
 
-    Q1 = pg.part("pascal:SQJQ900E", g(150), Y, "Q0110", "SQJQ900E", "pascal:Vishay_PowerPAK_8x8L_Dual", unit=1, dy=2.54)
+    Q1 = pg.part("pascal:SQJQ980EL", g(150), Y, "Q0110", "SQJQ980EL", "pascal:Vishay_PowerPAK_8x8L_Dual", unit=1, dy=2.54)
     pg.pins(Q1, {"1": "NF_G1", "5": "NF_IN", "2": "NF_CS"})
-    Q2 = pg.part("pascal:SQJQ900E", g(186), Y, "Q0110", "SQJQ900E", "pascal:Vishay_PowerPAK_8x8L_Dual", unit=2, dy=2.54)
+    Q2 = pg.part("pascal:SQJQ980EL", g(186), Y, "Q0110", "SQJQ980EL", "pascal:Vishay_PowerPAK_8x8L_Dual", unit=2, dy=2.54)
     pg.pins(Q2, {"4": "NF_G2", "6": "NF_D2", "3": "NF_CS"})
     pg.flag("NF_CS", g(166), Y - g(12))
     pg.diode("Device:D_Zener", g(144), Y + g(18), "D0114", "BZT52C15-7-F", "Diode_SMD:D_SOD-123", "NF_G1", "NF_CS")

@@ -1,0 +1,35 @@
+F24=A schematic/BOM text apply (2026-10-23 Asia/Shanghai)
+NO git commit.
+
+Designators:
+- D0101, D0102: Value TVS2200DRVR -> TVS1800DRVR (USB-C port VBUS TVS pair)
+- D0112: KEEP TVS2200DRVR (VIN-node)
+- Q0110: SQJQ900E -> SQJQ980EL (back-to-back FET); symbol/lib_id renamed
+- D0113: KEEP SMAJ24CA
+
+Files touched:
+- hardware/kicad/pascal-sdr-min/01_power_entry.kicad_sch
+- hardware/kicad/pascal-sdr-min/01b_vin_efuse.kicad_sch
+- hardware/kicad/lib/pascal.kicad_sym
+- hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb (Value fields only; no copper/placement coords)
+- .pcba-workflow/sourcing-lock.csv (split D0101,D0102 vs D0112; Q0110 MPN)
+- docs/specs/f24-pre-schematic-checklist-2026-10-23.md
+- docs/specs/application-freeze-table-2026-10-23.md
+- docs/specs/f24-replacement-candidates-2026-10-23.md
+
+NOT touched: RF pi, JESD, entry high-current copper/placement freeze.
+
+Blockers remaining:
+- LCSC/order codes + stock for TVS1800DRVR / SQJQ980EL
+- datasheet PDF archive docs/datasheet/{TVS1800,SQJQ980EL}/
+- PowerPAK PAD Pattern verify before copper GO
+- UIS/pulse P1-P5/U1
+- conncheck / port-tvs / small-parts-lock narrative updates
+- entry copper still NO-GO
+
+Update 2026-10-23 (supply freeze + generator align):
+- Supply gate PERMANENTLY CLOSED: docs/specs/supply-freeze-confirmation-2026-10-23.md
+- Skip remaining LCSC/AVL/EOL/buyer paper; do not ask Fei about availability.
+- Generators aligned: hardware/kicad/tools/pages/p01.py (D010n Value TVS1800DRVR);
+  p01b.py (Q0110 pascal:SQJQ980EL / SQJQ980EL). Schematic values were already correct.
+- Still OPEN (non-supply): PAD geometry, UIS/pulse, entry copper NO-GO, datasheet PDF archive.

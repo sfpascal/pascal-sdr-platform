@@ -33,7 +33,7 @@ def port(pg, n, Y):
 
     # ---- VBUS clamp, reverse clamp, SBU
     yv = Y - g(16)
-    D = pg.part("Power_Protection:TVS2200DRV", g(78), yv, f"D010{n}", "TVS2200DRVR",
+    D = pg.part("Power_Protection:TVS2200DRV", g(78), yv, f"D010{n}", "TVS1800DRVR",
                 "pascal:TI_DRV0006A_WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm", label_side="r", tx=g(7))
     pg.conn(D, "4", vbus, ldir=(1, 0))
     pg.conn(D, "1", "GND")

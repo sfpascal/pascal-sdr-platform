@@ -209,6 +209,12 @@ def main() -> int:
                 except Exception:
                     pass
                 v.SetNetCode(gnd.GetNetCode())
+                v.SetFrontTentingMode(pcbnew.TENTING_MODE_NOT_TENTED)
+                v.SetBackTentingMode(pcbnew.TENTING_MODE_NOT_TENTED)
+                try:
+                    v.SetHasSolderMask(True)
+                except Exception:
+                    pass
                 try:
                     v.SanitizeLayers()
                 except Exception:
