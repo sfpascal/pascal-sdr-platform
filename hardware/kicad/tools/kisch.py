@@ -1,5 +1,6 @@
 """Minimal KiCad 10 schematic writer (S-expression text)."""
 import os
+import tempfile
 import re
 import time
 import uuid
@@ -207,13 +208,26 @@ class Sheet:
 
     def write(self, path, **kw):
         text = self.render(**kw)
-        # Windows: editor / indexer may hold the file briefly (EINVAL / EACCES)
+        # Atomic replace. open(..., "w") truncates first; if KiCad reloads a sheet
+        # mid-write it reports: cannot load entire schematic / hierarchical sheets.
+        path = os.path.abspath(path)
+        directory = os.path.dirname(path) or "."
+        tmp = None
         for attempt in range(20):
             try:
-                with open(path, "w", encoding="utf-8", newline="\n") as f:
+                fd, tmp = tempfile.mkstemp(prefix=".kisch-", suffix=".tmp", dir=directory)
+                with os.fdopen(fd, "w", encoding="utf-8", newline="\n") as f:
                     f.write(text)
+                os.replace(tmp, path)
+                tmp = None
                 return
             except OSError:
+                if tmp and os.path.exists(tmp):
+                    try:
+                        os.remove(tmp)
+                    except OSError:
+                        pass
+                    tmp = None
                 if attempt == 19:
                     raise
                 time.sleep(0.75)

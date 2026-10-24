@@ -157,6 +157,7 @@ def draw(sheet, inst):
     pg.pins(J2, t2c, n=1, keep=tuple(t2c.keys()))
     J2p = pg.part(U_FX, g(370), g(120), "J1302", "FX23L-60S-0.5SV", FP_FX, unit=2, label_side="t")
     pg.pins(J2p, pw, n=1, keep=tuple(pw.keys()))
+    pg.text("F15=COLD: J1301/J1302 COLD PLUG ONLY; NO LIVE INSERT; NO BACKFEED", g(214), g(92), size=1.2)
 
     # AC coupling near J1302
     pg.box(g(210), g(324), g(400), g(380), "GTR3 AC（TX 0.1 µF @座；REFCLK 0.01 µF @MPSoC 侧见 08）")

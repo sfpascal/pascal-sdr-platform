@@ -56,9 +56,10 @@ def draw(sheet, inst):
 
     # representative decoupling (schematic intent)
     pg.box(g(206), g(24), g(318), g(100), "核电去耦示意（UG583；PCB 扇出补全）")
+    # 2026-10-24：手册基线 ×1.2（ceil）去耦增量
     caps = [(rail, "100nF/10V", C0402) for rail, n in (
-        ("VCCINT", 4), ("VCC_PSINTFP", 2), ("VCC_PSINTLP", 2),
-        ("VCCINT_IO", 2), ("VCCINT_VCU", 2), ("VCC_PSPLL", 2), ("1.8V_DIG", 2),
+        ("VCCINT", 5), ("VCC_PSINTFP", 3), ("VCC_PSINTLP", 3),
+        ("VCCINT_IO", 3), ("VCCINT_VCU", 3), ("VCC_PSPLL", 3), ("1.8V_DIG", 3),
     ) for _ in range(n)]
     caps += [(rail, "4.7uF/10V", C0603) for rail in ("VCCINT", "VCC_PSINTFP", "1.8V_DIG")]
     # 12 g pitch: one rail name + "100nF/10V" per column without overlap
@@ -156,6 +157,7 @@ def draw(sheet, inst):
         "6": "PS_JTAG_TDO", "7": "UART0.TX", "8": "PS_JTAG_TDI", "9": "UART0.RX", "10": "PS_SRST_B",
     }, n=1, keep=("1", "2", "3", "4", "5", "6", "7", "8", "9", "10"))
     pg.text("脚7/9 → 06 页 MIO19/18（层次总线 UART0）", g(210), g(274), size=1.27)
+    pg.text("F14=LABEL: Pascal DEBUG / NOT std Cortex / pin9=UART0.RX", g(210), g(277), size=1.2)
 
     # ---- 1.8 V 子轨滤波（UG583 p8 / 电源合并表注）----
     pg.box(g(206), g(292), g(318), g(352), "VCC_PSDDR_PLL / VCCADC 滤波")
@@ -173,19 +175,20 @@ def draw(sheet, inst):
     pg.text("PSDDR_PLL：0603 磁珠 + 10 µF 0603，球旁 10 µF 0402；planelet ≥2 mm", g(210), g(348), size=1.27)
 
     # AR39033 / UG583 表 1-9（XCZU4EV-SFVC784，满载假设）；10 µF 0402 放 BGA 正下方背面
+    # 2026-10-24：AR39033/UG583 表计数 ×1.2（ceil）；见 power-margin-decouple-audit
     pg.decaps(g(14), g(292), g(200), [
-        ("VCCINT", "330uF/2.5V", C1210, 1), ("VCCINT", "100uF/6.3V", C0805, 4),
-        ("VCCINT", "47uF/6.3V", C0603, 1), ("VCCINT", "10uF/6.3V", C0402, 1), ("VCCINT", "100nF/10V", C0402, 5),
-        ("VCCINT_IO", "47uF/6.3V", C0603, 1), ("VCCINT_IO", "10uF/6.3V", C0402, 1),
-        ("VCCINT_IO", "100nF/10V", C0402, 2),
-        ("VCC_PSINTFP", "100uF/6.3V", C0805, 2), ("VCC_PSINTFP", "10uF/6.3V", C0402, 2),
-        ("VCC_PSINTFP", "100nF/10V", C0402, 3),
-        ("VCC_PSINTLP", "100uF/6.3V", C0805, 1), ("VCC_PSINTLP", "10uF/6.3V", C0402, 1),
-        ("VCC_PSINTLP", "100nF/10V", C0402, 1),
-        ("VCCINT_VCU", "4.7uF/10V", C0603, 1), ("VCCINT_VCU", "100nF/10V", C0402, 1),
-        ("VCC_PSPLL", "100uF/6.3V", C0805, 1), ("VCC_PSPLL", "10uF/6.3V", C0402, 1),
-        ("VCC_PSPLL", "1uF/10V", C0402, 1),
-        ("1.8V_DIG", "47uF/6.3V", C0603, 1), ("1.8V_DIG", "100uF/6.3V", C0805, 2),
-        ("1.8V_DIG", "10uF/6.3V", C0402, 6), ("1.8V_DIG", "100nF/10V", C0402, 7),
-    ], "核电去耦 AR39033 基线：1.8V_DIG = AUX 47+10、PSAUX 100+10、PSIO0–3 100+4×10（HP bank 见 05b）")
+        ("VCCINT", "330uF/2.5V", C1210, 1), ("VCCINT", "100uF/6.3V", C0805, 5),
+        ("VCCINT", "47uF/6.3V", C0603, 2), ("VCCINT", "10uF/6.3V", C0402, 2), ("VCCINT", "100nF/10V", C0402, 6),
+        ("VCCINT_IO", "47uF/6.3V", C0603, 2), ("VCCINT_IO", "10uF/6.3V", C0402, 2),
+        ("VCCINT_IO", "100nF/10V", C0402, 3),
+        ("VCC_PSINTFP", "100uF/6.3V", C0805, 3), ("VCC_PSINTFP", "10uF/6.3V", C0402, 3),
+        ("VCC_PSINTFP", "100nF/10V", C0402, 4),
+        ("VCC_PSINTLP", "100uF/6.3V", C0805, 2), ("VCC_PSINTLP", "10uF/6.3V", C0402, 2),
+        ("VCC_PSINTLP", "100nF/10V", C0402, 2),
+        ("VCCINT_VCU", "4.7uF/10V", C0603, 2), ("VCCINT_VCU", "100nF/10V", C0402, 2),
+        ("VCC_PSPLL", "100uF/6.3V", C0805, 2), ("VCC_PSPLL", "10uF/6.3V", C0402, 2),
+        ("VCC_PSPLL", "1uF/10V", C0402, 2),
+        ("1.8V_DIG", "47uF/6.3V", C0603, 2), ("1.8V_DIG", "100uF/6.3V", C0805, 3),
+        ("1.8V_DIG", "10uF/6.3V", C0402, 8), ("1.8V_DIG", "100nF/10V", C0402, 9),
+    ], "核电去耦 AR39033×1.2：1.8V_DIG = AUX/PSAUX/PSIO（HP bank 见 05b）")
     return pg

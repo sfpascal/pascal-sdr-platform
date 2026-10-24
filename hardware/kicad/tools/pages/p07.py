@@ -185,13 +185,14 @@ def draw(sheet, inst):
     pg.passive("R", g(76), g(324), "240 1%", R0603, "DDR_ZQ_FPGA", "GND")
     pg.text("CKE：160↑VDDQ + 160↓；ZQ0→VDDQ；FPGA ZQ→GND", g(18), g(340), size=1.27)
     # decoupling sketch
-    for i, rail in enumerate(("1.1V", "1.1V", "1.8V_DIG", "1.1V")):
+    for i, rail in enumerate(("1.1V", "1.1V", "1.8V_DIG", "1.1V", "1.1V")):
         pg.passive("C", g(30 + 18 * i), g(356), "100nF/10V", C0402, rail, "GND")
     pg.passive("C", g(102), g(356), "4.7uF/10V", C0603, "1.1V", "GND")
     pg.passive("C", g(120), g(356), "4.7uF/10V", C0603, "1.8V_DIG", "GND")
 
+    # 2026-10-24：Micron/UG583 补充去耦 ×1.2
     pg.decaps(g(14), g(388), g(330), [
-        ("1.1V", "10uF/6.3V", C0603, 2), ("1.1V", "4.7uF/10V", C0603, 2), ("1.1V", "100nF/10V", C0402, 10),
-        ("1.8V_DIG", "100nF/10V", C0402, 3),
-    ], "LPDDR4 补充去耦：1.1V（VCCO_PSDDR 7 球 + D9WRW VDD2/VDDQ）、VDD1 1.8 V（PDM / Micron TN 复核）")
+        ("1.1V", "10uF/6.3V", C0603, 3), ("1.1V", "4.7uF/10V", C0603, 3), ("1.1V", "100nF/10V", C0402, 12),
+        ("1.8V_DIG", "100nF/10V", C0402, 4),
+    ], "LPDDR4 补充去耦×1.2：1.1V（VCCO_PSDDR + D9WRW）、VDD1 1.8 V")
     return pg

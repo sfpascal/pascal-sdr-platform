@@ -11,6 +11,7 @@ from __future__ import annotations
 import re
 import sys
 import uuid
+import os
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -79,11 +80,19 @@ def patch_text(text: str) -> tuple[str, int, int]:
         have.add((px, py))
 
     if inserts:
-        marker = "\t(embedded_fonts no)"
-        if marker in text2:
-            text2 = text2.replace(marker, "".join(inserts) + marker, 1)
+        # ONLY the schematic trailing token. "\t(embedded_fonts no)" is also a
+        # substring of lib-symbol "\t\t\t(embedded_fonts no)"; replace(..., 1)
+        # used to inject NCs into lib_symbols and break hierarchical load.
+        marker = "\t(embedded_fonts no)\n)"
+        idx = text2.rfind(marker)
+        if idx >= 0:
+            text2 = text2[:idx] + "".join(inserts) + text2[idx:]
         else:
-            text2 = text2.rstrip() + "\n" + "".join(inserts)
+            idx = text2.rfind("\t(embedded_fonts no)")
+            if idx >= 0:
+                text2 = text2[:idx] + "".join(inserts) + text2[idx:]
+            else:
+                text2 = text2.rstrip() + "\n" + "".join(inserts)
     return text2, n_nc, n_flag
 
 
@@ -104,7 +113,9 @@ def main() -> int:
             total_flag += n_flag
             print(f"{path.name}: +nc {n_nc} flag-touches {n_flag}", flush=True)
             if write and new != raw:
-                path.write_text(new, encoding="utf-8", newline="\n")
+                tmp = path.with_suffix(path.suffix + ".tmp")
+                tmp.write_text(new, encoding="utf-8", newline="\n")
+                os.replace(tmp, path)
     print(f"files {files} nc {total_nc} flag-touches {total_flag}", flush=True)
     if not write:
         print("dry-run", flush=True)

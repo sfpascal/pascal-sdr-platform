@@ -154,35 +154,37 @@ def draw(sheet, inst):
         if u == 4:
             t4[num] = PWR.get(nm)
     pg.pins(U4, t4, n=1, keep=tuple(t4.keys()))
-    # decoupling sketch
-    pg.box(g(210), g(160), g(318), g(280), "去耦示意（0402；PCB 扇出补全）")
+    # decoupling sketch（2026-10-24：每域手册基线 ×1.2 → 2×100nF + 额外 4.7µF/1µF）
+    pg.box(g(210), g(160), g(318), g(280), "去耦示意×1.2（0402；PCB 扇出补全）")
     rails = ["VDDD1P3_DIG", "VDDA1P3_BB", "VDDA1P3_SER", "VDDA1P3_DES",
              "1.8V_TX", "1.8V_BB", "VDDA_3P3", "VDD_INTERFACE"]
     for i, rail in enumerate(rails):
         pg.passive("C", g(224 + (i % 4) * 22), g(180 + (i // 4) * 28), "100nF/10V", C0402, rail, "GND")
+        pg.passive("C", g(224 + (i % 4) * 22 + 8), g(180 + (i // 4) * 28 + 10), "100nF/10V", C0402, rail, "GND")
     pg.passive("C", g(224), g(250), "4.7uF/10V", C0603, "VDDD1P3_DIG", "GND")
+    pg.passive("C", g(238), g(250), "4.7uF/10V", C0603, "VDDD1P3_DIG", "GND")
     pg.passive("C", g(250), g(250), "4.7uF/10V", C0603, "1.8V_BB", "GND")
+    pg.passive("C", g(264), g(250), "4.7uF/10V", C0603, "1.8V_BB", "GND")
     for i, vco in enumerate(("VDDA1P1_RF_VCO", "VDDA1P1_CLOCK_VCO", "VDDA1P1_AUX_VCO")):
         pg.passive("C", g(276), g(232 + i * 18), "1uF/10V", C0402, vco, "GND")
+        pg.passive("C", g(290), g(232 + i * 18), "1uF/10V", C0402, vco, "GND")
 
-    # 1.3 V 子域：每球 100 nF + 每域 1 µF（框架 §7.1）；ANLG 汇流点加 10 µF
-    pg.box(g(14), g(290), g(318), g(378), "1.3 V 子域去耦（每球 100 nF + 每域 1 µF）")
-    row1a = [("VDDA1P3_RF_SYNTH", "100nF/10V", C0402), ("VDDA1P3_RF_SYNTH", "1uF/10V", C0402),
-             ("VDDA1P3_CLOCK_SYNTH", "100nF/10V", C0402), ("VDDA1P3_CLOCK_SYNTH", "1uF/10V", C0402),
-             ("VDDA1P3_AUX_SYNTH", "100nF/10V", C0402), ("VDDA1P3_AUX_SYNTH", "1uF/10V", C0402),
-             ("VDDA1P3_ANLG", "10uF/10V", C0603)]
-    row1b = [("VDDA1P3_RF_VCO_LDO", "100nF/10V", C0402)] * 2 + [
-        ("VDDA1P3_RF_VCO_LDO", "1uF/10V", C0402),
-        ("VDDA1P3_CLOCK_VCO_LDO", "100nF/10V", C0402), ("VDDA1P3_CLOCK_VCO_LDO", "1uF/10V", C0402),
-        ("VDDA1P3_AUX_VCO_LDO", "100nF/10V", C0402), ("VDDA1P3_AUX_VCO_LDO", "1uF/10V", C0402)]
-    row2 = [("VDDA1P3_RX_RF", "100nF/10V", C0402), ("VDDA1P3_RX_RF", "1uF/10V", C0402),
-            ("VDDA1P3_RX_TX", "100nF/10V", C0402), ("VDDA1P3_RX_TX", "1uF/10V", C0402),
-            ("VDDA1P3_RF_LO", "100nF/10V", C0402), ("VDDA1P3_RF_LO", "1uF/10V", C0402),
-            ("VDDA1P3_BB", "1uF/10V", C0402),
-            ("VDDA1P3_SER", "100nF/10V", C0402), ("VDDA1P3_SER", "1uF/10V", C0402),
-            ("VDDA1P3_DES", "100nF/10V", C0402), ("VDDA1P3_DES", "1uF/10V", C0402),
-            ("VDDD1P3_DIG", "100nF/10V", C0402)]
+    # 1.3 V 子域：UG-1295/DS Fig.437 基线 ×1.2 → 每域 2×100 nF + 2×1 µF；ANLG 2×10 µF
+    pg.box(g(14), g(290), g(318), g(378), "1.3 V 子域去耦×1.2（每域 2×100nF + 2×1µF）")
+    def _d(rail, n100=2, n1=2):
+        out = []
+        for _ in range(n100):
+            out.append((rail, "100nF/10V", C0402))
+        for _ in range(n1):
+            out.append((rail, "1uF/10V", C0402))
+        return out
+    row1a = (_d("VDDA1P3_RF_SYNTH") + _d("VDDA1P3_CLOCK_SYNTH") + _d("VDDA1P3_AUX_SYNTH")
+             + [("VDDA1P3_ANLG", "10uF/10V", C0603), ("VDDA1P3_ANLG", "10uF/10V", C0603)])
+    row1b = (_d("VDDA1P3_RF_VCO_LDO") + _d("VDDA1P3_CLOCK_VCO_LDO") + _d("VDDA1P3_AUX_VCO_LDO"))
+    row2 = (_d("VDDA1P3_RX_RF") + _d("VDDA1P3_RX_TX") + _d("VDDA1P3_RF_LO")
+            + _d("VDDA1P3_BB", n100=0, n1=2) + _d("VDDA1P3_SER") + _d("VDDA1P3_DES")
+            + _d("VDDD1P3_DIG", n100=2, n1=0))
     for r, row in enumerate((row1a, row1b, row2)):
         for i, (rail, v, fp) in enumerate(row):
-            pg.passive("C", g(26 + 24 * i), g(312 + 26 * r), v, fp, rail, "GND")
+            pg.passive("C", g(20 + 14 * (i % 20)), g(308 + 22 * r + 8 * (i // 20)), v, fp, rail, "GND")
     return pg

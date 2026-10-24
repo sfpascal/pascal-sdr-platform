@@ -194,8 +194,8 @@ def draw(sheet, inst):
     }
     pg.pins(U28b, t2, n=1, keep=tuple(t2.keys()))
     pg.passive("C", g(256), g(176), "10uF/10V", C0603, "3P3V_CLK1", "GND")
-    for i in range(4):
-        pg.passive("C", g(268 + 12 * i), g(176), "100nF/10V", C0402, "3P3V_CLK1", "GND")
+    for i in range(5):
+        pg.passive("C", g(268 + 12 * i), g(176), "100nF/10V", C0402, "3P3V_CLK1", "GND")  # ×1.2 见底栏
     pg.text("OUT0=DEV_CLK；OUT5=SYSREF；OUT6=FSYSREF；OUT12=GTH0；OUT13 NC", g(216), g(234), size=1.27)
 
     # ---- SPI level shift (small-parts-lock §4.1) ----
@@ -262,17 +262,19 @@ def draw(sheet, inst):
     pg.text("OE1#←MIO30，10k↑ 默认停钟（M.2 上电前 parked）", g(210), g(250), size=1.27)
 
     pg.passive("R", g(176), g(54), "33 1%", R0402, "PS_REF_SRC", "REFCLK.PS_REF_CLK")
+    pg.tp(g(188), g(54), "TP0463", "REFCLK.PS_REF_CLK")
+    pg.text("F04 probe TP0463 on REFCLK.PS_REF_CLK (PCB place near U0501 ball)", g(118), g(64), size=1.2)
     pg.passive("R", g(182), g(138), "10.0k", R0402, "1.8V_DIG", "AD9545_M6")
     pg.passive("R", g(296), g(256), "10.0k", R0402, "1.8V_DIG", "M2.REFCLK_OE_N")
 
     # AD9545/AD9528 每个 VDD 电源脚各有一颗就近 100 nF。上方已有 AD9545 ×1、AD9528 ×4，
     # 这里补足到 13 / 19 颗；PCB 必须按电源脚分散放置，不可聚成共享电容阵列。
-    pg.box(g(14), g(326), g(198), g(376), "AD9545 VDD 逐脚去耦（补 12；合计 13）")
-    for i in range(12):
-        pg.passive("C", g(30 + 28 * (i % 6)), g(342 + 24 * (i // 6)),
-                   "100nF/10V", C0402, "1.8V_AD9545", "GND", ref=f"C{4901 + i}")
-    pg.box(g(206), g(326), g(358), g(394), "AD9528 电源脚逐脚去耦（补 15；合计 19）")
+    pg.box(g(14), g(326), g(198), g(376), "AD9545 VDD 逐脚去耦×1.2（补 15；合计 16）")
     for i in range(15):
-        pg.passive("C", g(220 + 28 * (i % 5)), g(342 + 20 * (i // 5)),
+        pg.passive("C", g(30 + 28 * (i % 6)), g(342 + 20 * (i // 6)),
+                   "100nF/10V", C0402, "1.8V_AD9545", "GND", ref=f"C{4901 + i}")
+    pg.box(g(206), g(326), g(358), g(394), "AD9528 电源脚逐脚去耦×1.2（补 18；合计 23）")
+    for i in range(18):
+        pg.passive("C", g(220 + 24 * (i % 6)), g(342 + 16 * (i // 6)),
                    "100nF/10V", C0402, "3P3V_CLK1", "GND", ref=f"C{4920 + i}")
     return pg

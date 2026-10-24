@@ -1,4 +1,4 @@
-"""Page 03: RF / clock power — TPS62916 1P3_RF（9009 数字）, TPS62913 ×4 PRE/SSD,
+"""Page 03: RF / clock power — TPS62916 1P3_RF（9009 数字）+ TPS62916 → 3V3_SSD, TPS62913 ×3 PRE,
 ADP1763-1.3（9009 模拟 1.3 V）, ADM7154-1.8 ×2（TX / BB）, NCV59744 ×4.
 
 Sources: power-sequence §2/§3, small-parts-lock §3.2–§3.3 / §6.1, ncv59744-eval,
@@ -71,6 +71,33 @@ def buck62916(pg, x, y):
     pg.passive("R", x + g(68), y + g(18), "47k", R0402, "PG_PU", "PG_1P3")
     pg.passive("R", x + g(8), y + g(18), "100k", R0402, "PWRCTL.RF_EN", "GND")
     pg.flag("1P3_RF", x + g(80), y + g(24))
+    return U
+
+
+def buck62916_ssd(pg, x, y):
+    """U0304: TPS62916 → 3V3_SSD（6 A；NVMe 峰值 2.8 A + µSD 0.4 A，余量 ≥40%）。
+    BOM 复用 TPS62916QRPYRQ1；分压同原 TPS62913 #3（15.8k/4.99k → 3.333 V）。
+    S-CONF=GND → 1 MHz（15 V→3.3 V 占空比安全）。Cout 4×47 µF（手册 80–400 µF 有效）。"""
+    pg.box(x - g(40), y - g(22), x + g(124), y + g(34),
+           "TPS62916 → 3V3_SSD 3.333 V（1 MHz，SSD_PWR_EN；余量审计改）")
+    U = pg.part("pascal:TPS62916QRPYRQ1", x, y, "U0304", "TPS62916QRPYRQ1", FP_62916)
+    pg.pins(U, {
+        "8": "SYS", "12": "SYS", "7": "PWRCTL.SSD_PWR_EN", "6": "GND",  # 1 MHz
+        "2": "U0304_SS", "9": "GND", "11": "GND",
+        "10": "U0304_SW", "13": "U0304_SW", "14": "U0304_BOOT",
+        "4": "3V3_SSD", "3": "U0304_FB", "1": "GND", "5": "PG_SSD",
+    }, n=1, keep=("7", "6", "2", "1", "4", "10", "13"))
+    pg.passive("C", x - g(34), y - g(6), "10uF/50V", C1210, "SYS", "GND")
+    pg.passive("C", x - g(34), y + g(20), "10uF/50V", C1210, "SYS", "GND")
+    pg.passive("L", x + g(40), y - g(8), "1uH", L_MAPI, "U0304_SW", "3V3_SSD", ref="L0304", horiz=True)
+    pg.passive("C", x + g(26), y + g(10), "100nF/25V", C0402, "U0304_BOOT", "U0304_SW")
+    pg.passive("R", x + g(54), y - g(6), "15.8k 1%", R0402, "3V3_SSD", "U0304_FB")
+    pg.passive("R", x + g(54), y + g(6), "4.99k 1%", R0402, "U0304_FB", "GND")
+    pg.passive("C", x + g(40), y + g(16), "470nF/10V", C0402, "U0304_SS", "GND")
+    for k in range(4):
+        pg.passive("C", x + g(68 + 12 * k), y - g(6), "47uF/6.3V", C0805, "3V3_SSD", "GND")
+    pg.passive("R", x + g(68), y + g(18), "47k", R0402, "PG_PU", "PG_SSD")
+    pg.flag("3V3_SSD", x + g(80), y + g(24))
     return U
 
 
@@ -147,17 +174,15 @@ def draw(sheet, inst):
     pg.passive("R", g(36), g(34), "100k", R0402, "SYS_PG", "EN_3V6")
     pg.passive("C", g(52), g(34), "100nF/10V", C0402, "EN_3V6", "GND")
 
-    # ---- TPS62913 ×4：框宽 108 + 12·n，框间留 4 ----
+    # ---- TPS62913 ×3 PRE + TPS62916 SSD：框宽 108 + 12·n，框间留 4 ----
     buck62913(pg, "U0302", g(54), g(68), title="TPS62913 #2 → 3V6_PRE（2.2 MHz）",
               vout="3V6_PRE", Rtop="17.4k 1%", Rbot="4.99k 1%", sconf="VIN",
               en_net="EN_3V6", pg_net="PG_3V6", Lref="L0302", Cout="47uF/10V", n_cout=2)
     buck62913(pg, "U0303", g(190), g(68), title="TPS62913 #1 → 2V5_PRE 2.515 V（1 MHz，EN←PG_3V6）",
               vout="2V5_PRE", Rtop="10.7k 1%", Rbot="4.99k 1%", sconf="GND",
               en_net="PG_3V6", pg_net="PG_2V5", Lref="L0303", Cout="100uF/6.3V", n_cout=2)
-    buck62913(pg, "U0304", g(326), g(68), title="TPS62913 #3 → 3V3_SSD（2.2 MHz，SSD_PWR_EN）",
-              vout="3V3_SSD", Rtop="15.8k 1%", Rbot="4.99k 1%", sconf="VIN",
-              en_net="PWRCTL.SSD_PWR_EN", pg_net="PG_SSD", Lref="L0304",
-              Cout="22uF/25V", n_cout=4, Lfp=L_MAPI)  # 峰值 3.29 A × 1.2 超 DFE322520F 余量，保留 4020
+    # U0304：电流余量 <10% → TPS62916 6 A（见 docs/specs/power-margin-decouple-audit-2026-10-24.md）
+    buck62916_ssd(pg, g(326), g(68))
     pg.passive("R", g(326 + 8), g(68 + 18), "4.7k", R0402, "PWRCTL.SSD_PWR_EN", "GND", ldir=(-1, 0))
 
     # ---- TPS62916 → 9009 数字 1.3 V ----
@@ -228,8 +253,8 @@ def draw(sheet, inst):
         pg.tp(g(24 + 40 * i), g(348), f"TP036{i + 1}", net)
 
     # S-CONF resistor: same frequency as before, output discharge on (Table 7-1)
-    for ref, x, v in (("U0302", 54, "18.2k 1%"), ("U0303", 190, "22.1k 1%"), ("U0304", 326, "18.2k 1%"),
-                      ("U0311", 490, "22.1k 1%")):
+    for ref, x, v in (("U0302", 54, "18.2k 1%"), ("U0303", 190, "22.1k 1%"),
+                      ("U0311", 490, "22.1k 1%")):  # U0304 已改 TPS62916，无 S-CONF 电阻
         pg.passive("R", g(x - 20), g(94), v, R0402, f"{ref}_SCONF", "GND")
     return pg
 
