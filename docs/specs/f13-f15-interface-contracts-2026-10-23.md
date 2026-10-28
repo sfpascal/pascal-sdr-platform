@@ -18,7 +18,7 @@
 | 安全态（已冻） | MCU 未跑 / PWM 开路 → 开漏高阻 → **全速**（F13_FAILSAFE=FULL） |
 | 相对旧 SOFT/HARD | CUSTOM 盖过原 SOFT；断 FAN_5V 仅当首板 0% 不停转时再排 |
 
-**SIGNED（2026-10-24 Fei）：** F13=CUSTOM MCU_PID FAILSAFE=FULL。首板仍须验 0% 真停。
+**SIGNED（2026-10-24 Fei）：** F13=CUSTOM MCU_PID FAILSAFE=FULL。首板仍须验 0% 真停。实现清单（无代码）：[f13-firmware-impl-checklist-2026-10-26.md](f13-firmware-impl-checklist-2026-10-26.md)。
 
 ---
 

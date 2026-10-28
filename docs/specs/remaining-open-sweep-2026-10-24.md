@@ -65,3 +65,15 @@ F01，F08–F12，F13–F15（2026-10-25：原理图 F14/F15 警示文案已落�
 | 2026-10-24 | 初版：全开放项分类扫 |
 | 2026-10-25 | 纸面：F04 `TP0463`；F14/F15 原理图警示文案（契约已冻，仅落地） |
 | 2026-10-25 | 索引：纸面关不掉详细处理 [blocked-items-handling-2026-10-25.md](blocked-items-handling-2026-10-25.md) |
+| 2026-10-26 | 索引：Fei 确认包 + F25 板厂回签材料清单 |
+| 2026-10-26 | 纸面：F01 仿真评估；F07 一页；F13 清单；F14/F15 丝印定稿 |
+
+- **BytePipe SOM 参考（2026-10-25）**：见 `docs/refs/bytepipe-som/README-design-reference-2026-10-25.md`（ADRV9002+ZU；仅系统工程借鉴，勿抄 SSI/针脚到 ADRV9009）。
+
+- **Fei 确认包（2026-10-26）**：[fei-confirmation-package-2026-10-26.md](fei-confirmation-package-2026-10-26.md)（t40u；尝试布线 ≠ 铜 GO）
+- **F25 板厂叠层/阻抗回签包（S1）**：[f25-si-fab-stackup-impedance-signoff-pack-2026-10-26.md](f25-si-fab-stackup-impedance-signoff-pack-2026-10-26.md)
+
+- **F01 仿真预估（2026-10-26）**：[f01-sim-software-estimate-2026-10-26.md](f01-sim-software-estimate-2026-10-26.md)（低成本 scikit-rf/已有 ADS；不伪关 π / RF 铜）
+- **F07 状态一页（2026-10-26）**：[f07-pdm-xpe-pointer-2026-10-24.md](f07-pdm-xpe-pointer-2026-10-24.md)（WAITING_PRODUCT_HDL）
+- **F13 固件检查清单（2026-10-26）**：[f13-firmware-impl-checklist-2026-10-26.md](f13-firmware-impl-checklist-2026-10-26.md)（无代码；指向已签契约）
+- **F14/F15 丝印定稿（2026-10-26）**：[f14-silkscreen-manual-stub-2026-10-24.md](f14-silkscreen-manual-stub-2026-10-24.md)、[f15-cold-plug-assembly-note-2026-10-24.md](f15-cold-plug-assembly-note-2026-10-24.md)（待布局落层）

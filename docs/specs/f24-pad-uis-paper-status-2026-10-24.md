@@ -16,9 +16,9 @@
 
 | 项 | 阻塞 |
 |---|---|
-| PowerPAK **PAD Pattern** vs `pascal:Vishay_PowerPAK_8x8L_Dual` 几何逐脚比对 | 挡「封装已证明可布」；不挡供应 |
+| PowerPAK **PAD Pattern** vs `pascal:Vishay_PowerPAK_8x8L_Dual` 几何逐脚比对 | **COND PASS（BOT 2026-10-26）** — 见 [f24-pad-geometry-compare-2026-10-26.md](f24-pad-geometry-compare-2026-10-26.md)；仍要 Fei 目视；不挡供应，**不**自动铜 GO |
 | UIS / 热插 **台架截图**（P1–P4、U1） | 挡入口大电流铜 GO |
-| datasheet PDF 归档（工程卫生） | 非供应门；建议补 |
+| datasheet PDF 归档（工程卫生） | **DONE 2026-10-26** — `docs/datasheet/SQJQ980EL/sqjq980el.pdf` |
 | conncheck / port-tvs 全文翻案 | 卫生；非铜 GO 唯一门槛 |
 
 ## 3. 明确不写死
@@ -31,3 +31,4 @@
 | 日期 | 内容 |
 |---|---|
 | 2026-10-24 | 纸面状态快照 |
+| 2026-10-26 | PAD 比对 COND PASS + 980EL PDF 归档 |

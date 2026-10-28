@@ -69,10 +69,10 @@
 | 字段 | 内容 |
 |---|---|
 | **ID / 短名** | **F02** `J1201`（`33FXZT-SM1-GAN-TF`）；**F03** `J1202`（`50207-00471-001`） |
-| **现状** | **conditional / USER_REVIEW**。电气脚序已核；归档勾选全空（官方 2D/STEP/插合）。 |
-| **纸面为何关不掉** | 网页缩略图不算；须厂商客户图 + 1:1 纸样或首件插合。供应冻结 ≠ 本项关闭。 |
-| **依赖** | 外部 CAD（JST / ACES）；Fei 归档到 `docs/datasheet/connectors/J1201|J1202/`；首件插合。 |
-| **建议处理** | **下一步：** 向厂商/代理取官方 2D PDF + STEP；按 [f02-f03-connector-archive-2026-10-23.md](f02-f03-connector-archive-2026-10-23.md) §2 勾选；核对 pin1/FPC 厚/线序/直立高。 **Owner：** Fei + 外部供应商。 **COND：** 官方图已入库且纸面核对签字。 **CLOSE：** 1:1 纸样或首件插合照片入档。挡 **placement freeze / 量产释放**；不挡当前低速试布（仍避连接器 courtyard）。 |
+| **现状** | **COND / BOT_PAPER（2026-10-26）**。官方 2D/STEP 已入库；bot 已完成尺寸/PN/J1202 脚序纸面核验。**仍 OPEN：** 1:1 插合照片；J1201 pin1↔屏幕 FPC 同侧 Fei 签字；J1202 MP 焊盘 0.7 vs 推荐 1.2 是否加宽。 |
+| **纸面为何关不掉** | CLOSE 仍要 1:1 纸样/首件插合；pin1↔FPC 不能只靠 bot。供应冻结 ≠ 本项关闭。 |
+| **依赖** | Fei 目视/插合；可选加宽 J1202 MP；机壳高度复核。 |
+| **建议处理** | **下一步（Fei）：** (1) 对照 `docs/specs/_tmp_pdf_extract/j1201_*.png` 确认 pin1 与 HD191001C33 FPC 同侧（或改 180°）；(2) 拍 1:1 纸样/首件插合入档；(3) 决定 J1202 MP 是否改为 1.2×1.7。 **Owner：** Fei。 **COND：** 已达（官方图+bot 纸面）。 **CLOSE：** 插合照片 + pin1 签字。挡 **placement freeze / 量产释放**；不挡低速试布（避 courtyard）。证据：[f02-f03-connector-archive-2026-10-23.md](f02-f03-connector-archive-2026-10-23.md)。 |
 | **推迟风险** | 壳体/FPC/风扇座干涉；量产开模后改脚序/补强代价大。 |
 | **证据** | [f02-f03-connector-archive-2026-10-23.md](f02-f03-connector-archive-2026-10-23.md) |
 
@@ -83,10 +83,10 @@
 | 字段 | 内容 |
 |---|---|
 | **ID / 短名** | **F24** — 入口浪涌（锁料 A：`TVS1800DRVR` + `SQJQ980EL` + `SMAJ24CA`；VIN `TVS2200` KEEP） |
-| **现状** | **锁料 + 原理图文本已齐**；**PAD 几何比对 OPEN**；**UIS/热插台架 OPEN**；**入口大电流铜 NO-GO**。供应维已关。 |
-| **纸面为何关不掉** | 文本换料 ≠ 封装可布证明 ≠ 脉冲裕量实测 ≠ 铜 GO。 |
-| **依赖** | PowerPAK PAD vs `pascal:Vishay_PowerPAK_8x8L_Dual` 逐脚比对；UIS 计划 P1–P5+U1 台架（[f24-uis-pulse-plan-2026-10-23.md](f24-uis-pulse-plan-2026-10-23.md)）；datasheet PDF 归档（卫生）；Fei 明示后才谈入口铜 GO。 |
-| **建议处理** | **下一步（可并行）：** (1) 纸面 PAD 几何比对并截图归档；(2) 按 UIS 判据准备台架，有板后测。 **禁止** 因文本已改就布最终入口大电流铜并冻结。 **Owner：** Fei/封装核对（PAD）→ 实验室（UIS）→ Fei（铜 GO 明示）。 **COND：** PAD 比对 PASS + 判据齐（仍不自动铜 GO）。 **CLOSE 电气：** UIS 台架 PASS；**铜 GO：** 另需 Fei 明示 + DFM。 |
+| **现状** | **锁料 + 原理图文本已齐**；**PAD 几何比对 = COND PASS（BOT 2026-10-26）**（见 [f24-pad-geometry-compare-2026-10-26.md](f24-pad-geometry-compare-2026-10-26.md)；`SQJQ980EL` PDF 已归档）；**UIS/热插台架 OPEN**；**入口大电流铜 NO-GO**。供应维已关。 |
+| **纸面为何关不掉** | PAD 纸面 COND ≠ UIS 实测 ≠ 铜 GO。 |
+| **依赖** | Fei 目视确认 PAD 无镜像；UIS 台架 P1–P5+U1；Fei 明示后才谈入口铜 GO。 |
+| **建议处理** | **下一步：** (1) Fei 扫一眼 `sqjq_p9.png` vs footprint；(2) 台架测 UIS。 **禁止** 自动放行入口大电流铜。 **Owner：** Fei（目视）→ 实验室（UIS）→ Fei（铜 GO）。 **COND（PAD）：** 已达 bot 纸面。 **CLOSE 电气：** UIS PASS；**铜 GO：** Fei 明示 + DFM。 |
 | **推迟风险** | 入口过压损坏；封装焊盘错误导致大电流通路开路/过热；发板后无法补测 UIS。 |
 | **证据** | [f24-pad-uis-paper-status-2026-10-24.md](f24-pad-uis-paper-status-2026-10-24.md)；[f24-pre-schematic-checklist-2026-10-23.md](f24-pre-schematic-checklist-2026-10-23.md) |
 
@@ -228,7 +228,7 @@
 | **依赖** | G071 固件；I2C 0x30；首板热/风扇台架。 |
 | **建议处理** | **下一步：** 实现冷关/热开+PID；首板明确测 0% 是否停转；不得以 0% 作热功耗假设直到 PASS。 **Owner：** 固件 → 实验室 → Fei。 **COND：** 固件合入且通信 OK。 **CLOSE：** 0% 真停（或书面接受「0%≠停」并改策略）+ FAILSAFE 演练。 |
 | **推迟风险** | 过热或误设停转；热设计功率预算失真。 |
-| **证据** | [f13-stm32g071-fan-pid-feasibility-2026-10-24.md](f13-stm32g071-fan-pid-feasibility-2026-10-24.md) |
+| **证据** | [f13-stm32g071-fan-pid-feasibility-2026-10-24.md](f13-stm32g071-fan-pid-feasibility-2026-10-24.md)；[f13-firmware-impl-checklist-2026-10-26.md](f13-firmware-impl-checklist-2026-10-26.md) |
 
 ---
 
@@ -270,7 +270,7 @@
 | **依赖** | 首板 VNA/EVM；F28/F29 板级；Fei 确认两套 BOM 值（若需要）。 |
 | **建议处理** | 首装维持 stub；按 [rf-pi-plan-a1-a2-2026-10-23.md](rf-pi-plan-a1-a2-2026-10-23.md) 收数后再改 BOM。 **Owner：** RF/实验室 → Fei。 **COND：** A1 或 A2 有可重复 VNA。 **CLOSE：** π 终值入 BOM + 申请 RF 铜 GO（另闸）。 |
 | **推迟风险** | 长期 0 Ω 可能非最优，但不假 PASS；过早写死 π 导致反复改版。 |
-| **证据** | 冻结表 §2.1；[rf-pi-plan-a1-a2-2026-10-23.md](rf-pi-plan-a1-a2-2026-10-23.md) |
+| **证据** | 冻结表 §2.1；[rf-pi-plan-a1-a2-2026-10-23.md](rf-pi-plan-a1-a2-2026-10-23.md)；[f01-sim-software-estimate-2026-10-26.md](f01-sim-software-estimate-2026-10-26.md) |
 
 ---
 
@@ -371,6 +371,7 @@
 | 日期 | 内容 |
 |---|---|
 | 2026-10-25 | 初版：对照矩阵/开放总表/冻结表，列出纸面关不掉项 + 建议处理；供应 CLOSED；无铜 GO |
+| 2026-10-26 | 索引：Fei 确认包 + F25 板厂回签材料清单（决策捕获；门禁不变） |
 
 ---
 
@@ -380,3 +381,12 @@
 - 矩阵：[evaluation-completion-matrix-2026-10-23.md](evaluation-completion-matrix-2026-10-23.md)
 - 冻结表：[application-freeze-table-2026-10-23.md](application-freeze-table-2026-10-23.md)
 - 电源审计：[power-margin-decouple-audit-2026-10-24.md](power-margin-decouple-audit-2026-10-24.md)
+- Fei 确认包：[fei-confirmation-package-2026-10-26.md](fei-confirmation-package-2026-10-26.md)
+- F25 板厂回签包（S1）：[f25-si-fab-stackup-impedance-signoff-pack-2026-10-26.md](f25-si-fab-stackup-impedance-signoff-pack-2026-10-26.md)
+
+- **BytePipe SOM 参考（2026-10-25）**：见 `docs/refs/bytepipe-som/README-design-reference-2026-10-25.md`（ADRV9002+ZU；仅系统工程借鉴，勿抄 SSI/针脚到 ADRV9009）。
+
+
+| 2026-10-26 | F02/F03 COND/BOT_PAPER；F24 PAD COND PASS（bot） |
+
+> **2026-10-26 索引：** F01 仿真评估、F07 一页、F13 清单、F14/F15 丝印定稿（见确认包 §5a）。
