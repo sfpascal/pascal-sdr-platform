@@ -76,7 +76,7 @@ Pascal SDR 是 **系留便携终端最小产品板**：处理核为 **Zynq Ultra
 | F16–F23 | RF/时钟/去耦已修 | **fixed** | 布线邻近复核 | — |
 | F24 | 入口浪涌 | 锁料A+文本+PAD COND PASS | UIS OPEN；铜 NO-GO | TVS1800+SQJQ980EL+SMAJ24CA |
 | F25-PWR | 电源环路/Ceff | 大纲 | 铜 freeze NO-GO | SW→L→Cout TRIAL 局部 |
-| F25-SI | 高速 SI | **BLOCKED** | S1 等厂 PDF | 回签包已齐 |
+| F25-SI | 高速 SI | **BLOCKED**（S1=**COND**） | S2–S6 仍开；铜 NO-GO | [signoff 2026-10-30](f25-si-jlcpcb-signoff-2026-10-30.md) |
 | F26–F27 | GNSS/M.2 | **fixed** | — | — |
 | F28/F29 | TCCH / 100pF | 器件 PASS；板级 DRAFT | RF 铜 NO-GO | 近端 stub TRIAL |
 | F30 | DIFF_TERM 100Ω | **证据摘录** | 高速铜 NO-GO | io.rpt |
@@ -350,7 +350,7 @@ USB-C PD×2 / Nano-Fit
 
 | ID | 条件 | 现状 |
 |---|---|---|
-| S1 | 板厂叠层/阻抗书面回签 | 材料包已齐；**PDF 回签未到** |
+| S1 | 板厂叠层/阻抗书面回签 | **COND**（2026-10-30 文字回签；PDF 入档后 CLOSE） |
 | S2 | 高速走廊规则进 PCB | 部分预算；铜 0 |
 | S3 | LPDDR UG583 + 仿真/抽测计划 | OPEN |
 | S4 | F06 关闭或风险接受 + 4 GTH 映射 | F06 OPEN；GTH 已冻 |
@@ -448,7 +448,7 @@ USB-C PD×2 / Nano-Fit
 | F30 DIFF_TERM 纸面证据 | 是 |
 | F24 锁料+原理图文本 | 是 |
 | F24 UIS 台架 | 否 |
-| F25-SI S1 厂签 PDF | 否 |
+| F25-SI S1 厂签 PDF | **COND**（文字已档；PDF 仍否） |
 | F06 球端示波 P3–P5 | 否 |
 | F02/F03 插合+pin1 签字 | 否 |
 | 产品 HDL + F07 PDM | 否 |
@@ -464,7 +464,7 @@ USB-C PD×2 / Nano-Fit
 2. **原理图生成与审计** — 完成主干；F24 文本已改；持续 DRC/conncheck。
 3. **纸面评估矩阵** — F01–F30 盘点（`evaluation-completion-matrix`）。
 4. **受限低速 / 探点 / TRIAL 扇出** — 进行中（确认包授权）；**不抬铜 GO**。
-5. **板厂叠层阻抗书面回签（S1）** — 材料已齐，**待 Fei 交厂与 PDF 回签**。
+5. **板厂叠层阻抗书面回签（S1）** — **COND**（2026-10-30 嘉立创文字答复已归档）；待 Fei 存 PDF/截图以 CLOSE。
 6. **UIS / F06 / F28–F29 / F25-PWR 证据** — 实验室与仿真。
 7. **Fei 明示分项铜 GO** — 入口 / RF / 高速 / 电源岛分别放行。
 8. **Placement freeze → 发板** — 当前 **NO-GO**。
@@ -571,3 +571,21 @@ GitHub raw 示例（需权限）：`https://github.com/sfpascal/pascal-sdr-platf
 ---
 
 *本报告供专家评审。铜门禁与供应门状态以冻结表及确认包为准；任何「试布完成」叙述均不构成发板授权。*
+
+---
+
+## 附录 A — F25-SI 板厂回签更新（2026-10-30 Asia/Shanghai）
+
+> 详见独立归档：[f25-si-jlcpcb-signoff-2026-10-30.md](f25-si-jlcpcb-signoff-2026-10-30.md)。本附录仅同步门禁，不重写全文。
+
+| 项 | 原状态（报告正文） | 2026-10-30 |
+|---|---|---|
+| F25-SI S1 | 材料包已齐；PDF 回签未到 | **COND**（嘉立创六条文字答复已归档；PDF/截图入档后可 CLOSE） |
+| 高速 / RF / 入口铜 | NO-GO | **仍 NO-GO**（零放行） |
+| 39 Ω | 厂规 ±5 Ω 预期 | **确认**：≥50 Ω ±10%、&lt;50 Ω ±5 Ω，**不能特殊管控** |
+| 盲孔钻径 | 0.125 mm | **OK**（离散允许 0.075/0.1/0.125/0.15） |
+| 叠孔 | 待书面 | **可做**；盲埋铜厚 **仅 1OZ**；&lt;3.5/3.5 mil 加难度费 → 设计锁 **≥3.5/3.5** |
+| OUT 板厂回签 | OPEN | **COND**（同 S1）；壳体 STEP/风道仍 OPEN |
+
+**Fei 待办（S1 CLOSE）：** 将厂方 PDF 或完整邮件/工单截图存入 docs/specs/（或 docs/refs/fab/）；口头确认设计遵守 1OZ + ≥3.5/3.5 mil。
+
