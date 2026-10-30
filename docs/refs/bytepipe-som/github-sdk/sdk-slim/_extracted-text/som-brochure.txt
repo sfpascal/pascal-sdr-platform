@@ -1,0 +1,79 @@
+                                System on Module (SOM)
+
+
+
+  The BytePipe x9002 SOM is a Software Defined Radio (SDR)
+  System on Module (SOM) based on Analog Devices Inc’s
+  ADRV9002 Agile Transceiver™ with the Xilinx/AMD Zynq™
+  UltraScale+™ MPSoC. The SOM can be used as an evaluation tool,
+  prototyping platform, or integrated into a full-scale product.
+
+  A 2x2 MIMO transceiver with integrated Digital Pre-Distortion (DPD)
+  engine operates from 30MHz to 6000MHz and supports both narrowband
+  and wideband channel bandwidths from 12.5KHz to 40MHz. The narrowband
+  support makes it suitable for applications including Land Mobile Radio while
+  supporting higher bandwidth applications like satellite communications,
+  IoT, cellular, LTE, or Wi-Fi.
+
+  NextGen RF—through our design services lab—can also support customized
+  versions optimized for application specific requirements.
+
+
+                 FEAT U R E S                                         APPLICATIONS
+H I G HLIG HTS
+
+
+
+
+                 •   Two Tx and two Rx ports, configurable            •   Mission Critical RF Communications
+                     between two independent LO’s                     •   Rapid Prototyping Platform
+                 •   Operates from 30MHz to 6000MHz                   •   Industrial IoT
+                 •   12.5KHz to 40MHz radio signal bandwidth          •   Product Integration
+                 •   150 dBc/Hz dynamic range                         •   ADRV9002 Evaluation Tool
+                 •   FDD and TDD capable                              •   Land Mobile Radio / Narrowband
+                 •   Supports narrowband or wideband up to            •   Video Streaming
+                     40MHz channel bandwidth
+                                                                      •   MIMO
+                 •   Each transceiver subsystem includes DC
+                     offset correction, quadrature errorcorrection,   •   UAS Command and Control
+                     and 128-tap Rx/Txprogrammable FIR filters        •   Spectrum Monitoring
+                 •   Board support package (BSP) for Linux,
+                     RTOS, and Bare Metal OS
+                 •   Support for third party tools including
+                     MATLAB, Simulink, and GNU Radio
+                 •   Integrated Digital Pre-Distortion
+                     (DPD) (NB/WB)                                                              A PRODUCT OF
+
+                 •   Fast frequency hopping
+        BytePipe x9002 System on Module (SOM)                                             NEXTGENRF.COM
+
+
+        Hardware Block Diagram
+
+
+                 ADRV9002
+                                            XCZU2CG—XCZU3EG
+
+
+
+
+2Tx, 2Rx, 2ORx
+30MHz – 6GHz
+
+
+
+
+                                     PMIC
+
+
+
+
+  Analog/Power Interconnect - J601           Digital Interconnect - J600
+
+
+
+
+                                                                NEXTGENRF.COM           507.514.6245        sales@nextgenrf.com
+
+                                                                           Copyright © 2026, NextGen RF Design, Inc. BYTEPIPE-PM (10.26)
+

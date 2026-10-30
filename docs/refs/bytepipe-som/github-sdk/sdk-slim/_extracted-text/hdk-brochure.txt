@@ -1,0 +1,59 @@
+  BytePipe x9002
+  Hardware Development Kit
+
+
+  The BytePipe SDR Development Kit consists of a Hardware
+  Development Kit (HDK) main board combined with a
+  Software Defined Radio (SDR) System on a Module (SOM)
+  and supporting cables, power supply and software to enable
+  testing and development with the NextGen RF BytePipe SOM.
+
+  The SOM Development Kit can be used as an evaluation tool and
+  prototyping platform to aid in integration of the SOM into a full-scale
+  product, or as a starting point to explore custom development of an
+  SDR transceiver.
+
+
+
+
+                FEAT U R E S
+H IG HLIG HTS
+
+
+
+
+                •   USB 2.0/3.0 Host/Device/OTG Connector
+                •   10/100/1000 Ethernet Connector
+                •   Mini DisplayPort Connector
+                •   SATA Interface Connector
+                •   JTAG/UART Interface
+                •   RF Device Clock & MCS
+                •   Micro-SD Card Slot
+                •   PMOD Connectors
+                •   DC Power Regulators
+                •   Square Form Factor - 4.25" x 4.25" (PCB Only)
+
+
+                PACK AGE C ON T E N TS
+                •   Developer Kit Main Board
+                •   BytePipe SDR SOM Module (Optional)
+                •   6 - SOM RF Interconnects
+                •   SOM Heatsink & Fan
+                •   AC / DC Power Supply
+                •   USB & Ethernet Cables
+                •   Micro-SD Card with Pre-Installed Software
+                •   6 Hours NextGen RF Engineering Support
+                                                                            A PRODUCT OF
+BytePipe x9002 Hardware Development Kit            NEXTGENRF.COM
+
+
+Hardware Overview
+
+
+
+
+                                 NEXTGENRF.COM   507.514.6245   sales@nextgenrf.com
+
+                                  www.github.com/NextGenRF-Design-Inc/bytepipe_sdk
+                                                                    DOC-1016 Rev A (10.26)
+

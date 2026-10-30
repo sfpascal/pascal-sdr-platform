@@ -1,0 +1,699 @@
+--- page 1 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 1 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Automotive Dual N-Channel 40 V (D-S) 175 °C MOSFET
+FEATURES
+• TrenchFET® power MOSFET
+• AEC-Q101 qualified
+• 100 % Rg and UIS tested
+• Fully lead (Pb)-free device
+• Material categorization:
+for definitions of compliance please see 
+www.vishay.com/doc?99912
+Notes
+a. Package limited
+b. Pulse test; pulse width  300 μs, duty cycle  2 %
+c. When mounted on 1" square PCB (FR4 material)
+d. See solder profile ( www.vishay.com/doc?73257). The PowerPAK 8 x 8L is a leadless package.  The end of the lead terminal is exposed 
+copper (not plated) as a result of the singulation process in manufacturing. A solder fillet at the exposed copper tip cannot b e guaranteed 
+and is not required to ensure adequate bottom side solder interconnection
+e. Rework conditions: manual soldering with a solderin g iron is not recommended for leadless components
+PRODUCT SUMMARY
+VDS (V) 40
+RDS(on) () at VGS = 10 V 0.0039
+RDS(on) () at VGS = 4.5 V 0.0047
+ID (A) per leg 100
+Configuration Dual
+Package PowerPAK 8 x 8L
+PowerPAK® 8 x 8L Dual
+Top View Bottom View
+1
+8 mm
+8.1 mm
+1
+G12
+S13
+S24
+G2
+D1
+D2
+1
+8 mm
+8.1 mm
+N-Channel MOSFET
+D1
+G1
+S1
+N-Channel MOSFET
+D2
+G2
+S2
+ABSOLUTE MAXIMUM RATINGS (TC = 25 °C, unless otherwise noted)
+PARAMETER SYMBOL LIMIT UNIT
+Drain-source voltage V DS 40 V Gate-source voltage V GS ± 20
+Continuous drain current TC = 25 °C a ID 100
+A
+TC = 125 °C 60
+Continuous source current (diode conduction) a IS 68
+Pulsed drain current b IDM 400
+Single pulse avalanche current L = 0.1 mH IAS 50Single pulse avalanche energy E AS 125 mJ 
+Maximum power dissipation b TC = 25 °C PD 75 W TC = 125 °C 25
+Operating junction and storage temperature range T J, Tstg -55 to +175 °C Soldering recommendations (peak temperature) d, e 260
+THERMAL RESISTANCE RATINGS
+PARAMETER SYMBOL LIMIT UNIT
+Junction-to-ambient PCB mount  c RthJA 80 °C/W
+Junction-to-case (drain) R thJC 2
+--- page 2 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 2 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Notes
+a. Pulse test; pulse width  300 μs, duty cycle  2 %
+b. Guaranteed by design, not su bject to production testing
+c. Independent of operating temperature
+
+
+Stresses beyond those listed under “Absolute Maximum Ratings” may cause permanent damage to the device. These are stress ratings only, and functional operation 
+of the device at these or any other conditions beyond those indicated in the operational sections of the specifications is not implied. Exposure to absolute maximum 
+rating conditions for extended periods may affect device reliability.
+SPECIFICATIONS (TC = 25 °C, unless otherwise noted)
+PARAMETER SYMBOL TEST CONDITIONS MIN. TYP. MAX. UNIT
+Static
+Drain-source breakdown voltage V DS VGS = 0, ID = 250 μA 40 - - V 
+Gate-source threshold voltage V GS(th) VDS = VGS, ID = 250 μA 1.5 2 2.5
+Gate-source leakage I GSS V DS = 0 V, VGS = ± 20 V - - ± 100 nA 
+Zero gate voltage drain current I DSS 
+VGS = 0 V V DS = 20 V - - 1
+μA VGS = 0 V V DS = 40 V, TJ = 125 °C - - 50
+VGS = 0 V V DS = 40 V, TJ = 175 °C - - 150
+On-state drain current a I D(on) V GS = 10 V V DS  5 V 40 - - A
+Drain-source on-state resistance a R DS(on) 
+VGS = 10 V I D = 20 A - 0.0034 0.0039
+
+VGS = 4.5 V I D = 10 A - 0.0039 0.0047
+VGS = 10 V I D = 20 A, TJ = 125 °C - - 0.0074
+VGS = 10 V I D = 20 A, TJ = 175 °C - - 0.0091
+Forward transconductance b gfs VDS = 15 V, ID = 15 A - 105 - S 
+Dynamic b
+Input capacitance C iss 
+VGS = 0 V V DS = 20 V, f = 1 MHz
+- 4695 5900
+pF Output capacitance C oss - 637 800
+Reverse transfer capacitance C rss - 259 330
+Total gate charge c Qg 
+VGS = 10 V V DS = 20 V, ID = 40 A
+-8 5 1 2 0
+nC Gate-source charge c Qgs -1 0-
+Gate-drain charge c Qgd -1 2-
+Gate resistance R g f = 1 MHz 0.7 1.5 3.0 
+Turn-on delay time c td(on) 
+VDD = 20 V, RL = 0.5 
+ID  40 A, VGEN = 10 V, Rg = 1 
+-1 4 3 0
+ns
+Rise time c tr -7 . 5 1 5
+Turn-off delay time c td(off) -3 0 6 0
+Fall time c tf -1 4 3 0
+Source-Drain Diode Ratings and Characteristics b
+Pulsed current a ISM -- 2 0 0 A
+Forward voltage V SD IF = 40 A, VGS = 0 - 1 1.2 V
+--- page 3 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 3 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+TYPICAL CHARACTERISTICS (TA = 25 °C, unless otherwise noted)
+Output Characteristics
+Transconductance
+Transfer Characteristics
+Transfer Characteristics
+On-Resistance vs. Drain Current
+Gate Charge
+10
+100
+1000
+10000
+0
+30
+60
+90
+120
+150
+0 4 8 12 16 20
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VDS - Drain-to-Source Voltage (V)
+2nd line
+VGS = 10 V thru 4 V
+VGS = 3 V
+10
+100
+1000
+10000
+0
+30
+60
+90
+120
+150
+0369 1 2 1 5
+Axis Title
+1st line
+2nd line
+2nd line
+gfs - Transconductance (S)
+ID - Drain Current (A)
+2nd line
+TC = 25 °C
+TC =- 5 5  ° C
+TC = 125 °C
+10
+100
+1000
+10000
+0
+2
+4
+6
+8
+10
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+2nd line
+TC = 25 °C
+TC =- 5 5  ° CTC = 125 °C
+10
+100
+1000
+10000
+0
+16
+32
+48
+64
+80
+012345
+Axis Title
+1st line
+2nd line
+2nd line
+ID - Drain Current (A)
+VGS - Gate-to-Source Voltage (V)
+2nd line
+TC = 25 °C
+TC =- 5 5  ° C
+TC = 125 °C
+10
+100
+1000
+10000
+0.000
+0.002
+0.004
+0.006
+0.008
+0.010
+0 2 04 06 08 0 1 0 0
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+ID - Drain Current (A)
+2nd line
+VGS = 4.5 V
+VGS = 10 V
+10
+100
+1000
+10000
+0
+2
+4
+6
+8
+10
+0 2 04 06 08 0 1 0 0
+Axis Title
+1st line
+2nd line
+2nd line
+VGS - Gate-to-Source Voltage (V)
+Qg - Total Gate Charge (nC)
+2nd line
+ID = 5 A
+VDS = 20 V
+--- page 4 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 4 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+TYPICAL CHARACTERISTICS (TA = 25 °C, unless otherwise noted)
+On-Resistance vs. Junction Temperature
+On-Resistance vs. Gate-to-Source Voltage
+Source Drain Diode Forward Voltage
+Threshold Voltage
+Drain Source Breakdown vs. Junction Temperature
+10
+100
+1000
+10000
+0.5
+0.9
+1.3
+1.7
+2.1
+2.5
+- 5 0 - 2 50 2 55 07 5 1 0 0 1 2 5 1 5 0 1 7 5
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Normalized)
+TJ - Junction Temperature (°C)
+2nd line
+ID = 10 A
+VGS = 10 V
+VGS = 4.5 V
+10
+100
+1000
+10000
+0.000
+0.005
+0.010
+0.015
+0.020
+0.025
+02468 1 0
+Axis Title
+1st line
+2nd line
+2nd line
+RDS(on) - On-Resistance (Ω)
+VGS - Gate-to-Source Voltage (V)
+2nd line
+TJ = 25 °C
+TJ = 150 °C
+10
+100
+1000
+10000
+0.001
+0.01
+0.1
+1
+10
+100
+0 0.2 0.4 0.6 0.8 1.0 1.2
+Axis Title
+1st line
+2nd line
+2nd line
+IS - Source Current (A)
+VSD - Source-to-Drain Voltage (V)
+2nd line
+TJ = 150 °C TJ = 25 °C
+10
+100
+1000
+10000
+-1.5
+-1.1
+-0.7
+-0.3
+0.1
+0.5
+-50 -25 0 25 50 75 100 125 150 175
+Axis Title
+1st line
+2nd line
+2nd line
+VGS(th) Variance (V)
+TJ - Temperature (°C)
+2nd line
+ID = 5 mA
+ID = 250 μA
+10
+100
+1000
+10000
+40
+43
+46
+49
+52
+55
+- 5 0 - 2 50 2 55 07 5 1 0 0 1 2 5 1 5 0 1 7 5
+Axis Title
+1st line
+2nd line
+2nd line
+VDS - Drain-to-Source Voltage (V)
+TJ - Junction Temperature (°C)
+2nd line
+ID = 1 mA
+--- page 5 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 5 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+THERMAL RATINGS (TA = 25 °C, unless otherwise noted)
+Safe Operating Area
+Normalized Thermal Transient Impedance, Junction-to-Ambient
+0.01
+0.1
+1
+10
+100
+1000
+0.01 0.1 1 10 100
+ID - Drain Current (A)
+VDS -D r a i n - t o -Source Voltage (V)
+* VGS > minimum VGS at which RDS(on) is specified
+Limited by RDS(on)*
+1 ms
+IDM Limited
+TC = 25 °C
+Single Pulse
+BVDSS Limited
+10 m
+100 ms
+1 s, 10 s, DC
+ID Limited
+0.01
+0.1
+1
+0.0001 0.001 0.01 0.1 1 10 100 1000
+Normalized Effective Transient
+Thermal Impedance
+Square Wave Pulse Duration (s)
+Duty Cycle = 0.5
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+
+--- page 6 ---
+SQJQ900E
+www.vishay.com Vishay Siliconix
+ 
+S17-0486-Rev. B, 03-Apr-17 6 Document Number: 62796
+For technical questions, contact: automostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+THERMAL RATINGS (TA = 25 °C, unless otherwise noted)
+Normalized Thermal Transient Impedance, Junction-to-Case
+Note
+• The characteristics shown in the two graphs 
+- Normalized Transient Thermal Impedance Junction to Ambient (25 °C)
+- Normalized Transient Thermal Impedance Junction to Case (25 °C)
+are given for general guidelines only to enable the user to get a “ball park” indication of part capabilities. The data are extracted from single 
+pulse transient thermal impedance characteristics which are developed from empirical measurements. The latter is valid for the part 
+mounted on printed circuit board - FR4, size 1" x 1" x 0.062" , double sided with 2 oz. copper, 100 % on both sides. The part ca pabilities 
+can widely vary depending on actual application parameters and operating conditions.
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+Vishay Siliconix maintains worldw ide manufacturing ca pability. Products may be manufactured at one of several qualified locatio ns. Reliability da ta for Silicon 
+Technology and Package Reliability represent a composite of all qu alified locations. For related documents such as package/tape  drawings, part marking, and 
+reliability data, see www.vishay.com/ppg?62796.
+0.01
+0.1
+1
+0.0001 0.001 0.01 0.1 1 10
+Normalized Effective Transient
+Thermal Impedance
+Square Wave Pulse Duration (s)
+Duty Cycle = 0.5
+0.2
+0.1
+0.05
+0.02
+Single Pulse
+--- page 7 ---
+Package Information
+www.vishay.com Vishay Siliconix
+  
+ 
+Revision: 16-Oct-17 1 Document Number: 67734
+For technical questions, contact: pmostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+PowerPAK® 8 x 8L Case Outline
+DIM. MILLIMETERS INCHESMIN. NOM. MAX. MIN. NOM. MAX.
+A 1.70 1.80 1.90 0.067 0.071 0.075
+A1 0.00 0.08 0.13 0.000 0.003 0.005
+A2 0.25 0.30 0.35 0.010 0.012 0.014
+A3 0.55 0.62 0.70 0.022 0.024 0.028
+b 0.92 1.00 1.08 0.036 0.039 0.043
+b1 1.02 1.10 1.18 0.040 0.043 0.046
+b2 7.80 7.90 8.00 0.307 0.311 0.315
+c 0.20 0.25 0.30 0.008 0.010 0.012
+D 8.00 8.10 8.25 0.315 0.319 0.325
+D1 7.80 7.90 8.00 0.307 0.311 0.315
+D2 6.70 6.80 6.90 0.264 0.268 0.272
+D3 2.85 2.95 3.05 0.112 0.116 0.120
+D4 6.11 6.21 6.31 0.241 0.244 0.248
+D5 0.37 0.47 0.57 0.015 0.019 0.022
+D6 2.49 2.59 2.69 0.098 0.102 0.106
+D7 1.76 1.86 1.96 0.069 0.073 0.077
+b2
+b b1 e
+D1
+D
+E1
+E
+b2
+K
+b b1 e
+D1
+D
+E1
+E
+Top view (single)
+Top view (dual)
+C
+A
+A3
+W
+A2
+A1L
+L1
+0.25 Gauge line
+θ
+W3
+W1
+D2
+D5 D6D6 D5
+D4
+W2
+W4
+E4 E5
+E2
+E3
+Bottom view (single)
+Bottom view (dual)
+K
+D5 D5 D5
+D3D3
+D7D7 D5
+D4
+W3
+W1
+W2
+W4
+E4 E5
+E2
+FE3
+--- page 8 ---
+Package Information
+www.vishay.com Vishay Siliconix
+  
+ 
+Revision: 16-Oct-17 2 Document Number: 67734
+For technical questions, contact: pmostechsupport@vishay.com
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+e 1.95 2.00 2.05 0.077 0.079 0.081
+E 7.90 8.00 8.10 0.311 0.315 0.319
+E1 6.12 6.22 6.32 0.241 0.245 0.249
+E2 3.94 4.04 4.14 0.140 0.159 0.163
+E3 4.69 4.79 4.89 0.185 0.189 0.193
+E4 3.23 3.33 3.43 0.127 0.131 0.135
+E5 0.65 0.75 0.85 0.026 0.030 0.033
+F 0.00 0.10 0.15 0.000 0.004 0.006
+L 0.62 0.72 0.82 0.024 0.028 0.032
+L1 0.92 1.07 1.22 0.036 0.042 0.048
+K 0.80 0.90 1.00 0.031 0.035 0.039
+W 0.30 0.40 0.50 0.012 0.016 0.020
+W1 0.30 0.40 0.50 0.012 0.016 0.020
+W2 4.39 4.49 4.59 0.173 0.177 0.181
+W3 4.54 4.64 4.74 0.179 0.183 0.187
+W4 0.32 0.37 0.42 0.013 0.015 0.017
+ 6° 10° 14° 6° 10° 14°
+C17-1388-Rev. B, 16-Oct-17
+DWG: 6026
+DIM. MILLIMETERS INCHESMIN. NOM. MAX. MIN. NOM. MAX.
+--- page 9 ---
+PAD Pattern
+www.vishay.com Vishay Siliconix
+ 
+Revision: 08-Apr-15 1 Document Number: 67489
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Recommended Minimum PADs for PowerPAK® 8 x 8L Dual
+Note
+• Linear dimensions are in black, the same information is  provided in ordinate dimensions which are in blue.
+Dimensions in millimeters (inches)  
+8.00
+(0.31) 0.50
+(0.02)
+6.90
+(0.27)
+3.05
+(0.12)
+3.05
+(0.12)
+(0, 0)
+4.05
+(0.16)
+3.55
+(0.14)
+0.44
+(0.02)
+0.54
+(0.02)
+1.29
+(0.05)
+3.23
+(0.13)
+4.05
+(0.16)
+6.11
+(0.24)
+8.25
+(0.32)
+0.85
+(0.03)
+0.82
+(0.03)
+2.03
+(0.08)
+1.15
+(0.05)
+0.88
+(0.03)
+4.59
+(0.18)
+3.99
+(0.16)
+1.94
+(0.08)
+3.62
+(0.14)
+2.47
+(0.10)
+0.80
+(0.03)
+Y
+X
+--- page 10 ---
+Legal Disclaimer Notice
+www.vishay.com Vishay
+   
+ 
+Revision: 01-Jan-2026 1 Document Number: 91000
+THIS DOCUMENT IS SUBJECT TO CHANGE WITHOUT NOTICE. THE PRODUCTS DESCRIBED HEREIN AND THIS DOCUMENT
+ARE SUBJECT TO SPECIFIC DISCLAIMERS, SET FORTH AT www.vishay.com/doc?91000
+Disclaimer
+ALL PRODUCT, PRODUCT SPECIFICATIONS AND DATA AR E SUBJECT TO CHANGE WITH OUT NOTICE TO IMPROVE 
+RELIABILITY, FUNCTION OR DESIGN OR OTHERWISE. 
+Vishay Intertechnology, Inc., its affiliates, agents, and employee s, and all persons acting on it s or their behalf (collectivel y, 
+“Vishay”), disclaim any and all liability for any errors, inaccuracies or incompleteness contained in any datasheet or in any other 
+disclosure relating to any product.
+Vishay makes no warranty, representation or guarantee regarding the suitability of the products for any particular purpose or 
+the continuing production of any product. To the maximum extent permitted by applicable law, Vishay disclaims (i) any and all  
+liability arising out of the application or use of any product , (ii) any and all liability, including without limitation specia l, 
+consequential or incidental damages, and (iii) any and all implied warranties, incl uding warranties of fitness for particular  
+purpose, non-infringement and merchantability.
+Statements regarding the suitability of pro ducts for certain types of applications are based on Vishay's knowledge of typical  
+requirements that are often placed on Vishay products in ge neric applications. Such statements are not binding statements 
+about the suitability of products for a particular application. It is the customer's responsibility to validate that a particular product 
+with the properties described in the product specification is suitable for use in a particular application. Parameters provided in 
+datasheets and / or specificat ions may vary in different applications and performance may vary over time. All operating  
+parameters, including typical parameters, must be validated for each customer application by the customer's technical experts. 
+Product specifications do not expand or otherwise modify Vishay's terms and conditions of purchase, including but not limited 
+to the warranty expressed therein.
+Hyperlinks included in this datasheet may direct users to third-party websites. These links are provided as a convenience and 
+for informational purposes only. Inclusion of these hyperlinks does not constitute an endorsement or an approval by Vishay of 
+any of the products, services or opinions of the corporation, organization or individual associated with the third-party website. 
+Vishay disclaims any and all liability and bears no responsibility for the accuracy, legality or content of the third-party web site 
+or for that of subsequent links.
+Vishay products are not designed for use in life-saving or life -sustaining applications or any application in which the failure  of 
+the Vishay product could result in personal injury or death unless specifically qualified in writing by Vishay. Customers using or 
+selling Vishay products not expressly indicated for use in such applications do so at their own risk. Please contact authorized 
+Vishay personnel to obtain written terms and conditions regarding products designed for such applications.
+No license, express or implied, by estoppel or otherwise, to any intellectual property rights is granted by this document or by 
+any conduct of Vishay. Product names and markings noted herein may be trademarks of their respective owners.
+© 2026 VISHAY INTERTECHNOLOGY, INC. ALL RIGHTS RESERVED
