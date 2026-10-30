@@ -7,7 +7,7 @@ from pagekit import C0402, C0603, C0805, C1210, R0402, Page, g
 
 RC_START = 120
 USB_FP = "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
-PD_FP = "Package_DFN_QFN:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4"
+PD_FP = "pascal:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_ThermalBack"
 STRAP = {1: ("100k", "5.1k"), 2: ("100k", "115k"), 3: ("100k", "23.7k"), 4: ("100k", "5.1k")}
 ADCIN_PIN = {1: "2", 2: "3", 3: "5", 4: "7"}
 

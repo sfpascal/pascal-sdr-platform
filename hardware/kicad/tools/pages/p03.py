@@ -17,8 +17,8 @@ FBMJ = "pascal:L_TaiyoYuden_FBMJ2125_0805"
 FP_62916 = "pascal:TI_RPY0014A_VQFN-HR-14_3x2.5mm"
 FP_62913 = "pascal:TI_RPU0010A_VQFN-HR-10_2x2mm"
 FP_59744 = "pascal:onsemi_485DB_QFN-20-1EP_5x5mm_P0.65mm_EP3.3x3.3mm"
-FP_1763 = "Package_DFN_QFN:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm"
-FP_7154 = "Package_DFN_QFN:DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm"
+FP_1763 = "pascal:VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm_ThermalBack"
+FP_7154 = "pascal:DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm_ThermalBack"
 
 
 def buck62913(pg, ref, x, y, *, title, vout, Rtop, Rbot, sconf, en_net, pg_net, Lref,

@@ -2906,7 +2906,7 @@
 					)
 				)
 			)
-			(property "Footprint" "Package_DFN_QFN:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4"
+			(property "Footprint" "pascal:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_ThermalBack"
 				(at 3.81 -53.34 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -4448,7 +4448,7 @@
 		(uuid "bc0d510a-fd0e-5eb8-8b98-95e009b5b068")
 		(property "Reference" "U0101" (at 233.68 52.07 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS25730DREFR" (at 248.92 110.49 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4" (at 246.38 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_ThermalBack" (at 246.38 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 246.38 78.74 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "8948c3c4-a2a5-5049-bcfb-96fb629ef39e"))
 		(pin "2" (uuid "5cc518c9-c08d-5af5-8a54-a4589dc7e14e"))
@@ -5819,7 +5819,7 @@
 		(uuid "75216636-e66d-50e3-b375-88cfb9b7da32")
 		(property "Reference" "U0102" (at 233.68 168.91 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "TPS25730DREFR" (at 248.92 227.33 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "Package_DFN_QFN:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4" (at 246.38 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4_ThermalBack" (at 246.38 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Datasheet" "" (at 246.38 195.58 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(pin "1" (uuid "236e8275-a838-50f1-8903-f4aaacc0403f"))
 		(pin "2" (uuid "62f12132-7380-5ef6-ab8a-70b0e128ec8a"))
