@@ -51,7 +51,7 @@ Pascal SDR 是 **系留便携终端最小产品板**：处理核为 **Zynq Ultra
 |---|---|---|---|
 | 入口大电流最终铜 | **NO-GO** | F24 PAD 目视 + UIS 台架 PASS + Fei 明示 | `f24-pad-uis-paper-status-2026-10-24.md`；`ls-f24-trial-route-2026-10-26.md` |
 | RF 最终铜 | **NO-GO** | F28/F29 板级 + VNA/EVM；π 成板数据 | `rf-power-hs-trial-fanout-2026-10-26.md`；`f28-f29-board-sim-plan-2026-10-23.md` |
-| 高速最终铜（LPDDR/JESD/SYSREF/GTH/USB3/PCIe/SYNCIN） | **NO-GO** | F25-SI S1–S6 | `f25-si-blocked-checklist-2026-10-24.md` |
+| 高速最终铜（LPDDR/JESD/SYSREF/GTH/USB3/PCIe/SYNCIN） | **NO-GO** | F25-SI S2–S6（S1 CLOSE） | `f25-si-blocked-checklist-2026-10-24.md` |
 | 电源岛最终铜 freeze | **NO-GO** | F25-PWR 补偿/Ceff/热角点 | `f25-pwr-eval-outline-2026-10-23.md` |
 | Placement freeze / 发板 | **NO-GO** | 上列闸 + F02/F03 插合签字等 | `blocked-items-handling-2026-10-25.md` |
 | 供应门 | **CLOSED** | 不再做供应/AVL/EOL 催签 | `supply-freeze-confirmation-2026-10-23.md` |
@@ -76,12 +76,12 @@ Pascal SDR 是 **系留便携终端最小产品板**：处理核为 **Zynq Ultra
 | F16–F23 | RF/时钟/去耦已修 | **fixed** | 布线邻近复核 | — |
 | F24 | 入口浪涌 | 锁料A+文本+PAD COND PASS | UIS OPEN；铜 NO-GO | TVS1800+SQJQ980EL+SMAJ24CA |
 | F25-PWR | 电源环路/Ceff | 大纲 | 铜 freeze NO-GO | SW→L→Cout TRIAL 局部 |
-| F25-SI | 高速 SI | **BLOCKED**（S1=**COND**） | S2–S6 仍开；铜 NO-GO | [signoff 2026-10-30](f25-si-jlcpcb-signoff-2026-10-30.md) |
+| F25-SI | 高速 SI | **BLOCKED**（S1=**CLOSE**） | S2–S6 仍开；铜 NO-GO | [signoff 2026-10-30](f25-si-jlcpcb-signoff-2026-10-30.md) |
 | F26–F27 | GNSS/M.2 | **fixed** | — | — |
 | F28/F29 | TCCH / 100pF | 器件 PASS；板级 DRAFT | RF 铜 NO-GO | 近端 stub TRIAL |
 | F30 | DIFF_TERM 100Ω | **证据摘录** | 高速铜 NO-GO | io.rpt |
 | CY | courtyard | Pass1–3 HH 可动项清完 | soft 轻推续 | USER_REVIEW 残留 |
-| OUT | 板框/叠层 | 82×96 已记 | 壳体 STEP/回签 OPEN | — |
+| OUT | 板框/叠层 | 82×96 已记；叠层回签 **CLOSE** | 壳体 STEP/风道仍 OPEN | — |
 | HDL | JESD 200 MHz | **4 GTH 已冻** | 产品链 OPEN | 8-lane 需更大 MPSoC |
 | LS | 低速试布 | **25 连通** | 铜不冻 | 2026-10-26 |
 
@@ -291,7 +291,7 @@ USB-C PD×2 / Nano-Fit
 - 去耦：2026-10-24 按手册基线 **×1.2**（p05/p09/p04/p07）。
 - PSINTFP 余量约 **16.7%**：完整 HDL+PDM 后若 >2.7 A 需第二颗 82085 或升额。
 - JESD：板载 **4 GTH**；官方 profile RX2+ORx2+TX4 占满；**8-lane 需更大 MPSoC / 产品 spin**。
-- F25-SI：S1–S6 全未满足 → **BLOCKED**。
+- F25-SI：S1=**CLOSE**；S2–S6 未满足 → 整体仍 **BLOCKED**；高速铜 NO-GO。
 
 ### 5.3 ADRV9009 RF 前端
 
@@ -350,7 +350,7 @@ USB-C PD×2 / Nano-Fit
 
 | ID | 条件 | 现状 |
 |---|---|---|
-| S1 | 板厂叠层/阻抗书面回签 | **COND**（2026-10-30 文字回签；PDF 入档后 CLOSE） |
+| S1 | 板厂叠层/阻抗书面回签 | **CLOSE**（2026-10-30 企微文字；Fei 明示 CLOSE） |
 | S2 | 高速走廊规则进 PCB | 部分预算；铜 0 |
 | S3 | LPDDR UG583 + 仿真/抽测计划 | OPEN |
 | S4 | F06 关闭或风险接受 + 4 GTH 映射 | F06 OPEN；GTH 已冻 |
@@ -398,7 +398,7 @@ USB-C PD×2 / Nano-Fit
 | F24 | 12 TRIAL stubs/stitches | **≠ 铜 GO**；UIS OPEN |
 | 电源岛 | SW→L→Cout 约 8+4 | **≠ freeze GO** |
 | RF | 近端 stub 19 | **≠ RF GO** |
-| 高速整段 | **SKIP**（等 S1） | NO-GO |
+| 高速整段 | **SKIP**（S1 CLOSE；等 S2–S6） | NO-GO |
 
 纪要：`ls-f24-trial-route-2026-10-26.md`、`rf-power-hs-trial-fanout-2026-10-26.md`、`cy-relayout-pass1/2/3-2026-10-26.md`。
 
@@ -412,7 +412,7 @@ USB-C PD×2 / Nano-Fit
 - `f25-si-fab-stackup-impedance-signoff-pack-2026-10-26.md`
 - `f25-si-blocked-checklist-2026-10-24.md`
 
-请厂书面确认：指定叠层可做、阻抗表可管控、勾选阻抗测试报告。回签 PDF 入档后可标 **F25-SI S1 COND**（仍非高速铜 GO）。
+厂方六条已回（企微）；**F25-SI S1 = CLOSE**（仍非高速铜 GO）。
 
 ---
 
@@ -448,7 +448,7 @@ USB-C PD×2 / Nano-Fit
 | F30 DIFF_TERM 纸面证据 | 是 |
 | F24 锁料+原理图文本 | 是 |
 | F24 UIS 台架 | 否 |
-| F25-SI S1 厂签 PDF | **COND**（文字已档；PDF 仍否） |
+| F25-SI S1 厂签 | **CLOSE**（企微依据；PDF 按 Fei 暂缓） |
 | F06 球端示波 P3–P5 | 否 |
 | F02/F03 插合+pin1 签字 | 否 |
 | 产品 HDL + F07 PDM | 否 |
@@ -464,7 +464,7 @@ USB-C PD×2 / Nano-Fit
 2. **原理图生成与审计** — 完成主干；F24 文本已改；持续 DRC/conncheck。
 3. **纸面评估矩阵** — F01–F30 盘点（`evaluation-completion-matrix`）。
 4. **受限低速 / 探点 / TRIAL 扇出** — 进行中（确认包授权）；**不抬铜 GO**。
-5. **板厂叠层阻抗书面回签（S1）** — **COND**（2026-10-30 嘉立创文字答复已归档）；待 Fei 存 PDF/截图以 CLOSE。
+5. **板厂叠层阻抗书面回签（S1）** — **CLOSE**（2026-10-30 企微文字 + Fei 明示 CLOSE；PDF 备份暂缓）。
 6. **UIS / F06 / F28–F29 / F25-PWR 证据** — 实验室与仿真。
 7. **Fei 明示分项铜 GO** — 入口 / RF / 高速 / 电源岛分别放行。
 8. **Placement freeze → 发板** — 当前 **NO-GO**。
@@ -474,7 +474,7 @@ USB-C PD×2 / Nano-Fit
 
 1. 入口大电流铜 — PAD 目视 + UIS  
 2. RF 最终铜 — 板级仿真 + VNA/EVM + π  
-3. 高速铜 — F25-SI S1–S6（首先 S1 厂签）  
+3. 高速铜 — F25-SI S2–S6（S1 已 CLOSE）  
 4. 电源岛 freeze — F25-PWR  
 5. F02/F03 机械签字 — 挡 placement freeze  
 6. 产品 HDL — 挡 F07 与正式 JESD bring-up 声称  
@@ -563,7 +563,7 @@ GitHub raw 示例（需权限）：`https://github.com/sfpascal/pascal-sdr-platf
 
 1. 本报告**未**重新打开完整 `current_bom.xlsx` 逐行 BOM（以 map/冻结表为准）。  
 2. 原理图 PDF / 完整 netlist 未全文重读；层级以 hierarchy 与框架为准。  
-3. F25-SI **板厂 PDF 回签**尚未入档（材料已齐）。  
+3. F25-SI S1 已 **CLOSE**（企微依据；PDF 备份按 Fei 暂缓）。  
 4. 2026-10-26 PCB TRIAL **可能未 push** 至 GitHub `7ba1bbad`；以本机 `docs/specs/*trial*` 与 KiCad 工程为准。  
 5. 壳体完整 STEP / 风道签字文件：OUT 仍 OPEN。  
 6. 部分历史 MD 存在编码损坏字符；解读时以可辨字段与交叉引用为准。  
@@ -580,12 +580,12 @@ GitHub raw 示例（需权限）：`https://github.com/sfpascal/pascal-sdr-platf
 
 | 项 | 原状态（报告正文） | 2026-10-30 |
 |---|---|---|
-| F25-SI S1 | 材料包已齐；PDF 回签未到 | **COND**（嘉立创六条文字答复已归档；PDF/截图入档后可 CLOSE） |
+| F25-SI S1 | 材料包已齐；PDF 回签未到 | **CLOSE**（嘉立创六条；依据=企微；Fei 明示 CLOSE；PDF 暂缓） |
 | 高速 / RF / 入口铜 | NO-GO | **仍 NO-GO**（零放行） |
 | 39 Ω | 厂规 ±5 Ω 预期 | **确认**：≥50 Ω ±10%、&lt;50 Ω ±5 Ω，**不能特殊管控** |
 | 盲孔钻径 | 0.125 mm | **OK**（离散允许 0.075/0.1/0.125/0.15） |
 | 叠孔 | 待书面 | **可做**；盲埋铜厚 **仅 1OZ**；&lt;3.5/3.5 mil 加难度费 → 设计锁 **≥3.5/3.5** |
-| OUT 板厂回签 | OPEN | **COND**（同 S1）；壳体 STEP/风道仍 OPEN |
+| OUT 板厂回签 | OPEN | **CLOSE**（同 S1）；壳体 STEP/风道仍 OPEN |
 
-**Fei 待办（S1 CLOSE）：** 将厂方 PDF 或完整邮件/工单截图存入 docs/specs/（或 docs/refs/fab/）；口头确认设计遵守 1OZ + ≥3.5/3.5 mil。
+**S1 CLOSE 已生效（2026-10-30）：** 企微文字 + Fei「按企微依据标 CLOSE」。可选：PDF/截图备份；设计锁 1OZ + ≥3.5/3.5 mil 仍须遵守。**高速/RF/入口铜仍 NO-GO。**
 
