@@ -1,6 +1,6 @@
 # F25-SI 阻塞清单（2026-10-24；修订 2026-10-30）
 
-> 状态：**BLOCKED（整体）**；**S1 = COND**（书面依据=**企微**文字回签；Fei：暂不用 PDF 备份；FULL CLOSE 待 Fei 明示）。  
+> 状态：**BLOCKED（整体）**；**S1 = CLOSE**（书面依据=**企微**文字回签；Fei 2026-10-30 明示「按企微依据标 CLOSE」；PDF 备份按 Fei 暂缓）。  
 > **无 SI 通过声称**；高速最终铜仍 **NO-GO**。  
 > 依据：remediation §8；冻结表高速铜 NO-GO；[f25-si-jlcpcb-signoff-2026-10-30.md](f25-si-jlcpcb-signoff-2026-10-30.md)。
 
@@ -12,7 +12,7 @@ LPDDR4 / JESD(GTH) / SYSREF / USB3 / PCIe 等关键通道 SI — **最终铜冻�
 
 | ID | 条件 | 现状 |
 |---|---|---|
-| S1 | 板厂叠层/阻抗 **书面回签** | **COND**（2026-10-30 嘉立创六条；依据=**企微**；PDF 暂不要求；CLOSE 待 Fei 明示，见 signoff §4） |
+| S1 | 板厂叠层/阻抗 **书面回签** | **CLOSE**（2026-10-30 嘉立创六条；依据=**企微**；Fei 明示 CLOSE；PDF 暂不要求） |
 | S2 | 关键走廊长度预算与规则进 PCB | 部分预算有；铜 0 |
 | S3 | LPDDR 按 UG583 约束布线+仿真/抽测计划 | ?；注意厂规 39 Ω **±5 Ω**（非 ±10% 特控） |
 | S4 | JESD/SYNCIN：F06 关闭或并行风险接受 + 4 GTH 映射 | F06 OPEN；GTH 预算已冻 |
@@ -23,7 +23,7 @@ LPDDR4 / JESD(GTH) / SYSREF / USB3 / PCIe 等关键通道 SI — **最终铜冻�
 
 - 走廊预留、fanout、长度预算表纸面更新。  
 - **禁止**布最终高速铜并冻结。  
-- S1 COND 仅解除「无厂签不可谈叠层几何」的纸面阻塞；**不等于**铜 GO。
+- S1 CLOSE 仅关闭「板厂叠层/阻抗书面回签」闸；**不等于**铜 GO；S2–S6 仍 OPEN。
 
 ## 4. 修订
 
@@ -32,4 +32,4 @@ LPDDR4 / JESD(GTH) / SYSREF / USB3 / PCIe 等关键通道 SI — **最终铜冻�
 | 2026-10-24 | 初版 BLOCKED；S1–S6 全 ? |
 | 2026-10-30 | S1 → COND（嘉立创文字回签）；铜仍 NO-GO；链至 signoff 2026-10-30 |
 | 2026-10-30 | 书面依据=企微；PDF 备份按 Fei 暂缓；CLOSE≠PDF |
-
+| 2026-10-30 | Fei 明示「按企微依据标 CLOSE」→ **S1 = CLOSE**；整体仍 BLOCKED（S2–S6）；铜仍 NO-GO |
