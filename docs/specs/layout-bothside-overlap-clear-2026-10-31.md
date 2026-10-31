@@ -105,3 +105,6 @@
 ## 8. 提交
 
 （见 git log；不推送）
+
+## Follow-up 2026-10-31 — U0306 LDO cluster
+See layout-u0306-ldo-cluster-clear-2026-10-31.md. Mutual U0306↔U0309↔U0310 (+C0450) thermal-window overlaps **cleared**; U0309←J1303 remains structural. Thermal unique FAIL 21→20; movable thermal 0; movable hard pad/cy still 0.
