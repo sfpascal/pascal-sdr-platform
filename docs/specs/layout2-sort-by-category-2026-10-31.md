@@ -93,3 +93,8 @@ Outline bbox: (99.975, 99.975) – (182.025, 196.025) mm
 
 20261031-225356 Asia/Shanghai
 
+
+
+## Follow-up (2026-10-31)
+- Removed orphan standalone `pascal-sdr-min-layout2.kicad_pro`; use main `pascal-sdr-min.kicad_pro` boards entry for layout2. Also dropped accidental `*.kicad_pcb.kicad_pro` side files.
+
