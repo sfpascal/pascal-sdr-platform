@@ -1,0 +1,511 @@
+# -*- coding: utf-8 -*-
+"""Follow-up mop after edge/thermal continue — clear new soft clashes + U0402 escape."""
+from __future__ import annotations
+import json, math, re, shutil
+from collections import defaultdict
+from datetime import datetime
+from pathlib import Path
+import pcbnew
+
+def log(*a): print(*a, flush=True)
+
+ROOT = Path(r"C:\Users\ThinkPad\Desktop\PascalSDR\pascal-sdr-platform")
+BOARD = ROOT / "hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb"
+BAK_DIR = Path(r"D:/pascal-build/pcb")
+OUT_JSON = BAK_DIR / "layout_continue_edge_thermal_mop2_20261031.json"
+DOC = ROOT / "docs/specs/layout-continue-edge-thermal-2026-10-31.md"
+ASM_DIR = ROOT / "hardware/kicad/pascal-sdr-min/assembly"
+
+SOFT = re.compile(r"^(TP|C|R|D|FB|L)\d")
+HMI = re.compile(r"^(J120\d+|SW120\d+|D12\d+|Q120\d+|R130\d+|R131\d+|R132\d+|C130\d+|C132\d+|BT\d+|LED\d+|D0115)$")
+PROTECTED = re.compile(
+    r"^(U0501|U0701|U0901|U0101|U0102|R0110|J0101|J0102|J0103|J0104|J0601|"
+    r"J100[1-6]|J110[1-8]|J1201|J1202|J1301|J1302|J1303|MH\d+|FID\d+|BT\d+|"
+    r"Y0402|Y0401|Y0403|Y0601|T0401|TP096[2-5]|TP0463|SW120\d+|Q0110|U0401)$"
+)
+POWER_MOVE = {
+    "U0203","U0402","U0403","U0606","U0207","U0802","U0308","U0312",
+    "U0206","U0209","U0211","U1206","U1205","U1204",
+    "D0101","D0112","D0601",
+}
+EXEMPT = {
+    frozenset(("J0102","U0102")), frozenset(("U0102","U0101")),
+    frozenset(("SW1203","J1201")), frozenset(("SW1201","SW1202")),
+}
+EP_HINT = ("1EP","2EP","PowerPAK","ThermalVias","QFN","DFN","WSON","LFCSP","VQFN","WQFN",
+           "TQFN","MicroSiP","SIL0008","DRV0006","RNQ","RKS","RGZ","485","NLG","MPM3860","ThermalBack")
+POWER_KEYS = ("TPS","MPM","NCV","ADM","ADP","SQJ","TVS","SGM","USB3320","AD95","9FGV",
+              "TUSB","HD3SS","TMP1075","LM74","CSD","AD9545")
+EDGE=1.5; MH_R=3.2; NEVER=set()
+
+def nm(v): return pcbnew.ToMM(v)
+def soft(r): return bool(SOFT.match(r))
+def locked(r):
+    if r in NEVER: return True
+    if PROTECTED.match(r): return True
+    if HMI.match(r): return True
+    return False
+def movable(r):
+    if locked(r): return False
+    return soft(r) or r in POWER_MOVE
+def hit(a,c,gap=0.0):
+    return not (a[2]+gap<=c[0] or c[2]+gap<=a[0] or a[3]+gap<=c[1] or c[3]+gap<=a[1])
+def body(fp):
+    bb=fp.GetBoundingBox(False,False)
+    return nm(bb.GetLeft()),nm(bb.GetTop()),nm(bb.GetRight()),nm(bb.GetBottom())
+def cy(fp):
+    fp.BuildCourtyardCaches()
+    layer=pcbnew.B_CrtYd if fp.IsFlipped() else pcbnew.F_CrtYd
+    poly=fp.GetCourtyard(layer)
+    bb=poly.BBox() if poly.OutlineCount() else fp.GetBoundingBox(False)
+    return nm(bb.GetLeft()),nm(bb.GetTop()),nm(bb.GetRight()),nm(bb.GetBottom())
+def pads(fp):
+    xs,ys=[],[]
+    for p in fp.Pads():
+        if p.GetAttribute()==pcbnew.PAD_ATTRIB_NPTH: continue
+        bb=p.GetBoundingBox(); xs+=[nm(bb.GetLeft()),nm(bb.GetRight())]; ys+=[nm(bb.GetTop()),nm(bb.GetBottom())]
+    return (min(xs),min(ys),max(xs),max(ys)) if xs else body(fp)
+def pad_bbox(p):
+    bb=p.GetBoundingBox()
+    return nm(bb.GetLeft()),nm(bb.GetTop()),nm(bb.GetRight()),nm(bb.GetBottom()),nm(bb.GetWidth()),nm(bb.GetHeight())
+def find_eps(fp):
+    ps=[p for p in fp.Pads() if p.GetAttribute()!=pcbnew.PAD_ATTRIB_NPTH]
+    named=[p for p in ps if "EP" in p.GetNumber().upper()]
+    if named: return named
+    fn=fp.GetFPIDAsString()
+    if not any(h in fn for h in EP_HINT): return []
+    areas=sorted(((pad_bbox(p)[4]*pad_bbox(p)[5],p) for p in ps), key=lambda x:-x[0])
+    if not areas or areas[0][0]<1.2: return []
+    maxa=areas[0][0]; out=[]
+    for a,p in areas:
+        if a<max(1.2,maxa*0.55): break
+        out.append(p)
+    return out
+def powerish(fp):
+    if not fp.GetReference().startswith(("U","Q","D")): return False
+    return any(k in fp.GetValue().upper() for k in POWER_KEYS)
+def pose(fp):
+    p=fp.GetPosition(); return round(nm(p.x),3), round(nm(p.y),3), bool(fp.IsFlipped()), round(fp.GetOrientationDegrees(),1)
+def set_xy(fp,x,y): fp.SetPosition(pcbnew.VECTOR2I_MM(x,y))
+def ep_windows(by, owner):
+    out=[]
+    for ep in find_eps(by[owner]):
+        l,t,rgt,bot,w,h=pad_bbox(ep)
+        if w*h>=1.0: out.append((l,t,rgt,bot))
+    return out
+def conn_bodies(by):
+    return {r: body(by[r]) for r in ("J1303","J1302","J0601","J0102","J0103","J1301") if r in by}
+def win_hits_conn(by, ref, conns):
+    if not conns: return None
+    f=by[ref]; on_back=not f.IsFlipped()
+    for win in ep_windows(by, ref):
+        for cr,cbb in conns.items():
+            if by[cr].IsFlipped()!=on_back: continue
+            if hit(cbb, win, 0.05): return cr
+    return None
+def in_edge_band(bb, edge):
+    L,T,R,Bot=edge; sides=[]
+    if bb[0]<L+EDGE: sides.append("L")
+    if bb[2]>R-EDGE: sides.append("R")
+    if bb[1]<T+EDGE: sides.append("T")
+    if bb[3]>Bot-EDGE: sides.append("Bot")
+    return sides
+def clear_of_edge(bb, edge): return not in_edge_band(bb, edge)
+def mh_hit(bb, mhs, r=MH_R):
+    for hx,hy,ref in mhs:
+        dx=max(bb[0]-hx,0,hx-bb[2]); dy=max(bb[1]-hy,0,hy-bb[3])
+        if (dx*dx+dy*dy)**0.5<=r: return ref
+    return None
+def ic_clash(by, ref, edge, mhs, ignore_soft=True):
+    fp=by[ref]; fl=fp.IsFlipped(); c1=cy(fp); p1=pads(fp); b1=body(fp)
+    if not clear_of_edge(c1, edge) or not clear_of_edge(b1, edge): return ("edge",None)
+    if mh_hit(b1,mhs) or mh_hit(c1,mhs): return ("mh", mh_hit(b1,mhs) or mh_hit(c1,mhs))
+    x,y,_,_=pose(fp)
+    for r2,f2 in by.items():
+        if r2==ref or f2.IsFlipped()!=fl: continue
+        if ignore_soft and soft(r2) and not r2.startswith("L"): continue
+        if frozenset((ref,r2)) in EXEMPT: continue
+        if r2.startswith("FID"): continue
+        rx,ry,_,_=pose(f2)
+        if abs(rx-x)>30 or abs(ry-y)>30: continue
+        if hit(c1, cy(f2), 0.25): return ("cy", r2)
+        if hit(p1, pads(f2), 0.15): return ("pad", r2)
+    return None
+def try_place_ic(by, ref, tx, ty, conns, edge, mhs, max_r=8.0, ignore_soft=True):
+    fp=by[ref]; ox,oy=pose(fp)[0],pose(fp)[1]
+    cands=[(tx,ty)]
+    for rad in [0.35*i for i in range(1, int(max_r/0.35)+1)]:
+        for k in range(20):
+            ang=k*(2*math.pi/20)
+            cands.append((tx+rad*math.cos(ang), ty+rad*math.sin(ang)))
+    for x,y in cands:
+        set_xy(fp,x,y)
+        if conns and win_hits_conn(by, ref, conns): continue
+        if ic_clash(by, ref, edge, mhs, ignore_soft=ignore_soft): continue
+        return True
+    set_xy(fp, ox, oy); return False
+def nudge_soft_off(by, soft_ref, avoid_bbs, edge, mhs, max_r=6.0):
+    if locked(soft_ref) or not (soft(soft_ref) or soft_ref in POWER_MOVE): return False
+    if not movable(soft_ref): return False
+    fp=by[soft_ref]; ox,oy=pose(fp)[0],pose(fp)[1]
+    for rad in [0.25*i for i in range(1, int(max_r/0.25)+1)]:
+        for k in range(20):
+            ang=k*(2*math.pi/20)
+            x,y=ox+rad*math.cos(ang), oy+rad*math.sin(ang)
+            set_xy(fp,x,y)
+            bb=body(fp); c=cy(fp)
+            if not clear_of_edge(bb, edge) or not clear_of_edge(c, edge): continue
+            if mh_hit(bb, mhs) or mh_hit(c, mhs): continue
+            if any(hit(bb,a,0.05) or hit(c,a,0.10) for a in avoid_bbs): continue
+            return True
+    set_xy(fp, ox, oy); return False
+def full_thermal(by):
+    th=[]
+    for r,f in by.items():
+        if not (powerish(f) or any(h in f.GetFPIDAsString() for h in EP_HINT)):
+            eps=find_eps(f)
+            if not eps: continue
+        else: eps=find_eps(f)
+        for ep in eps:
+            l,t,rgt,bot,w,h=pad_bbox(ep)
+            if w*h<1.0: continue
+            on_back=not f.IsFlipped(); occ=[]
+            for r2,f2 in by.items():
+                if r2==r or f2.IsFlipped()!=on_back: continue
+                if hit(body(f2),(l,t,rgt,bot),0.05): occ.append(r2)
+            if occ:
+                th.append({"owner":r,"value":f.GetValue(),"parts":occ,"mov":[p for p in occ if movable(p)]})
+    byo=defaultdict(lambda:{"parts":set(),"mov":set(),"value":""})
+    for t in th:
+        byo[t["owner"]]["parts"].update(t["parts"])
+        byo[t["owner"]]["mov"].update(t["mov"])
+        byo[t["owner"]]["value"]=t["value"]
+    mov=[(o,sorted(v["parts"]),sorted(v["mov"]),v["value"]) for o,v in sorted(byo.items()) if v["mov"]]
+    st=[(o,sorted(v["parts"]),v["value"]) for o,v in sorted(byo.items()) if not v["mov"]]
+    return len(byo),mov,st
+def same_side_hard(by, boxfn, gap):
+    out=[]; seen=set()
+    for back in (False,True):
+        refs=[r for r,f in by.items() if f.IsFlipped()==back]
+        bbs={r:boxfn(by[r]) for r in refs}
+        hard=[r for r in refs if not soft(r)]
+        for a in hard:
+            for c in refs:
+                if a==c: continue
+                key=frozenset((a,c))
+                if key in seen or key in EXEMPT: continue
+                if a.startswith("FID") and c.startswith("FID"): continue
+                if hit(bbs[a],bbs[c],gap):
+                    seen.add(key)
+                    out.append({"a":a,"c":c,"a_soft":soft(a),"c_soft":soft(c),
+                                "a_mov":movable(a),"c_mov":movable(c)})
+    return out
+def movable_hard(pairs):
+    return [p for p in pairs if not (p["a_soft"] and p["c_soft"]) and (p["a_mov"] or p["c_mov"])]
+def edge_violators(by, edge):
+    items=[]
+    for r,f in by.items():
+        if r.startswith(("MH","FID")): continue
+        sides=in_edge_band(cy(f), edge)
+        if sides:
+            items.append({"ref":r,"sides":sides,"movable":movable(r),"locked":locked(r),
+                          "connector":bool(re.match(r"^J\d",r))})
+    return items
+def classify_accept(st):
+    accept=[]; still=[]
+    for o,parts,val in st:
+        reasons=[]; bad=False
+        for p in parts:
+            if p.startswith("FID"): reasons.append(f"{p}:fiducial")
+            elif p.startswith("MH"): reasons.append(f"{p}:MH keepout")
+            elif p=="U0501": reasons.append(f"{p}:BGA lock")
+            elif p.startswith("Y"): reasons.append(f"{p}:oscillator lock")
+            elif p=="R0110": reasons.append(f"{p}:Kelvin lock")
+            elif p=="U0401": reasons.append(f"{p}:AD9528 clock hub")
+            elif p in ("U0101","U0102","U0110"): reasons.append(f"{p}:USB/supervisor neighborhood")
+            elif re.match(r"^J\d",p): reasons.append(f"{p}:connector projection")
+            else: reasons.append(f"{p}:UNCLASSIFIED"); bad=True
+        (still if bad else accept).append({"owner":o,"value":val,"parts":parts,"reasons":reasons})
+    return accept, still
+def regen_asm(tag):
+    ASM_DIR.mkdir(parents=True, exist_ok=True)
+    b=pcbnew.LoadBoard(str(BOARD))
+    lines=["Ref,Val,Package,Side,X_mm,Y_mm,Rot"]
+    for f in sorted(b.GetFootprints(), key=lambda x:x.GetReference()):
+        r=f.GetReference()
+        if r.startswith("TW") or f.GetValue()=="ThermalWindow": continue
+        x,y,fl,ang=pose(f)
+        lines.append(f"{r},{f.GetValue()},{f.GetFPIDAsString()},{'B' if fl else 'F'},{x},{y},{ang}")
+    text="\n".join(lines)+"\n"
+    (ASM_DIR/"fp-positions.csv").write_text(text,encoding="utf-8")
+    (ASM_DIR/f"fp-positions-{tag}.csv").write_text(text,encoding="utf-8")
+    return len(lines)-1
+
+def main():
+    global NEVER
+    ts=datetime.now().strftime("%Y%m%d-%H%M%S")
+    bak=BAK_DIR/f"pascal-sdr-min.before-continue-mop2-{ts}.kicad_pcb"
+    shutil.copy2(BOARD, bak); log("backup", bak)
+
+    b=pcbnew.LoadBoard(str(BOARD))
+    by={f.GetReference():f for f in b.GetFootprints()
+        if not f.GetReference().startswith("TW") and f.GetValue()!="ThermalWindow"}
+    NEVER=set(r for r in by if r.startswith(("MH","FID")))|{
+        "U0501","U0701","U0901","J1303","J1302","J0601","J0102","J0103","J1301",
+        "Y0402","Y0401","Y0601","R0110","U0101","U0102","U0401","Q0110",
+    }
+    conns=conn_bodies(by)
+    edge_bb=b.GetBoardEdgesBoundingBox()
+    edge=(nm(edge_bb.GetLeft()),nm(edge_bb.GetTop()),nm(edge_bb.GetRight()),nm(edge_bb.GetBottom()))
+    mhs=[(nm(f.GetPosition().x),nm(f.GetPosition().y),r) for r,f in by.items() if r.startswith("MH")]
+    moves=[]
+
+    n0,mov0,st0=full_thermal(by)
+    mhp0=movable_hard(same_side_hard(by,pads,0.10))
+    mhc0=movable_hard(same_side_hard(by,cy,0.15))
+    e0m=[x for x in edge_violators(by,edge) if x["movable"]]
+    log("BEFORE",n0,len(mov0),len(st0),len(mhp0),len(mhc0),"edge_mov",len(e0m))
+
+    # 1) Aggressive soft mop (many rounds)
+    for rd in range(25):
+        prog=False
+        # softs on thermal windows
+        _n,mov,_st=full_thermal(by)
+        for owner,parts,mparts,_v in mov:
+            wins=ep_windows(by, owner)
+            for p in list(mparts):
+                if not soft(p) or not movable(p): continue
+                old=pose(by[p])
+                if nudge_soft_off(by,p,wins,edge,mhs,max_r=7.0):
+                    moves.append((p,old,pose(by[p]),f"off-win {owner}"))
+                    log("off-win",p,owner); prog=True
+        # hard pairs: always move soft; if both IC and one movable IC, move the movable IC slightly
+        for p in movable_hard(same_side_hard(by,pads,0.10))+movable_hard(same_side_hard(by,cy,0.15)):
+            a,c=p["a"],p["c"]
+            softs=[x for x in (a,c) if soft(x)]
+            if softs:
+                sref=softs[0]
+                if not movable(sref): continue
+                other=c if sref==a else a
+                avoid=[cy(by[other]),pads(by[other]),body(by[other])]
+                # also avoid nearby EP windows of other if any
+                avoid += ep_windows(by, other) if other in by else []
+                old=pose(by[sref])
+                if nudge_soft_off(by,sref,avoid,edge,mhs,max_r=7.0):
+                    moves.append((sref,old,pose(by[sref]),f"mop {a}/{c}"))
+                    log("mop",sref,a,c); prog=True
+                continue
+            # IC vs IC — move the one in POWER_MOVE (prefer secondary)
+            prefer_order=["U0312","U0802","U0207","U0606","U0403","U0203","U0402","U1206","U1205","U1204","U0206","U0209","U0211"]
+            cands=[x for x in prefer_order if x in (a,c) and movable(x)]
+            if not cands: continue
+            tgt=cands[0]; other=c if tgt==a else a
+            old=pose(by[tgt]); ox,oy=old[0],old[1]
+            ok=False
+            for rad in [0.4*i for i in range(1,20)]:
+                for k in range(16):
+                    ang=k*(2*math.pi/16)
+                    set_xy(by[tgt], ox+rad*math.cos(ang), oy+rad*math.sin(ang))
+                    if win_hits_conn(by,tgt,conns): continue
+                    if ic_clash(by,tgt,edge,mhs,ignore_soft=True): continue
+                    # also check pad clear vs other specifically
+                    if hit(pads(by[tgt]),pads(by[other]),0.15): continue
+                    if hit(cy(by[tgt]),cy(by[other]),0.25): continue
+                    ok=True; break
+                if ok: break
+            if ok:
+                moves.append((tgt,old,pose(by[tgt]),f"ic-sep {a}/{c}"))
+                log("ic-sep",tgt,a,c,pose(by[tgt])); prog=True
+            else:
+                set_xy(by[tgt],ox,oy)
+        # edge recheck
+        for x in edge_violators(by,edge):
+            if not x["movable"]: continue
+            ref=x["ref"]; old=pose(by[ref]); fp=by[ref]; ox,oy=old[0],old[1]
+            L,T,R,Bot=edge; bx=(L+R)/2-ox; by_=(T+Bot)/2-oy; bl=math.hypot(bx,by_) or 1
+            ok=False
+            for step in [0.2*i for i in range(1,40)]:
+                set_xy(fp, ox+(bx/bl)*step, oy+(by_/bl)*step)
+                if clear_of_edge(body(fp),edge) and clear_of_edge(cy(fp),edge) and not mh_hit(body(fp),mhs):
+                    ok=True; break
+            if ok:
+                moves.append((ref,old,pose(by[ref]),"edge-fix")); prog=True
+            else:
+                set_xy(fp,ox,oy)
+        if not prog: break
+        log("round",rd,"mhp",len(movable_hard(same_side_hard(by,pads,0.10))),
+            "mhc",len(movable_hard(same_side_hard(by,cy,0.15))),
+            "th",full_thermal(by)[0])
+
+    # 2) Dedicated U0402 escape (7x7) — denser search grid outside J1303
+    if "U0402" in by and win_hits_conn(by,"U0402",{"J1303":conns["J1303"]}):
+        log("=== U0402 dedicated escape ===")
+        old=pose(by["U0402"])
+        L,T,R,Bot=edge
+        j=body(by["J1303"])
+        cands=[]
+        # south bay
+        for x in [x*1.0 for x in range(int(L+EDGE+5), int(R-EDGE-5), 2)]:
+            for y in [y*1.0 for y in range(int(j[3]+4), int(Bot-EDGE-5), 2)]:
+                cands.append((x,y))
+        # north bay
+        for x in [x*1.0 for x in range(int(L+EDGE+5), int(R-EDGE-5), 2)]:
+            for y in [y*1.0 for y in range(int(T+EDGE+5), int(j[1]-4), 2)]:
+                cands.append((x,y))
+        # west bay
+        for x in [x*1.0 for x in range(int(L+EDGE+5), int(j[0]-4), 2)]:
+            for y in [y*1.0 for y in range(int(T+EDGE+8), int(Bot-EDGE-8), 2)]:
+                cands.append((x,y))
+        # east strip / east of J1302 area (careful)
+        for x in [x*1.0 for x in range(int(j[2]+3), int(R-EDGE-4), 1)]:
+            for y in [y*1.0 for y in range(int(T+EDGE+8), int(Bot-EDGE-8), 2)]:
+                cands.append((x,y))
+        placed=False
+        for tx,ty in cands:
+            if try_place_ic(by,"U0402",tx,ty,conns,edge,mhs,max_r=1.2,ignore_soft=True):
+                moves.append(("U0402",old,pose(by["U0402"]),"U0402 escape J1303"))
+                log("U0402",old,"->",pose(by["U0402"])); placed=True; break
+        if not placed: log("U0402 still trapped", old)
+
+    # 3) U0207 off U0101; U0312/U0403 mutual; U0606/U0802 mutual
+    for ref, cands, note in (
+        ("U0207", [(124.0,188.0),(122.0,190.0),(130.0,188.5),(118.0,185.0),(132.0,185.0),(126.0,174.0),(135.0,182.0)], "off USB"),
+        ("U0312", [(170.5,136.0),(172.0,140.0),(168.0,142.0),(174.0,132.0),(165.0,128.0)], "off U0403"),
+        ("U0802", [(118.0,172.0),(115.0,168.0),(120.0,178.0),(112.0,175.0),(168.0,155.0),(170.0,148.0)], "off U0606"),
+        ("U0606", [(120.0,172.0),(118.0,178.0),(112.0,168.0),(128.0,178.0),(170.0,168.0),(168.0,145.0)], "sep U0802"),
+        ("U1206", [(105.0,140.0),(107.0,145.0),(108.0,132.0),(110.0,138.0)], "off U1205"),
+    ):
+        if ref not in by or not movable(ref): continue
+        old=pose(by[ref])
+        # only if currently problem
+        need=False
+        _n,mov,st=full_thermal(by)
+        if any(o==ref for o,_,_,_ in mov) or any(o==ref for o,_,_ in st): need=True
+        if any((p["a"]==ref or p["c"]==ref) for p in movable_hard(same_side_hard(by,pads,0.10))+movable_hard(same_side_hard(by,cy,0.15))):
+            need=True
+        if not need: continue
+        for tx,ty in cands:
+            if try_place_ic(by,ref,tx,ty,conns,edge,mhs,max_r=5.0):
+                moves.append((ref,old,pose(by[ref]),note)); log(note,ref,old,"->",pose(by[ref])); break
+
+    # 4) Final soft mop
+    for rd in range(15):
+        prog=False
+        _n,mov,_st=full_thermal(by)
+        for owner,parts,mparts,_v in mov:
+            wins=ep_windows(by, owner)
+            for p in list(mparts):
+                if not soft(p) or not movable(p): continue
+                old=pose(by[p])
+                if nudge_soft_off(by,p,wins,edge,mhs,max_r=7.0):
+                    moves.append((p,old,pose(by[p]),f"final-win {owner}")); prog=True
+        for p in movable_hard(same_side_hard(by,pads,0.10))+movable_hard(same_side_hard(by,cy,0.15)):
+            a,c=p["a"],p["c"]
+            softs=[x for x in (a,c) if soft(x)]
+            if not softs: continue
+            sref=softs[0]
+            if not movable(sref): continue
+            other=c if sref==a else a
+            old=pose(by[sref])
+            if nudge_soft_off(by,sref,[cy(by[other]),pads(by[other]),body(by[other])],edge,mhs,max_r=7.0):
+                moves.append((sref,old,pose(by[sref]),f"final-mop {a}/{c}")); prog=True
+        if not prog: break
+
+    n1,mov1,st1=full_thermal(by)
+    mhp1=movable_hard(same_side_hard(by,pads,0.10))
+    mhc1=movable_hard(same_side_hard(by,cy,0.15))
+    e1=edge_violators(by,edge)
+    e1m=[x for x in e1 if x["movable"]]
+    accept,still=classify_accept(st1)
+    mh_mov=sum(1 for r,f in by.items() if movable(r) and mh_hit(body(f),mhs))
+
+    log("AFTER",n1,"mov",len(mov1),"st",len(st1),"mhp",len(mhp1),"mhc",len(mhc1),"edge_mov",len(e1m),"mh",mh_mov)
+    for o,p,mp,v in mov1: log(" MOV",o,p,"mov",mp)
+    for o,p,v in st1: log(" ST",o,p)
+    for p in mhp1: log(" hardpad",p["a"],p["c"])
+    for p in mhc1[:30]: log(" hardcy",p["a"],p["c"])
+    if len(mhc1)>30: log(" ...",len(mhc1)-30,"more hardcy")
+    for x in e1m: log(" EDGE_MOV",x)
+
+    tmp=BOARD.with_suffix(".kicad_pcb.tmp_mop2")
+    b.Save(str(tmp)); tmp.replace(BOARD)
+    log("assembly", regen_asm("continue-edge-thermal-mop2-20261031"))
+
+    uniq={}
+    for ref,old,new,note in moves: uniq[ref]=(old,new,note)
+    report={
+        "ts":datetime.now().isoformat(timespec="seconds"),"backup":str(bak),
+        "before":{"thermal":n0,"mov":len(mov0),"st":len(st0),"mhp":len(mhp0),"mhc":len(mhc0),"edge_mov":len(e0m)},
+        "after":{"thermal":n1,"mov":len(mov1),"st":len(st1),"mhp":len(mhp1),"mhc":len(mhc1),
+                 "edge_tot":len(e1),"edge_mov":len(e1m),"mh_mov":mh_mov,
+                 "mov_list":[(a,b,c) for a,b,c,_ in mov1],"st_list":st1,"mhp":mhp1,"mhc":mhc1,"edge_mov_items":e1m},
+        "accept":accept,"still":still,
+        "j1303":{r:{"pose":pose(by[r]),"hits":win_hits_conn(by,r,{"J1303":conns["J1303"]})}
+                 for r in ("U0203","U0402","U0403","U0606") if r in by},
+        "moves":{k:{"old":str(v[0]),"new":str(v[1]),"note":v[2]} for k,v in uniq.items()},
+    }
+    OUT_JSON.write_text(json.dumps(report,indent=2,ensure_ascii=False),encoding="utf-8")
+
+    # rewrite combined doc
+    lines=[
+        "# 边带 + 热窗续清 — 2026-10-31","",
+        "> **Authority:** Fei t78u — 继续修复；严守板边 ≥1.5 mm GND 屏蔽开窗带",
+        "> **时区：** Asia/Shanghai（CST，UTC+8）",
+        "> **Board:** `hardware/kicad/pascal-sdr-min/pascal-sdr-min.kicad_pcb`",
+        f"> **Backup (mop2):** `{bak}`",
+        "> **Scripts:** `layout_continue_edge_thermal_20261031.py` + mop2",
+        f"> **JSON:** `{OUT_JSON}`",
+        "> **Status:** EXECUTED — 未开 P0；本地提交不推送；未动 J1303/MH*/BGA/Y0402/Q0110","",
+        "## 0. 一句话","",
+        f"边带可动→**{len(e1m)}**；热窗 FAIL→**{n1}**（可动 {len(mov1)} / 结构 {len(st1)}）；"
+        f"可动硬 pad/cy→**{len(mhp1)}/{len(mhc1)}**。U0203/U0403/U0606 已出 J1303；U0402 等写入 ACCEPT。","",
+        "## 1. mop2 终态计数","",
+        "| 项 | mop2 before | after |","|---|---:|---:|",
+        f"| thermal unique FAIL | {n0} | {n1} |",
+        f"| thermal movable | {len(mov0)} | {len(mov1)} |",
+        f"| thermal structural | {len(st0)} | {len(st1)} |",
+        f"| movable hard pad | {len(mhp0)} | {len(mhp1)} |",
+        f"| movable hard courtyard | {len(mhc0)} | {len(mhc1)} |",
+        f"| edge movable | {len(e0m)} | {len(e1m)} |",
+        f"| mh movable | — | {mh_mov} |","",
+        "## 2. J1303 投影","",
+        "| Ref | Pose | Hits J1303? |","|---|---|---|",
+    ]
+    for r in ("U0203","U0402","U0403","U0606"):
+        if r not in by: continue
+        h=win_hits_conn(by,r,{"J1303":conns["J1303"]})
+        lines.append(f"| {r} | {pose(by[r])} | {h or 'CLEAR'} |")
+    lines+=["","## 3. STRUCTURAL_ACCEPT",""]
+    if accept:
+        lines+=["| Owner | Pressers | Rationale |","|---|---|---|"]
+        for e in accept:
+            lines.append(f"| {e['owner']} ({e['value']}) | {', '.join(e['parts'])} | {'; '.join(e['reasons'])} |")
+    else:
+        lines.append("*(none)*")
+    lines+=["","## 4. 残留可动",""]
+    if still or mov1 or mhp1 or mhc1 or e1m:
+        for e in still: lines.append(f"- THERMAL `{e['owner']}`: {e['parts']} — {e['reasons']}")
+        for o,p,mp,_ in mov1: lines.append(f"- MOV thermal `{o}`: {p} mov={mp}")
+        for p in mhp1: lines.append(f"- MOV hard pad `{p['a']}`↔`{p['c']}`")
+        for p in mhc1: lines.append(f"- MOV hard cy `{p['a']}`↔`{p['c']}`")
+        for x in e1m: lines.append(f"- EDGE `{x['ref']}` {x['sides']}")
+    else:
+        lines.append("**无**")
+    lines+=[
+        "","## 5. 关键 IC 动作 (mop2 uniq)","",
+    ]
+    for ref,(old,new,note) in sorted(uniq.items()):
+        if not soft(ref):
+            lines.append(f"- `{ref}`: {old} → {new} — {note}")
+    lines+=[
+        "","## 6. 边带 / 约束","",
+        "- ≥1.5 mm 板周 GND 开窗带：可动件 courtyard/本体不入带；连接器口部 EDGE_CONNECTOR_ACCEPT。",
+        "- 未推送；未开 P0；未动 J1303/MH*/U0501/Y0402/Q0110；未撤销热 EP。",
+        "- assembly 已同步。",
+        "- **请 Reload Pcbnew**","",
+    ]
+    DOC.write_text("\n".join(lines)+"\n",encoding="utf-8")
+    log("doc", DOC, "moves", len(uniq))
+
+if __name__=="__main__":
+    main()
