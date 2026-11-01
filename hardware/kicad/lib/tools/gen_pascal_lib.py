@@ -604,6 +604,7 @@ class FP:
         self.ext = list(body)
         self.n = 0
         self.model = None
+        self.extra_models = []  # list of (path, offset, rotate)
 
     def uid(self):
         self.n += 1
@@ -722,11 +723,17 @@ class FP:
         s.append('\t(duplicate_pad_numbers_are_jumpers no)')
         s += self.gfx + pads
         s.append('\t(embedded_fonts no)')
-        path, off, rot = self.model or (None, (0, 0, 0), (0, 0, 0))
-        path = model_path(path, self.name)
-        if path:
-            s.append(f'\t(model {q(path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
-                     f' (scale (xyz 1 1 1)) (rotate (xyz {" ".join(fmt(v) for v in rot)})))')
+        models = []
+        if self.model:
+            models.append(self.model)
+        models.extend(getattr(self, "extra_models", []) or [])
+        if not models:
+            models = [(None, (0, 0, 0), (0, 0, 0))]
+        for path, off, rot in models:
+            path = model_path(path, self.name)
+            if path:
+                s.append(f'	(model {q(path)} (offset (xyz {" ".join(fmt(v) for v in off)}))'
+                         f' (scale (xyz 1 1 1)) (rotate (xyz {" ".join(fmt(v) for v in rot)})))')
         s.append(')')
         os.makedirs(FP_OUT, exist_ok=True)
         with open(os.path.join(FP_OUT, self.name + ".kicad_mod"), "w", encoding="utf-8", newline="\n") as f:
@@ -913,6 +920,31 @@ def ut12113_1240h():
     f.emit()
 
 
+
+
+def wuerth_wa_smsi_9774025243r():
+    # Standalone library part for BOM / optional place. M.2 board land is embedded in TE_M.2 pad STANDOFF.
+    # NO NPTH (Fei: keep opposite-side copper free). Land D5.8 > handbook D5.3.
+    f = FP("Wuerth_WA-SMSI_9774025243R",
+           "Wuerth WA-SMSI 9774025243R / LCSC C22431115 — M2 SMT spacer H2.5 OD4.35. "
+           "Single-side SMT circle D5.8; NO NPTH/via. 3D: Wuerth_WA-SMSI_9774025243R.step "
+           "(KiCad Mounting_Wuerth WA-SMSI-M2_H2.5mm_9774025243; cosmetic NPTH boss in STEP).",
+           "Wuerth WA-SMSI 9774025243R SMT standoff M2 H2.5 no-PTH LCSC C22431115",
+           (-3.15, -3.15, 3.15, 3.15), pin1="tl")
+    # replace default pads/courtyard from grow with explicit no-PTH land
+    f.pads = [f'\t(pad "1" smd circle (at 0 0) (size 5.8 5.8) (layers "F.Cu" "F.Mask" "F.Paste")'
+              f' (uuid {q(f.uid())}))']
+    f.gfx.append(f'\t(fp_circle (center 0 0) (end 2.9 0) (stroke (width 0.2) (type solid)) (fill no)'
+                 f' (layer "F.SilkS") (uuid {q(f.uid())}))')
+    f.line("F.SilkS", -3.2, 0, 3.2, 0, 0.15)
+    f.line("F.SilkS", 0, -3.2, 0, 3.2, 0.15)
+    f.gfx.append(f'\t(fp_circle (center 0 0) (end 2.175 0) (stroke (width 0.1) (type solid)) (fill no)'
+                 f' (layer "F.Fab") (uuid {q(f.uid())}))')
+    f.gfx.append(f'\t(fp_text user "STANDOFF no-PTH" (at 0 -5.2 0) (layer "F.Fab") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
+    f.model = ("Wuerth_WA-SMSI_9774025243R.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
 def te_m2_2199230_m():
     # TE C-2199230 Rev B3 sheet 3 (recommended PCB, top view) + sheet 1 (housing 21.9 x 7.75, peg-to-rear 2.5).
     # Origin: connector centreline on the locating-hole line. Odd row (pin 1..75) at -y, even row at +y.
@@ -976,6 +1008,8 @@ def te_m2_2199230_m():
     f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake" (at 0 35.5 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
+    # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
+    f.extra_models.append(("Wuerth_WA-SMSI_9774025243R.step", (0, 28.25, 0), (0, 0, 0)))
     f.emit()
 
 
@@ -1303,6 +1337,7 @@ def footprints():
     gppo_jhd12()
     ut12113_1240h()
     te_m2_2199230_m()
+    wuerth_wa_smsi_9774025243r()
     jst_fxzt_33()
     aces_50207_4()
     hirose_fx23l_60s()
@@ -1770,3 +1805,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

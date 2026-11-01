@@ -28,3 +28,7 @@
 3. **旧主板 J1303**：选中 → *Update Footprint from Library*（或 Revert/重开后再 Update）以刷新丝印标注；铜盘 `a01f0ce` 已在。
 
 勿再找通孔 MH5；背面应保持无孔以便布线。
+
+## 库与 3D（t96u）
+
+已入库 STEP/独立封装/符号，并挂到 TE_M.2 第二 model。见 `docs/specs/m2-standoff-lib-3d-2026-11-01.md`。

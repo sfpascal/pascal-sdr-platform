@@ -773,7 +773,7 @@
 		(uuid "e0545e5a-bb11-53ed-aee3-17583ec74017")
 		(property "Reference" "MH5" (at 220.98 87.63 0) (effects (font (size 1.27 1.27)) (justify left bottom)))
 		(property "Value" "9774025243R" (at 220.98 95.25 0) (effects (font (size 1.27 1.27)) (justify left top)))
-		(property "Footprint" "" (at 218.44 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
+		(property "Footprint" "pascal:Wuerth_WA-SMSI_9774025243R" (at 218.44 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "Description" "Wuerth WA-SMSI M2 SMT standoff H2.5; land embedded in J1303 TE_M.2 pad STANDOFF; not placed as separate FP" (at 218.44 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "MPN" "9774025243R" (at 218.44 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))
 		(property "LCSC" "C22431115" (at 218.44 88.9 0) (effects (font (size 1.27 1.27)) (hide yes)))

@@ -2686,4 +2686,25 @@
 		)
 		(embedded_fonts no)
 	)
+
+	(symbol "Wuerth_WA-SMSI_9774025243R"
+		(pin_names (offset 1.016))
+		(exclude_from_sim no) (in_bom yes) (on_board yes) (in_pos_files yes) (duplicate_pin_numbers_are_jumpers no)
+		(property "Reference" "MH" (at 2.54 2.54 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Value" "9774025243R" (at 2.54 0 0) (effects (font (size 1.27 1.27)) (justify left)))
+		(property "Footprint" "pascal:Wuerth_WA-SMSI_9774025243R" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Datasheet" "${KIPRJMOD}/../../../docs/datasheet/9774025243R/wurth-9774025243R.pdf" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "Description" "Wuerth WA-SMSI M2 SMT steel spacer H2.5 OD4.35; LCSC C22431115; single-side land no PTH" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "MPN" "9774025243R" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "LCSC" "C22431115" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(property "ki_keywords" "Wuerth WA-SMSI SMT standoff spacer M2" (at 0 0 0) (hide yes) (effects (font (size 1.27 1.27))))
+		(symbol "Wuerth_WA-SMSI_9774025243R_0_1"
+			(circle (center 0 0) (end 2.54 0) (stroke (width 0.254) (type default)) (fill (type background)))
+			(circle (center 0 0) (end 1.016 0) (stroke (width 0.254) (type default)) (fill (type none)))
+		)
+		(symbol "Wuerth_WA-SMSI_9774025243R_1_1"
+			(pin passive line (at 0 -5.08 90) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+		)
+		(embedded_fonts no)
+	)
 )

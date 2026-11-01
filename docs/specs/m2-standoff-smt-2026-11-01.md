@@ -68,3 +68,7 @@ Pcbnew / 原理图 **Revert 或重开** 后 Reload；Update Footprint from Libra
 ## 可见性（t95u）
 
 焊盘在模组尖端 **(0,+28.25)**，易被当成“没有”。已加丝印/Dwgs 标注，详见 `docs/specs/m2-standoff-visibility-2026-11-01.md`。
+
+## 盲孔评估（t97u）
+
+**单层够用；不需要盲孔；胶可选。** 详见 `docs/specs/m2-standoff-blind-via-eval-2026-11-01.md`。
