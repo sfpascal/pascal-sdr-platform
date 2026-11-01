@@ -1003,7 +1003,7 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 28.25, 0), (0, 0, 0)))  # pad at +Y28.25; STEP origin at (0,0); offset +Y seats flange on tip (B.Cu flip handled by KiCad)
+    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 28.25, 0), (0, 0, 0)))  # F.Cu lib: pad +Y28.25. B.Cu board: pcb_3d mirrors offset XY -> (0,-28.25,0) to match stored pad
     # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
     f.emit()
 

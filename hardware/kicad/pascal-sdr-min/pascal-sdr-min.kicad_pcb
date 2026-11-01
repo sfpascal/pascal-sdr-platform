@@ -217051,7 +217051,7 @@
 		)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step"
 			(offset
-				(xyz 0 28.25 0)
+				(xyz 0 -28.25 0)
 			)
 			(scale
 				(xyz 1 1 1)
