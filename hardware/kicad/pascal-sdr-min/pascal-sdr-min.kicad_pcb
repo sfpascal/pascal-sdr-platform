@@ -216296,8 +216296,8 @@
 			(uuid "e4b919b7-6c90-4d52-9f9c-e2be0ac2e5be")
 		)
 		(fp_line
-			(start 3.15 25.1)
-			(end 3.15 31.4)
+			(start 3.15 -25.1)
+			(end 3.15 -31.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216306,8 +216306,8 @@
 			(uuid "ad4908aa-f996-51cd-a2f3-8cfc85f8507d")
 		)
 		(fp_line
-			(start -3.15 25.1)
-			(end 3.15 25.1)
+			(start -3.15 -25.1)
+			(end 3.15 -25.1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216316,8 +216316,8 @@
 			(uuid "7311b7a8-018d-5c2f-b540-243b4161843a")
 		)
 		(fp_line
-			(start 3.15 31.4)
-			(end -3.15 31.4)
+			(start 3.15 -31.4)
+			(end -3.15 -31.4)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216326,8 +216326,8 @@
 			(uuid "f6c02de1-248b-5f00-aef0-0e69b396f79f")
 		)
 		(fp_line
-			(start -3.15 31.4)
-			(end -3.15 25.1)
+			(start -3.15 -31.4)
+			(end -3.15 -25.1)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216367,7 +216367,7 @@
 		)
 		(fp_line
 			(start 11 1.75)
-			(end 11 28.25)
+			(end 11 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216416,8 +216416,8 @@
 			(uuid "dc38d01d-3137-4857-8371-44cb6b9d5d7f")
 		)
 		(fp_line
-			(start 11 28.25)
-			(end -11 28.25)
+			(start 11 -28.25)
+			(end -11 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216426,8 +216426,8 @@
 			(uuid "edffc77f-83e9-4b3a-b25d-f7397f02beb4")
 		)
 		(fp_line
-			(start -0.5 28.25)
-			(end 0.5 28.25)
+			(start -0.5 -28.25)
+			(end 0.5 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216436,7 +216436,7 @@
 			(uuid "4fe43cfc-be4d-4516-ac80-d96d9d2a4a1a")
 		)
 		(fp_line
-			(start -11 28.25)
+			(start -11 -28.25)
 			(end -11 1.75)
 			(stroke
 				(width 0.1)
@@ -216446,8 +216446,8 @@
 			(uuid "de115b41-6104-45f8-aa42-7452f0e7eaca")
 		)
 		(fp_circle
-			(center 0 25.7)
-			(end 0.2 25.7)
+			(center 0 -25.7)
+			(end 0.2 -25.7)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216457,8 +216457,8 @@
 			(uuid "5d569a41-645e-59b5-b24b-90eac2c112c8")
 		)
 		(fp_circle
-			(center 2.55 28.25)
-			(end 2.75 28.25)
+			(center 2.55 -28.25)
+			(end 2.75 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216468,8 +216468,8 @@
 			(uuid "100f1573-9d7b-53f8-9c65-f53bbe07ada5")
 		)
 		(fp_circle
-			(center 0 28.25)
-			(end 2.75 28.25)
+			(center 0 -28.25)
+			(end 2.75 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216479,8 +216479,8 @@
 			(uuid "716945c9-8666-4ff8-86b8-414b02f0fa73")
 		)
 		(fp_circle
-			(center -2.55 28.25)
-			(end -2.35 28.25)
+			(center -2.55 -28.25)
+			(end -2.35 -28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216490,8 +216490,8 @@
 			(uuid "f9f08733-e57d-5022-8142-c35e8b20cee3")
 		)
 		(fp_circle
-			(center 0 30.8)
-			(end 0.2 30.8)
+			(center 0 -30.8)
+			(end 0.2 -30.8)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216513,7 +216513,7 @@
 			)
 		)
 		(fp_text user "2230 module / stand-off (0, 28.25)"
-			(at 0 26 90)
+			(at 0 -26 90)
 			(layer "B.Fab")
 			(uuid "85033d9d-b938-4e5f-8487-637783384ca6")
 			(effects
@@ -216525,7 +216525,7 @@
 			)
 		)
 		(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake"
-			(at 0 32.2 90)
+			(at 0 -32.2 90)
 			(layer "B.Fab")
 			(uuid "0899d055-251a-5687-b3ad-185f4051e20a")
 			(effects
@@ -216613,7 +216613,7 @@
 			(uuid "9913402f-e52f-4e5d-b55d-db09efd91fe8")
 		)
 		(pad "9" smd circle
-			(at 0 28.25 90)
+			(at 0 -28.25 90)
 			(size 5.8 5.8)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
@@ -217051,7 +217051,7 @@
 		)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step"
 			(offset
-				(xyz 0 -28.25 0)
+				(xyz 0 28.25 0)
 			)
 			(scale
 				(xyz 1 1 1)
