@@ -217049,9 +217049,51 @@
 				(xyz -90 0 0)
 			)
 		)
+	)
+	(footprint "pascal:Wuerth_WA-SMSI_9774025243R_3D"
+		(layer "B.Cu")
+		(uuid "4e645b9b-d016-457f-8238-af8e54bb088b")
+		(at 128.945 160.95 90)
+		(descr "3D-only Würth WA-SMSI 9774025243R for M.2 tip — no copper (land is TE_M.2 pad 9).")
+		(tags "Wuerth standoff 3D only M2")
+		(property "Reference" "MH5_3D"
+			(at 0 -4.5 90)
+			(layer "B.Fab")
+			(uuid "1d1e3bbc-0382-415c-bf3b-75e753141f63")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(property "Value" "9774025243R_3D"
+			(at 0 4.5 90)
+			(layer "B.Fab")
+			(uuid "bd26e274-6df5-4aaf-b121-d2fd1ee22ef7")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
+				)
+			)
+		)
+		(attr smd)
+		(fp_circle
+			(center 0 0)
+			(end 2.9 0)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "cab1b664-e54b-4a5d-979f-b81a2e3ab9ce")
+		)
+		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step"
 			(offset
-				(xyz 0 -28.25 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -217061,6 +217103,7 @@
 			)
 		)
 	)
+
 	(footprint "Capacitor_SMD:C_0402_1005Metric"
 		(layer "B.Cu")
 		(uuid "f152835f-aab6-4734-9385-0f9f0404c19e")

@@ -922,6 +922,20 @@ def ut12113_1240h():
 
 
 
+
+
+def wuerth_wa_smsi_9774025243r_3d():
+    # PCB-only 3D helper (no copper). Place on B.Cu with J1303 orientation at STANDOFF pad.
+    f = FP("Wuerth_WA-SMSI_9774025243R_3D",
+           "3D-only Würth WA-SMSI 9774025243R for M.2 tip — no copper (land is TE_M.2 pad 9).",
+           "Wuerth 9774025243R 3D only M2 tip",
+           smd=True)
+    f.gfx.append(f'\t(fp_circle (center 0 0) (end 2.9 0) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab") (uuid {q(f.uid())}))')
+    f.gfx.append(f'\t(fp_text user "3D STANDOFF" (at 0 0 0) (layer "F.Fab") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.6 0.6) (thickness 0.08))))')
+    f.model = ("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 0, 0), (0, 0, 0))
+    f.emit()
+
 def wuerth_wa_smsi_9774025243r():
     # Standalone library part for BOM / optional place. M.2 board land is embedded in TE_M.2 pad STANDOFF.
     # NO NPTH (Fei: keep opposite-side copper free). Land D5.8 > handbook D5.3.
@@ -1003,7 +1017,7 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 28.25, 0), (0, 0, 0)))  # F.Cu lib: pad +Y28.25. B.Cu board: pcb_3d mirrors offset XY -> (0,-28.25,0) to match stored pad
+    # Würth 3D is a separate PCB-only footprint (Wuerth_WA-SMSI_9774025243R_3D) at tip — not embedded (B.Cu Update Footprint broke Y offsets).
     # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
     f.emit()
 

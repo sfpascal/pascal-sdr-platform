@@ -125,5 +125,4 @@
 	(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake" (at 0 35.5 0) (layer "F.Fab") (uuid "ddc138af-00db-421e-bedf-a5d3b9063ec1") (effects (font (size 0.55 0.55) (thickness 0.08))))
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/pascal.3dshapes/TE_1-2199230-5.step" (offset (xyz 0 -2.5 2.21)) (scale (xyz 1 1 1)) (rotate (xyz -90 0 0)))
-	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step" (offset (xyz 0 28.25 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )

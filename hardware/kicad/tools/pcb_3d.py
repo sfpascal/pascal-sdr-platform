@@ -65,19 +65,7 @@ def wanted(f):
     cur = [(m.m_Filename, (m.m_Offset.x, m.m_Offset.y, m.m_Offset.z), (m.m_Scale.x, m.m_Scale.y, m.m_Scale.z),
             (m.m_Rotation.x, m.m_Rotation.y, m.m_Rotation.z)) for m in f.Models()]
     if lib == "pascal":
-        want = lib_models(name)
-        # TE_M.2 embeds Würth at F.Cu tip Y=+28.25. On B.Cu, pads are stored
-        # Y-mirrored (tip at -28.25) but model offsets are applied in that same
-        # stored local frame — mirror only the Würth XY offset so the pillar
-        # lands on the tip pad. Do NOT mirror TE socket offset (Creo/-90 calibrated).
-        if want and f.IsFlipped() and name.startswith("TE_M.2"):
-            fixed = []
-            for path, off, scale, rot in want:
-                if "Wuerth_WA-SMSI_9774025243R" in path.replace("\\", "/"):
-                    off = (-off[0], -off[1], off[2])
-                fixed.append((path, off, scale, rot))
-            want = fixed
-        return cur, want
+        return cur, lib_models(name)
     if fpid in SUBST:
         return cur, [(STOCK3D + SUBST[fpid], (0, 0, 0), (1, 1, 1), (0, 0, 0))]
     if cur and all(os.path.isfile(local(m[0])) for m in cur):
