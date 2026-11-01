@@ -216105,7 +216105,7 @@
 		(layer "B.Cu")
 		(uuid "f082fd74-cd43-461f-af56-e7494ecd9780")
 		(at 157.195 160.95 90)
-		(descr "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 Fig 18/51. Stand-off: Wuerth 9774025243R SMT pad D5.8 at (0,28.25), socket-side only, no NPTH (opposite face free). Same connector land as Foxconn AS0BC21-S40BM-7H")
+		(descr "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 Fig 18/51. Stand-off: Wuerth 9774025243R SMT pad D5.3 at (0,28.25), socket-side only, no NPTH (opposite face free). Same connector land as Foxconn AS0BC21-S40BM-7H")
 		(tags "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21")
 		(property "Reference" "J1303"
 			(at 0 7.11 90)
@@ -216296,8 +216296,8 @@
 			(uuid "e4b919b7-6c90-4d52-9f9c-e2be0ac2e5be")
 		)
 		(fp_line
-			(start 3.15 -25.1)
-			(end 3.15 -31.4)
+			(start 2.9 -25.35)
+			(end 2.9 -31.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216306,8 +216306,8 @@
 			(uuid "ad4908aa-f996-51cd-a2f3-8cfc85f8507d")
 		)
 		(fp_line
-			(start -3.15 -25.1)
-			(end 3.15 -25.1)
+			(start -2.9 -25.35)
+			(end 2.9 -25.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216316,8 +216316,8 @@
 			(uuid "7311b7a8-018d-5c2f-b540-243b4161843a")
 		)
 		(fp_line
-			(start 3.15 -31.4)
-			(end -3.15 -31.4)
+			(start 2.9 -31.15)
+			(end -2.9 -31.15)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216326,8 +216326,8 @@
 			(uuid "f6c02de1-248b-5f00-aef0-0e69b396f79f")
 		)
 		(fp_line
-			(start -3.15 -31.4)
-			(end -3.15 -25.1)
+			(start -2.9 -31.15)
+			(end -2.9 -25.35)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -216524,7 +216524,7 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake"
+		(fp_text user "9774025243R SMT M2 H2.5 D5.3 no-PTH; glue dots=optional stake"
 			(at 0 -32.2 90)
 			(layer "B.Fab")
 			(uuid "0899d055-251a-5687-b3ad-185f4051e20a")
@@ -216614,7 +216614,7 @@
 		)
 		(pad "9" smd circle
 			(at 0 -28.25 90)
-			(size 5.8 5.8)
+			(size 5.3 5.3)
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
 			(uuid "71868251-cc28-53d4-8480-2f46649be583")
