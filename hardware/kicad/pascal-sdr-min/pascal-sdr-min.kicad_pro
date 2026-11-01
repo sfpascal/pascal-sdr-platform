@@ -248,12 +248,8 @@
   },
   "boards": [
     [
-      "78bd17c0-4cc3-4261-a341-18e38f88db77",
-      "pascal-sdr-min-layout2"
-    ],
-    [
-      "7bae2e1e-7db7-49ec-8ac5-7255244399a6",
-      "pascal-sdr-min-layout3"
+      "db64122a-92ba-4f8b-b765-29f17e7ad6fa",
+      "pascal-sdr-min-layout4"
     ]
   ],
   "component_class_settings": {
