@@ -982,7 +982,7 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.8 0.8) (thickness 0.12))))')
     # Wuerth 9774025243R WA-SMSI M2 H2.5: single-side SMT land only (no NPTH) so opposite face stays free.
     # Pad appended without grow() so CrtYd does not swallow the whole 2230 keep-in (0402 under card OK).
-    # Silk + Dwgs callouts: pad sits at module tip (+Y 28.25), easy to miss if zoomed on the socket body.
+    # Silk: short STANDOFF label only (no crosshair); pad at module tip (+Y 28.25).
     f.pads.append(f'\t(pad "9" smd circle (at 0 28.25) (size 5.8 5.8) (layers "F.Cu" "F.Mask" "F.Paste")'
                   f' (uuid {q(f.uid())}))')  # duplicate pin 9 = GND (M.2 Key-M); silk still says STANDOFF
     for a, b in (((-3.15, 25.1), (3.15, 25.1)), ((3.15, 25.1), (3.15, 31.4)),
@@ -990,14 +990,8 @@ def te_m2_2199230_m():
         f.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
     f.gfx.append(f'\t(fp_circle (center 0 28.25) (end 2.9 28.25) (stroke (width 0.2) (type solid)) (fill no)'
                  f' (layer "F.SilkS") (uuid {q(f.uid())}))')
-    f.line("F.SilkS", -3.2, 28.25, 3.2, 28.25, 0.15)
-    f.line("F.SilkS", 0, 25.05, 0, 31.45, 0.15)
     f.gfx.append(f'\t(fp_text user "STANDOFF" (at 0 33.1 0) (layer "F.SilkS") (uuid {q(f.uid())})'
                  f' (effects (font (size 1 1) (thickness 0.15))))')
-    f.gfx.append(f'\t(fp_text user "9774025243R SMT D5.8 no-PTH" (at 0 34.3 0) (layer "F.SilkS") (uuid {q(f.uid())})'
-                 f' (effects (font (size 0.7 0.7) (thickness 0.1))))')
-    f.gfx.append(f'\t(fp_text user "SMT STANDOFF pad -> +Y 28.25 (module tip)" (at 0 5.6 0) (layer "F.SilkS") (uuid {q(f.uid())})'
-                 f' (effects (font (size 0.7 0.7) (thickness 0.1))))')
     f.gfx.append(f'\t(fp_line (start 0 4.5) (end 0 24.5) (stroke (width 0.1) (type dash)) (layer "Dwgs.User")'
                  f' (uuid {q(f.uid())}))')
     for cx, cy in ((-2.55, 28.25), (2.55, 28.25), (0, 25.7), (0, 30.8)):
@@ -1009,7 +1003,7 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    f.extra_models.append(("${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step", (0, 28.25, 0), (0, 0, 0)))
+    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R_M2tip.step", (0, 0, 0), (0, 0, 0)))  # STEP pre-translated to tip; offset 0 avoids Y-sign confusion
     # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
     f.emit()
 

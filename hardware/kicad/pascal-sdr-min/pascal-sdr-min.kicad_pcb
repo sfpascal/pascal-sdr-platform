@@ -216336,8 +216336,8 @@
 			(uuid "ff745e00-dc27-56a3-9d34-6d42502d8404")
 		)
 		(fp_line
-			(start 11 -28.25)
-			(end -11 -28.25)
+			(start 11 28.25)
+			(end -11 28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216346,8 +216346,8 @@
 			(uuid "edffc77f-83e9-4b3a-b25d-f7397f02beb4")
 		)
 		(fp_line
-			(start -0.5 -28.25)
-			(end 0.5 -28.25)
+			(start -0.5 28.25)
+			(end 0.5 28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216356,7 +216356,7 @@
 			(uuid "4fe43cfc-be4d-4516-ac80-d96d9d2a4a1a")
 		)
 		(fp_line
-			(start -11 -28.25)
+			(start -11 28.25)
 			(end -11 1.75)
 			(stroke
 				(width 0.1)
@@ -216397,7 +216397,7 @@
 		)
 		(fp_line
 			(start 11 1.75)
-			(end 11 -28.25)
+			(end 11 28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216446,8 +216446,8 @@
 			(uuid "dc38d01d-3137-4857-8371-44cb6b9d5d7f")
 		)
 		(fp_circle
-			(center 0 -28.25)
-			(end 2.75 -28.25)
+			(center 0 28.25)
+			(end 2.75 28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -216501,7 +216501,7 @@
 			(uuid "6ee8ba9c-0675-517e-89bd-f9bcdd1fda23")
 		)
 		(fp_text user "2230 module / stand-off (0, 28.25)"
-			(at 0 -26 90)
+			(at 0 26 90)
 			(layer "B.Fab")
 			(uuid "85033d9d-b938-4e5f-8487-637783384ca6")
 			(effects
@@ -217049,9 +217049,9 @@
 				(xyz -90 0 0)
 			)
 		)
-		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step"
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R_M2tip.step"
 			(offset
-				(xyz 0 28.25 0)
+				(xyz 0 0 0)
 			)
 			(scale
 				(xyz 1 1 1)
