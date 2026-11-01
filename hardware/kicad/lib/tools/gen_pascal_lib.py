@@ -942,7 +942,7 @@ def wuerth_wa_smsi_9774025243r():
                  f' (layer "F.Fab") (uuid {q(f.uid())}))')
     f.gfx.append(f'\t(fp_text user "STANDOFF no-PTH" (at 0 -5.2 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
-    f.model = ("Wuerth_WA-SMSI_9774025243R.step", (0, 0, 0), (0, 0, 0))
+    f.model = ("${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
 def te_m2_2199230_m():
@@ -955,7 +955,7 @@ def te_m2_2199230_m():
            "C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; "
            "pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. "
            "Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 "
-           "Fig 18/51. VISIBLE pad STANDOFF @ (0,+28.25) socket-side Cu D5.8 — Wuerth 9774025243R; NO PTH. Zoom out toward +Y / module tip. Same connector land as Foxconn AS0BC21-S40BM-7H",
+           "Fig 18/51. VISIBLE standoff land @ (0,+28.25) pad number 9 (=GND on Bus_M.2_Socket_M) Cu D5.8 — Wuerth 9774025243R; NO PTH. Zoom out toward +Y / module tip. Same connector land as Foxconn AS0BC21-S40BM-7H",
            "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21",
            (-10.95, -5.25, 10.95, 2.5), pin1="tl")
     for n in range(1, 76, 2):
@@ -983,8 +983,8 @@ def te_m2_2199230_m():
     # Wuerth 9774025243R WA-SMSI M2 H2.5: single-side SMT land only (no NPTH) so opposite face stays free.
     # Pad appended without grow() so CrtYd does not swallow the whole 2230 keep-in (0402 under card OK).
     # Silk + Dwgs callouts: pad sits at module tip (+Y 28.25), easy to miss if zoomed on the socket body.
-    f.pads.append(f'\t(pad "STANDOFF" smd circle (at 0 28.25) (size 5.8 5.8) (layers "F.Cu" "F.Mask" "F.Paste")'
-                  f' (uuid {q(f.uid())}))')
+    f.pads.append(f'\t(pad "9" smd circle (at 0 28.25) (size 5.8 5.8) (layers "F.Cu" "F.Mask" "F.Paste")'
+                  f' (uuid {q(f.uid())}))')  # duplicate pin 9 = GND (M.2 Key-M); silk still says STANDOFF
     for a, b in (((-3.15, 25.1), (3.15, 25.1)), ((3.15, 25.1), (3.15, 31.4)),
                  ((3.15, 31.4), (-3.15, 31.4)), ((-3.15, 31.4), (-3.15, 25.1))):
         f.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
@@ -1009,7 +1009,8 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    f.extra_models.append(("Wuerth_WA-SMSI_9774025243R.step", (0, 28.25, 0), (0, 0, 0)))
+    f.extra_models.append(("${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step", (0, 28.25, 0), (0, 0, 0)))
+    # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
     f.emit()
 
 

@@ -5001,7 +5001,7 @@
 			(uuid "5309bf26-c944-4ee0-9f58-fe585714bb5a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -10997,7 +10997,6 @@
 			)
 		)
 	)
-	
 	(footprint "Resistor_SMD:R_0402_1005Metric"
 		(layer "F.Cu")
 		(uuid "1c32c1bc-63e2-43e5-941c-43ad0b5dc398")
@@ -36720,7 +36719,7 @@
 			(uuid "7ef3707a-ef40-58a9-bc30-c6837af683a7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-48-1EP_7x7mm_P0.5mm_EP5.6x5.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -51716,7 +51715,7 @@
 			(uuid "37c23cf9-7f88-4d1e-ad46-1b98b694aab7")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -65464,7 +65463,7 @@
 			(uuid "1c0d8123-3074-48bd-87fb-af92ae94ea19")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_RNQ0040A_WQFN-40-1EP_6x4mm_P0.4mm_EP4.7x2.7mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_REF0038A_WQFN-38-2EP_6x4mm_P0.4.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -84293,7 +84292,7 @@
 			(uuid "777a70af-349e-57e8-87b0-74da03b168cb")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_CSP.3dshapes/LFCSP-72-1EP_10x10mm_P0.5mm_EP5.3x5.3mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -85441,7 +85440,7 @@
 			(uuid "879c4e23-e360-4fa0-9099-b09d5e7739b9")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -102142,7 +102141,7 @@
 			(uuid "b5bbe86b-c257-4c24-9e66-7de3dbe9363f")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_SON.3dshapes/Texas_DSG0008A_WSON-8-1EP_2x2mm_P0.5mm_EP0.9x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -120560,7 +120559,7 @@
 			(uuid "cc85a048-6fb8-59cf-95ef-27c9d906f8c2")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-8-1EP_3x3mm_P0.5mm_EP1.66x2.38mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -144557,7 +144556,7 @@
 			(uuid "a068b263-5417-54dc-92cc-ed06a631ea4a")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-8-1EP_3x3mm_P0.5mm_EP1.66x2.38mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/DFN-8-1EP_3x3mm_P0.5mm_EP1.65x2.38mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -185897,7 +185896,7 @@
 			(uuid "39986f3c-ee18-56d1-90e1-410069c38400")
 		)
 		(embedded_fonts no)
-		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
+		(model "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-16-1EP_3x3mm_P0.5mm_EP1.6x1.6mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -216297,6 +216296,46 @@
 			(uuid "e4b919b7-6c90-4d52-9f9c-e2be0ac2e5be")
 		)
 		(fp_line
+			(start 3.15 25.1)
+			(end 3.15 31.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ad4908aa-f996-51cd-a2f3-8cfc85f8507d")
+		)
+		(fp_line
+			(start -3.15 25.1)
+			(end 3.15 25.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "7311b7a8-018d-5c2f-b540-243b4161843a")
+		)
+		(fp_line
+			(start 3.15 31.4)
+			(end -3.15 31.4)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "f6c02de1-248b-5f00-aef0-0e69b396f79f")
+		)
+		(fp_line
+			(start -3.15 31.4)
+			(end -3.15 25.1)
+			(stroke
+				(width 0.05)
+				(type solid)
+			)
+			(layer "B.CrtYd")
+			(uuid "ff745e00-dc27-56a3-9d34-6d42502d8404")
+		)
+		(fp_line
 			(start 11 -28.25)
 			(end -11 -28.25)
 			(stroke
@@ -216417,6 +216456,50 @@
 			(layer "B.Fab")
 			(uuid "716945c9-8666-4ff8-86b8-414b02f0fa73")
 		)
+		(fp_circle
+			(center 0 25.7)
+			(end 0.2 25.7)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "5d569a41-645e-59b5-b24b-90eac2c112c8")
+		)
+		(fp_circle
+			(center 2.55 28.25)
+			(end 2.75 28.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "100f1573-9d7b-53f8-9c65-f53bbe07ada5")
+		)
+		(fp_circle
+			(center -2.55 28.25)
+			(end -2.35 28.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "f9f08733-e57d-5022-8142-c35e8b20cee3")
+		)
+		(fp_circle
+			(center 0 30.8)
+			(end 0.2 30.8)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "6ee8ba9c-0675-517e-89bd-f9bcdd1fda23")
+		)
 		(fp_text user "2230 module / stand-off (0, 28.25)"
 			(at 0 -26 90)
 			(layer "B.Fab")
@@ -216439,6 +216522,17 @@
 					(thickness 0.07)
 				)
 				(justify mirror)
+			)
+		)
+		(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake"
+			(at 0 32.2 90)
+			(layer "B.Fab")
+			(uuid "0899d055-251a-5687-b3ad-185f4051e20a")
+			(effects
+				(font
+					(size 0.55 0.55)
+					(thickness 0.08)
+				)
 			)
 		)
 		(pad "" np_thru_hole circle
@@ -216517,6 +216611,13 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
 			(uuid "9913402f-e52f-4e5d-b55d-db09efd91fe8")
+		)
+		(pad "9" smd circle
+			(at 0 28.25 90)
+			(size 5.8 5.8)
+			(layers "B.Cu" "B.Mask" "B.Paste")
+			(net "GND")
+			(uuid "71868251-cc28-53d4-8480-2f46649be583")
 		)
 		(pad "10" smd rect
 			(at -7 -2.275 90)
@@ -216936,28 +217037,27 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(uuid "7ee7d473-6ceb-43a5-8d8e-ad68ac63edeb")
 		)
-				(pad "STANDOFF" smd circle
-			(at 0 28.25 90)
-			(size 5.8 5.8)
-			(layers "B.Cu" "B.Mask" "B.Paste")
-			(net "GND")
-			(uuid "71868251-cc28-53d4-8480-2f46649be583")
-		)
-		(fp_line (start -3.15 25.1) (end 3.15 25.1) (stroke (width 0.05) (type solid)) (layer "B.CrtYd") (uuid "7311b7a8-018d-5c2f-b540-243b4161843a"))
-		(fp_line (start 3.15 25.1) (end 3.15 31.4) (stroke (width 0.05) (type solid)) (layer "B.CrtYd") (uuid "ad4908aa-f996-51cd-a2f3-8cfc85f8507d"))
-		(fp_line (start 3.15 31.4) (end -3.15 31.4) (stroke (width 0.05) (type solid)) (layer "B.CrtYd") (uuid "f6c02de1-248b-5f00-aef0-0e69b396f79f"))
-		(fp_line (start -3.15 31.4) (end -3.15 25.1) (stroke (width 0.05) (type solid)) (layer "B.CrtYd") (uuid "ff745e00-dc27-56a3-9d34-6d42502d8404"))
-		(fp_circle (center -2.55 28.25) (end -2.35 28.25) (stroke (width 0.1) (type solid)) (fill no) (layer "B.Fab") (uuid "f9f08733-e57d-5022-8142-c35e8b20cee3"))
-		(fp_circle (center 2.55 28.25) (end 2.75 28.25) (stroke (width 0.1) (type solid)) (fill no) (layer "B.Fab") (uuid "100f1573-9d7b-53f8-9c65-f53bbe07ada5"))
-		(fp_circle (center 0 25.7) (end 0.2 25.7) (stroke (width 0.1) (type solid)) (fill no) (layer "B.Fab") (uuid "5d569a41-645e-59b5-b24b-90eac2c112c8"))
-		(fp_circle (center 0 30.8) (end 0.2 30.8) (stroke (width 0.1) (type solid)) (fill no) (layer "B.Fab") (uuid "6ee8ba9c-0675-517e-89bd-f9bcdd1fda23"))
-		(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake" (at 0 32.2 90) (layer "B.Fab") (uuid "0899d055-251a-5687-b3ad-185f4051e20a") (effects (font (size 0.55 0.55) (thickness 0.08))))
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/TE_1-2199230-5.step"
+			(offset
+				(xyz 0 -2.5 2.21)
+			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
 				(xyz -90 0 0)
+			)
+		)
+		(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step"
+			(offset
+				(xyz 0 28.25 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
 			)
 		)
 	)
