@@ -216336,36 +216336,6 @@
 			(uuid "ff745e00-dc27-56a3-9d34-6d42502d8404")
 		)
 		(fp_line
-			(start 11 28.25)
-			(end -11 28.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "edffc77f-83e9-4b3a-b25d-f7397f02beb4")
-		)
-		(fp_line
-			(start -0.5 28.25)
-			(end 0.5 28.25)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "4fe43cfc-be4d-4516-ac80-d96d9d2a4a1a")
-		)
-		(fp_line
-			(start -11 28.25)
-			(end -11 1.75)
-			(stroke
-				(width 0.1)
-				(type solid)
-			)
-			(layer "B.Fab")
-			(uuid "de115b41-6104-45f8-aa42-7452f0e7eaca")
-		)
-		(fp_line
 			(start 0 -27.75)
 			(end 0 -28.75)
 			(stroke
@@ -216445,16 +216415,35 @@
 			(layer "B.Fab")
 			(uuid "dc38d01d-3137-4857-8371-44cb6b9d5d7f")
 		)
-		(fp_circle
-			(center 0 28.25)
-			(end 2.75 28.25)
+		(fp_line
+			(start 11 28.25)
+			(end -11 28.25)
 			(stroke
 				(width 0.1)
 				(type solid)
 			)
-			(fill no)
 			(layer "B.Fab")
-			(uuid "716945c9-8666-4ff8-86b8-414b02f0fa73")
+			(uuid "edffc77f-83e9-4b3a-b25d-f7397f02beb4")
+		)
+		(fp_line
+			(start -0.5 28.25)
+			(end 0.5 28.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "4fe43cfc-be4d-4516-ac80-d96d9d2a4a1a")
+		)
+		(fp_line
+			(start -11 28.25)
+			(end -11 1.75)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(layer "B.Fab")
+			(uuid "de115b41-6104-45f8-aa42-7452f0e7eaca")
 		)
 		(fp_circle
 			(center 0 25.7)
@@ -216479,6 +216468,17 @@
 			(uuid "100f1573-9d7b-53f8-9c65-f53bbe07ada5")
 		)
 		(fp_circle
+			(center 0 28.25)
+			(end 2.75 28.25)
+			(stroke
+				(width 0.1)
+				(type solid)
+			)
+			(fill no)
+			(layer "B.Fab")
+			(uuid "716945c9-8666-4ff8-86b8-414b02f0fa73")
+		)
+		(fp_circle
 			(center -2.55 28.25)
 			(end -2.35 28.25)
 			(stroke
@@ -216500,18 +216500,6 @@
 			(layer "B.Fab")
 			(uuid "6ee8ba9c-0675-517e-89bd-f9bcdd1fda23")
 		)
-		(fp_text user "2230 module / stand-off (0, 28.25)"
-			(at 0 26 90)
-			(layer "B.Fab")
-			(uuid "85033d9d-b938-4e5f-8487-637783384ca6")
-			(effects
-				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
-				)
-				(justify mirror)
-			)
-		)
 		(fp_text user "${REFERENCE}"
 			(at 0 -12.875 0)
 			(layer "B.Fab")
@@ -216520,6 +216508,18 @@
 				(font
 					(size 0.315672 0.315672)
 					(thickness 0.07)
+				)
+				(justify mirror)
+			)
+		)
+		(fp_text user "2230 module / stand-off (0, 28.25)"
+			(at 0 26 90)
+			(layer "B.Fab")
+			(uuid "85033d9d-b938-4e5f-8487-637783384ca6")
+			(effects
+				(font
+					(size 0.8 0.8)
+					(thickness 0.12)
 				)
 				(justify mirror)
 			)
@@ -217049,9 +217049,9 @@
 				(xyz -90 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R_M2tip.step"
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step"
 			(offset
-				(xyz 0 0 0)
+				(xyz 0 -28.25 0)
 			)
 			(scale
 				(xyz 1 1 1)

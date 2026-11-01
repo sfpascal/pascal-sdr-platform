@@ -1003,7 +1003,7 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R_M2tip.step", (0, 0, 0), (0, 0, 0)))  # STEP pre-translated to tip; offset 0 avoids Y-sign confusion
+    f.extra_models.append(("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, -28.25, 0), (0, 0, 0)))  # pad at +Y28.25; KiCad STEP Y opposite pad Y -> offset -28.25
     # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
     f.emit()
 
