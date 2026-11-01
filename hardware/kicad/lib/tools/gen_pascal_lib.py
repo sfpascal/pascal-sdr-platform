@@ -923,7 +923,7 @@ def te_m2_2199230_m():
            "C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; "
            "pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. "
            "Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 "
-           "Fig 18/51. Stand-off: Wuerth 9774025243R SMT pad D5.8 at (0,28.25), F-side only, no NPTH (opposite face free). Same connector land as Foxconn AS0BC21-S40BM-7H",
+           "Fig 18/51. VISIBLE pad STANDOFF @ (0,+28.25) socket-side Cu D5.8 — Wuerth 9774025243R; NO PTH. Zoom out toward +Y / module tip. Same connector land as Foxconn AS0BC21-S40BM-7H",
            "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21",
            (-10.95, -5.25, 10.95, 2.5), pin1="tl")
     for n in range(1, 76, 2):
@@ -950,16 +950,31 @@ def te_m2_2199230_m():
                  f' (effects (font (size 0.8 0.8) (thickness 0.12))))')
     # Wuerth 9774025243R WA-SMSI M2 H2.5: single-side SMT land only (no NPTH) so opposite face stays free.
     # Pad appended without grow() so CrtYd does not swallow the whole 2230 keep-in (0402 under card OK).
+    # Silk + Dwgs callouts: pad sits at module tip (+Y 28.25), easy to miss if zoomed on the socket body.
     f.pads.append(f'\t(pad "STANDOFF" smd circle (at 0 28.25) (size 5.8 5.8) (layers "F.Cu" "F.Mask" "F.Paste")'
                   f' (uuid {q(f.uid())}))')
     for a, b in (((-3.15, 25.1), (3.15, 25.1)), ((3.15, 25.1), (3.15, 31.4)),
                  ((3.15, 31.4), (-3.15, 31.4)), ((-3.15, 31.4), (-3.15, 25.1))):
         f.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
+    f.gfx.append(f'\t(fp_circle (center 0 28.25) (end 2.9 28.25) (stroke (width 0.2) (type solid)) (fill no)'
+                 f' (layer "F.SilkS") (uuid {q(f.uid())}))')
+    f.line("F.SilkS", -3.2, 28.25, 3.2, 28.25, 0.15)
+    f.line("F.SilkS", 0, 25.05, 0, 31.45, 0.15)
+    f.gfx.append(f'\t(fp_text user "STANDOFF" (at 0 33.1 0) (layer "F.SilkS") (uuid {q(f.uid())})'
+                 f' (effects (font (size 1 1) (thickness 0.15))))')
+    f.gfx.append(f'\t(fp_text user "9774025243R SMT D5.8 no-PTH" (at 0 34.3 0) (layer "F.SilkS") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.7 0.7) (thickness 0.1))))')
+    f.gfx.append(f'\t(fp_text user "SMT STANDOFF pad -> +Y 28.25 (module tip)" (at 0 5.6 0) (layer "F.SilkS") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.7 0.7) (thickness 0.1))))')
+    f.gfx.append(f'\t(fp_line (start 0 4.5) (end 0 24.5) (stroke (width 0.1) (type dash)) (layer "Dwgs.User")'
+                 f' (uuid {q(f.uid())}))')
     for cx, cy in ((-2.55, 28.25), (2.55, 28.25), (0, 25.7), (0, 30.8)):
         f.gfx.append(f'\t(fp_circle (center {cx} {cy}) (end {cx+0.2} {cy}) (stroke (width 0.1) (type solid)) (fill no)'
                      f' (layer "F.Fab") (uuid {q(f.uid())}))')
-    f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake" (at 0 30.6 0) (layer "F.Fab") (uuid {q(f.uid())})'
-                 f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
+    f.gfx.append(f'\t(fp_circle (center 0 28.25) (end 2.9 28.25) (stroke (width 0.15) (type solid)) (fill no)'
+                 f' (layer "F.Fab") (uuid {q(f.uid())}))')
+    f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.8 no-PTH; glue dots=optional stake" (at 0 35.5 0) (layer "F.Fab") (uuid {q(f.uid())})'
+                 f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     f.emit()
 

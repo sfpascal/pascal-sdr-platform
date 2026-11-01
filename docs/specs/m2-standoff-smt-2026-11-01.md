@@ -64,3 +64,7 @@
 ## Reload
 
 Pcbnew / 原理图 **Revert 或重开** 后 Reload；Update Footprint from Library 一次 J1303。layout4 从原理图更新座子后即带 STANDOFF。勿再放 MH5 通孔。
+
+## 可见性（t95u）
+
+焊盘在模组尖端 **(0,+28.25)**，易被当成“没有”。已加丝印/Dwgs 标注，详见 `docs/specs/m2-standoff-visibility-2026-11-01.md`。
