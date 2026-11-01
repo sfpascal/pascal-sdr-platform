@@ -956,7 +956,7 @@ def wuerth_wa_smsi_9774025243r():
                  f' (layer "F.Fab") (uuid {q(f.uid())}))')
     f.gfx.append(f'\t(fp_text user "STANDOFF no-PTH" (at 0 -5.2 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
-    f.model = ("${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step", (0, 0, 0), (0, 0, 0))
+    f.model = ("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 0, 0), (0, 0, 0))
     f.emit()
 
 def te_m2_2199230_m():
@@ -1016,9 +1016,12 @@ def te_m2_2199230_m():
     f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.3 no-PTH; glue dots=optional stake" (at 0 35.5 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
-    # Second 3D: Wuerth SMT standoff on pad STANDOFF (module tip). STEP may show cosmetic NPTH boss.
-    # Würth 3D is a separate PCB-only footprint (Wuerth_WA-SMSI_9774025243R_3D) at tip — not embedded (B.Cu Update Footprint broke Y offsets).
-    # local mirror kept at pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step
+    # Footprint Viewer: Würth on tip. KiCad 3D Y is opposite footprint +Y, so offset Y=-28.25
+    # seats the centered STEP on pad 9 at (0,+28.25). Board PCB 3D uses MH5_3D only —
+    # pcb_3d.py strips this second model from J1303 (B.Cu Update Footprint would break offsets).
+    f.extra_models = [
+        ("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, -28.25, 0), (0, 0, 0)),
+    ]
     f.emit()
 
 

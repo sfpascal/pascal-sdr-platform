@@ -59,6 +59,17 @@ def lib_models(name):
             for m in MODEL_RE.finditer(txt)]
 
 
+
+def filter_board_models(fpid, models):
+    """Board J1303 is B.Cu: keep TE socket only. Würth standoff 3D is MH5_3D (pad-centered).
+    Library TE_M.2 still carries Würth for Footprint Viewer with Y=-28.25."""
+    if not models:
+        return models
+    if fpid.startswith("pascal:TE_M.2"):
+        return [m for m in models if "Wuerth" not in m[0] and "977402" not in m[0]]
+    return models
+
+
 def wanted(f):
     fpid = f.GetFPIDAsString()
     lib, name = fpid.split(":", 1)
@@ -89,6 +100,8 @@ def main():
         if SKIP.search(fpid):
             continue
         cur, want = wanted(f)
+        if want is not None:
+            want = filter_board_models(fpid, want)
         if want is None:
             missing.setdefault(fpid, []).append(f.GetReference() + "（库里没有该封装）")
             continue

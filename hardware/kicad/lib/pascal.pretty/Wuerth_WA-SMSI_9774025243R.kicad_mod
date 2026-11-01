@@ -21,5 +21,5 @@
 	(fp_text user "STANDOFF no-PTH" (at 0 -5.2 0) (layer "F.Fab") (uuid "f0528b0b-2242-461e-ae80-201f92446fb3") (effects (font (size 0.6 0.6) (thickness 0.09))))
 	(pad "1" smd circle (at 0 0) (size 5.3 5.3) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "072baea5-a176-4bb7-a4c0-a545185fcb38"))
 	(embedded_fonts no)
-	(model "${KICAD10_3DMODEL_DIR}/Mounting_Wuerth.3dshapes/Mounting_Wuerth_WA-SMSI-M2_H2.5mm_9774025243.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
 )
