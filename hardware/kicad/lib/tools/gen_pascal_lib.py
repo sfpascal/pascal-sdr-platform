@@ -938,15 +938,18 @@ def wuerth_wa_smsi_9774025243r_3d():
 
 def wuerth_wa_smsi_9774025243r():
     # Standalone library part for BOM / optional place. M.2 board land is embedded in TE_M.2 pad STANDOFF.
-    # NO NPTH (Fei: keep opposite-side copper free). Land D5.3 = handbook recommended solder pad.
+    # Fei 2026-11-02: handbook NPTH D3.0 for spigot; opposite face NO copper annular ring; still NO PTH/via.
+    # Land D5.3 = handbook recommended solder pad.
     f = FP("Wuerth_WA-SMSI_9774025243R",
            "Wuerth WA-SMSI 9774025243R / LCSC C22431115 — M2 SMT spacer H2.5 OD4.35. "
-           "Single-side SMT circle D5.3 (handbook); NO NPTH/via. 3D: Wuerth_WA-SMSI_9774025243R.step "
-           "(KiCad Mounting_Wuerth WA-SMSI-M2_H2.5mm_9774025243; cosmetic NPTH boss in STEP).",
-           "Wuerth WA-SMSI 9774025243R SMT standoff M2 H2.5 no-PTH LCSC C22431115",
+           "Single-side SMT circle D5.3 (handbook) + NPTH D3.0; no back Cu ring; no PTH/via. "
+           "3D: Wuerth_WA-SMSI_9774025243R.step (KiCad Mounting_Wuerth WA-SMSI-M2_H2.5mm_9774025243).",
+           "Wuerth WA-SMSI 9774025243R SMT standoff M2 H2.5 NPTH3.0 no-PTH LCSC C22431115",
            (-2.9, -2.9, 2.9, 2.9), pin1="tl")
-    # replace default pads/courtyard from grow with explicit no-PTH land
+    # replace default pads/courtyard from grow with explicit SMT land + NPTH
     f.pads = [f'\t(pad "1" smd circle (at 0 0) (size 5.3 5.3) (layers "F.Cu" "F.Mask" "F.Paste")'
+              f' (uuid {q(f.uid())}))',
+              f'\t(pad "" np_thru_hole circle (at 0 0) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask")'
               f' (uuid {q(f.uid())}))']
     f.gfx.append(f'\t(fp_circle (center 0 0) (end 2.65 0) (stroke (width 0.2) (type solid)) (fill no)'
                  f' (layer "F.SilkS") (uuid {q(f.uid())}))')
@@ -954,7 +957,7 @@ def wuerth_wa_smsi_9774025243r():
     f.line("F.SilkS", 0, -2.95, 0, 2.95, 0.15)
     f.gfx.append(f'\t(fp_circle (center 0 0) (end 2.175 0) (stroke (width 0.1) (type solid)) (fill no)'
                  f' (layer "F.Fab") (uuid {q(f.uid())}))')
-    f.gfx.append(f'\t(fp_text user "STANDOFF no-PTH" (at 0 -5.2 0) (layer "F.Fab") (uuid {q(f.uid())})'
+    f.gfx.append(f'\t(fp_text user "STANDOFF D5.3+NPTH3.0" (at 0 -5.2 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.6 0.6) (thickness 0.09))))')
     f.model = ("${KIPRJMOD}/../lib/pascal.3dshapes/Wuerth_WA-SMSI_9774025243R.step", (0, 0, 0), (0, 0, 0))
     f.emit()
@@ -969,7 +972,7 @@ def te_m2_2199230_m():
            "C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; "
            "pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. "
            "Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 "
-           "Fig 18/51. VISIBLE standoff land @ (0,+28.25) pad number 9 (=GND on Bus_M.2_Socket_M) Cu D5.3 (Wurth handbook) — Wuerth 9774025243R; NO PTH. Zoom out toward +Y / module tip. Same connector land as Foxconn AS0BC21-S40BM-7H",
+           "Fig 18/51. VISIBLE standoff land @ (0,+28.25) pad number 9 (=GND on Bus_M.2_Socket_M) Cu D5.3 + NPTH D3.0 (Wurth handbook) — Wuerth 9774025243R; no back Cu ring; NO PTH/via. Zoom out toward +Y / module tip. Same connector land as Foxconn AS0BC21-S40BM-7H",
            "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21",
            (-10.95, -5.25, 10.95, 2.5), pin1="tl")
     for n in range(1, 76, 2):
@@ -994,11 +997,14 @@ def te_m2_2199230_m():
                  f' (layer "F.Fab") (uuid {q(f.uid())}))')
     f.gfx.append(f'\t(fp_text user "2230 module / stand-off (0, 28.25)" (at 0 26 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.8 0.8) (thickness 0.12))))')
-    # Wuerth 9774025243R WA-SMSI M2 H2.5: single-side SMT land only (no NPTH) so opposite face stays free.
+    # Wuerth 9774025243R WA-SMSI M2 H2.5: single-side SMT land D5.3 + handbook NPTH D3.0 (spigot).
+    # Opposite face: no copper annular ring (NPTH only opens drill/mask). Still NO PTH/via array.
     # Pad appended without grow() so CrtYd does not swallow the whole 2230 keep-in (0402 under card OK).
     # Silk: short STANDOFF label only (no crosshair); pad at module tip (+Y 28.25).
     f.pads.append(f'\t(pad "9" smd circle (at 0 28.25) (size 5.3 5.3) (layers "F.Cu" "F.Mask" "F.Paste")'
                   f' (uuid {q(f.uid())}))')  # duplicate pin 9 = GND (M.2 Key-M); silk still says STANDOFF
+    f.pads.append(f'\t(pad "" np_thru_hole circle (at 0 28.25) (size 3 3) (drill 3) (layers "*.Cu" "*.Mask")'
+                  f' (uuid {q(f.uid())}))')
     for a, b in (((-2.9, 25.35), (2.9, 25.35)), ((2.9, 25.35), (2.9, 31.15)),
                  ((2.9, 31.15), (-2.9, 31.15)), ((-2.9, 31.15), (-2.9, 25.35))):
         f.line("F.CrtYd", a[0], a[1], b[0], b[1], 0.05)
@@ -1013,7 +1019,7 @@ def te_m2_2199230_m():
                      f' (layer "F.Fab") (uuid {q(f.uid())}))')
     f.gfx.append(f'\t(fp_circle (center 0 28.25) (end 2.65 28.25) (stroke (width 0.15) (type solid)) (fill no)'
                  f' (layer "F.Fab") (uuid {q(f.uid())}))')
-    f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.3 no-PTH; glue dots=optional stake" (at 0 35.5 0) (layer "F.Fab") (uuid {q(f.uid())})'
+    f.gfx.append(f'\t(fp_text user "9774025243R SMT M2 H2.5 D5.3+NPTH3.0 no-back-Cu; glue=optional" (at 0 35.5 0) (layer "F.Fab") (uuid {q(f.uid())})'
                  f' (effects (font (size 0.55 0.55) (thickness 0.08))))')
     f.model = ("TE_1-2199230-5.step", (0, -2.5, 2.21), (-90, 0, 0))
     # Footprint Viewer: Würth on tip. KiCad 3D Y is opposite footprint +Y, so offset Y=-28.25

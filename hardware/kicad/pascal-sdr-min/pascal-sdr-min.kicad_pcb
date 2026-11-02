@@ -216105,7 +216105,7 @@
 		(layer "B.Cu")
 		(uuid "f082fd74-cd43-461f-af56-e7494ecd9780")
 		(at 157.195 160.95 90)
-		(descr "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 Fig 18/51. Stand-off: Wuerth 9774025243R SMT pad D5.3 at (0,28.25), socket-side only, no NPTH (opposite face free). Same connector land as Foxconn AS0BC21-S40BM-7H")
+		(descr "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 Fig 18/51. Stand-off: Wuerth 9774025243R SMT pad D5.3 + NPTH D3.0 at (0,28.25), socket-side Cu only; opposite face no Cu ring. Same connector land as Foxconn AS0BC21-S40BM-7H")
 		(tags "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21")
 		(property "Reference" "J1303"
 			(at 0 7.11 90)
@@ -216524,7 +216524,7 @@
 				(justify mirror)
 			)
 		)
-		(fp_text user "9774025243R SMT M2 H2.5 D5.3 no-PTH; glue dots=optional stake"
+		(fp_text user "9774025243R SMT M2 H2.5 D5.3+NPTH3.0 no-back-Cu; glue=optional"
 			(at 0 -32.2 90)
 			(layer "B.Fab")
 			(uuid "0899d055-251a-5687-b3ad-185f4051e20a")
@@ -216618,6 +216618,13 @@
 			(layers "B.Cu" "B.Mask" "B.Paste")
 			(net "GND")
 			(uuid "71868251-cc28-53d4-8480-2f46649be583")
+		)
+		(pad "" np_thru_hole circle
+			(at 0 -28.25 90)
+			(size 3 3)
+			(drill 3)
+			(layers "*.Cu" "*.Mask")
+			(uuid "af8f0e4b-fa2a-4895-967f-cd5ce1ec938a")
 		)
 		(pad "10" smd rect
 			(at -7 -2.275 90)
