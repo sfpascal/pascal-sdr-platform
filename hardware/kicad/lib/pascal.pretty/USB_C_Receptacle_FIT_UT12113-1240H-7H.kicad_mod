@@ -66,5 +66,29 @@
 	(pad "" np_thru_hole circle (at -3.6 0) (size 0.7 0.7) (drill 0.7) (layers "*.Cu" "*.Mask") (uuid "62d6ae7c-1e93-5194-b99f-6174e305b190"))
 	(pad "" np_thru_hole oval (at 3.6 0) (size 0.85 0.7) (drill oval 0.85 0.7) (layers "*.Cu" "*.Mask") (uuid "61d32c37-a246-54d8-b7e0-b5f07470207c"))
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step" (offset (xyz 0 0 0)) (scale (xyz 1 1 1)) (rotate (xyz 0 0 0)))
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 90 0)
+		)
+	)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 90 0)
+		)
+	)
+	(model "/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
+		(offset
+			(xyz 0 2.26 3.03)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 90 0)
+		)
+	)
 )

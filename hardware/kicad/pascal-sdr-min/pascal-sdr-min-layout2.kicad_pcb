@@ -1546,10 +1546,6 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -1557,7 +1553,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -2727,10 +2730,6 @@
 			(uuid "382a6222-7575-462e-bc60-1629a1c3592f")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -2738,7 +2737,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 90 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
 				(xyz 0 2.26 3.03)
 			)
@@ -3112,10 +3118,6 @@
 			(uuid "53b9c694-6022-4132-ad45-24832ccc540c")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -3123,7 +3125,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4063,10 +4072,6 @@
 			)
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -4074,7 +4079,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4448,10 +4460,6 @@
 			(uuid "886e94f1-8203-42b7-9b23-2d37358d0129")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -4459,7 +4467,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -4954,7 +4969,14 @@
 			(uuid "5952f42b-8439-4084-bbaf-6632442a704d")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/JST_33FXZT-SM1-GAN-TF.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/JST_33FXZT-SM1-GAN-TF.step"
 			(offset
 				(xyz 1.2 0.185 0.75)
 			)
@@ -5949,10 +5971,6 @@
 			(uuid "83137fd7-023f-4a09-83cf-c96f5df4c610")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -5960,7 +5978,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010.step"
 			(offset
 				(xyz 0 0 0)
 			)
@@ -7292,10 +7317,6 @@
 			(uuid "6ed60e33-b13d-4dc7-96fc-8c2bd3169070")
 		)
 		(embedded_fonts no)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
-			(offset
-				(xyz 0 0 0)
-			)
 			(scale
 				(xyz 1 1 1)
 			)
@@ -7303,7 +7324,14 @@
 				(xyz 0 0 0)
 			)
 		)
-		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 90 0)
+			)
+		)
+		(model "/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
 				(xyz 0 2.26 3.03)
 			)
