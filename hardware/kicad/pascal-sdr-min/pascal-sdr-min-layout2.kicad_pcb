@@ -235,8 +235,8 @@
 			(uuid "deac759d-1df0-41fc-9db9-0ecda2b4088a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -246,8 +246,8 @@
 			(uuid "fbd0acd0-d54e-4236-ae9e-67237bf97917")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -344,8 +344,8 @@
 			(uuid "41d4244d-dd8c-4ffb-968d-3a25d10d0591")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -355,8 +355,8 @@
 			(uuid "3f04bd20-5749-42d3-b24f-7e7c98d16070")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -637,8 +637,8 @@
 			(uuid "1de70f47-b6f3-489b-a41c-ccd905967208")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -648,8 +648,8 @@
 			(uuid "f9812d7e-d573-4358-8cfa-27db68ad6ddd")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -929,8 +929,8 @@
 			(uuid "d9586d47-c6b3-4a8b-918b-ec3cd78c42ae")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -940,8 +940,8 @@
 			(uuid "60b9f805-2a61-41d5-8caa-46d2791e7f0d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1250,8 +1250,8 @@
 			(uuid "1bf742bb-3992-480d-aae6-14b307d5fa38")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1261,8 +1261,8 @@
 			(uuid "cdbb67c6-5916-4fa2-875d-360603e51f66")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1571,8 +1571,8 @@
 			(uuid "34c5dc0c-c395-434c-ab50-bc126848bb12")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1582,8 +1582,8 @@
 			(uuid "35051f79-789a-4d64-9842-9e306bb18a7c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1892,8 +1892,8 @@
 			(uuid "4a00d4f9-add8-4a69-9854-778ea525dd79")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -1903,8 +1903,8 @@
 			(uuid "81058417-e713-43d4-9347-5c5fa3cb642e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -2203,7 +2203,7 @@
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "5e1c85ac-8a7d-401a-87c1-371f42aa8a38")
-		(at -29 45.699999 180)
+		(at -27.700000 45.699999 180.0)
 		(descr "FIT (Foxconn) UT12113-1240H-7H USB Type-C receptacle, 24P SMT + 6 plated shell slots, C/H 2.42. DWG 327-0000-3928 Rev A sheet 2. Recommended PCB 1.2 mm (shell legs 1.10 +-0.15). L-shaped rear slots built from two overlapping oval slots. Mating face toward +y")
 		(tags "USB C Type-C receptacle FIT Foxconn UT12113 1240H")
 		(property "Reference" "J0101"
@@ -2213,8 +2213,8 @@
 			(uuid "2f9d9c0b-3104-4866-a21b-874a6c39ca9d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -2224,8 +2224,8 @@
 			(uuid "fee811c9-4bf3-4ada-894e-d97b80b0163c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -2741,8 +2741,8 @@
 			(uuid "e375ae23-6186-4472-aa73-3b4d316b9a92")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -2752,8 +2752,8 @@
 			(uuid "a986c732-9868-4f3c-a7af-bc879e3b766a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3115,8 +3115,8 @@
 			(uuid "9b316165-bf74-43a7-b239-bf6f40e944e8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3126,8 +3126,8 @@
 			(uuid "ba5e922a-3702-4645-8047-911044b9bdfd")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3407,8 +3407,8 @@
 			(uuid "98d06d23-938b-484d-860c-7f71c5d7ec3f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3418,8 +3418,8 @@
 			(uuid "f6c7f8d3-a0d7-46cb-9eab-d9974f1dcd0c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3516,8 +3516,8 @@
 			(uuid "4c7ffb1a-609c-49cd-a654-8668d85c3c2f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3527,8 +3527,8 @@
 			(uuid "f4fda74a-612d-46c9-bc65-2679ec218535")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3625,8 +3625,8 @@
 			(uuid "abd654d7-c7f4-4f8c-8abd-79af059efed8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3636,8 +3636,8 @@
 			(uuid "667a7ee4-ca24-4e53-8a1d-3a53c58881ea")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3734,8 +3734,8 @@
 			(uuid "b5683b7a-ac2d-4a78-a00a-093d4e16f363")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -3745,8 +3745,8 @@
 			(uuid "548e3df3-5541-49ca-bf88-71663b09fba6")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4055,8 +4055,8 @@
 			(uuid "23220fee-7a0f-4aed-aaba-d82950dbd798")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4066,8 +4066,8 @@
 			(uuid "12f246cf-51ec-4ef0-845d-f5c68d9d396e")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4429,8 +4429,8 @@
 			(uuid "8f82749f-919f-4a6a-9aed-af10f49c85fa")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4440,8 +4440,8 @@
 			(uuid "83fa4054-0946-418e-b5ee-5a3fb084cb4c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4913,8 +4913,8 @@
 			(uuid "38a3ada4-327a-493e-b850-8b70a8b25288")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -4924,8 +4924,8 @@
 			(uuid "4b0dd873-182d-415c-b222-fb4262397202")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5234,8 +5234,8 @@
 			(uuid "95b85422-bce8-48c0-82a5-828af75c03ff")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5245,8 +5245,8 @@
 			(uuid "73dcaef4-7f03-4365-b424-ce2e44c2a040")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5343,8 +5343,8 @@
 			(uuid "2ed8e73c-5f50-4c8d-9bb7-fe709c92f2f0")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5354,8 +5354,8 @@
 			(uuid "63cc9bf5-6229-44ac-ac31-c05121d5caa4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5534,8 +5534,8 @@
 			(uuid "5f745446-e160-4a41-a26d-b38e25395d62")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5545,8 +5545,8 @@
 			(uuid "447bb840-5a93-42dd-bec0-b61748758b44")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5908,8 +5908,8 @@
 			(uuid "7a680072-849b-40f9-aeb9-b4a3522de6fd")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -5919,8 +5919,8 @@
 			(uuid "85cd9e97-57e7-4ab4-9bcd-9a1ac305c544")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6099,8 +6099,8 @@
 			(uuid "e18d4af3-b016-486e-91ec-bc028eb6ea49")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6110,8 +6110,8 @@
 			(uuid "98758d3a-4e58-48d9-877f-8b40455e8b11")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6420,8 +6420,8 @@
 			(uuid "4a555623-b86a-4e31-8e28-6d6571525925")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6431,8 +6431,8 @@
 			(uuid "beb9195b-f288-435b-aed6-e4638087586c")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6702,7 +6702,7 @@
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "d87465d3-9020-4d21-a205-e181a6bc64de")
-		(at -16 45.699999 180)
+		(at -13.300000 45.699999 180.0)
 		(descr "FIT (Foxconn) UT12113-1240H-7H USB Type-C receptacle, 24P SMT + 6 plated shell slots, C/H 2.42. DWG 327-0000-3928 Rev A sheet 2. Recommended PCB 1.2 mm (shell legs 1.10 +-0.15). L-shaped rear slots built from two overlapping oval slots. Mating face toward +y")
 		(tags "USB C Type-C receptacle FIT Foxconn UT12113 1240H")
 		(property "Reference" "J0102"
@@ -6712,8 +6712,8 @@
 			(uuid "c7c319f5-cf77-468d-9b4a-2c421522db2d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -6723,8 +6723,8 @@
 			(uuid "0ce451a2-ee57-47a8-aff5-bcc1b41891e8")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7240,8 +7240,8 @@
 			(uuid "875aed6a-645e-4174-9ad5-20cee84773c0")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7251,8 +7251,8 @@
 			(uuid "b7485b3e-75f4-4f69-92ee-dc8b26ea3604")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7431,8 +7431,8 @@
 			(uuid "7aa3404d-01ee-4950-a31b-38e4ae4a230d")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7442,8 +7442,8 @@
 			(uuid "40e81a0c-2a76-48e0-ae43-2f371b466738")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7540,8 +7540,8 @@
 			(uuid "c9553d73-f605-4f7c-b79f-1165f9a50ffe")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7551,8 +7551,8 @@
 			(uuid "d37ce3c2-cd36-45c0-b27a-ae4a845ecac5")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7731,8 +7731,8 @@
 			(uuid "e5b08f26-5610-4091-ae53-9d49001e3e45")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -7742,8 +7742,8 @@
 			(uuid "5dd6ac6a-f0da-48b2-8144-e619fd3bc298")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -8052,8 +8052,8 @@
 			(uuid "bad49520-1366-468b-b8f2-7e679aa9a8c5")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -8064,8 +8064,8 @@
 			(uuid "dccad08e-c792-43da-b605-cd8d0ed78f02")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -8875,8 +8875,8 @@
 			(uuid "62582b43-a06a-468c-8c1c-43d1a75894f6")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -8886,8 +8886,8 @@
 			(uuid "22dba26f-1558-4c2b-baf3-7ecba7cc8b46")
 			(effects
 				(font
-					(size 0.8 0.8)
-					(thickness 0.12)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 			)
 		)
@@ -8952,8 +8952,8 @@
 			(uuid "508d3793-cd62-4b6b-bef3-68510c32a5c3")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -8964,8 +8964,8 @@
 			(uuid "290f5c92-b67c-4d58-86d9-3adefd2e95db")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -9908,8 +9908,8 @@
 			(uuid "9c61c31e-1fd8-4def-81b4-7441a801f950")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -9920,8 +9920,8 @@
 			(uuid "9c9a72a2-c8ab-4052-8cd2-41d0c5f1f008")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10023,8 +10023,8 @@
 			(uuid "12fca66a-1510-4187-ac0e-f0b5b68b5746")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10035,8 +10035,8 @@
 			(uuid "2b726b5f-37e0-478b-8e71-db0734de5fe4")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10138,8 +10138,8 @@
 			(uuid "1fb3dac6-ac29-4008-a0b8-07faa533aa8f")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10150,8 +10150,8 @@
 			(uuid "abff3ed4-6e35-4920-9103-093a6b3f02d7")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10253,8 +10253,8 @@
 			(uuid "28359bc8-61f0-4d9e-9862-f3bfb53ba3ad")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10265,8 +10265,8 @@
 			(uuid "0dc330de-cecc-427f-be40-73f01871f8ea")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10368,8 +10368,8 @@
 			(uuid "97025f07-a9ce-4b16-857d-44fefa720f5a")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
@@ -10380,8 +10380,8 @@
 			(uuid "0c335db3-076d-4781-b19a-e816cdfa5083")
 			(effects
 				(font
-					(size 1 1)
-					(thickness 0.15)
+					(size 0.6 0.6)
+					(thickness 0.09)
 				)
 				(justify mirror)
 			)
