@@ -2731,7 +2731,7 @@
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
 		(layer "F.Cu")
 		(uuid "691397bd-124f-4917-83bf-25a5d3948bed")
-		(at 110.039999 194.15)
+		(at 110.04 194.15)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1202"
@@ -3506,7 +3506,7 @@
 	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
 		(layer "F.Cu")
 		(uuid "7d7e1213-adbe-4467-888f-8163c23f2b6a")
-		(at 70.048 148.546)
+		(at 84.5 144)
 		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
 		(tags "fiducial")
 		(property "Reference" "FID1"
@@ -3522,7 +3522,7 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 0 1.95 0)
+			(at 0 2 0)
 			(layer "F.Fab")
 			(uuid "f4fda74a-612d-46c9-bc65-2679ec218535")
 			(effects
@@ -3592,7 +3592,7 @@
 			(uuid "c7fbc7e2-964a-40c3-a837-6bd4570e6c0f")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 1.8382 0)
+			(at 0 -2 0)
 			(layer "F.Fab")
 			(uuid "1ed4726c-fc7c-49fb-910c-01deddc152f6")
 			(effects
@@ -4045,7 +4045,7 @@
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
 		(layer "F.Cu")
 		(uuid "840cc7d6-5ffc-493d-95c6-12ac9c52cfa4")
-		(at 104.039999 194.15)
+		(at 104.04 194.15)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1201"
@@ -4419,7 +4419,7 @@
 	(footprint "pascal:JST_33FXZT-SM1-GAN-TF"
 		(layer "F.Cu")
 		(uuid "8a791dce-6fa3-4e00-9273-5ccf6b3b36db")
-		(at 127.159999 190.8)
+		(at 125.6 189.45)
 		(descr "JST 33FXZT-SM1-GAN-TF vertical top-entry FPC ZIF, 33P, 0.3 mm staggered, slider lock. Catalog eFXZT p1 land (guideline, contact JST for the customer drawing): pads 0.3x1.3, same-row pitch 0.6, stagger 0.3, outer row span 3.2 so centres at y+-0.95; A=9.6 pin 1 at (-4.8, +0.95), pin 33 at (+4.8, +0.95). Body C 12.8 x 2.85 (catalog p2). No solder tabs on the land")
 		(tags "JST FXZT vertical FPC ZIF 33P 0.3mm")
 		(property "Reference" "J1201"
@@ -5535,7 +5535,7 @@
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
 		(layer "F.Cu")
 		(uuid "9c949485-c770-47ef-96c4-db1fa6eca357")
-		(at 116.039999 194.15)
+		(at 116.04 194.15)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1203"
@@ -8053,7 +8053,7 @@
 	(footprint "pascal:Hirose_FX23L-60S-0.5SV"
 		(layer "B.Cu")
 		(uuid "09371fa4-2266-4236-ade7-1ff02969169d")
-		(at 139.5 158.5 90)
+		(at 137.8 158.5 90)
 		(descr "Hirose FX23L-60S-0.5SV floating B2B receptacle, 60 signal + 4 power, 0.5 mm, H5.8 (EDC-358066-00-00: pads 0.3x1.8 rows y+-4.75; power PTH 1.2 drill / 1.6 land at (+-9.75, +-4.675); metal fittings 2.45x3.2 at x+-14.825; note 8: no exposed copper in the hatched inner zones, F.Cu keepout). Mates FX23L-60P-0.5SV8/10/12 for 8/10/12 mm stack. Paste 1:1 for 0.12 stencil (0.25 for 0.15). 3D model must be downloaded from hirose.com (licence forbids redistribution)")
 		(tags "Hirose FX23L floating board-to-board receptacle 0.5mm 60P")
 		(property "Reference" "J1302"
@@ -10369,7 +10369,7 @@
 	(footprint "pascal:Hirose_FX23L-60S-0.5SV"
 		(layer "B.Cu")
 		(uuid "e1414da8-8d3a-42ce-833d-0b73dfc2f448")
-		(at 70.5 158.5 90)
+		(at 72.2 158.5 90)
 		(descr "Hirose FX23L-60S-0.5SV floating B2B receptacle, 60 signal + 4 power, 0.5 mm, H5.8 (EDC-358066-00-00: pads 0.3x1.8 rows y+-4.75; power PTH 1.2 drill / 1.6 land at (+-9.75, +-4.675); metal fittings 2.45x3.2 at x+-14.825; note 8: no exposed copper in the hatched inner zones, F.Cu keepout). Mates FX23L-60P-0.5SV8/10/12 for 8/10/12 mm stack. Paste 1:1 for 0.12 stencil (0.25 for 0.15). 3D model must be downloaded from hirose.com (licence forbids redistribution)")
 		(tags "Hirose FX23L floating board-to-board receptacle 0.5mm 60P")
 		(property "Reference" "J1301"
@@ -11189,6 +11189,94 @@
 			)
 		)
 	)
+	(gr_rect
+		(start 63.975 108.5)
+		(end 65.475 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "99142871-d928-4153-a43d-ce32ef6be05c")
+	)
+	(gr_rect
+		(start 144.525 108.5)
+		(end 146.025 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "80de88c2-df84-48f0-8673-f09561349dd9")
+	)
+	(gr_rect
+		(start 63.975 108.5)
+		(end 65.475 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "585e5623-9bf4-4b68-9be9-d9e18f73784d")
+	)
+	(gr_rect
+		(start 144.525 108.5)
+		(end 146.025 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "F.Mask")
+		(uuid "9ee9a943-9a82-4c55-8a35-f88026e6cb95")
+	)
+	(gr_rect
+		(start 63.975 108.5)
+		(end 65.475 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Cu")
+		(uuid "f798b204-61cf-4ef8-9c13-ab129192f15a")
+	)
+	(gr_rect
+		(start 144.525 108.5)
+		(end 146.025 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Cu")
+		(uuid "42b2f23d-458e-4f38-8e32-9839e302abba")
+	)
+	(gr_rect
+		(start 63.975 108.5)
+		(end 65.475 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "68b4d74b-c82d-4c60-b4ed-c071b886a396")
+	)
+	(gr_rect
+		(start 144.525 108.5)
+		(end 146.025 188.5)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(fill yes)
+		(layer "B.Mask")
+		(uuid "fb61e942-4996-46d8-a62e-ff7bcdfbdd4f")
+	)
 	(gr_line
 		(start 64 100.5)
 		(end 64 196.5)
@@ -11677,95 +11765,7 @@
 		(net "GND")
 		(uuid "f792c45a-e815-43ad-b06c-181fb29311e2")
 	)
-		(gr_rect
-		(start 63.975 108.5)
-		(end 65.475 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(uuid "99142871-d928-4153-a43d-ce32ef6be05c")
-	)
-	(gr_rect
-		(start 144.525 108.5)
-		(end 146.025 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "F.Cu")
-		(uuid "80de88c2-df84-48f0-8673-f09561349dd9")
-	)
-	(gr_rect
-		(start 63.975 108.5)
-		(end 65.475 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "B.Cu")
-		(uuid "f798b204-61cf-4ef8-9c13-ab129192f15a")
-	)
-	(gr_rect
-		(start 144.525 108.5)
-		(end 146.025 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "B.Cu")
-		(uuid "42b2f23d-458e-4f38-8e32-9839e302abba")
-	)
-	(gr_rect
-		(start 63.975 108.5)
-		(end 65.475 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "F.Mask")
-		(uuid "585e5623-9bf4-4b68-9be9-d9e18f73784d")
-	)
-	(gr_rect
-		(start 144.525 108.5)
-		(end 146.025 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "F.Mask")
-		(uuid "9ee9a943-9a82-4c55-8a35-f88026e6cb95")
-	)
-	(gr_rect
-		(start 63.975 108.5)
-		(end 65.475 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "B.Mask")
-		(uuid "68b4d74b-c82d-4c60-b4ed-c071b886a396")
-	)
-	(gr_rect
-		(start 144.525 108.5)
-		(end 146.025 188.5)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(fill yes)
-		(layer "B.Mask")
-		(uuid "fb61e942-4996-46d8-a62e-ff7bcdfbdd4f")
-	)
-(zone
+	(zone
 		(net "GND")
 		(layer "F.Cu")
 		(uuid "5ff3feed-47eb-4d44-83d6-82b16b798af4")
