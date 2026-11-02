@@ -2716,15 +2716,15 @@
 			(uuid "382a6222-7575-462e-bc60-1629a1c3592f")
 		)
 		(embedded_fonts no)
-		(model "/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 -4.5 -1.25)
+				(xyz 0 4.5 1.25)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 90 0)
+				(xyz 180 90 0)
 			)
 		)
 	)
@@ -7226,15 +7226,15 @@
 			(uuid "6ed60e33-b13d-4dc7-96fc-8c2bd3169070")
 		)
 		(embedded_fonts no)
-		(model "/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 -4.5 -1.25)
+				(xyz 0 4.5 1.25)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 90 0)
+				(xyz 180 90 0)
 			)
 		)
 	)
