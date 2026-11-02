@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="960" viewBox="0 0 820 960">
+<rect width="100%" height="100%" fill="#0f1419"/>
+<text x="24" y="36" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="20">pascal-sdr-min-layout2 — HMI silk / layout map</text>
+<text x="24" y="58" fill="#8b949e" font-family="Segoe UI,Arial" font-size="12">Asia/Shanghai · coords mm · origin board center · filled=F open-square=B · not a copper GO</text>
+<rect x="40.8" y="47.8" width="738.4" height="864.4" fill="#161b22" stroke="#3fb950" stroke-width="2"/>
+<rect x="40.8" y="47.8" width="13.5" height="864.4" fill="#238636" fill-opacity="0.25" stroke="#3fb950" stroke-dasharray="4 3"/>
+<rect x="765.7" y="47.8" width="13.5" height="864.4" fill="#238636" fill-opacity="0.25" stroke="#3fb950" stroke-dasharray="4 3"/>
+<text x="24" y="900" fill="#3fb950" font-family="Segoe UI,Arial" font-size="12">Green dashed: vertical EDGE_KEEPOUT / EDGE_SHIELD (~1.5 mm) + via stitch</text>
+<text x="24" y="920" fill="#8b949e" font-family="Segoe UI,Arial" font-size="12">Remaining modules NOT placed — hand-place; Update PCB from Schematic when pulling rest</text>
+<circle cx="609.4" cy="99.3" r="4.5" fill="#ff7b72"/>
+<text x="616.4" y="103.3" fill="#ff7b72" font-family="Consolas,monospace" font-size="10">J1201</text>
+<circle cx="646.2" cy="66.4" r="4.5" fill="#ff7b72"/>
+<text x="653.2" y="70.4" fill="#ff7b72" font-family="Consolas,monospace" font-size="10">D0115</text>
+<circle cx="609.4" cy="66.4" r="4.5" fill="#ff7b72"/>
+<text x="616.4" y="70.4" fill="#ff7b72" font-family="Consolas,monospace" font-size="10">D1201</text>
+<circle cx="572.6" cy="66.4" r="4.5" fill="#ff7b72"/>
+<text x="579.6" y="70.4" fill="#ff7b72" font-family="Consolas,monospace" font-size="10">D1202</text>
+<circle cx="401.4" cy="69.2" r="4.5" fill="#d2a8ff"/>
+<text x="408.4" y="73.2" fill="#d2a8ff" font-family="Consolas,monospace" font-size="10">SW1201</text>
+<circle cx="455.4" cy="69.2" r="4.5" fill="#d2a8ff"/>
+<text x="462.4" y="73.2" fill="#d2a8ff" font-family="Consolas,monospace" font-size="10">SW1202</text>
+<circle cx="509.4" cy="69.2" r="4.5" fill="#d2a8ff"/>
+<text x="516.4" y="73.2" fill="#d2a8ff" font-family="Consolas,monospace" font-size="10">SW1203</text>
+<rect x="94.5" y="385.0" width="10" height="10" fill="none" stroke="#79c0ff" stroke-width="1.5"/>
+<text x="106.5" y="394.0" fill="#79c0ff" font-family="Consolas,monospace" font-size="10">J1301</text>
+<rect x="715.5" y="385.0" width="10" height="10" fill="none" stroke="#79c0ff" stroke-width="1.5"/>
+<text x="727.5" y="394.0" fill="#79c0ff" font-family="Consolas,monospace" font-size="10">J1302</text>
+<circle cx="72.5" cy="729.3" r="4.5" fill="#79c0ff"/>
+<text x="79.5" y="733.3" fill="#79c0ff" font-family="Consolas,monospace" font-size="10">J1202</text>
+<rect x="550.8" y="358.5" width="10" height="10" fill="none" stroke="#ffa657" stroke-width="1.5"/>
+<text x="562.8" y="367.5" fill="#ffa657" font-family="Consolas,monospace" font-size="10">J1303</text>
+<rect x="296.5" y="358.5" width="10" height="10" fill="none" stroke="#ffa657" stroke-width="1.5"/>
+<text x="308.5" y="367.5" fill="#ffa657" font-family="Consolas,monospace" font-size="10">MH5_3D</text>
+<circle cx="149.0" cy="68.7" r="4.5" fill="#79c0ff"/>
+<text x="156.0" y="72.7" fill="#79c0ff" font-family="Consolas,monospace" font-size="10">J0101</text>
+<circle cx="266.0" cy="68.7" r="4.5" fill="#79c0ff"/>
+<text x="273.0" y="72.7" fill="#79c0ff" font-family="Consolas,monospace" font-size="10">J0102</text>
+<circle cx="590.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="597.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1001</text>
+<circle cx="680.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="687.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1002</text>
+<circle cx="230.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="237.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1003</text>
+<circle cx="320.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="327.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1004</text>
+<circle cx="410.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="417.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1005</text>
+<circle cx="500.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="507.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1006</text>
+<circle cx="140.0" cy="912.0" r="4.5" fill="#ffd700"/>
+<text x="147.0" y="916.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1101</text>
+<circle cx="684.5" cy="48.0" r="4.5" fill="#ffd700"/>
+<text x="691.5" y="52.0" fill="#ffd700" font-family="Consolas,monospace" font-size="10">J1102</text>
+<circle cx="73.4" cy="879.6" r="4.5" fill="#8b949e"/>
+<text x="80.4" y="883.6" fill="#8b949e" font-family="Consolas,monospace" font-size="10">MH1</text>
+<circle cx="746.6" cy="879.6" r="4.5" fill="#8b949e"/>
+<text x="753.6" y="883.6" fill="#8b949e" font-family="Consolas,monospace" font-size="10">MH2</text>
+<circle cx="73.4" cy="80.4" r="4.5" fill="#8b949e"/>
+<text x="80.4" y="84.4" fill="#8b949e" font-family="Consolas,monospace" font-size="10">MH3</text>
+<circle cx="746.6" cy="80.4" r="4.5" fill="#8b949e"/>
+<text x="753.6" y="84.4" fill="#8b949e" font-family="Consolas,monospace" font-size="10">MH4</text>
+<circle cx="95.4" cy="479.6" r="4.5" fill="#56d364"/>
+<text x="102.4" y="483.6" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID1</text>
+<circle cx="584.8" cy="736.5" r="4.5" fill="#56d364"/>
+<text x="591.8" y="740.5" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID10</text>
+<circle cx="707.4" cy="623.6" r="4.5" fill="#56d364"/>
+<text x="714.4" y="627.6" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID2</text>
+<circle cx="399.2" cy="103.8" r="4.5" fill="#56d364"/>
+<text x="406.2" y="107.8" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID3</text>
+<rect x="94.5" y="83.5" width="10" height="10" fill="none" stroke="#56d364" stroke-width="1.5"/>
+<text x="106.5" y="92.5" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID4</text>
+<rect x="355.5" y="145.4" width="10" height="10" fill="none" stroke="#56d364" stroke-width="1.5"/>
+<text x="367.5" y="154.4" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID5</text>
+<rect x="76.5" y="614.5" width="10" height="10" fill="none" stroke="#56d364" stroke-width="1.5"/>
+<text x="88.5" y="623.5" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID6</text>
+<circle cx="356.1" cy="649.6" r="4.5" fill="#56d364"/>
+<text x="363.1" y="653.6" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID7</text>
+<rect x="283.1" y="340.6" width="10" height="10" fill="none" stroke="#56d364" stroke-width="1.5"/>
+<text x="295.1" y="349.6" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID8</text>
+<circle cx="538.2" cy="836.5" r="4.5" fill="#56d364"/>
+<text x="545.2" y="840.5" fill="#56d364" font-family="Consolas,monospace" font-size="10">FID9</text>
+<circle cx="24" cy="80" r="5" fill="#ff7b72"/>
+<text x="36" y="84" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">1 LED/AMOLED</text>
+<circle cx="24" cy="98" r="5" fill="#d2a8ff"/>
+<text x="36" y="102" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">2 KEY</text>
+<circle cx="24" cy="116" r="5" fill="#79c0ff"/>
+<text x="36" y="120" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">3 USB/B2B/FAN</text>
+<circle cx="24" cy="134" r="5" fill="#ffa657"/>
+<text x="36" y="138" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">3 M.2</text>
+<circle cx="24" cy="152" r="5" fill="#ffd700"/>
+<text x="36" y="156" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">4 RF</text>
+<circle cx="24" cy="170" r="5" fill="#8b949e"/>
+<text x="36" y="174" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">5 MH</text>
+<circle cx="24" cy="188" r="5" fill="#56d364"/>
+<text x="36" y="192" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">6 FID</text>
+<circle cx="24" cy="206" r="5" fill="#ffa657"/>
+<text x="36" y="210" fill="#e6edf3" font-family="Segoe UI,Arial" font-size="12">B.Cu = square</text>
+</svg>

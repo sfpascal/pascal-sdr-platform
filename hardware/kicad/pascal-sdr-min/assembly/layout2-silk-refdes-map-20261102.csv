@@ -1,0 +1,37 @@
+Category,Ref,Side,Layer,X_mm,Y_mm,Rot,Package,SilkNote
+1_AMOLED_FPC,J1201,F,F.Cu,22.160,42.300,0.0,pascal:JST_33FXZT-SM1-GAN-TF,AMOLED FPC (JST 33FXZT) — pin1 mark on footprint silk
+1_LED,D0115,F,F.Cu,26.250,45.955,0.0,pascal:LED_Kingbright_APHB1608_1.6x0.8mm,PWR/status LED (Kingbright dual-color footprint)
+1_LED,D1201,F,F.Cu,22.160,45.955,0.0,pascal:LED_SK6805-1515_1.5x1.5mm,SK6805 RGB LED
+1_LED,D1202,F,F.Cu,18.070,45.955,0.0,pascal:LED_SK6805-1515_1.5x1.5mm,SK6805 RGB LED
+2_KEY,SW1201,F,F.Cu,-0.960,45.650,0.0,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,KEY1 — 6.0 mm pitch to SW1202
+2_KEY,SW1202,F,F.Cu,5.040,45.650,0.0,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,KEY2
+2_KEY,SW1203,F,F.Cu,11.040,45.650,0.0,Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010,KEY3
+3_B2B,J1301,B,B.Cu,-34.500,10.000,90.0,pascal:Hirose_FX23L-60S-0.5SV,B2B FX23L left — B.Cu / B.SilkS
+3_B2B,J1302,B,B.Cu,34.500,10.000,90.0,pascal:Hirose_FX23L-60S-0.5SV,B2B FX23L right — B.Cu / B.SilkS
+3_FAN,J1202,F,F.Cu,-37.500,-27.700,90.0,pascal:ACES_50207-004_1x04_P0.80mm_Vertical,Fan 4P ACES — left edge
+3_M2,J1303,B,B.Cu,16.195,12.950,90.0,pascal:TE_M.2_1-2199230-x_M-Key_Socket_H4.2mm,M.2 M-key TE — B.Cu; tip standoff MH5_3D
+3_M2,MH5_3D,B,B.Cu,-12.055,12.950,90.0,pascal:Wuerth_WA-SMSI_9774025243R_3D,Wuerth 9774025243R 3D — D5.3 Cu + D3.0 NPTH; no back Cu ring
+3_USB,J0101,F,F.Cu,-29.000,45.700,180.0,pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H,USB-C #1 (edge) — F.SilkS refdes
+3_USB,J0102,F,F.Cu,-16.000,45.700,180.0,pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H,USB-C #2 (edge) — F.SilkS refdes
+4_RF,J1001,F,F.Cu,20.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF (bottom edge)
+4_RF,J1002,F,F.Cu,30.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF
+4_RF,J1003,F,F.Cu,-20.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF
+4_RF,J1004,F,F.Cu,-10.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF
+4_RF,J1005,F,F.Cu,0.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF
+4_RF,J1006,F,F.Cu,10.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF
+4_RF,J1101,F,F.Cu,-30.000,-48.000,0.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF (GNSS/aux)
+4_RF,J1102,F,F.Cu,30.500,48.000,180.0,pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm,GPPO RF (top-right edge)
+5_MH,MH1,F,F.Cu,-37.400,-44.400,0.0,MountingHole:MountingHole_2.2mm_M2_Pad_Via,Board MH M2 corner BL
+5_MH,MH2,F,F.Cu,37.400,-44.400,0.0,MountingHole:MountingHole_2.2mm_M2_Pad_Via,Board MH M2 corner BR
+5_MH,MH3,F,F.Cu,-37.400,44.400,0.0,MountingHole:MountingHole_2.2mm_M2_Pad_Via,Board MH M2 corner TL
+5_MH,MH4,F,F.Cu,37.400,44.400,0.0,MountingHole:MountingHole_2.2mm_M2_Pad_Via,Board MH M2 corner TR
+6_FID,FID1,F,F.Cu,-34.952,0.046,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID10,F,F.Cu,19.420,-28.500,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID2,F,F.Cu,33.048,-15.954,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID3,F,F.Cu,-1.202,41.796,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID4,B,B.Cu,-34.500,43.500,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID5,B,B.Cu,-5.500,36.625,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID6,B,B.Cu,-36.500,-15.500,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID7,F,F.Cu,-5.985,-18.845,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID8,B,B.Cu,-13.545,14.936,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
+6_FID,FID9,F,F.Cu,14.240,-39.608,0.0,Fiducial:Fiducial_1mm_Mask2mm,Fiducial — laser/optical; keep clear of silk ink
