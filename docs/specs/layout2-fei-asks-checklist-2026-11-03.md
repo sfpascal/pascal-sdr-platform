@@ -73,3 +73,15 @@ Old fp `Fiducial_1mm_Mask2mm` → new `Fiducial_0.75mm_Mask1.5mm` (pad 0.75 / ma
 - `cadb6f6` USB Rx=180 transform (+ FID doc draft)
 - `44fd589` FID shrink + TL park
 - *(this)* checklist note + GPPO brass interim STEP + SW build blocker README
+
+## GPPO native SolidWorks STEP (2026-11-03 Asia/Shanghai)
+
+- **Status: PASS** — exported from SolidWorks Premium 2019 SP4.0 (Rev 27.4.0) via COM `GetObject` attach to already-open instance (PID was 10564); PowerShell `New-Object`/`GetActiveObject` fails with `TYPE_E_ELEMENTNOTFOUND` — use `cscript` + VBS `GetObject`.
+- STEP path: `hardware/kicad/lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step`
+- Size: **16003 B** (native AP203); previous handbook rewrite backup `*.step.bak-handbook-20261103` was 19674 B
+- SLDPRT: `hardware/kicad/lib/pascal.3dshapes/_sw_build/GPPO_JHD12_EdgeNotch.SLDPRT` (~65 KB)
+- Geometry: body X±1.5 / Y[-4.2,+1.4] / Z±1.5 mm + center pin dia 0.3 to Y=-5.6 (approx datasheet); Brass material attempted
+- layout2 J1001–J1006 / J1101 / J1102 still bound to that STEP at offset `(xyz 0 0 0)` — no PCB edit needed this step
+- Runner scripts: `_sw_build/build_gppo_run.vbs` (build), `_sw_build/export_step.vbs` (STEP export). Log: `_sw_build/sw_ps.log`
+- **Fei: Reload layout2 3D** to pick up the new STEP file
+

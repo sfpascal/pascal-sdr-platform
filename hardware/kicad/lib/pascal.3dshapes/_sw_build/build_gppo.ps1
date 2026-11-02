@@ -8,17 +8,54 @@ function Log($m){ Add-Content -Path $log -Value $m; Write-Output $m }
 "" | Set-Content $log
 Log "start $(Get-Date)"
 
-# Prefer versioned ProgID for SW2019 (=27)
-$progIds = @("SldWorks.Application.27", "SldWorks.Application")
+# Prefer attaching to the already-running SW instance (avoid second license dialog)
 $swApp = $null
-foreach ($id in $progIds) {
+$attachIds = @("SldWorks.Application.27", "SldWorks.Application")
+foreach ($id in $attachIds) {
   try {
-    Log "trying $id"
-    $swApp = New-Object -ComObject $id
-    Log "created $id"
+    Log "GetActiveObject $id"
+    $swApp = [System.Runtime.InteropServices.Marshal]::GetActiveObject($id)
+    Log "attached via GetActiveObject $id"
     break
   } catch {
-    Log "fail $id : $($_.Exception.Message)"
+    Log "GetActiveObject fail $id : $($_.Exception.Message)"
+  }
+}
+if (-not $swApp) {
+  foreach ($id in $attachIds) {
+    try {
+      Log "GetObject $id"
+      $swApp = [System.Runtime.InteropServices.Marshal]::BindToMoniker("!$id")
+      Log "attached via BindToMoniker $id"
+      break
+    } catch {
+      Log "BindToMoniker fail $id : $($_.Exception.Message)"
+    }
+  }
+}
+if (-not $swApp) {
+  foreach ($id in $attachIds) {
+    try {
+      Log "Get-Object cmdlet $id"
+      $swApp = Get-Object -ComObject $id
+      Log "attached via Get-Object $id"
+      break
+    } catch {
+      Log "Get-Object fail $id : $($_.Exception.Message)"
+    }
+  }
+}
+if (-not $swApp) {
+  Log "WARNING: no running instance attached; CreateObject may spawn second SW / license UI"
+  foreach ($id in $attachIds) {
+    try {
+      Log "CreateObject $id"
+      $swApp = New-Object -ComObject $id
+      Log "created $id"
+      break
+    } catch {
+      Log "CreateObject fail $id : $($_.Exception.Message)"
+    }
   }
 }
 if (-not $swApp) { throw "no SW COM" }
