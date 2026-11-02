@@ -627,7 +627,7 @@
 	(footprint "pascal:LED_Kingbright_APHB1608_1.6x0.8mm"
 		(layer "F.Cu")
 		(uuid "1fc58929-ad25-49fd-9a9c-f6372755bf41")
-		(at 131.25 194.455)
+		(at 121.34 194.455)
 		(descr "Kingbright APHB1608 1.6x0.8x0.5 mm bi-color LED, two independent dies (DSAK6423 V.14A recommended soldering pattern: pads 0.5x0.4, outline 1.7x1.1). Pads 1/2 = die 1 K/A (green on CGKSURKC), 3/4 = die 2 K/A (red), matching Device:LED_Dual_KAKA. Top view as p1: 4 TL, 3 TR, 2 BL, 1 BR")
 		(tags "LED dual bicolor Kingbright APHB1608 0603")
 		(property "Reference" "D0115"
@@ -3105,7 +3105,7 @@
 	(footprint "pascal:LED_SK6805-1515_1.5x1.5mm"
 		(layer "F.Cu")
 		(uuid "6baeb50b-cd3e-4c39-92aa-b7bec6151739")
-		(at 123.069999 194.455)
+		(at 125.09 194.455)
 		(descr "Normand SK6805-1515 1.5x1.5 mm addressable LED (SPC/EC15 Rev 02 p3 welding plate: 0.5 pads, 0.4 gap). Top view as p3 outline: 4 GND top-left, 3 DOUT top-right, 1 DIN bottom-left, 2 VDD bottom-right")
 		(tags "LED SK6805 EC15 1515")
 		(property "Reference" "D1202"
@@ -6421,7 +6421,7 @@
 	(footprint "pascal:LED_SK6805-1515_1.5x1.5mm"
 		(layer "F.Cu")
 		(uuid "b8aa34cf-7768-418b-a7e4-d352222c3cd7")
-		(at 127.159999 194.455)
+		(at 128.79 194.455)
 		(descr "Normand SK6805-1515 1.5x1.5 mm addressable LED (SPC/EC15 Rev 02 p3 welding plate: 0.5 pads, 0.4 gap). Top view as p3 outline: 4 GND top-left, 3 DOUT top-right, 1 DIN bottom-left, 2 VDD bottom-right")
 		(tags "LED SK6805 EC15 1515")
 		(property "Reference" "D1201"
