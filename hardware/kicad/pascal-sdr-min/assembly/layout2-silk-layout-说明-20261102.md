@@ -125,3 +125,14 @@ ename-layout4-to-layout2-2026-11-02.md（历史文件名保留）。
 | 非 HMI 落位 | hand (Fei) |
 | 铜 GO / placement freeze | **NO-GO** |
 | Push | **not done** |
+
+## 位号对照 PDF（与主板同管线）
+
+- `refdes-top-layout2.pdf` — 正面 F.Fab + Edge.Cuts + AMOLED/风扇/射频口 overlay
+- `refdes-bottom-layout2.pdf` — 背面（已镜像）B.Fab + Edge.Cuts + overlay
+
+生成命令（在 `hardware/kicad/tools`）：
+
+```
+"D:\Program Files\KiCad\10.0\bin\python.exe" silk_map.py --pcb ..\pascal-sdr-min\pascal-sdr-min-layout2.kicad_pcb --suffix=-layout2
+```

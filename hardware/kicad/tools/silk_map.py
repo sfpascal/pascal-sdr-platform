@@ -494,13 +494,35 @@ def write_assembly_marks(board):
     return path
 
 
-def save_export_board(board):
+def _project_pro(pcb_path):
+    """Prefer sibling .kicad_pro; layoutN boards share the main project file."""
+    cand = os.path.splitext(pcb_path)[0] + ".kicad_pro"
+    if os.path.isfile(cand):
+        return cand
+    return os.path.splitext(fpl.PCB)[0] + ".kicad_pro"
+
+
+def _save_keep_pro(board, pcb_path):
+    """Save board without leaving an orphan sibling .kicad_pro for layoutN."""
+    pro = _project_pro(pcb_path)
+    sibling = os.path.splitext(pcb_path)[0] + ".kicad_pro"
+    keep = open(pro, "rb").read()
+    existed = os.path.isfile(sibling)
+    board.Save(pcb_path)
+    open(pro, "wb").write(keep)
+    if sibling != os.path.normpath(pro) and not existed and os.path.isfile(sibling):
+        os.remove(sibling)
+
+
+def save_export_board(board, pcb_path=None):
+    pcb_path = pcb_path or fpl.PCB
     os.makedirs(fpl.BUILD, exist_ok=True)
     tmp = os.path.join(fpl.BUILD, "silk-export.kicad_pcb")
-    pro = os.path.splitext(fpl.PCB)[0] + ".kicad_pro"
-    keep = open(pro, "rb").read()
-    board.Save(tmp)
-    open(pro, "wb").write(keep)
+    _save_keep_pro(board, tmp)
+    # drop orphan pro next to the export copy if pcbnew created one
+    orphan = os.path.splitext(tmp)[0] + ".kicad_pro"
+    if os.path.isfile(orphan):
+        os.remove(orphan)
     return tmp
 
 
@@ -517,15 +539,15 @@ def copy_over(src, dst):
     os.remove(bak)
 
 
-def export_maps(board_path):
+def export_maps(board_path, name_suffix=""):
     cli = os.path.join(fpl.KICAD, "bin", "kicad-cli.exe")
     os.makedirs(ASSEMBLY, exist_ok=True)
     os.makedirs(fpl.BUILD, exist_ok=True)
     jobs = (
-        ("refdes-top.pdf", ["--layers", "F.Fab,Edge.Cuts"]),
-        ("refdes-bottom.pdf", ["--layers", "B.Fab,Edge.Cuts", "--mirror"]),
+        (f"refdes-top{name_suffix}.pdf", ["--layers", "F.Fab,Edge.Cuts"], False),
+        (f"refdes-bottom{name_suffix}.pdf", ["--layers", "B.Fab,Edge.Cuts", "--mirror"], True),
     )
-    for name, extra in jobs:
+    for name, extra, bottom in jobs:
         staged = os.path.join(fpl.BUILD, name)
         final = os.path.join(ASSEMBLY, name)
         subprocess.run(
@@ -534,16 +556,24 @@ def export_maps(board_path):
             check=True,
         )
         overlay = os.path.join(os.path.dirname(__file__), "amoled_overlay.py")
-        if name == "refdes-top.pdf":
-            subprocess.run(["py", "-3", overlay, staged], check=True)
-        elif name == "refdes-bottom.pdf":
+        if bottom:
             subprocess.run(["py", "-3", overlay, staged, "bottom"], check=True)
+        else:
+            subprocess.run(["py", "-3", overlay, staged], check=True)
         copy_over(staged, final)
         print(final)
 
 
-def main():
-    board = pcbnew.LoadBoard(fpl.PCB)
+def main(argv=None):
+    import argparse
+    ap = argparse.ArgumentParser(description="Hide silk refs and export assembly refdes PDFs")
+    ap.add_argument("--pcb", default=fpl.PCB, help="path to .kicad_pcb (default: main board)")
+    ap.add_argument("--suffix", default="", help="PDF name suffix, e.g. -layout2")
+    args = ap.parse_args(argv)
+    pcb_path = os.path.abspath(args.pcb)
+    if not os.path.isfile(pcb_path):
+        raise SystemExit(f"PCB not found: {pcb_path}")
+    board = pcbnew.LoadBoard(pcb_path)
     hidden = 0
     for fp in board.GetFootprints():
         ref = fp.Reference()
@@ -551,18 +581,16 @@ def main():
             ref.SetVisible(False)
             hidden += 1
     if hidden:
-        pro = os.path.splitext(fpl.PCB)[0] + ".kicad_pro"
-        keep = open(pro, "rb").read()
-        board.Save(fpl.PCB)
-        open(pro, "wb").write(keep)
+        _save_keep_pro(board, pcb_path)
     still = sum(1 for fp in board.GetFootprints() if fp.Reference().IsVisible())
     raised = raise_fab_refs(board)
     moved, shrunk, _stuck, remain = spread_fab_refs(board)
+    print(f"pcb {pcb_path}")
     print(f"hidden {hidden}, still visible {still}, fab ref raised {raised}")
     write_assembly_marks(board)
     marked = mark_dnp(board)
     print(f"fab ref fitted {moved}, shrunk {shrunk}, overlaps {remain}, dnp marks {marked}")
-    export_maps(save_export_board(board))
+    export_maps(save_export_board(board, pcb_path), name_suffix=args.suffix)
 
 
 if __name__ == "__main__":

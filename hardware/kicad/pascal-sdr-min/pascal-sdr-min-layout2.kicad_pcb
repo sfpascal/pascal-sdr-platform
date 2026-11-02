@@ -8871,6 +8871,7 @@
 		(property "Reference" "MH5_3D"
 			(at 0 -4.5 90)
 			(layer "B.Fab")
+			(hide yes)
 			(uuid "62582b43-a06a-468c-8c1c-43d1a75894f6")
 			(effects
 				(font

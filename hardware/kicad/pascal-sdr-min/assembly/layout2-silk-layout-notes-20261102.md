@@ -127,3 +127,14 @@ ename-layout4-to-layout2-2026-11-02.md（历史文件名保留）。
 | 非 HMI 落位 | hand (Fei) |
 | 铜 GO / placement freeze | **NO-GO** |
 | Push | **not done** |
+
+## Refdes map PDFs (same pipeline as main board)
+
+- `refdes-top-layout2.pdf` — front F.Fab + Edge.Cuts + AMOLED/fan/RF overlay
+- `refdes-bottom-layout2.pdf` — back (mirrored) B.Fab + Edge.Cuts + overlay
+
+Generate from `hardware/kicad/tools`:
+
+```
+"D:\Program Files\KiCad\10.0\bin\python.exe" silk_map.py --pcb ..\pascal-sdr-min\pascal-sdr-min-layout2.kicad_pcb --suffix=-layout2
+```
