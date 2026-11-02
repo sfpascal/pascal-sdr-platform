@@ -222,14 +222,14 @@
 			(outputdirectory "")
 		)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "076c15f0-102d-4b32-a642-f541a3a49955")
-		(at 99.015 129.655)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 73.5 110.5)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID7"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "deac759d-1df0-41fc-9db9-0ecda2b4088a")
@@ -280,7 +280,7 @@
 			(uuid "6c85814b-1f6d-49d7-b954-218f7a73c655")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -290,7 +290,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -301,7 +301,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -323,10 +323,10 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "07d73254-563f-4224-b58d-6224fbc555c7")
 		)
 		(embedded_fonts no)
@@ -3394,14 +3394,14 @@
 			)
 		)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "784f0cd5-fcb2-42bd-b330-66757cf0a32b")
-		(at 119.24 108.892)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 80.5 110.5)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID9"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "98d06d23-938b-484d-860c-7f71c5d7ec3f")
@@ -3452,7 +3452,7 @@
 			(uuid "e4352a08-90f3-4885-a7fd-fdd7d46bb36b")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -3462,7 +3462,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3473,7 +3473,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3495,22 +3495,22 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "046ae80f-cbb2-436a-9638-5e35dc2d2b9b")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7d7e1213-adbe-4467-888f-8163c23f2b6a")
-		(at 84.5 144)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 70.0 107.0)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID1"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "4c7ffb1a-609c-49cd-a654-8668d85c3c2f")
@@ -3561,7 +3561,7 @@
 			(uuid "93b6d7a5-4066-4218-a6c0-3d0002792f15")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -3571,7 +3571,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3582,7 +3582,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3604,22 +3604,22 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "34c8efb3-020a-43d3-92ce-5c2ff1426501")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7e0dc996-a9ee-407d-8381-8081e73b5154")
-		(at 124.42 120)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 84.0 110.5)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID10"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "abd654d7-c7f4-4f8c-8abd-79af059efed8")
@@ -3670,7 +3670,7 @@
 			(uuid "7d59d5c1-76e4-42a0-a70e-3466a551b177")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -3680,7 +3680,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -3691,7 +3691,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -3713,10 +3713,10 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "48dbffb5-8e8f-4191-be0d-7287da97d634")
 		)
 		(embedded_fonts no)
@@ -5232,14 +5232,14 @@
 			)
 		)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "8cb9a9b8-bf9b-45e2-9270-4d8cff5ce652")
-		(at 103.798 190.296)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 77.0 107.0)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID3"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "95b85422-bce8-48c0-82a5-828af75c03ff")
@@ -5290,7 +5290,7 @@
 			(uuid "25af8679-aaa7-42f4-8d16-e2aa8bf53276")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -5300,7 +5300,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -5311,7 +5311,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -5333,10 +5333,10 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "3af3d902-c624-430b-a4e1-83762a5e6b90")
 		)
 		(embedded_fonts no)
@@ -7429,14 +7429,14 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "e69bba53-2d62-4e2e-88e5-8d8eb881a6c6")
-		(at 138.048 132.545999)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 73.5 107.0)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID2"
-			(at 0 -1.95 0)
+			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "7aa3404d-01ee-4950-a31b-38e4ae4a230d")
@@ -7487,7 +7487,7 @@
 			(uuid "3c1c0278-b12f-4db0-a2e0-8620d5d7f029")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 			)
@@ -7497,7 +7497,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -7508,7 +7508,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -7530,10 +7530,10 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "F.Cu" "F.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "b1fa3a75-d897-45d2-a767-98d93bf8fdad")
 		)
 		(embedded_fonts no)
@@ -9906,11 +9906,11 @@
 			)
 		)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "58a4dab0-decd-48e8-8d2d-5ab8ba12e4a9")
-		(at 91.455 163.436)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 77.0 110.5)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID8"
 			(at 0 1.95 180)
@@ -9968,7 +9968,7 @@
 			(uuid "67976d91-0e92-4fb2-b73f-ec000e4e77d8")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -9979,7 +9979,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -9990,7 +9990,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10013,19 +10013,19 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "B.Cu" "B.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "73341649-17c9-48d0-83d1-68a37147138b")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "74560d64-1272-488c-9cfa-92ac1241d26d")
-		(at 99.5 185.125)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 84.0 107.0)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID5"
 			(at 0 1.95 180)
@@ -10083,7 +10083,7 @@
 			(uuid "025fcd7e-fde9-4e42-96bb-b153b8c115b3")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -10094,7 +10094,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10105,7 +10105,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10128,19 +10128,19 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "B.Cu" "B.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "1cd94c00-46ef-4ec2-855e-77a7f60c3f5d")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "903bd5b6-b62d-4ffa-a215-0786c3c07e93")
-		(at 70.5 192)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 80.5 107.0)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID4"
 			(at 0 1.95 180)
@@ -10198,7 +10198,7 @@
 			(uuid "1500638a-2cd7-44ab-90df-008fd0d376a9")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -10209,7 +10209,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10220,7 +10220,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10243,19 +10243,19 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "B.Cu" "B.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "30cc2eee-3c0a-45d1-86b7-90a23dd1d774")
 		)
 		(embedded_fonts no)
 	)
-	(footprint "Fiducial:Fiducial_1mm_Mask2mm"
+	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "ca7aaef4-7e40-4bbe-8308-a51525802480")
-		(at 68.5 133)
-		(descr "Fiducial, circular marking, 1mm bare copper, 2mm soldermask opening (Level A)")
+		(at 70.0 110.5)
+		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID6"
 			(at 0 1.95 180)
@@ -10313,7 +10313,7 @@
 			(uuid "d7f42b48-66dd-437b-894d-839df012a821")
 			(effects
 				(font
-					(size 1 1)
+					(size 0.75 0.75)
 					(thickness 0.15)
 				)
 				(justify mirror)
@@ -10324,7 +10324,7 @@
 		(duplicate_pad_numbers_are_jumpers no)
 		(fp_circle
 			(center 0 0)
-			(end 1.25 0)
+			(end 1 0)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -10335,7 +10335,7 @@
 		)
 		(fp_circle
 			(center 0 0)
-			(end 1 0)
+			(end 0.75 0)
 			(stroke
 				(width 0.1)
 				(type solid)
@@ -10358,10 +10358,10 @@
 		)
 		(pad "" smd circle
 			(at 0 0)
-			(size 1 1)
+			(size 0.75 0.75)
 			(layers "B.Cu" "B.Mask")
-			(solder_mask_margin 0.5)
-			(clearance 0.6)
+			(solder_mask_margin 0.375)
+			(clearance 0.475)
 			(uuid "0b00e097-62a3-4d84-b463-f08c4d55ea73")
 		)
 		(embedded_fonts no)
