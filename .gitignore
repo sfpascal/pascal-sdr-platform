@@ -60,6 +60,8 @@ RemoteSystemsTempFiles/
 !*.tcl
 
 # KiCad local / backup
+# Orphan project file KiCad may recreate when opening layout2 PCB alone — never commit; main is pascal-sdr-min.kicad_pro
+hardware/kicad/pascal-sdr-min/pascal-sdr-min-layout2.kicad_pro
 .history/
 *-backups/
 *-bak/
