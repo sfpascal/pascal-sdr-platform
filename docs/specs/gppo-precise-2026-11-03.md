@@ -72,3 +72,8 @@ All of J1001–J1006, J1101, J1102:
 - Vendor original STEP (still unavailable without login)
 - Push to origin
 - Copper / routing GO changes
+
+
+## Appearance (Fei 金色)
+
+Body is copper hardware — STEP must carry gold/brass `COLOUR_RGB(0.86, 0.58, 0.22)` so KiCad 3D shows 金色, not default grey plastic. Export via CadQuery Assembly color (see `_sw_build/make_gppo_precise.py`).

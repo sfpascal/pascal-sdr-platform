@@ -9,3 +9,7 @@ Gwave Technology 产品摘要页（含外形与 PCB 布局），版权属原厂�
 | [GPPO-JHD20R.pdf](GPPO-JHD20R.pdf) | GPPO-JHD20R | 长 7，圆柱 Ø4 / Ø3.4 + 两片焊脚；板边槽 3.15 × 3.2；信号焊盘 0.4、净空 1.3；VSWR 1.2 |
 
 源：`https://api.onetimepim.com/v1/products/summary/pdf/129/<型号>?designSystemId=DES-129-104`（2026-10-05 下载）。三份都**没写擒纵类型**（全擒纵 / 光孔 / 半擒纵）。
+
+## 3D appearance
+
+GPPO-JHD12 body is copper. The KiCad STEP (`RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step`) embeds AP214 `COLOUR_RGB ≈ (0.86, 0.58, 0.22)` so the 3D viewer shows **金色** (copper/brass), not grey. Rebuild with `hardware/kicad/lib/pascal.3dshapes/_sw_build/make_gppo_precise.py`.

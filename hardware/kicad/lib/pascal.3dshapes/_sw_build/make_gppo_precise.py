@@ -142,8 +142,12 @@ def main():
     assert bb.zmax > 2.95
     assert bb.xmax <= x_side + TAB_OUT + 0.05
 
-    cq.exporters.export(solid, OUT)
-    print("wrote", OUT, os.path.getsize(OUT), "bytes")
+    # Copper body — render gold/brass in KiCad 3D (Fei: 金色)
+    GOLD = cq.Color(0.86, 0.58, 0.22, 1.0)
+    assy = cq.Assembly()
+    assy.add(solid, name="GPPO_JHD12_Cu", color=GOLD)
+    assy.save(OUT, exportType="STEP")
+    print("wrote gold STEP", OUT, os.path.getsize(OUT), "bytes")
     cq.exporters.export(solid, "/workspace/gppo/build/gppo_preview.stl")
 
 
