@@ -108,3 +108,7 @@ out/
 
 # Node
 node_modules/
+
+# Download scratch for 3D models (regenerable; canonical STEP lives beside this)
+hardware/kicad/lib/pascal.3dshapes/_dl/
+

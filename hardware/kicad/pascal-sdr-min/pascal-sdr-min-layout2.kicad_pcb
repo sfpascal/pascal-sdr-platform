@@ -225,7 +225,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "076c15f0-102d-4b32-a642-f541a3a49955")
-		(at 77.5 116)
+		(at 48 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID7"
@@ -927,7 +927,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "24165736-079b-4ebb-9e7c-f31c807415a7")
 		(at 95 100.5)
@@ -1218,7 +1218,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "416ae18a-a4af-42d7-bd6e-f603ea495fc2")
 		(at 135.5 196.5 180)
@@ -1509,7 +1509,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "5102c3e5-a936-473d-b6ed-70b8fc5afc7a")
 		(at 135 100.5)
@@ -1800,7 +1800,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "58a70c99-c970-410a-bc6a-41173f3a0619")
 		(at 115 100.5)
@@ -2091,7 +2091,7 @@
 			)
 		)
 	)
-	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H" locked
+	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "5e1c85ac-8a7d-401a-87c1-371f42aa8a38")
 		(at 77.3 188.14)
@@ -3288,7 +3288,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "784f0cd5-fcb2-42bd-b330-66757cf0a32b")
-		(at 84.5 116)
+		(at 55 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID9"
@@ -3397,7 +3397,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7d7e1213-adbe-4467-888f-8163c23f2b6a")
-		(at 74 112.5)
+		(at 44.5 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID1"
@@ -3506,7 +3506,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7e0dc996-a9ee-407d-8381-8081e73b5154")
-		(at 88 116)
+		(at 58.5 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID10"
@@ -3612,7 +3612,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "81c3c164-a322-4483-9f04-4a7ccb3fdc10")
 		(at 75 100.5)
@@ -4280,7 +4280,7 @@
 	(footprint "pascal:JST_33FXZT-SM1-GAN-TF"
 		(layer "F.Cu")
 		(uuid "8a791dce-6fa3-4e00-9273-5ccf6b3b36db")
-		(at 125.6 189.45)
+		(at 126 190.95)
 		(descr "JST 33FXZT-SM1-GAN-TF vertical top-entry FPC ZIF, 33P, 0.3 mm staggered, slider lock. Catalog eFXZT p1 land (guideline, contact JST for the customer drawing): pads 0.3x1.3, same-row pitch 0.6, stagger 0.3, outer row span 3.2 so centres at y+-0.95; A=9.6 pin 1 at (-4.8, +0.95), pin 33 at (+4.8, +0.95). Body C 12.8 x 2.85 (catalog p2). No solder tabs on the land")
 		(tags "JST FXZT vertical FPC ZIF 33P 0.3mm")
 		(property "Reference" "J1201"
@@ -4296,7 +4296,7 @@
 			)
 		)
 		(property "Value" "33FXZT-SM1-GAN-TF"
-			(at 0 2.65 0)
+			(at 0 2.05 0)
 			(layer "F.Fab")
 			(uuid "83fa4054-0946-418e-b5ee-5a3fb084cb4c")
 			(effects
@@ -4772,7 +4772,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "8c242e39-8cd4-43b1-b93d-3169c571a135")
 		(at 105 100.5)
@@ -5066,7 +5066,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "8cb9a9b8-bf9b-45e2-9270-4d8cff5ce652")
-		(at 81 112.5)
+		(at 51.5 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID3"
@@ -5928,7 +5928,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "af603bc9-073b-4674-a0df-7ff31bbb617d")
 		(at 125 100.5)
@@ -6511,7 +6511,7 @@
 			)
 		)
 	)
-	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H" locked
+	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "d87465d3-9020-4d21-a205-e181a6bc64de")
 		(at 91.7 188.14)
@@ -7233,7 +7233,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "e69bba53-2d62-4e2e-88e5-8d8eb881a6c6")
-		(at 77.5 112.5)
+		(at 48 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID2"
@@ -7530,7 +7530,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "fa856d7c-461d-4dd3-aa37-d46a311c2b15")
 		(at 85 100.5)
@@ -9747,7 +9747,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "58a4dab0-decd-48e8-8d2d-5ab8ba12e4a9")
-		(at 81 116)
+		(at 51.5 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID8"
@@ -9862,7 +9862,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "74560d64-1272-488c-9cfa-92ac1241d26d")
-		(at 88 112.5)
+		(at 58.5 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID5"
@@ -9977,7 +9977,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "903bd5b6-b62d-4ffa-a215-0786c3c07e93")
-		(at 84.5 112.5)
+		(at 55 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID4"
@@ -10092,7 +10092,7 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "ca7aaef4-7e40-4bbe-8308-a51525802480")
-		(at 74 116)
+		(at 44.5 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID6"
