@@ -2449,13 +2449,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 -5.32 1.8)
+				(xyz 0 -5.32 3.01)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 180 90 180)
+				(xyz 0 -90 0)
 			)
 		)
 	)
@@ -6749,13 +6749,13 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 -5.32 1.8)
+				(xyz 0 -5.32 3.01)
 			)
 			(scale
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 180 90 180)
+				(xyz 0 -90 0)
 			)
 		)
 	)
