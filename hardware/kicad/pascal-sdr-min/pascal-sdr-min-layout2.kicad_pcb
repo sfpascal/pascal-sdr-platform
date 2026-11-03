@@ -1207,7 +1207,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -1215,7 +1214,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -1499,7 +1498,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -1507,7 +1505,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -1791,7 +1789,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -1799,7 +1796,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -2083,7 +2080,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -2091,7 +2087,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -2993,7 +2989,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -180)
 			)
 		)
 	)
@@ -3896,7 +3892,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -3904,7 +3899,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -4278,7 +4273,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -180)
 			)
 		)
 	)
@@ -5057,7 +5052,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -5065,7 +5059,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -5739,7 +5733,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz -0 -0 -180)
 			)
 		)
 	)
@@ -6214,7 +6208,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -6222,7 +6215,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)
@@ -7817,7 +7810,6 @@
 		)
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-			(opacity 0.8100)
 			(offset
 				(xyz 0 0 0.3)
 			)
@@ -7825,7 +7817,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz -0 -0 -180)
+				(xyz -0 -180 -180)
 			)
 		)
 	)

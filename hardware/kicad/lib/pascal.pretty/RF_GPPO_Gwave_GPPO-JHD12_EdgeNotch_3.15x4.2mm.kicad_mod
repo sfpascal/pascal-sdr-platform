@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 7.15 0)
 		(layer "F.SilkS")
-		(uuid "5a9a9409-2f56-43c4-bfc9-3dd4e5d7838d")
+		(uuid "d140bd6b-7433-4093-aced-a91979df0ae1")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(at 0 -2.45 0)
 		(layer "F.Fab")
-		(uuid "241c1ec6-a2f4-44d8-b71a-a976302b6d48")
+		(uuid "7b801263-389c-4c1e-bb2a-d8c8b69a4b17")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "29be3bd5-c009-4b3b-9195-017565e6c3de")
+		(uuid "b6ffcf08-5882-4b1d-999c-9ee9688e8108")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "982f21f3-10df-4e90-b1bc-dd0adf51e784")
+		(uuid "94d7ed03-754e-4705-9109-26373ced96d8")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -63,7 +63,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "a338b30f-9e4c-4b67-a680-1be21c0c4645")
+		(uuid "82b77b25-4406-449a-a4bb-e61b419d59c5")
 	)
 	(fp_line
 		(start -2.65 6.25)
@@ -73,7 +73,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "31b918f0-3871-46b7-bbf0-090f0485414e")
+		(uuid "8171195e-22ea-4ce3-a702-7531d04ccdbc")
 	)
 	(fp_line
 		(start 0.85 6.25)
@@ -83,7 +83,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "b3fa0f5a-9f55-467d-a574-3ecf760eb77c")
+		(uuid "f6300648-a6a6-402e-94dd-4655eb4fc113")
 	)
 	(fp_line
 		(start 2.65 0.2)
@@ -93,7 +93,7 @@
 			(type solid)
 		)
 		(layer "F.SilkS")
-		(uuid "638addcc-aeac-474f-b4d4-ad3ee8e996be")
+		(uuid "727c1780-d74e-4ae6-ba91-4dc4517e94a9")
 	)
 	(fp_line
 		(start -2.75 -1.65)
@@ -103,7 +103,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "9691d70a-efd7-49f3-b35f-43a609e31198")
+		(uuid "275b2ac1-09f2-4c44-91db-9c7d39e37ad9")
 	)
 	(fp_line
 		(start -2.75 6.35)
@@ -113,7 +113,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "3c502e0b-fba1-40cf-a0fe-9ca104c841c9")
+		(uuid "3a6b6f09-eb0b-479e-8e26-b2eda954f962")
 	)
 	(fp_line
 		(start 2.75 -1.65)
@@ -123,7 +123,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "a68e9be9-c26f-40f2-84e1-5c6480137891")
+		(uuid "c495545b-8a85-4e00-becb-ce6f1e62cabc")
 	)
 	(fp_line
 		(start 2.75 6.35)
@@ -133,7 +133,7 @@
 			(type solid)
 		)
 		(layer "F.CrtYd")
-		(uuid "0e4a1e0a-8fb5-4adf-a208-a0ec9426987c")
+		(uuid "184cf21d-8a01-4259-8147-1bdc2c791837")
 	)
 	(fp_line
 		(start -1.5 -1.4)
@@ -143,7 +143,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "b11be7b1-83bc-4d42-b1ba-b7f91381efc6")
+		(uuid "1c00f7cf-c661-4d67-9da2-317672d8fca0")
 	)
 	(fp_line
 		(start -1.5 4.2)
@@ -153,7 +153,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "f972565e-6532-4c4d-a15f-43e96a81e613")
+		(uuid "f9c10db2-559b-493f-9a8b-075fd902445f")
 	)
 	(fp_line
 		(start 0 4.2)
@@ -163,7 +163,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "3657a318-300f-473e-a0f7-d21195eca963")
+		(uuid "9a3d3dad-8a5a-441e-88d7-1243e5ad6f01")
 	)
 	(fp_line
 		(start 1.5 -1.4)
@@ -173,7 +173,7 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "0a7aa3a1-ff50-482a-99bc-c04f7ac3e5b9")
+		(uuid "b16e7bc2-33ff-4eae-a7cc-becd99b28229")
 	)
 	(fp_line
 		(start 1.5 4.2)
@@ -183,12 +183,12 @@
 			(type solid)
 		)
 		(layer "F.Fab")
-		(uuid "122ebf83-73c6-444d-9b9d-cd85c80cd851")
+		(uuid "7cd9ef7b-bde8-4f3d-9fdf-edccad69e99b")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 1.4 90)
 		(layer "F.Fab")
-		(uuid "66825a09-e3ee-4b06-8f52-f79a235ae8b4")
+		(uuid "5e27141e-64a2-4d29-ba8e-0e094373d04a")
 		(effects
 			(font
 				(size 0.6 0.6)
@@ -200,7 +200,7 @@
 		(at 0 5.15)
 		(size 0.4 1.9)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "226ced03-5f28-49aa-9517-65a4cca9fb15")
+		(uuid "516b89fb-8ee6-457a-8ebb-838703ddb02c")
 	)
 	(pad "2" smd custom
 		(at -1.6675 3.05)
@@ -220,7 +220,7 @@
 				(fill yes)
 			)
 		)
-		(uuid "7d7f4e37-b853-4fe8-b586-db48b0dba80b")
+		(uuid "75ebb0e1-2d3e-41c7-8f84-05bcdfbaded5")
 	)
 	(pad "2" smd custom
 		(at 1.6675 3.05)
@@ -240,11 +240,11 @@
 				(fill yes)
 			)
 		)
-		(uuid "8abdbee0-d5c6-46a3-852b-f26b968c95d0")
+		(uuid "9295a67c-8424-48e0-a484-8314eafcb1af")
 	)
 	(zone
 		(layer "In1.Cu")
-		(uuid "72836436-d6f7-4ca8-a193-8db51d8a5395")
+		(uuid "d9c5263d-7a03-45e5-9d42-cbbd27034934")
 		(hatch full 0.5)
 		(connect_pads
 			(clearance 0)
@@ -274,7 +274,6 @@
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/pascal.3dshapes/RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm.step"
-		(opacity 0.8100)
 		(offset
 			(xyz 0 0 0.3)
 		)
@@ -282,7 +281,7 @@
 			(xyz 1 1 1)
 		)
 		(rotate
-			(xyz -0 -0 -180)
+			(xyz -0 -180 -180)
 		)
 	)
 )
