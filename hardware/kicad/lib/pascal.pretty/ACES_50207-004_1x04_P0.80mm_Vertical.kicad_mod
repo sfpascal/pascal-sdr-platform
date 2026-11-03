@@ -3,7 +3,7 @@
 	(generator "pascal_gen")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "ACES 50207-004 vertical SMT wire-to-board header, 4P, 0.80 mm, mates 50375. S/T = straight, mating axis +Z. 4-ckt table: A 2.40, B 3.50, C 5.38, D 4.64. Signal pads 0.50x1.00, pitch 0.80, pin 1 at x=-1.20, pads on y=0..1.0. End pads 0.70x1.70, inner edge 0.70 from the end-pin centre, top 0.35 above the centreline. Body Dim C 5.38 x 1.70. Mated height (3.95). No 3D model")
+	(descr "ACES 50207-004 vertical SMT wire-to-board header, 4P, 0.80 mm, mates 50375. S/T = straight, mating axis +Z. 4-ckt table: A 2.40, B 3.50, C 5.38, D 4.64. Signal pads 0.50x1.00, pitch 0.80, pin 1 at x=-1.20, pads on y=0..1.0. End pads 0.70x1.70, inner edge 0.70 from the end-pin centre, top 0.35 above the centreline. Body Dim C 5.38 x 1.70. Mated height (3.95). Official ACES s-50207-004xx-xxx.stp reseated for KiCad Z-up")
 	(tags "ACES 50207 vertical header 4P 0.8mm")
 	(property "Reference" "REF**" (at 0 -1.91 0) (layer "F.SilkS") (uuid "ef678620-1356-5115-a6c4-6a05f2976b06") (effects (font (size 1 1) (thickness 0.15))))
 	(property "Value" "ACES_50207-004_1x04_P0.80mm_Vertical" (at 0 2.4 0) (layer "F.Fab") (uuid "d53ed283-6457-5d12-abf6-8713bc489747") (effects (font (size 1 1) (thickness 0.15))))
@@ -37,4 +37,9 @@
 	(pad "MP" smd rect (at -2.25 0.5) (size 0.7 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "34cdfef1-3f5d-5107-bc7d-fec7a0bd5719"))
 	(pad "MP" smd rect (at 2.25 0.5) (size 0.7 1.7) (layers "F.Cu" "F.Mask" "F.Paste") (uuid "2fcc495f-3ecd-5d56-a231-4ce418ae22ca"))
 	(embedded_fonts no)
+	(model "${KIPRJMOD}/../lib/pascal.3dshapes/ACES_50207-004_1x04_P0.80mm_Vertical.step"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

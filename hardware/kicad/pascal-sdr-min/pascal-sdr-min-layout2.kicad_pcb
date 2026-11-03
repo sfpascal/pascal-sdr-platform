@@ -623,6 +623,17 @@
 			(uuid "e76d2651-4429-44c1-af84-9c45178ef060")
 		)
 		(embedded_fonts no)
+		(model "${KIPRJMOD}/../lib/pascal.3dshapes/ACES_50207-004_1x04_P0.80mm_Vertical.step"
+			(offset
+				(xyz 0 0 0)
+			)
+			(scale
+				(xyz 1 1 1)
+			)
+			(rotate
+				(xyz 0 0 0)
+			)
+		)
 	)
 	(footprint "pascal:LED_Kingbright_APHB1608_1.6x0.8mm"
 		(layer "F.Cu")
