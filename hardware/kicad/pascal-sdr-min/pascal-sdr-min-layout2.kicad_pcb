@@ -225,14 +225,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "076c15f0-102d-4b32-a642-f541a3a49955")
-		(at 73.5 110.5)
+		(at 77.5 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID7"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "deac759d-1df0-41fc-9db9-0ecda2b4088a")
+			(uuid "e629de66-aa10-4f1e-8a12-685909e4d816")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -243,7 +243,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
-			(uuid "fbd0acd0-d54e-4236-ae9e-67237bf97917")
+			(uuid "20b346e3-9951-4eff-8209-db167acbe051")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -255,7 +255,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "243c920d-a426-437f-82fa-8956e613e44e")
+			(uuid "828a9b5e-0c10-4f2d-8a4c-f723788e3038")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -266,7 +266,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "488a9190-e33b-4629-8c3e-5174071548d8")
+			(uuid "25a148fe-261b-453d-bcc6-e2637ad15910")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -1233,7 +1233,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -1554,7 +1554,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -1875,7 +1875,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -2196,14 +2196,14 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "5e1c85ac-8a7d-401a-87c1-371f42aa8a38")
-		(at 77.3 194.199999 180)
+		(at 77.3 188.14 0)
 		(descr "FIT (Foxconn) UT12113-1240H-7H USB Type-C receptacle, 24P SMT + 6 plated shell slots, C/H 2.42. DWG 327-0000-3928 Rev A sheet 2. Recommended PCB 1.2 mm (shell legs 1.10 +-0.15). L-shaped rear slots built from two overlapping oval slots. Mating face toward +y")
 		(tags "USB C Type-C receptacle FIT Foxconn UT12113 1240H")
 		(property "Reference" "J0101"
@@ -2718,7 +2718,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 4.5 1.25)
+				(xyz 0 -1.23 1.8)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -3397,14 +3397,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "784f0cd5-fcb2-42bd-b330-66757cf0a32b")
-		(at 80.5 110.5)
+		(at 84.5 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID9"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "98d06d23-938b-484d-860c-7f71c5d7ec3f")
+			(uuid "1c403587-a910-47b9-8d10-e384d4a807f4")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3415,7 +3415,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
-			(uuid "f6c7f8d3-a0d7-46cb-9eab-d9974f1dcd0c")
+			(uuid "61fe34fe-360c-4d01-8bc2-bff6cec598b7")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3427,7 +3427,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "cd09b4e4-127b-4e24-80d8-3fccbac4503b")
+			(uuid "2a629c72-0dec-447c-96f7-9d79c18def9d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3438,7 +3438,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "eba06cc0-395c-43bc-9d7b-b8cd556700f9")
+			(uuid "eaab2c2c-feb4-48a8-ab3c-f0925f14d357")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3506,14 +3506,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7d7e1213-adbe-4467-888f-8163c23f2b6a")
-		(at 70.0 107.0)
+		(at 74 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID1"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "4c7ffb1a-609c-49cd-a654-8668d85c3c2f")
+			(uuid "1bf894a7-9728-443d-89a3-0cdbd4f8979a")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3524,7 +3524,7 @@
 		(property "Value" "Fiducial"
 			(at 0 2 0)
 			(layer "F.Fab")
-			(uuid "f4fda74a-612d-46c9-bc65-2679ec218535")
+			(uuid "ffeb0fef-f5f8-4b4a-9647-46dfe2e4382a")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3536,7 +3536,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "660bfaec-3282-4d4f-9e29-3a250ee5f762")
+			(uuid "2936d4a6-b986-4a11-9656-a814fef56921")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3547,7 +3547,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9f843afa-9c4a-4c92-9834-45c714c352db")
+			(uuid "05fed6ec-327b-4990-a9e4-23e65cfa5897")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3615,14 +3615,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "7e0dc996-a9ee-407d-8381-8081e73b5154")
-		(at 84.0 110.5)
+		(at 88 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID10"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "abd654d7-c7f4-4f8c-8abd-79af059efed8")
+			(uuid "5bb718f5-fb85-4cb1-9e1a-ccca403333d0")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3633,7 +3633,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
-			(uuid "667a7ee4-ca24-4e53-8a1d-3a53c58881ea")
+			(uuid "da3f8231-db4b-4a5a-875a-27226670359f")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3645,7 +3645,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "e4e13ec5-411f-4129-b7c4-4dd88fdf6960")
+			(uuid "cbcabc26-5015-4e6b-82bc-badddbf50b30")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3656,7 +3656,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "5aca951e-d262-4d33-bbb5-0eb55a6ddef2")
+			(uuid "fc7fe3a4-a529-4173-8afe-ffd5e3990176")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3731,7 +3731,7 @@
 			(at 0 7.15 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "b5683b7a-ac2d-4a78-a00a-093d4e16f363")
+			(uuid "d25ae810-d867-4c53-953c-3af0a53f73bd")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3742,7 +3742,7 @@
 		(property "Value" "GPPO-JHD12"
 			(at 0 -2.45 0)
 			(layer "F.Fab")
-			(uuid "548e3df3-5541-49ca-bf88-71663b09fba6")
+			(uuid "978ead3b-a25c-4a0a-a135-eacfca40b172")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -3755,7 +3755,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "040c8648-c77d-403d-9369-cb534fca9add")
+			(uuid "d94f1521-526c-4422-ac31-1968947d1f95")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -3768,7 +3768,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "4b811721-c399-4083-b7ae-bc3edffe6a42")
+			(uuid "f9c39191-b83f-4ac5-ae9b-c64f5d365d74")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -4038,7 +4038,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -5228,21 +5228,21 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "8cb9a9b8-bf9b-45e2-9270-4d8cff5ce652")
-		(at 77.0 107.0)
+		(at 81 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID3"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "95b85422-bce8-48c0-82a5-828af75c03ff")
+			(uuid "53c2a6ae-3978-4fe8-8fbd-37901574f51e")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5253,7 +5253,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
-			(uuid "73dcaef4-7f03-4365-b424-ce2e44c2a040")
+			(uuid "41aab7c7-d8f1-4a49-857e-655f50bdd73f")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5265,7 +5265,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "9739496e-765d-43cc-89bf-32fb3464f7ce")
+			(uuid "661459bc-d668-412b-b5e8-0ca95449fe58")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5276,7 +5276,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "31f7619f-8155-4cf1-9b4b-25b3001cf87b")
+			(uuid "64eb9399-0d3d-4ec7-a5f1-0fd069d6245d")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5916,7 +5916,7 @@
 			(at 0 -3.15 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "7a680072-849b-40f9-aeb9-b4a3522de6fd")
+			(uuid "8fd08949-8e39-46c0-a95d-a709e81fb117")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5927,7 +5927,7 @@
 		(property "Value" "M2"
 			(at 0 3.15 0)
 			(layer "F.Fab")
-			(uuid "85cd9e97-57e7-4ab4-9bcd-9a1ac305c544")
+			(uuid "483d0923-5b93-424c-8206-fe16493bfc5b")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5939,7 +5939,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1d164588-6a15-4f29-8ffc-b40c7917bdae")
+			(uuid "6e427648-08b7-4ade-bfd3-d8e13c23c455")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5950,7 +5950,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c4618ad3-3239-4495-9880-b8cec8e70587")
+			(uuid "496fcc11-5af2-43b6-a662-2e168fa1d0d0")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6414,7 +6414,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -6713,7 +6713,7 @@
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "d87465d3-9020-4d21-a205-e181a6bc64de")
-		(at 91.7 194.199999 180)
+		(at 91.7 188.14 0)
 		(descr "FIT (Foxconn) UT12113-1240H-7H USB Type-C receptacle, 24P SMT + 6 plated shell slots, C/H 2.42. DWG 327-0000-3928 Rev A sheet 2. Recommended PCB 1.2 mm (shell legs 1.10 +-0.15). L-shaped rear slots built from two overlapping oval slots. Mating face toward +y")
 		(tags "USB C Type-C receptacle FIT Foxconn UT12113 1240H")
 		(property "Reference" "J0102"
@@ -7228,7 +7228,7 @@
 		(embedded_fonts no)
 		(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 			(offset
-				(xyz 0 4.5 1.25)
+				(xyz 0 -1.23 1.8)
 			)
 			(scale
 				(xyz 1 1 1)
@@ -7432,14 +7432,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "F.Cu")
 		(uuid "e69bba53-2d62-4e2e-88e5-8d8eb881a6c6")
-		(at 73.5 107.0)
+		(at 77.5 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID2"
 			(at 0 -1.7 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "7aa3404d-01ee-4950-a31b-38e4ae4a230d")
+			(uuid "2692c010-b1c7-46f6-86e9-3887719a2c8d")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -7450,7 +7450,7 @@
 		(property "Value" "Fiducial"
 			(at 0 1.95 0)
 			(layer "F.Fab")
-			(uuid "40e81a0c-2a76-48e0-ae43-2f371b466738")
+			(uuid "1979937d-4830-4a1d-9b3c-98f24bccd168")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -7462,7 +7462,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "adb6390a-3113-42fe-9585-dbbb4ec96256")
+			(uuid "e8dccfd1-d778-413d-aafa-8129128cd603")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7473,7 +7473,7 @@
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "0678bb70-1f66-48db-b7c3-c10cce969cc7")
+			(uuid "caa828af-997b-476f-a556-e3f4147fc884")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7739,7 +7739,7 @@
 			(at 0 7.15 0)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "e5b08f26-5610-4091-ae53-9d49001e3e45")
+			(uuid "9b961d80-a904-41d2-add5-5f182e2e52a6")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -7750,7 +7750,7 @@
 		(property "Value" "GPPO-JHD12"
 			(at 0 -2.45 0)
 			(layer "F.Fab")
-			(uuid "5dd6ac6a-f0da-48b2-8144-e619fd3bc298")
+			(uuid "cb7319c9-086a-415a-a380-705abb385424")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -7763,7 +7763,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "89ba6c70-ea31-426c-a881-d422eec24bad")
+			(uuid "2c166e80-c6f0-4c77-8eaf-8b9b5f470484")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7776,7 +7776,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "69463ec8-85fa-423b-93e2-cf0e27e98aca")
+			(uuid "2962e8e1-297d-484f-abba-4f24688b9120")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8046,7 +8046,7 @@
 				(xyz 1 1 1)
 			)
 			(rotate
-				(xyz 0 0 0)
+				(xyz 0 0 180)
 			)
 		)
 	)
@@ -9909,14 +9909,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "58a4dab0-decd-48e8-8d2d-5ab8ba12e4a9")
-		(at 77.0 110.5)
+		(at 81 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID8"
 			(at 0 1.95 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "9c61c31e-1fd8-4def-81b4-7441a801f950")
+			(uuid "c00d5fff-1c19-4382-8047-7bd7b0d6bc98")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -9928,7 +9928,7 @@
 		(property "Value" "Fiducial"
 			(at 0 -1.95 180)
 			(layer "B.Fab")
-			(uuid "9c9a72a2-c8ab-4052-8cd2-41d0c5f1f008")
+			(uuid "5db33914-7a81-44fb-9030-07039127f5e1")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -9941,7 +9941,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "1573dc0d-8998-4ea7-a1fa-f9bdea14aeca")
+			(uuid "376815d8-d580-4a7f-bda3-e873122c4314")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9953,7 +9953,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "4637c488-dc50-4926-bac7-0d6904a0b4b9")
+			(uuid "43c23855-1152-421c-a834-b424bd94999f")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10024,14 +10024,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "74560d64-1272-488c-9cfa-92ac1241d26d")
-		(at 84.0 107.0)
+		(at 88 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID5"
 			(at 0 1.95 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "12fca66a-1510-4187-ac0e-f0b5b68b5746")
+			(uuid "f0eee91b-883a-4d16-8476-a18997766ada")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10043,7 +10043,7 @@
 		(property "Value" "Fiducial"
 			(at 0 -1.95 180)
 			(layer "B.Fab")
-			(uuid "2b726b5f-37e0-478b-8e71-db0734de5fe4")
+			(uuid "b12f5316-da40-4c00-8c66-2867d8a8c32c")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10056,7 +10056,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "ac3a97ad-a650-4339-9ebc-063ee03301dc")
+			(uuid "4f04bc36-0685-4bb3-b6e1-8945b52f0cf4")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10068,7 +10068,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "814a0e13-2531-4930-ad11-de5f2e36a842")
+			(uuid "4498f414-bea4-4c71-a790-c5a9c1240335")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10139,14 +10139,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "903bd5b6-b62d-4ffa-a215-0786c3c07e93")
-		(at 80.5 107.0)
+		(at 84.5 112.5)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID4"
 			(at 0 1.95 180)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "1fb3dac6-ac29-4008-a0b8-07faa533aa8f")
+			(uuid "53e5e243-35c1-4d17-bd8c-b15185d6e4c6")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10158,7 +10158,7 @@
 		(property "Value" "Fiducial"
 			(at 0 -1.95 180)
 			(layer "B.Fab")
-			(uuid "abff3ed4-6e35-4920-9103-093a6b3f02d7")
+			(uuid "b4326240-9026-4fb6-9a4e-8ee09d9bc4f1")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10171,7 +10171,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "95da10e0-1cf0-4e20-b9f2-ca8be5bd6b4b")
+			(uuid "73f175f1-6d93-4e0d-b8ae-c469bec87613")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10183,7 +10183,7 @@
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "0c338904-03ec-47df-9ac7-c3925c09d708")
+			(uuid "560ac56e-b07a-4d90-83e0-62d9f4c8527e")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10254,14 +10254,14 @@
 	(footprint "Fiducial:Fiducial_0.75mm_Mask1.5mm"
 		(layer "B.Cu")
 		(uuid "ca7aaef4-7e40-4bbe-8308-a51525802480")
-		(at 70.0 110.5)
+		(at 74 116)
 		(descr "Fiducial, circular marking, 0.75mm bare copper, 1.5mm soldermask opening (Level B)")
 		(tags "fiducial")
 		(property "Reference" "FID6"
-			(at 0 1.95 180)
+			(at 0 1.95 0)
 			(layer "B.SilkS")
 			(hide yes)
-			(uuid "28359bc8-61f0-4d9e-9862-f3bfb53ba3ad")
+			(uuid "b113d6b7-9218-40d3-b8ee-c31123412c34")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10271,9 +10271,9 @@
 			)
 		)
 		(property "Value" "Fiducial"
-			(at 0 -1.95 180)
+			(at 0 -1.95 0)
 			(layer "B.Fab")
-			(uuid "0dc330de-cecc-427f-be40-73f01871f8ea")
+			(uuid "ee1ed883-5d92-4186-bcbd-21c73e8b79d7")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -10283,10 +10283,10 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "2c1a7b3b-40e2-4eeb-9141-b9bb6c7e0241")
+			(uuid "66b52681-128d-40ce-894b-e8cbb816d3b6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10295,10 +10295,10 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "96d3968a-1a3c-4a60-a79c-f94f811373af")
+			(uuid "48e492ed-a352-4cba-80a0-44aaedae2fdc")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10307,7 +10307,7 @@
 			)
 		)
 		(property "KiLib_Generator" "fiducial"
-			(at 0 0 180)
+			(at 0 0 0)
 			(layer "B.SilkS")
 			(hide yes)
 			(uuid "d7f42b48-66dd-437b-894d-839df012a821")
@@ -11198,6 +11198,7 @@
 		)
 		(fill yes)
 		(layer "F.Cu")
+		(net "GND")
 		(uuid "99142871-d928-4153-a43d-ce32ef6be05c")
 	)
 	(gr_rect
@@ -11209,6 +11210,7 @@
 		)
 		(fill yes)
 		(layer "F.Cu")
+		(net "GND")
 		(uuid "80de88c2-df84-48f0-8673-f09561349dd9")
 	)
 	(gr_rect
@@ -11242,6 +11244,7 @@
 		)
 		(fill yes)
 		(layer "B.Cu")
+		(net "GND")
 		(uuid "f798b204-61cf-4ef8-9c13-ab129192f15a")
 	)
 	(gr_rect
@@ -11253,6 +11256,7 @@
 		)
 		(fill yes)
 		(layer "B.Cu")
+		(net "GND")
 		(uuid "42b2f23d-458e-4f38-8e32-9839e302abba")
 	)
 	(gr_rect
@@ -11277,7 +11281,7 @@
 		(layer "B.Mask")
 		(uuid "fb61e942-4996-46d8-a62e-ff7bcdfbdd4f")
 	)
-		(gr_line
+	(gr_line
 		(start 64 100.5)
 		(end 73.425 100.5)
 		(stroke
@@ -11286,6 +11290,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "d9b03830-2a09-477b-90a0-e9cf2355325d")
+	)
+	(gr_line
+		(start 64 196.5)
+		(end 64 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "d579205c-5bd6-47fd-9a01-1c826c6e6568")
 	)
 	(gr_line
 		(start 73.425 100.5)
@@ -11308,16 +11322,6 @@
 		(uuid "62703d7f-35d2-4ae4-953b-76089327a830")
 	)
 	(gr_line
-		(start 76.575 104.7)
-		(end 76.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "400639b4-0adf-4091-af46-98a8b2d6e41a")
-	)
-	(gr_line
 		(start 76.575 100.5)
 		(end 83.425 100.5)
 		(stroke
@@ -11326,6 +11330,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "768769cd-fa2e-4727-a14c-d240df2279e2")
+	)
+	(gr_line
+		(start 76.575 104.7)
+		(end 76.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "400639b4-0adf-4091-af46-98a8b2d6e41a")
 	)
 	(gr_line
 		(start 83.425 100.5)
@@ -11348,16 +11362,6 @@
 		(uuid "9ebd3536-af73-4475-b76c-d5ed511a63f2")
 	)
 	(gr_line
-		(start 86.575 104.7)
-		(end 86.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "f60f5160-1cd8-4de3-ba45-5218f9e960b2")
-	)
-	(gr_line
 		(start 86.575 100.5)
 		(end 93.425 100.5)
 		(stroke
@@ -11366,6 +11370,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "9a46e050-8b45-45ad-9b6b-45abfc147414")
+	)
+	(gr_line
+		(start 86.575 104.7)
+		(end 86.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "f60f5160-1cd8-4de3-ba45-5218f9e960b2")
 	)
 	(gr_line
 		(start 93.425 100.5)
@@ -11388,16 +11402,6 @@
 		(uuid "f0ace6a7-cc8e-4c11-9909-13048e2d2cba")
 	)
 	(gr_line
-		(start 96.575 104.7)
-		(end 96.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "cb3c7ccd-ec4c-4ebc-b01c-fd5a71c8f403")
-	)
-	(gr_line
 		(start 96.575 100.5)
 		(end 103.425 100.5)
 		(stroke
@@ -11406,6 +11410,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "8b360526-cd62-4675-854b-327be0f7f9c0")
+	)
+	(gr_line
+		(start 96.575 104.7)
+		(end 96.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "cb3c7ccd-ec4c-4ebc-b01c-fd5a71c8f403")
 	)
 	(gr_line
 		(start 103.425 100.5)
@@ -11428,16 +11442,6 @@
 		(uuid "ceaa5b30-6a55-4f1c-a739-34ea75fcf870")
 	)
 	(gr_line
-		(start 106.575 104.7)
-		(end 106.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7a1d7198-2d2d-4122-bd84-8ebe461636ca")
-	)
-	(gr_line
 		(start 106.575 100.5)
 		(end 113.425 100.5)
 		(stroke
@@ -11446,6 +11450,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "6700d117-af97-4d2c-958f-01ce1066920d")
+	)
+	(gr_line
+		(start 106.575 104.7)
+		(end 106.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7a1d7198-2d2d-4122-bd84-8ebe461636ca")
 	)
 	(gr_line
 		(start 113.425 100.5)
@@ -11468,16 +11482,6 @@
 		(uuid "a523cce2-f7df-47d6-ba15-41038e1acf1e")
 	)
 	(gr_line
-		(start 116.575 104.7)
-		(end 116.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "1c4869df-17e5-4de3-86f3-d767f2418b26")
-	)
-	(gr_line
 		(start 116.575 100.5)
 		(end 123.425 100.5)
 		(stroke
@@ -11486,6 +11490,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "4876402f-ded5-4a32-a417-9b9ba92d1fda")
+	)
+	(gr_line
+		(start 116.575 104.7)
+		(end 116.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "1c4869df-17e5-4de3-86f3-d767f2418b26")
 	)
 	(gr_line
 		(start 123.425 100.5)
@@ -11508,16 +11522,6 @@
 		(uuid "438df0f5-c546-4678-b7e6-09934a48656a")
 	)
 	(gr_line
-		(start 126.575 104.7)
-		(end 126.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "14937110-a259-47f8-95fc-fa85c0533e24")
-	)
-	(gr_line
 		(start 126.575 100.5)
 		(end 133.425 100.5)
 		(stroke
@@ -11526,6 +11530,16 @@
 		)
 		(layer "Edge.Cuts")
 		(uuid "6407089c-34fb-47fb-a208-76f627800397")
+	)
+	(gr_line
+		(start 126.575 104.7)
+		(end 126.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "14937110-a259-47f8-95fc-fa85c0533e24")
 	)
 	(gr_line
 		(start 133.425 100.5)
@@ -11548,66 +11562,6 @@
 		(uuid "15e494f7-3b44-45c7-a0db-d8ce8bf04fc1")
 	)
 	(gr_line
-		(start 136.575 104.7)
-		(end 136.575 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "7b4c67b6-5cfb-467f-9c2b-6dab53cd3921")
-	)
-	(gr_line
-		(start 136.575 100.5)
-		(end 146 100.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "030f2b58-355c-4428-bae4-61d729258f8f")
-	)
-	(gr_line
-		(start 146 100.5)
-		(end 146 196.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "10590ee2-82d1-4289-b2f1-95e1a57c2db6")
-	)
-	(gr_line
-		(start 146 196.5)
-		(end 137.075 196.5)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "40ee8f07-689d-469e-bd6b-bcbcd70cf55c")
-	)
-	(gr_line
-		(start 137.075 196.5)
-		(end 137.075 192.3)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "919dbad4-7e28-4e6c-abe1-c2289f688ff8")
-	)
-	(gr_line
-		(start 137.075 192.3)
-		(end 133.925 192.3)
-		(stroke
-			(width 0.05)
-			(type default)
-		)
-		(layer "Edge.Cuts")
-		(uuid "9c20f297-e0f7-4272-aa4d-22c7afc5ffef")
-	)
-	(gr_line
 		(start 133.925 192.3)
 		(end 133.925 196.5)
 		(stroke
@@ -11628,14 +11582,64 @@
 		(uuid "0f59d772-e92b-4597-99f2-45e17b83b760")
 	)
 	(gr_line
-		(start 64 196.5)
-		(end 64 100.5)
+		(start 136.575 100.5)
+		(end 146 100.5)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(layer "Edge.Cuts")
-		(uuid "d579205c-5bd6-47fd-9a01-1c826c6e6568")
+		(uuid "030f2b58-355c-4428-bae4-61d729258f8f")
+	)
+	(gr_line
+		(start 136.575 104.7)
+		(end 136.575 100.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "7b4c67b6-5cfb-467f-9c2b-6dab53cd3921")
+	)
+	(gr_line
+		(start 137.075 192.3)
+		(end 133.925 192.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "9c20f297-e0f7-4272-aa4d-22c7afc5ffef")
+	)
+	(gr_line
+		(start 137.075 196.5)
+		(end 137.075 192.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "919dbad4-7e28-4e6c-abe1-c2289f688ff8")
+	)
+	(gr_line
+		(start 146 100.5)
+		(end 146 196.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "10590ee2-82d1-4289-b2f1-95e1a57c2db6")
+	)
+	(gr_line
+		(start 146 196.5)
+		(end 137.075 196.5)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(layer "Edge.Cuts")
+		(uuid "40ee8f07-689d-469e-bd6b-bcbcd70cf55c")
 	)
 	(via
 		(at 64.725 131.975)

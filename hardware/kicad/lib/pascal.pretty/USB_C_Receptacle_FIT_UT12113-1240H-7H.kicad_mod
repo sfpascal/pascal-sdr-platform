@@ -68,7 +68,7 @@
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/../lib/pascal.3dshapes/USB_C_Receptacle_FIT_UT12113-1240H-7H.step"
 		(offset
-			(xyz 0 4.5 1.25)
+			(xyz 0 -1.23 1.80)
 		)
 		(scale
 			(xyz 1 1 1)
