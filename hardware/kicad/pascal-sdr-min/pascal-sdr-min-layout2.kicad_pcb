@@ -927,7 +927,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "24165736-079b-4ebb-9e7c-f31c807415a7")
 		(at 95 100.5)
@@ -1218,7 +1218,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "416ae18a-a4af-42d7-bd6e-f603ea495fc2")
 		(at 135.5 196.5 180)
@@ -1509,7 +1509,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "5102c3e5-a936-473d-b6ed-70b8fc5afc7a")
 		(at 135 100.5)
@@ -1800,7 +1800,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "58a70c99-c970-410a-bc6a-41173f3a0619")
 		(at 115 100.5)
@@ -2091,7 +2091,7 @@
 			)
 		)
 	)
-	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H" locked
+	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "5e1c85ac-8a7d-401a-87c1-371f42aa8a38")
 		(at 77.3 188.14)
@@ -3612,7 +3612,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "81c3c164-a322-4483-9f04-4a7ccb3fdc10")
 		(at 75 100.5)
@@ -4772,7 +4772,7 @@
 			)
 		)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "8c242e39-8cd4-43b1-b93d-3169c571a135")
 		(at 105 100.5)
@@ -5928,7 +5928,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "af603bc9-073b-4674-a0df-7ff31bbb617d")
 		(at 125 100.5)
@@ -6511,7 +6511,7 @@
 			)
 		)
 	)
-	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H" locked
+	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
 		(layer "F.Cu")
 		(uuid "d87465d3-9020-4d21-a205-e181a6bc64de")
 		(at 91.7 188.14)
@@ -7530,7 +7530,7 @@
 		)
 		(embedded_fonts no)
 	)
-	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm" locked
+	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
 		(layer "F.Cu")
 		(uuid "fa856d7c-461d-4dd3-aa37-d46a311c2b15")
 		(at 85 100.5)
