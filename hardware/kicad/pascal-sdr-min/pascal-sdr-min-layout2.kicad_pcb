@@ -332,6 +332,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "pascal:ACES_50207-004_1x04_P0.80mm_Vertical"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "117160e4-2100-4fc6-9150-6940b7c0736c")
 		(at 67.5 120.8 90)
@@ -352,6 +353,7 @@
 		(property "Value" "50207-00471-001"
 			(at 0 2.4 90)
 			(layer "F.Fab")
+			(hide yes)
 			(uuid "3f04bd20-5749-42d3-b24f-7e7c98d16070")
 			(effects
 				(font
@@ -572,7 +574,7 @@
 			(uuid "76e25407-838c-467c-aefa-8accbf3b4181")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 90)
+			(at 0 -1.5 90)
 			(layer "F.Fab")
 			(uuid "af630e5a-685d-4201-87c8-4645f9805e5a")
 			(effects
@@ -636,9 +638,10 @@
 		)
 	)
 	(footprint "pascal:LED_Kingbright_APHB1608_1.6x0.8mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "1fc58929-ad25-49fd-9a9c-f6372755bf41")
-		(at 121.34 194.455)
+		(at 121 195)
 		(descr "Kingbright APHB1608 1.6x0.8x0.5 mm bi-color LED, two independent dies (DSAK6423 V.14A recommended soldering pattern: pads 0.5x0.4, outline 1.7x1.1). Pads 1/2 = die 1 K/A (green on CGKSURKC), 3/4 = die 2 K/A (red), matching Device:LED_Dual_KAKA. Top view as p1: 4 TL, 3 TR, 2 BL, 1 BR")
 		(tags "LED dual bicolor Kingbright APHB1608 0603")
 		(property "Reference" "D0115"
@@ -654,7 +657,7 @@
 			)
 		)
 		(property "Value" "APHB1608CGKSURKC"
-			(at 0 1.6 180)
+			(at 0.16 4.545 180)
 			(layer "F.Fab")
 			(uuid "f9812d7e-d573-4358-8cfa-27db68ad6ddd")
 			(effects
@@ -876,7 +879,7 @@
 			(uuid "376da5ad-ec38-4b60-b1db-613ec6243051")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0 0)
+			(at 0 1.045 0)
 			(layer "F.Fab")
 			(uuid "b8697c33-8149-4424-85ef-c7e9c0f7b5a3")
 			(effects
@@ -928,6 +931,7 @@
 		)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "24165736-079b-4ebb-9e7c-f31c807415a7")
 		(at 95 100.5)
@@ -1219,6 +1223,7 @@
 		)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "416ae18a-a4af-42d7-bd6e-f603ea495fc2")
 		(at 135.5 196.5 180)
@@ -1510,6 +1515,7 @@
 		)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5102c3e5-a936-473d-b6ed-70b8fc5afc7a")
 		(at 135 100.5)
@@ -1801,6 +1807,7 @@
 		)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "58a70c99-c970-410a-bc6a-41173f3a0619")
 		(at 115 100.5)
@@ -2092,6 +2099,7 @@
 		)
 	)
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "5e1c85ac-8a7d-401a-87c1-371f42aa8a38")
 		(at 77.3 188.14)
@@ -2620,9 +2628,10 @@
 		)
 	)
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "691397bd-124f-4917-83bf-25a5d3948bed")
-		(at 110.04 194.15)
+		(at 108.85 194.15)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1202"
@@ -2918,7 +2927,7 @@
 			(uuid "59d2bfaf-e554-495d-9db8-0ad392cea362")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0.345 0)
+			(at 0 3.85 0)
 			(layer "F.Fab")
 			(uuid "23f3409d-d5df-4a2b-ab16-163a4acce7d6")
 			(effects
@@ -2994,9 +3003,10 @@
 		)
 	)
 	(footprint "pascal:LED_SK6805-1515_1.5x1.5mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "6baeb50b-cd3e-4c39-92aa-b7bec6151739")
-		(at 125.09 194.455)
+		(at 125 195)
 		(descr "Normand SK6805-1515 1.5x1.5 mm addressable LED (SPC/EC15 Rev 02 p3 welding plate: 0.5 pads, 0.4 gap). Top view as p3 outline: 4 GND top-left, 3 DOUT top-right, 1 DIN bottom-left, 2 VDD bottom-right")
 		(tags "LED SK6805 EC15 1515")
 		(property "Reference" "D1202"
@@ -3012,7 +3022,7 @@
 			)
 		)
 		(property "Value" "SK6805-1515"
-			(at 0 1.8 180)
+			(at -0.09 3.045 180)
 			(layer "F.Fab")
 			(uuid "ba5e922a-3702-4645-8047-911044b9bdfd")
 			(effects
@@ -3234,7 +3244,7 @@
 			(uuid "1e120204-f2c1-4d41-b8f7-82d5126aeb2a")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -0.000001 0)
+			(at 0.080499 1.261157 0)
 			(layer "F.Fab")
 			(uuid "54c315ff-3315-4836-be38-f64f63f4e72b")
 			(effects
@@ -3613,6 +3623,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "81c3c164-a322-4483-9f04-4a7ccb3fdc10")
 		(at 75 100.5)
@@ -3904,9 +3915,10 @@
 		)
 	)
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "840cc7d6-5ffc-493d-95c6-12ac9c52cfa4")
-		(at 104.04 194.15)
+		(at 102.15 194.15)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1201"
@@ -4202,7 +4214,7 @@
 			(uuid "612ba3b6-deed-4d23-8f76-b1f4c5a1d5ff")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0.345 0)
+			(at -0.15 3.85 0)
 			(layer "F.Fab")
 			(uuid "8c6cc08c-8044-4ffb-a901-487a34de09d2")
 			(effects
@@ -4278,9 +4290,10 @@
 		)
 	)
 	(footprint "pascal:JST_33FXZT-SM1-GAN-TF"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "8a791dce-6fa3-4e00-9273-5ccf6b3b36db")
-		(at 126 190.95)
+		(at 125.7 191.45)
 		(descr "JST 33FXZT-SM1-GAN-TF vertical top-entry FPC ZIF, 33P, 0.3 mm staggered, slider lock. Catalog eFXZT p1 land (guideline, contact JST for the customer drawing): pads 0.3x1.3, same-row pitch 0.6, stagger 0.3, outer row span 3.2 so centres at y+-0.95; A=9.6 pin 1 at (-4.8, +0.95), pin 33 at (+4.8, +0.95). Body C 12.8 x 2.85 (catalog p2). No solder tabs on the land")
 		(tags "JST FXZT vertical FPC ZIF 33P 0.3mm")
 		(property "Reference" "J1201"
@@ -4296,7 +4309,7 @@
 			)
 		)
 		(property "Value" "33FXZT-SM1-GAN-TF"
-			(at 0 2.05 0)
+			(at -0.12508 2.33963 0)
 			(layer "F.Fab")
 			(uuid "83fa4054-0946-418e-b5ee-5a3fb084cb4c")
 			(effects
@@ -4773,6 +4786,7 @@
 		)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "8c242e39-8cd4-43b1-b93d-3169c571a135")
 		(at 105 100.5)
@@ -5173,6 +5187,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9314ff67-0eff-46af-9504-2aba254e6cfb")
 		(at 67.6 192.9)
@@ -5364,16 +5379,17 @@
 		(embedded_fonts no)
 	)
 	(footprint "Button_Switch_SMD:SW_Push_1P1T-MP_NO_Horizontal_Alps_SKRTLAE010"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "9c949485-c770-47ef-96c4-db1fa6eca357")
-		(at 116.04 194.15)
+		(at 115.494499 194.180851)
 		(descr "Side push button (https://www.alps.com/prod/info/E/PDF/Tact/SurfaceMount/SKRT/SKRT.pdf)")
 		(tags "push horizontal SPST 1P1T")
 		(property "Reference" "SW1203"
 			(at 0 -2.7 180)
 			(layer "F.SilkS")
 			(hide yes)
-			(uuid "5f745446-e160-4a41-a26d-b38e25395d62")
+			(uuid "5e9ce380-1e28-436e-9a2a-4ecbcf0e29f0")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5384,7 +5400,7 @@
 		(property "Value" "SKRTLAE010"
 			(at 0 2.9 0)
 			(layer "F.Fab")
-			(uuid "447bb840-5a93-42dd-bec0-b61748758b44")
+			(uuid "40f65b64-da6e-4fcd-be11-dd6194dc7d6c")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -5397,7 +5413,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "1034d8f8-c74a-4cbc-a152-d9d887e1c600")
+			(uuid "e2d6125c-2494-41e7-90e0-fb639fdf9aed")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5410,7 +5426,7 @@
 			(unlocked yes)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "c7f44f14-2c11-4ecf-b1dd-137f69bab390")
+			(uuid "aa40ef6e-fa73-4d4e-9415-b7f79237b999")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5662,7 +5678,7 @@
 			(uuid "3067e9ce-9750-4bdb-b349-10ae0cada319")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 0.345 0)
+			(at -0.04 3.85 0)
 			(layer "F.Fab")
 			(uuid "e9dbde37-9b20-42ce-8996-88d1cd5fc317")
 			(effects
@@ -5738,6 +5754,7 @@
 		)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "ad13071b-cd7a-4228-978f-ec260715efc6")
 		(at 67.6 104.1)
@@ -5929,6 +5946,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "af603bc9-073b-4674-a0df-7ff31bbb617d")
 		(at 125 100.5)
@@ -6220,9 +6238,10 @@
 		)
 	)
 	(footprint "pascal:LED_SK6805-1515_1.5x1.5mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "b8aa34cf-7768-418b-a7e4-d352222c3cd7")
-		(at 128.79 194.455)
+		(at 128.79 195)
 		(descr "Normand SK6805-1515 1.5x1.5 mm addressable LED (SPC/EC15 Rev 02 p3 welding plate: 0.5 pads, 0.4 gap). Top view as p3 outline: 4 GND top-left, 3 DOUT top-right, 1 DIN bottom-left, 2 VDD bottom-right")
 		(tags "LED SK6805 EC15 1515")
 		(property "Reference" "D1201"
@@ -6238,7 +6257,7 @@
 			)
 		)
 		(property "Value" "SK6805-1515"
-			(at 0 1.8 180)
+			(at 0 2.045 180)
 			(layer "F.Fab")
 			(uuid "beb9195b-f288-435b-aed6-e4638087586c")
 			(effects
@@ -6460,7 +6479,7 @@
 			(uuid "a12ffee3-766a-483c-9730-c91109c4cadb")
 		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -0.000001 0)
+			(at 0.06073 1.220715 0)
 			(layer "F.Fab")
 			(uuid "9a40ac00-e005-4597-8314-b55c729457b9")
 			(effects
@@ -6512,6 +6531,7 @@
 		)
 	)
 	(footprint "pascal:USB_C_Receptacle_FIT_UT12113-1240H-7H"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "d87465d3-9020-4d21-a205-e181a6bc64de")
 		(at 91.7 188.14)
@@ -7040,6 +7060,7 @@
 		)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "df3da761-c4a5-4c94-af00-9e6a6d4a1b05")
 		(at 142.4 192.9)
@@ -7340,6 +7361,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "MountingHole:MountingHole_2.2mm_M2_Pad_Via"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "e94481a7-4e19-4f02-8dbd-60ef591be414")
 		(at 142.4 104.1)
@@ -7531,6 +7553,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "pascal:RF_GPPO_Gwave_GPPO-JHD12_EdgeNotch_3.15x4.2mm"
+		(locked yes)
 		(layer "F.Cu")
 		(uuid "fa856d7c-461d-4dd3-aa37-d46a311c2b15")
 		(at 85 100.5)
@@ -7822,6 +7845,7 @@
 		)
 	)
 	(footprint "pascal:Hirose_FX23L-60S-0.5SV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "09371fa4-2266-4236-ade7-1ff02969169d")
 		(at 137.8 158.5 90)
@@ -7843,6 +7867,7 @@
 		(property "Value" "FX23L-60S-0.5SV"
 			(at 0 -6.7 90)
 			(layer "B.Fab")
+			(hide yes)
 			(uuid "dccad08e-c792-43da-b605-cd8d0ed78f02")
 			(effects
 				(font
@@ -8654,7 +8679,7 @@
 			(at 0 -4.5 90)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "62582b43-a06a-468c-8c1c-43d1a75894f6")
+			(uuid "0e0a624f-3a53-4112-86a9-2ec02c26dd0f")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -8665,7 +8690,7 @@
 		(property "Value" "9774025243R_3D"
 			(at 0 4.5 90)
 			(layer "B.Fab")
-			(uuid "22dba26f-1558-4c2b-baf3-7ecba7cc8b46")
+			(uuid "022abf52-cf94-46b0-9622-e6186614a855")
 			(effects
 				(font
 					(size 0.6 0.6)
@@ -8677,7 +8702,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "a91635f7-1b3a-478a-b710-e2765039d925")
+			(uuid "83b8ceaf-3270-44e1-823f-25d00ce7b030")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8688,7 +8713,7 @@
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
-			(uuid "093417ee-5967-4967-8f2b-e7b94511d125")
+			(uuid "91df7af6-09a8-4a82-b7a0-95b2abd38245")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8740,26 +8765,26 @@
 		(descr "TE 1-2199230-x M.2 (NGFF) M key socket, 67P 0.5 mm, H4.2, module underside 2.48 REF (double-sided modules). C-2199230 Rev B3 sheet 3: pads 0.30x1.55, odd row y -6.05..-4.5, even row y 1.5..3.05; pegs 1.2x2.75 at x+-10.35; NPTH 1.1 (pin 2 side) / 1.6 (pin 74 side) at x+-10. Module side is +y (even row); F.Fab shows the 2230 module and stand-off centre (0, 28.25) per M.2 spec r1.0 Fig 18/51. Standoff land @ (0,+28.25) pad#9=GND Cu D5.3 + handbook NPTH D3.0 — Wuerth WA-SMSI 9774025243R (M2, L2.5+/-0.1, OD4.35; LCSC C22431115) -- single-side SMT circle D5.3 on F.Cu/F.Mask/F.Paste at (0,28.25); NPTH D3.0 at centre for spigot; opposite face NO copper annular ring; NO PTH/via array. Same connector land as Foxconn AS0BC21-S40BM-7H")
 		(tags "M.2 NGFF M key socket TE 2199230 Foxconn AS0BC21")
 		(property "Reference" "J1303"
-			(at 0 7.11 90)
+			(at 0 7.11 270)
 			(layer "B.SilkS")
-			(hide yes)
-			(uuid "508d3793-cd62-4b6b-bef3-68510c32a5c3")
+			(uuid "6683f562-a8e7-43fa-8e67-6846305fed9d")
 			(effects
 				(font
-					(size 0.6 0.6)
-					(thickness 0.09)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
 		)
 		(property "Value" "1-2199230-5"
-			(at 0 -4.1 90)
+			(at 0 -4.1 270)
 			(layer "B.Fab")
-			(uuid "290f5c92-b67c-4d58-86d9-3adefd2e95db")
+			(hide yes)
+			(uuid "0a48f1cf-3ab3-48ff-ae68-5385dd4501ee")
 			(effects
 				(font
-					(size 0.6 0.6)
-					(thickness 0.09)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -8769,7 +8794,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "4184607e-65e0-464c-b5a9-07d83e3ece91")
+			(uuid "46e7584e-ce3f-44c2-96ad-15c28aaaaba6")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8783,7 +8808,7 @@
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
-			(uuid "e4bec409-3b87-403a-8e86-83d89066277b")
+			(uuid "3da899ac-54b4-4299-98a2-e884d5de2bee")
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9164,31 +9189,8 @@
 			(layer "B.Fab")
 			(uuid "015a8902-88b5-49c9-8c16-b84487ca2fb5")
 		)
-		(fp_text user "STANDOFF"
-			(at 0 -33.1 270)
-			(layer "B.SilkS")
-			(uuid "34174b5d-30a9-4805-bea5-425a38ce443d")
-			(effects
-				(font
-					(size 1 1)
-					(thickness 0.15)
-				)
-				(justify mirror)
-			)
-		)
-		(fp_text user "9774025243R SMT M2 H2.5 D5.3+NPTH3.0 no-back-Cu; glue=optional"
-			(at 0 -32.2 90)
-			(layer "B.Fab")
-			(uuid "0038cb1d-5520-4278-a095-f7b51796de65")
-			(effects
-				(font
-					(size 0.55 0.55)
-					(thickness 0.08)
-				)
-			)
-		)
 		(fp_text user "2230 module / stand-off (0, 28.25)"
-			(at 0 -26 90)
+			(at 0 -26 270)
 			(layer "B.Fab")
 			(uuid "1f450a65-3da5-49c4-ab61-015f2b1e46c2")
 			(effects
@@ -9199,14 +9201,26 @@
 				(justify mirror)
 			)
 		)
+		(fp_text user "9774025243R SMT M2 H2.5 D5.3+NPTH3.0 no-back-Cu; glue=optional"
+			(at -12 -10.5 0)
+			(layer "B.Fab")
+			(uuid "0038cb1d-5520-4278-a095-f7b51796de65")
+			(effects
+				(font
+					(size 0.55 0.55)
+					(thickness 0.08)
+				)
+				(justify mirror)
+			)
+		)
 		(fp_text user "${REFERENCE}"
-			(at 0 -12.875 0)
+			(at 0 0 270)
 			(layer "B.Fab")
 			(uuid "d1e9a668-b833-4a98-aed8-05e701ff55a9")
 			(effects
 				(font
-					(size 0.315672 0.315672)
-					(thickness 0.07)
+					(size 1 1)
+					(thickness 0.15)
 				)
 				(justify mirror)
 			)
@@ -10205,6 +10219,7 @@
 		(embedded_fonts no)
 	)
 	(footprint "pascal:Hirose_FX23L-60S-0.5SV"
+		(locked yes)
 		(layer "B.Cu")
 		(uuid "e1414da8-8d3a-42ce-833d-0b73dfc2f448")
 		(at 72.2 158.5 90)
@@ -11146,6 +11161,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "6c04448c-3cc4-41c4-b863-371fe26fd1c4")
 	)
@@ -11156,6 +11172,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "62703d7f-35d2-4ae4-953b-76089327a830")
 	)
@@ -11166,6 +11183,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "768769cd-fa2e-4727-a14c-d240df2279e2")
 	)
@@ -11176,6 +11194,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "400639b4-0adf-4091-af46-98a8b2d6e41a")
 	)
@@ -11186,6 +11205,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "9f2aeea9-b921-42f2-9574-0f559960eba9")
 	)
@@ -11196,6 +11216,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "9ebd3536-af73-4475-b76c-d5ed511a63f2")
 	)
@@ -11206,6 +11227,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "9a46e050-8b45-45ad-9b6b-45abfc147414")
 	)
@@ -11216,6 +11238,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "f60f5160-1cd8-4de3-ba45-5218f9e960b2")
 	)
@@ -11226,6 +11249,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "7d4496e9-f498-444e-9745-34cc4751d519")
 	)
@@ -11236,6 +11260,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "f0ace6a7-cc8e-4c11-9909-13048e2d2cba")
 	)
@@ -11246,6 +11271,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "8b360526-cd62-4675-854b-327be0f7f9c0")
 	)
@@ -11256,6 +11282,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "cb3c7ccd-ec4c-4ebc-b01c-fd5a71c8f403")
 	)
@@ -11266,6 +11293,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "61e7cf2b-79fc-4c18-96fe-7acd14ba23bd")
 	)
@@ -11276,6 +11304,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "ceaa5b30-6a55-4f1c-a739-34ea75fcf870")
 	)
@@ -11286,6 +11315,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "6700d117-af97-4d2c-958f-01ce1066920d")
 	)
@@ -11296,6 +11326,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "7a1d7198-2d2d-4122-bd84-8ebe461636ca")
 	)
@@ -11306,6 +11337,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "96ee982b-c7b2-4ea6-b237-4174492eb786")
 	)
@@ -11316,6 +11348,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "a523cce2-f7df-47d6-ba15-41038e1acf1e")
 	)
@@ -11326,6 +11359,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "4876402f-ded5-4a32-a417-9b9ba92d1fda")
 	)
@@ -11336,6 +11370,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "1c4869df-17e5-4de3-86f3-d767f2418b26")
 	)
@@ -11346,6 +11381,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "d4b56599-229e-4a8d-b01f-f42d0a7f096c")
 	)
@@ -11356,6 +11392,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "438df0f5-c546-4678-b7e6-09934a48656a")
 	)
@@ -11366,6 +11403,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "6407089c-34fb-47fb-a208-76f627800397")
 	)
@@ -11376,6 +11414,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "14937110-a259-47f8-95fc-fa85c0533e24")
 	)
@@ -11386,6 +11425,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "9c60f9d7-87e4-4085-8d42-5c7347834a32")
 	)
@@ -11396,6 +11436,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "15e494f7-3b44-45c7-a0db-d8ce8bf04fc1")
 	)
@@ -11436,6 +11477,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "7b4c67b6-5cfb-467f-9c2b-6dab53cd3921")
 	)
@@ -11466,6 +11508,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "10590ee2-82d1-4289-b2f1-95e1a57c2db6")
 	)
@@ -11476,6 +11519,7 @@
 			(width 0.05)
 			(type default)
 		)
+		(locked yes)
 		(layer "Edge.Cuts")
 		(uuid "40ee8f07-689d-469e-bd6b-bcbcd70cf55c")
 	)
